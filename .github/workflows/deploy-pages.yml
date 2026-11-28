@@ -1,8 +1,9 @@
-# Builds the portfolio (/) and Storybook (/design-system/) into one site
-# and deploys it to GitHub Pages.
+# Deploys the Pages site:
+#   /design-system/  Storybook (always)
+#   /                the portfolio once it exists; until then, a redirect to /design-system/
 #
 # Manual for now (Actions tab → "Deploy to GitHub Pages" → Run workflow).
-# Once both apps build, uncomment the push trigger.
+# Once Storybook builds, uncomment the push trigger.
 
 name: Deploy to GitHub Pages
 
@@ -35,14 +36,28 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build portfolio and Storybook
-        run: pnpm build
+      - name: Build Storybook
+        run: pnpm build:ui
+
+      - name: Build portfolio (when it exists)
+        if: hashFiles('apps/portfolio/index.html') != ''
+        run: pnpm build:portfolio
 
       - name: Assemble site
         run: |
           mkdir -p site/design-system
-          cp -r apps/portfolio/dist/. site/
           cp -r packages/ui/storybook-static/. site/design-system/
+          if [ -d apps/portfolio/dist ]; then
+            cp -r apps/portfolio/dist/. site/
+          else
+            # No portfolio yet: send visitors to the design system.
+            printf '%s\n' '<!doctype html>' \
+              '<meta charset="utf-8">' \
+              '<title>Studio DS</title>' \
+              '<meta http-equiv="refresh" content="0; url=./design-system/">' \
+              '<link rel="canonical" href="./design-system/">' \
+              '<a href="./design-system/">Studio Design System</a>' > site/index.html
+          fi
 
       - uses: actions/configure-pages@v5
 

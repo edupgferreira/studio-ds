@@ -41,14 +41,16 @@ pnpm dev:portfolio   # the portfolio site
 
 ## Deploying
 
-One GitHub Actions workflow builds both apps into a single site:
+One GitHub Actions workflow builds a single site:
 
 | URL | Content |
 |---|---|
-| `yourdomain.com/` | Portfolio |
-| `yourdomain.com/design-system/` | Storybook |
+| `yourdomain.com/design-system/` | Storybook. It ships first, before the portfolio exists. |
+| `yourdomain.com/` | The portfolio once it's built; until then, a redirect to the design system |
 
-Run it from the **Actions** tab ("Deploy to GitHub Pages"). It switches to deploy on every push to `main` once both apps build.
+Without a custom domain, the same site lives at `edupgferreira.github.io/studio-ds/`.
+
+Run it from the **Actions** tab ("Deploy to GitHub Pages"). It switches to deploy on every push to `main` once Storybook builds.
 
 **Custom domain:** in **Settings → Pages**, set the source to "GitHub Actions", add your domain and turn on "Enforce HTTPS". Then add the DNS records GitHub shows at your domain registrar.
 

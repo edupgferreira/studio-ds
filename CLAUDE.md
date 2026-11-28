@@ -68,9 +68,13 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 1. **Workspace:** add a `packageManager` field (exact pnpm version) and a root `eslint`/`prettier` setup.
 2. **`packages/ui`:** initialise Vite + React + TypeScript as a library, then run the Storybook initialiser. Add Tailwind v4 (`@tailwindcss/vite`), `react-aria-components` and `lucide-react`.
 3. **Tokens:** generate `src/tokens/*.css` from the Figma variables (Primitive, Semantic Light/Dark, Layout base/md/lg). Build `src/styles/theme.css` with the defaults reset.
-4. **Foundations stories** first, then components in this order: Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
-5. **`apps/portfolio`:** a static Vite + React app that imports `@studio/ui`. Its base path is `/`.
-6. **Deploy:** update `.github/workflows/deploy-pages.yml` so it builds both apps, then turn on the push trigger.
+4. **Foundations stories** first (colour, typography, spacing, radius, shadows, icons).
+5. **Ship Storybook early:**
+   - Once the Foundations stories build, run the "Deploy to GitHub Pages" workflow and turn on its push trigger.
+   - Storybook goes live at `/design-system/`. The root redirects there until the portfolio exists.
+   - Keep Storybook's asset paths relative, so it works both on `edupgferreira.github.io/studio-ds/design-system/` and on the custom domain later.
+6. **Components**, in this order, each with its docs page, all states and tests: Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
+7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
 ## Quality bar
 - Compare every component with Figma side by side: spacing, radius, colour, type and every state.

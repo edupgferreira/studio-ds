@@ -1,0 +1,12 @@
+{
+  "name": "studio-ds",
+  "private": true,
+  "description": "Studio Design System (React + Tailwind + React Aria) and the portfolio built with it",
+  "scripts": {
+    "dev:ui": "pnpm --filter @studio/ui storybook",
+    "dev:portfolio": "pnpm --filter @studio/portfolio dev",
+    "build:ui": "pnpm --filter @studio/ui build-storybook",
+    "build:portfolio": "pnpm --filter @studio/portfolio build",
+    "build": "pnpm build:portfolio && pnpm build:ui"
+  }
+}

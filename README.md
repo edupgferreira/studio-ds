@@ -1,0 +1,57 @@
+# Studio DS
+
+The Studio Design System in code, and the portfolio built with it.
+
+- **Design source:** Figma (Foundations, Icons & Media, Components)
+- **Stack:** React, TypeScript, Vite, Tailwind CSS v4 (defaults removed), React Aria Components, Storybook
+- **Hosting:** GitHub Pages, on a custom domain
+
+## Structure
+
+```
+studio-ds/
+├── packages/
+│   └── ui/                  # @studio/ui – the design system
+│       └── src/
+│           ├── tokens/      # CSS variables generated from Figma (never edit by hand)
+│           ├── styles/      # Tailwind theme, focus ring, touch target, base styles
+│           ├── icons/       # Custom icons not in Lucide (e.g. Pix)
+│           └── components/  # One folder per component, with its stories
+├── apps/
+│   └── portfolio/           # @studio/portfolio – the site, built from @studio/ui
+├── docs/
+│   ├── decisions.md         # Why things are the way they are
+│   └── handoff/             # Figma → code handoff brief and token export
+└── .github/workflows/       # GitHub Pages deploy
+```
+
+The portfolio imports `@studio/ui` straight from the workspace. Nothing is published to npm.
+
+## Getting started
+
+Requirements: Node (version in `.nvmrc`) and pnpm (`corepack enable`).
+
+```bash
+pnpm install
+pnpm dev:ui          # Storybook for the design system
+pnpm dev:portfolio   # the portfolio site
+```
+
+> The packages are scaffolded but not initialised yet. See `CLAUDE.md` → "Kick-off" for the first setup steps.
+
+## Deploying
+
+One GitHub Actions workflow builds both apps into a single site:
+
+| URL | Content |
+|---|---|
+| `yourdomain.com/` | Portfolio |
+| `yourdomain.com/design-system/` | Storybook |
+
+Run it from the **Actions** tab ("Deploy to GitHub Pages"). It switches to deploy on every push to `main` once both apps build.
+
+**Custom domain:** in **Settings → Pages**, set the source to "GitHub Actions", add your domain and turn on "Enforce HTTPS". Then add the DNS records GitHub shows at your domain registrar.
+
+## Rules
+
+The design system is strict: Tailwind's defaults are removed, so only Studio DS tokens exist and are used, and props match the Figma property names exactly. The full rules are in `CLAUDE.md`.

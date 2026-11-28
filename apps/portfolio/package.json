@@ -1,0 +1,11 @@
+{
+  "name": "@studio/portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio site built with @studio/ui",
+  "scripts": {
+    "dev": "echo \"Initialise the Vite app first (see CLAUDE.md → Kick-off)\" && exit 1",
+    "build": "echo \"Initialise the Vite app first (see CLAUDE.md → Kick-off)\" && exit 1"
+  }
+}

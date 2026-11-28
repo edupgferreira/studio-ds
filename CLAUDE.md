@@ -1,0 +1,79 @@
+# Studio DS – instructions for Claude Code
+
+This repo turns the Studio Design System (Figma) into a React component library with Storybook, and hosts the owner's portfolio built from it. Write docs, comments and UI copy in **British English**.
+
+## Source of truth: Figma
+Use the Figma MCP server to read designs, variables and component descriptions. Don't guess values.
+
+| File | Key | Holds |
+|---|---|---|
+| Studio DS – Foundations | `wnZw8bbbrDSmkwSTbDGtl9` | Variables (Primitive, Semantic, Layout), text and effect styles, Docs kit |
+| Studio DS – Icons & Media | `USzxlnwDtPdVNDUKOAE3YL` | Icon library (Lucide names), illustrations |
+| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, Input, Select and their subcomponents |
+
+Every component's Figma **description** is its spec: props, tokens, states, accessibility and code notes. Read it before building the component.
+
+## Stack and structure
+- pnpm workspaces. `packages/ui` (`@studio/ui`) and `apps/portfolio` (`@studio/portfolio`).
+- React + TypeScript + Vite. Storybook lives in `packages/ui`.
+- Tailwind CSS v4 (CSS-first `@theme`). React Aria Components for every interactive pattern.
+- `lucide-react` for icons. Custom icons (Pix) go in `packages/ui/src/icons` as SVG components with the same `size`/`color` props.
+
+## Tokens: strict, no defaults
+**Only Studio DS tokens exist, and only Studio DS tokens are used.** None of Tailwind's default colours, spacing, sizes, radii, fonts, shadows or breakpoints may exist in the build. Every value in components, styles, stories and the portfolio comes from a Studio DS token.
+
+- Tokens are generated from the Figma variables into `packages/ui/src/tokens/`. **Never edit them by hand.** Regenerate them instead.
+- Use the CSS variable names already set as the variables' code syntax in Figma (e.g. `--color-bg-neutral-selected`, `--field-md-size`).
+- **Tailwind's default theme is removed.** Reset every namespace in `@theme` (`--color-*: initial;`, `--spacing-*`, `--radius-*`, `--text-*`, `--font-*`, `--leading-*`, `--tracking-*`, `--shadow-*`, `--breakpoint-*` …), then define only Studio DS tokens. If a token doesn't exist, the class must not exist.
+- **No arbitrary values** (`p-[13px]`, `bg-[#fff]`). Enforce this with a lint rule.
+- **The same rule applies outside Tailwind:**
+  - Hand-written CSS (focus ring, touch target, base styles) uses only `var(--…)` tokens, never raw px, hex or rem values.
+  - Inline styles are not allowed.
+  - The only exceptions are the values the Figma docs already allow, such as the FocusRing offset radius (radius + 2px).
+- **Missing tokens:** if a design needs a value that has no token, stop and flag it so the token can be added in Figma first. Never invent a value in code.
+- **Spacing:** `space-N` = N × 4px, which matches Tailwind's spacing step (`p-4` = 16px = `space-4`).
+- **Colour utilities:** map the semantic names cleanly, so you get `bg-neutral-base`, `text-neutral-subtle` and `border-neutral-strong`, not `bg-bg-…`.
+- **Modes:**
+  - Semantic Light/Dark: a `[data-theme="dark"]` attribute, with a Tailwind custom variant for it.
+  - Layout base/md/lg: media queries using the Breakpoint tokens (md = 768px).
+- **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
+
+## Components
+- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Option`, `Menu`, `Tag`).
+- **Props:**
+  - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="secondary"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
+  - Figma text properties drop the ✏️ (`✏️ label` → `label`).
+  - Design-only properties (`filled`, `state`) aren't props. They come from real data and CSS states.
+- **States:**
+  - hover, focus and pressed come from CSS (React Aria data attributes such as `data-hovered`, `data-focus-visible`, `data-pressed`).
+  - disabled, invalid and loading come from props.
+- **FocusRing** is not a component in code. It's a shared `:focus-visible` style:
+  - A 1px `Border/Highlight/Focus` line plus a 4px `Border/Highlight/Focus Halo`.
+  - On outlined and transparent controls: on the edge.
+  - On filled controls and fields in error: 2px outside, radius + 2px.
+  - It follows the control's radius.
+- **TouchTarget** is not a component either. It's a centred `::before` hit area that brings md (40px) controls to 48px without changing layout.
+- **Fields:** md text uses `field/md-regular` (16px on phones, so iOS Safari never zooms). Never block zoom in the viewport tag.
+- **Links:** `link/*` text styles, colour `Text/Info/Default`, hover `Text/Info/Hover`.
+- **Icons:** Sizing tokens for `size` (16, 20, 24…). Keep `strokeWidth` at 2. Decorative icons get `aria-hidden="true"`. Icon-only buttons need an `aria-label`.
+
+## Storybook
+- One story file per component, with `args` and controls that mirror the Figma properties.
+- Docs pages use the Figma description: purpose, props table, accessibility and code notes.
+- **Add-ons:** accessibility, a theme switcher (Light/Dark via `data-theme`), and viewports at the Layout breakpoints.
+- Foundations pages: colour, typography, spacing, radius and shadows, rendered from the token files.
+- Storybook is built to `/design-system/` on the Pages site, so set its base path accordingly.
+
+## Kick-off (first session)
+1. **Workspace:** add a `packageManager` field (exact pnpm version) and a root `eslint`/`prettier` setup.
+2. **`packages/ui`:** initialise Vite + React + TypeScript as a library, then run the Storybook initialiser. Add Tailwind v4 (`@tailwindcss/vite`), `react-aria-components` and `lucide-react`.
+3. **Tokens:** generate `src/tokens/*.css` from the Figma variables (Primitive, Semantic Light/Dark, Layout base/md/lg). Build `src/styles/theme.css` with the defaults reset.
+4. **Foundations stories** first, then components in this order: Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
+5. **`apps/portfolio`:** a static Vite + React app that imports `@studio/ui`. Its base path is `/`.
+6. **Deploy:** update `.github/workflows/deploy-pages.yml` so it builds both apps, then turn on the push trigger.
+
+## Quality bar
+- Compare every component with Figma side by side: spacing, radius, colour, type and every state.
+- Keyboard and screen-reader behaviour comes from React Aria. Test Tab, arrow keys, Enter, Esc and Backspace (Select tags).
+- Contrast: text at 4.5:1, UI lines at 3:1, as set in the Foundations.
+- Record significant choices in `docs/decisions.md`.

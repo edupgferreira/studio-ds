@@ -9,7 +9,7 @@ Use the Figma MCP server to read designs, variables and component descriptions. 
 |---|---|---|
 | Studio DS – Foundations | `wnZw8bbbrDSmkwSTbDGtl9` | Variables (Primitive, Semantic, Layout), text and effect styles, Docs kit |
 | Studio DS – Icons & Media | `USzxlnwDtPdVNDUKOAE3YL` | Icon library (Lucide names), illustrations |
-| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, Input, Select and their subcomponents |
+| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, Input, Select, Divider and their subcomponents |
 
 Every component's Figma **description** is its spec: props, tokens, states, accessibility and code notes. Read it before building the component.
 
@@ -39,9 +39,9 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
 
 ## Components
-- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Option`, `Menu`, `Tag`).
+- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Option`, `Menu`, `Tag`, `Divider`).
 - **Props:**
-  - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="secondary"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
+  - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="subtle"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
   - Figma text properties drop the ✏️ (`✏️ label` → `label`).
   - Design-only properties (`filled`, `state`) aren't props. They come from real data and CSS states.
 - **States:**
@@ -49,8 +49,8 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
   - disabled, invalid and loading come from props.
 - **FocusRing** is not a component in code. It's a shared `:focus-visible` style:
   - A 1px `Border/Highlight/Focus` line plus a 4px `Border/Highlight/Focus Halo`.
-  - On outlined and transparent controls: on the edge.
-  - On filled controls and fields in error: 2px outside, radius + 2px.
+  - On outlined, transparent and subtle-filled controls: on the edge.
+  - On strong fills (primary, danger, highlight, selected IconButton) and fields in error: 2px outside, radius + 2px.
   - It follows the control's radius.
 - **TouchTarget** is not a component either. It's a centred `::before` hit area that brings md (40px) controls to 48px without changing layout.
 - **Fields:** md text uses `field/md-regular` (16px on phones, so iOS Safari never zooms). Never block zoom in the viewport tag.
@@ -73,7 +73,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
    - Once the Foundations stories build, run the "Deploy to GitHub Pages" workflow and turn on its push trigger.
    - Storybook goes live at `/design-system/`. The root redirects there until the portfolio exists.
    - Keep Storybook's asset paths relative, so it works both on `edupgferreira.github.io/studio-ds/design-system/` and on the custom domain later.
-6. **Components**, in this order, each with its docs page, all states and tests: Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
+6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
 7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
 ## Quality bar

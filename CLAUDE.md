@@ -55,7 +55,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **TouchTarget** is not a component either. It's a centred `::before` hit area that brings md (40px) controls to 48px without changing layout.
 - **Fields:** md text uses `field/md-regular` (16px on phones, so iOS Safari never zooms). Never block zoom in the viewport tag.
 - **Links:** `link/*` text styles, colour `Text/Info/Default`, hover `Text/Info/Hover`.
-- **Spinner:** in Figma it's the `loader-circle` icon (Button and Select loading). In code, one small `Spinner` component wraps lucide's `LoaderCircle`, spins it, respects `prefers-reduced-motion`, and is `aria-hidden` while the parent carries `aria-busy`.
+- **Spinner:** in Figma it's the `loader-circle` icon (Button and Select loading). In code, one small `Spinner` component wraps lucide's `LoaderCircle`, spins it, respects `prefers-reduced-motion`, and is `aria-hidden` while the parent carries `aria-busy`. Its colour is `Icon/Highlight/Default` on neutral surfaces (Select, subtle, secondary and tertiary buttons, unselected IconButtons) and follows the label colour (`currentColor`) on strong fills (primary, danger, highlight, selected IconButton).
 - **Menu and MenuItem** share one look but two React Aria patterns: in a Select, `ListBox` with `ListBoxItem`s; for actions, `MenuTrigger` with `Menu` and `MenuItem`s.
 - **Icons:** Sizing tokens for `size` (16, 20, 24…). Keep `strokeWidth` at 2. Decorative icons get `aria-hidden="true"`. Icon-only buttons need an `aria-label`.
 

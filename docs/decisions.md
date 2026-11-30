@@ -57,3 +57,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Tags appear on their own in the portfolio (skills, categories, filters), as a React Aria `TagGroup`.
   - CloseButton is used by Input, Select, Dialog and BottomSheet.
   - `removable` matches `clearable` and `optional`; values stay lowercase without spaces.
+
+## 009 · Highlight-coloured Spinner on neutral surfaces
+- **Decision:** the Spinner uses `Icon/Highlight/Default` inside Select and on subtle, secondary and tertiary buttons (including unselected IconButtons). On strong fills it keeps the label colour.
+- **Why:**
+  - A small, short-lived brand accent makes loading easy to spot, as in Material, Spectrum and Carbon.
+  - It clears 3:1 for graphics: 5.4:1 on Base and 4.8:1 on Subtle in Light, 5.3:1 and 4.6:1 in Dark. On dark or saturated fills violet would clash, so the label colour stays there.

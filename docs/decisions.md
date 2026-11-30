@@ -47,4 +47,5 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - Dialog widths come from new Primitive tokens `--container-sm`, `--container-md` and `--container-lg`, so Tailwind's `max-w-sm/md/lg` map to them.
   - Phones get a sheet anchored to the thumb, as in Spectrum (Tray) and Material 3 (bottom sheet). In code, render React Aria's Modal on larger screens and a bottom sheet on phones.
+  - Option has a `variant` (default | danger) for destructive actions in BottomSheet menus: Text and Icon Danger tokens, with `Background/Danger/Subtlest` on hover. danger has no selected state.
   - The BottomSheet handle uses `Border/Neutral/Default` as its fill, and it's decorative. Swiping down is only a shortcut, so a visible way to close is always there.

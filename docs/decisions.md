@@ -35,3 +35,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - `selected` matches IconButton. Checkbox adds `indeterminate` as a third value; in React it's the `indeterminate` prop (React Aria `isIndeterminate`).
   - The Switch knob sits centred in a Handle as big as the track's height, so the 2px inset needs no token of its own.
   - No TouchTarget: the whole row (control and label) is the hit area, and md rows are 24px tall, which meets WCAG 2.5.8.
+
+## 006 · Lighter Selected fills
+- **Decision:** `Background/Neutral/Selected` uses Neutral 100 in both modes (it was 200). `Background/Highlight/Selected` uses Violet 100 in Light and Violet 800 in Dark (it was 200 / 700). There's no Selected Hover token: a selected item keeps its fill on hover.
+- **Why:**
+  - At 200, selected nav items read as too heavy (about 1.5:1 on white). 100 sits at about 1.2:1, like most systems' selected nav fills.
+  - Neutral Selected now equals Hover, so a selected item always carries a second cue: a semibold label, a check, a radio or an indicator bar.

@@ -41,3 +41,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - At 200, selected nav items read as too heavy (about 1.5:1 on white). 100 sits at about 1.2:1, like most systems' selected nav fills.
   - Neutral Selected now equals Hover, so a selected item always carries a second cue: a semibold label, a check, a radio or an indicator bar.
+
+## 007 · Dialog and BottomSheet
+- **Decision:** Dialog (sm 400, md 560, lg 720) and BottomSheet (menu | dialog). Below md (768px), a Dialog opens as a BottomSheet with the dialog variant. Destructive confirmations swap the main Button to danger and use `role="alertdialog"`; there's no extra variant.
+- **Why:**
+  - Dialog widths come from new Primitive tokens `--container-sm`, `--container-md` and `--container-lg`, so Tailwind's `max-w-sm/md/lg` map to them.
+  - Phones get a sheet anchored to the thumb, as in Spectrum (Tray) and Material 3 (bottom sheet). In code, render React Aria's Modal on larger screens and a bottom sheet on phones.
+  - The BottomSheet handle uses `Border/Neutral/Default` as its fill, and it's decorative. Swiping down is only a shortcut, so a visible way to close is always there.

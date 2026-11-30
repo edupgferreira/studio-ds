@@ -9,4 +9,4 @@ Button/
   index.ts
 ```
 
-Build order: Divider → Button → IconButton → CloseButton → Input → Tag → Option → Menu → Select.
+Build order: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → Tag → Option → Menu → Select.

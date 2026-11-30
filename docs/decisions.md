@@ -27,3 +27,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - It's free and lives next to the code.
   - Each repo gets one Pages site, so both apps ship in one artefact.
+
+## 005 · Selection controls: Checkbox, Radio, Switch
+- **Decision:** three components, each with a `variant` (default | highlight) and two sizes (sm 16px, md 20px; Switch tracks 28 × 16 and 36 × 20). Checkbox and Radio come with CheckboxGroup and RadioGroup. A Radio is always used in a group. Switch has no error state.
+- **Why:**
+  - default uses Background/Neutral/Strong, highlight uses Background/Highlight/Default. Highlight/Strong was ruled out because it drops below 3:1 against the dark surface.
+  - `selected` matches IconButton. Checkbox adds `indeterminate` as a third value; in React it's the `indeterminate` prop (React Aria `isIndeterminate`).
+  - The Switch knob sits centred in a Handle as big as the track's height, so the 2px inset needs no token of its own.
+  - No TouchTarget: the whole row (control and label) is the hit area, and md rows are 24px tall, which meets WCAG 2.5.8.

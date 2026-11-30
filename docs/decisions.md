@@ -49,3 +49,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Phones get a sheet anchored to the thumb, as in Spectrum (Tray) and Material 3 (bottom sheet). In code, render React Aria's Modal on larger screens and a bottom sheet on phones.
   - Option has a `variant` (default | danger) for destructive actions in BottomSheet menus: Text and Icon Danger tokens, with `Background/Danger/Subtlest` on hover. danger has no selected state.
   - The BottomSheet handle uses `Border/Neutral/Default` as its fill, and it's decorative. Swiping down is only a shortcut, so a visible way to close is always there.
+
+## 008 · Menu, MenuItem, Tag and CloseButton become full components
+- **Decision:** Menu (with MenuItem), Tag and CloseButton each get their own page and docs. Option is renamed MenuItem. Tag's `isRemovable` becomes `removable` and its `highlight subtle` variant becomes `highlight-subtle`. Spinner stays the `loader-circle` icon in Figma, with a small `Spinner` wrapper in code.
+- **Why:**
+  - MenuItem now serves Select, BottomSheet and action menus, including a danger variant, so it's no longer only part of Select. The name matches React Aria's action menus; in a Select the same look renders as a `ListBox` of `ListBoxItem`s.
+  - Tags appear on their own in the portfolio (skills, categories, filters), as a React Aria `TagGroup`.
+  - CloseButton is used by Input, Select, Dialog and BottomSheet.
+  - `removable` matches `clearable` and `optional`; values stay lowercase without spaces.

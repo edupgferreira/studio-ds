@@ -63,3 +63,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - A small, short-lived brand accent makes loading easy to spot, as in Material, Spectrum and Carbon.
   - It clears 3:1 for graphics: 5.4:1 on Base and 4.8:1 on Subtle in Light, 5.3:1 and 4.6:1 in Dark. On dark or saturated fills violet would clash, so the label colour stays there.
+
+## 010 · NavBar and NavBarItem
+- **Decision:** NavBar is a full component with `breakpoint` (md | base) and `scrolled` (false | true), both design only. md is 64px tall with md NavBarItems (40px); base is 56px with the theme and menu IconButtons, and the menu opens a BottomSheet. NavBarItem gains an md size (40px, radius-md, padding space-4) next to sm (32px); the label stays 14px. The Header page is renamed NavBar.
+- **Why:**
+  - The two heights come from existing size tokens (size-4xl, size-3xl) through a variant, so no new token is needed. In code one NavBar switches height in CSS at md (`h-14 md:h-16`).
+  - 40px items match the other md controls and the 64px bar; 14px labels keep long links ("Design system") compact.
+  - `scrolled` adds a 1px `Border/Neutral/Subtle` bottom border from the scroll position (`data-scrolled`).
+  - The language switch is a tertiary Button (globe, current language, chevron-down) that opens a Menu of languages; each item links to the translated page with `lang` and `hreflang`.

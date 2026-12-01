@@ -9,7 +9,7 @@ Use the Figma MCP server to read designs, variables and component descriptions. 
 |---|---|---|
 | Studio DS – Foundations | `wnZw8bbbrDSmkwSTbDGtl9` | Variables (Primitive, Semantic, Layout), text and effect styles, Docs kit |
 | Studio DS – Icons & Media | `USzxlnwDtPdVNDUKOAE3YL` | Icon library (Lucide names), illustrations |
-| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, CloseButton, Input, Select, Menu, Tag, Divider, Checkbox, Radio, Switch, Dialog, BottomSheet and their subcomponents |
+| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, CloseButton, Input, Select, Menu, Tag, Divider, Checkbox, Radio, Switch, Dialog, BottomSheet, NavBar and their subcomponents |
 
 Every component's Figma **description** is its spec: props, tokens, states, accessibility and code notes. Read it before building the component.
 
@@ -39,7 +39,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
 
 ## Components
-- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Menu`, `MenuItem`, `Tag`, `Divider`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Dialog`, `BottomSheet`).
+- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Menu`, `MenuItem`, `Tag`, `Divider`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Dialog`, `BottomSheet`, `NavBarItem`, `NavBar`).
 - **Props:**
   - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="subtle"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
   - Figma text properties drop the ✏️ (`✏️ label` → `label`).
@@ -75,7 +75,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
    - Once the Foundations stories build, run the "Deploy to GitHub Pages" workflow and turn on its push trigger.
    - Storybook goes live at `/design-system/`. The root redirects there until the portfolio exists.
    - Keep Storybook's asset paths relative, so it works both on `edupgferreira.github.io/studio-ds/design-system/` and on the custom domain later.
-6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → Tag → MenuItem → Menu → Select → BottomSheet → Dialog.
+6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → Tag → MenuItem → Menu → Select → BottomSheet → Dialog → NavBarItem → NavBar.
 7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
 ## Quality bar

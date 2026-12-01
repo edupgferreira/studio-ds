@@ -36,6 +36,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Modes:**
   - Semantic Light/Dark: a `[data-theme="dark"]` attribute, with a Tailwind custom variant for it.
   - Layout base/md/lg: media queries using the Breakpoint tokens (md = 768px).
+- **Motion:** durations (`duration-fast` 100 → `duration-slower` 400ms), easing (`ease-standard`, `ease-enter`, `ease-exit`, and `ease-expressive` for rare portfolio moments only, never in components) and `delay-tooltip` (700ms) come from the Primitive Motion variables. Reset `--ease-*` and `--animate-*` in `@theme`; no numeric durations (`duration-150`) or custom curves (`ease-[…]`). Under `prefers-reduced-motion: reduce`, every duration collapses to `duration-fast` and movement goes behind `motion-safe:`. Full rules: the Motion page in Foundations.
 - **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
 
 ## Components

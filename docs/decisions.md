@@ -133,3 +133,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - The full bar needs 798px, so it overflows a 768px tablet and is tight at 834px. Switching at lg gives it room at every width.
   - It uses the existing Breakpoint token (lg = 1024px), so no new token or exception is needed. The Layout `margin` is unchanged (16 / 32 / 32), so tablets keep 32px sides.
+
+## 021 · Motion tokens, Docs kit naming and doc frames that don't clip
+- **Decision:**
+  - Motion tokens are official, as Primitive variables hidden from the pickers: `duration-fast | moderate | slow | slower` (100 / 200 / 300 / 400ms), `ease-standard`, `ease-enter`, `ease-exit`, `ease-expressive` (`cubic-bezier(0.4, 0.14, 0.3, 1)`) and `delay-tooltip` (700ms). They're documented on a new Motion page in Foundations, which replaces the draft.
+  - Page transitions (View Transitions API) reuse `duration-slow` and `ease-standard`, so they need no token.
+  - Docs kit properties follow the component naming rules: lowercase camelCase names (`showDescription`, `✏️ headline`) and lowercase values (`variant: code-tag`, `side: right`).
+  - Doc frames and component sets have Clip content off, so shadows and focus halos show. Only device `Example Canvas` frames clip.
+  - HelperLabels next to examples are a fixed 160px wide and wrap to two lines at most; matrix row labels stay on one line.
+- **Why:**
+  - Timing follows Carbon's productive motion and the curves are Material 3's standard set. The expressive curve (Carbon "expressive") is for a few portfolio moments, such as a case study opening; components never use it.
+  - One fixed width for example labels means every example starts at the same offset, so rows read as a grid, whatever the label length.

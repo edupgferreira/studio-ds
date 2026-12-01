@@ -54,7 +54,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
   - It follows the control's radius. On Checkbox, Radio and Switch it wraps the box, circle or track, not the label.
 - **TouchTarget** is not a component either. It's a centred `::before` hit area that brings md (40px) controls to 48px without changing layout.
 - **Fields:** md text uses `field/md-regular` (16px on phones, so iOS Safari never zooms). Never block zoom in the viewport tag.
-- **Links:** `link/*` text styles, colour `Text/Info/Default`, hover `Text/Info/Hover`.
+- **Links:** `link/*` text styles (semibold by default, bold for emphasis), underlined, colour `Text/Info/Default`, hover `Text/Info/Hover`.
 - **Spinner:** in Figma it's the `loader-circle` icon (Button and Select loading). In code, one small `Spinner` component wraps lucide's `LoaderCircle`, spins it, respects `prefers-reduced-motion`, and is `aria-hidden` while the parent carries `aria-busy`. Its colour is `Icon/Highlight/Default` on neutral surfaces (Select, subtle, secondary and tertiary buttons, unselected IconButtons) and follows the label colour (`currentColor`) on strong fills (primary, danger, highlight, selected IconButton).
 - **Slots:** Figma slot properties become React props with the same name. Dialog and BottomSheet take `children` (the body) and `actions` (the Buttons): `<Dialog title actions={…}>{children}</Dialog>`. `showActions` stays design only.
 - **ModalOverlay** is a Figma subcomponent for the scrim (`Surface/Scrim`). In code it's React Aria's `ModalOverlay`, styled once (fixed, inset 0, `bg-scrim`) and rendered by Dialog and BottomSheet, not exported on its own.

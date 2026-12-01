@@ -106,3 +106,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - The slot only takes Buttons, and "actions" says what it holds; a footer can hold anything. MUI calls it DialogActions, and React Spectrum keeps the buttons (ButtonGroup) apart from a Footer for extras.
   - It matches the `actions` prop already used on NavBar.
+
+## 016 · Semibold links
+- **Decision:** the link text styles `link/xs-regular`, `link/sm-regular` and `link/md-regular` become `link/xs-semibold`, `link/sm-semibold` and `link/md-semibold` (renamed in place, so every link in the three files updates). The bold link styles stay for emphasis.
+- **Why:** links sit inside regular body text; semibold plus the underline and `Text/Info/Default` makes them easier to spot without shouting, and matches the weight of other interactive labels (Buttons, NavBarItems).

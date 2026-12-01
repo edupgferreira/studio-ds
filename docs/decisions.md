@@ -73,8 +73,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The language switch is a tertiary Button (globe, current language, chevron-down) that opens a Menu of languages; each item links to the translated page with `lang` and `hreflang`.
 
 ## 011 · BottomSheet handle and subcomponent insets
-- **Decision:** the BottomSheet Handle is 48 × 4 (`space-12` × `space-1`). Its 16px HandleArea always stays; `showHandle` hides only the Handle, so the header keeps its top space. Every subcomponent container (sets and `Component Frame`s) uses the same insets as main component sets: 32px left and right, 24px top and bottom.
+- **Decision:** the BottomSheet Handle is 40 × 4 (`space-10` × `space-1`). Its 16px HandleArea always stays; `showHandle` hides only the Handle, so the header keeps its top space. Every subcomponent container (sets and `Component Frame`s) uses the same insets as main component sets: 32px left and right, 24px top and bottom.
 - **Why:**
-  - Material 3 and iOS use about 32–36px handles. 48px is a little wider, which reads better on a 390px sheet and stays well inside the norm for a decorative handle.
+  - Material 3 and iOS use about 32–36px handles. 40px is a touch wider, which reads better on a 390px sheet while staying close to the norm (48px was tried and felt too wide).
   - Hiding the whole HandleArea left the header touching the sheet's top edge.
   - One inset rhythm across main and subcomponent frames keeps the docs consistent; 24px still leaves room for the FocusRing halo.

@@ -78,3 +78,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Material 3 and iOS use about 32–36px handles. 40px is a touch wider, which reads better on a 390px sheet while staying close to the norm (48px was tried and felt too wide).
   - Hiding the whole HandleArea left the header touching the sheet's top edge.
   - One inset rhythm across main and subcomponent frames keeps the docs consistent; 24px still leaves room for the FocusRing halo.
+
+## 012 · Slots in Dialog and BottomSheet, and ModalOverlay
+- **Decision:** Dialog and BottomSheet use Figma slots: `children` (the body) and `footer` (Buttons only). Dialog's `description` and `showDescription` properties are gone; the description is the slot's default content. `showFooter` stays on both, design only. The scrim becomes `ModalOverlay`, a subcomponent homed on Dialog (placement center | bottom, with a `children` slot) and reused by BottomSheet. The `Surface/Scrim` token keeps its name.
+- **Why:**
+  - Slots cover longer menus, three-button footers and extra content (cards, forms) without more variants or detached instances, and they map one to one to React props.
+  - `ModalOverlay` matches React Aria's name and layer order (ModalOverlay > Modal > Dialog), and gives designers one instance to drop into a screen instead of a loose rectangle.
+  - The token stays `Surface/Scrim`: tokens name the visual role, components name the pattern, and `Surface/Overlay` is already the Dialog's own surface, so renaming it would clash.

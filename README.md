@@ -21,7 +21,7 @@ studio-ds/
 │   └── portfolio/           # @studio/portfolio – the site, built from @studio/ui
 ├── docs/
 │   ├── decisions.md         # Why things are the way they are
-│   └── handoff/             # Figma → code handoff brief and token export
+│   └── handoff/             # Claude Code brief and the Figma token export
 └── .github/workflows/       # GitHub Pages deploy
 ```
 
@@ -37,7 +37,7 @@ pnpm dev:ui          # Storybook for the design system
 pnpm dev:portfolio   # the portfolio site
 ```
 
-> The packages are scaffolded but not initialised yet. See `CLAUDE.md` → "Kick-off" for the first setup steps.
+> The packages are scaffolded but not initialised yet. The first session follows `docs/handoff/README.md` (the Claude Code brief) and `CLAUDE.md` → "Kick-off".
 
 ## Deploying
 

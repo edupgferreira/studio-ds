@@ -117,3 +117,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - React Aria's Autocomplete is a text field whose suggestions help; its ComboBox picks from a list, which our Select already covers with its typing state. A plain search box stays an Input.
   - With the NavBar on the same margin as page content (16 / 32 / 32), the logo lines up with the content at every width. The values in each breakpoint are unchanged.
   - The full NavBar needs 814px, so it overflows a 768px tablet; showing the menu button below lg (1024px) is suggested and still open.
+
+## 018 · MenuMessage for empty and loading menus
+- **Decision:** MenuMessage is a Menu subcomponent (size sm | md | lg, variant empty | loading) that fills the Menu's slot when nothing matches or results are loading. It replaces the disabled MenuItem used for "No results". Select now has a Usage section showing opened, no results and loading.
+- **Why:**
+  - MUI shows "No options" and "Loading…" rows, Polaris has a loading state in its list, and React Aria has renderEmptyState and ListBoxLoadMoreItem. None of them use a fake option.
+  - A disabled MenuItem would be read as an option you can't pick; a message row is just text, announced politely, and can't be focused.

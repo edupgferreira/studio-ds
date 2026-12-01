@@ -9,7 +9,7 @@ Use the Figma MCP server to read designs, variables and component descriptions. 
 |---|---|---|
 | Studio DS – Foundations | `wnZw8bbbrDSmkwSTbDGtl9` | Variables (Primitive, Semantic, Layout), text and effect styles, Docs kit |
 | Studio DS – Icons & Media | `USzxlnwDtPdVNDUKOAE3YL` | Icon library (Lucide names), illustrations |
-| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, CloseButton, Input, Select, Menu, Tag, Divider, Checkbox, Radio, Switch, Dialog, BottomSheet, NavBar and their subcomponents |
+| Studio DS – Components | `GxqI3smoGzUIyWJlTQgHaH` | Button, IconButton, CloseButton, Input, Select, Menu, Tag, Divider, Checkbox, Radio, Switch, SegmentedControl, Dialog, BottomSheet, Tooltip, NavBar and their subcomponents |
 
 Every component's Figma **description** is its spec: props, tokens, states, accessibility and code notes. Read it before building the component.
 
@@ -39,7 +39,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
 
 ## Components
-- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Menu`, `MenuItem`, `Tag`, `Divider`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Dialog`, `BottomSheet`, `NavBarItem`, `NavBar`).
+- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Menu`, `MenuItem`, `MenuSectionHeader`, `Tag`, `Divider`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `SegmentedControl`, `SegmentedControlItem`, `Dialog`, `BottomSheet`, `Tooltip`, `NavBarItem`, `NavBar`).
 - **Props:**
   - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="subtle"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
   - Figma text properties drop the ✏️ (`✏️ label` → `label`).
@@ -59,6 +59,8 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Slots:** Figma slot properties become React props with the same name. Dialog and BottomSheet take `children` (the body) and `footer` (the Buttons): `<Dialog title footer={…}>{children}</Dialog>`. `showFooter` stays design only.
 - **ModalOverlay** is a Figma subcomponent for the scrim (`Surface/Scrim`). In code it's React Aria's `ModalOverlay`, styled once (fixed, inset 0, `bg-scrim`) and rendered by Dialog and BottomSheet, not exported on its own.
 - **Menu and MenuItem** share one look but two React Aria patterns: in a Select, `ListBox` with `ListBoxItem`s; for actions, `MenuTrigger` with `Menu` and `MenuItem`s. Menu takes MenuItems in a `children` slot. MenuItem `selection` maps to the Menu's `selectionMode` (none: actions, check: single in a Select, radio: single, checkbox: multiple) and `selected` to `selectedKeys`. A dropdown is a trigger plus a Menu, not a separate component.
+- **Tooltip:** React Aria `TooltipTrigger` + `Tooltip`, no arrow, offset 8px (`space-2`), max width `container-xs`, centred text clamped to two lines. Never the only place for essential information.
+- **Borders that must not change size** (Disclosure lines and boxes): Figma draws them inside and outside the layout, so code uses an inset box-shadow built from the border width and colour tokens, not `border`.
 - **Icons:** Sizing tokens for `size` (16, 20, 24…). Keep `strokeWidth` at 2. Decorative icons get `aria-hidden="true"`. Icon-only buttons need an `aria-label`.
 
 ## Storybook
@@ -77,7 +79,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
    - Once the Foundations stories build, run the "Deploy to GitHub Pages" workflow and turn on its push trigger.
    - Storybook goes live at `/design-system/`. The root redirects there until the portfolio exists.
    - Keep Storybook's asset paths relative, so it works both on `edupgferreira.github.io/studio-ds/design-system/` and on the custom domain later.
-6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → Tag → MenuItem → Menu → Select → BottomSheet → Dialog → NavBarItem → NavBar.
+6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → SegmentedControlItem → SegmentedControl → Tag → MenuItem → MenuSectionHeader → Menu → Select → BottomSheet → Dialog → Tooltip → NavBarItem → NavBar.
 7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
 ## Quality bar

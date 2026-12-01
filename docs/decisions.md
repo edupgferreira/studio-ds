@@ -92,3 +92,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Selection style follows what the menu does: check for a Select, radio for sorting, checkbox for filters, none for actions. It maps straight to React Aria's `selectionMode` and `selectedKeys`.
   - Existing instances were renamed in place (default → selection none, selected → check, selected true), so nothing was relinked.
   - A dropdown is a trigger (Button, IconButton or NavBarItem) plus a Popover and Menu, as in React Aria; a second component would duplicate Menu.
+
+## 014 · Tooltip, SegmentedControl, MenuSectionHeader and doc labels
+- **Decision:** Tooltip and SegmentedControl become official components with their own pages; MenuSectionHeader becomes a Menu subcomponent (body/xs/xs-bold, Text/Neutral/Subtlest). Tooltip has no arrow and one dark style, sits 8px from its trigger, and wraps to two centred lines at most within the new `Container/container-xs` (240px). SegmentedControl takes its items in a `children` slot. Left and right helper labels in docs hug their text and never wrap; up and down labels wrap to two lines at most.
+- **Why:**
+  - An arrow adds little when the tooltip sits right next to its trigger, and one style keeps contrast simple in both modes.
+  - Two centred lines keep tooltips short; anything longer belongs in a Popover or on the page.
+  - Bold at 12px separates section headers from 14px items; Subtlest grey keeps them quiet.
+  - Labels that never wrap keep every doc row the same height and easy to scan.

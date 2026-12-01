@@ -100,3 +100,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Two centred lines keep tooltips short; anything longer belongs in a Popover or on the page.
   - Bold at 12px separates section headers from 14px items; Subtlest grey keeps them quiet.
   - Labels that never wrap keep every doc row the same height and easy to scan.
+
+## 015 · actions instead of footer
+- **Decision:** the Buttons slot on Dialog and BottomSheet is `actions` (was `footer`), and its toggle is `showActions` (was `showFooter`). Renamed in place, so instances keep their content.
+- **Why:**
+  - The slot only takes Buttons, and "actions" says what it holds; a footer can hold anything. MUI calls it DialogActions, and React Spectrum keeps the buttons (ButtonGroup) apart from a Footer for extras.
+  - It matches the `actions` prop already used on NavBar.

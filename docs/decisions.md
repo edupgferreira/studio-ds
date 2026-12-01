@@ -123,3 +123,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - MUI shows "No options" and "Loading…" rows, Polaris has a loading state in its list, and React Aria has renderEmptyState and ListBoxLoadMoreItem. None of them use a fake option.
   - A disabled MenuItem would be read as an option you can't pick; a message row is just text, announced politely, and can't be focused.
+
+## 019 · NavBar uses sm NavBarItems and a wider logo gap
+- **Decision:** the NavBar's links use NavBarItem sm (32px) at every breakpoint; md (40px) stays in the set for larger bars but isn't used in this project yet. The gap between the logo, the links and the actions is `space-8` (32px, was `space-6`).
+- **Why:** smaller items keep the bar calm next to the 40px actions, and the extra gap separates the logo from the links. The full bar now needs 798px (was 814px), so it still overflows a 768px tablet and fits at 834px.

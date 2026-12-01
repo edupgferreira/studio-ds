@@ -116,7 +116,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - React Aria's Autocomplete is a text field whose suggestions help; its ComboBox picks from a list, which our Select already covers with its typing state. A plain search box stays an Input.
   - With the NavBar on the same margin as page content (16 / 32 / 32), the logo lines up with the content at every width. The values in each breakpoint are unchanged.
-  - The full NavBar needs 814px, so it overflows a 768px tablet; showing the menu button below lg (1024px) is suggested and still open.
+  - The full NavBar needs 814px, so it overflows a 768px tablet; showing the menu button below lg (1024px) was later adopted (020).
 
 ## 018 · MenuMessage for empty and loading menus
 - **Decision:** MenuMessage is a Menu subcomponent (size sm | md | lg, variant empty | loading) that fills the Menu's slot when nothing matches or results are loading. It replaces the disabled MenuItem used for "No results". Select now has a Usage section showing opened, no results and loading.
@@ -127,3 +127,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 ## 019 · NavBar uses sm NavBarItems and a wider logo gap
 - **Decision:** the NavBar's links use NavBarItem sm (32px) at every breakpoint; md (40px) stays in the set for larger bars but isn't used in this project yet. The gap between the logo, the links and the actions is `space-8` (32px, was `space-6`).
 - **Why:** smaller items keep the bar calm next to the 40px actions, and the extra gap separates the logo from the links. The full bar now needs 798px (was 814px), so it still overflows a 768px tablet and fits at 834px.
+
+## 020 · NavBar switches to the full bar at lg
+- **Decision:** NavBar's `breakpoint` values are now `lg | base` (was `md | base`). The full bar shows from lg (1024px); below that, tablets and phones get the base bar with the menu button and a BottomSheet. In code the bar switches at lg (`h-14 lg:h-16`).
+- **Why:**
+  - The full bar needs 798px, so it overflows a 768px tablet and is tight at 834px. Switching at lg gives it room at every width.
+  - It uses the existing Breakpoint token (lg = 1024px), so no new token or exception is needed. The Layout `margin` is unchanged (16 / 32 / 32), so tablets keep 32px sides.

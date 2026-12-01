@@ -85,3 +85,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Slots cover longer menus, three-button footers and extra content (cards, forms) without more variants or detached instances, and they map one to one to React props.
   - `ModalOverlay` matches React Aria's name and layer order (ModalOverlay > Modal > Dialog), and gives designers one instance to drop into a screen instead of a loose rectangle.
   - The token stays `Surface/Scrim`: tokens name the visual role, components name the pattern, and `Surface/Overlay` is already the Dialog's own surface, so renaming it would clash.
+
+## 013 · MenuItem selection and Menu slot
+- **Decision:** MenuItem's `state=selected` is replaced by `selection` (none | check | checkbox | radio) and `selected` (false | true); `state` keeps default, hover and disabled. MenuItem also gets an optional description line, Tag, shortcut and submenu chevron. Menu takes its MenuItems in a `children` slot. There's no separate Dropdown component.
+- **Why:**
+  - Selection style follows what the menu does: check for a Select, radio for sorting, checkbox for filters, none for actions. It maps straight to React Aria's `selectionMode` and `selectedKeys`.
+  - Existing instances were renamed in place (default → selection none, selected → check, selected true), so nothing was relinked.
+  - A dropdown is a trigger (Button, IconButton or NavBarItem) plus a Popover and Menu, as in React Aria; a second component would duplicate Menu.

@@ -110,3 +110,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 ## 016 · Semibold links
 - **Decision:** the link text styles `link/xs-regular`, `link/sm-regular` and `link/md-regular` become `link/xs-semibold`, `link/sm-semibold` and `link/md-semibold` (renamed in place, so every link in the three files updates). The bold link styles stay for emphasis.
 - **Why:** links sit inside regular body text; semibold plus the underline and `Text/Info/Default` makes them easier to spot without shouting, and matches the weight of other interactive labels (Buttons, NavBarItems).
+
+## 017 · Autocomplete, and the NavBar on the Layout margin
+- **Decision:** Autocomplete is a new component: an Input-style field (md | lg) with typing and loading states, the search icon and clearable on by default, and suggestions in a Menu 4px below. The NavBar's side padding now uses the Layout `margin` token instead of fixed spacing.
+- **Why:**
+  - React Aria's Autocomplete is a text field whose suggestions help; its ComboBox picks from a list, which our Select already covers with its typing state. A plain search box stays an Input.
+  - With the NavBar on the same margin as page content (16 / 32 / 32), the logo lines up with the content at every width. The values in each breakpoint are unchanged.
+  - The full NavBar needs 814px, so it overflows a 768px tablet; showing the menu button below lg (1024px) is suggested and still open.

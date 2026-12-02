@@ -3080,6 +3080,101 @@
           "valuesByMode": {
             "Global": 4
           }
+        },
+        {
+          "name": "Opacity/opacity-0",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--opacity-0)"
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "0%. Hidden but still taking its space: a loading Button’s content, an unselected MenuItem’s check. Also the start of a fade-in. Tailwind: opacity-0.",
+          "valuesByMode": {
+            "Global": 0
+          }
+        },
+        {
+          "name": "Opacity/opacity-100",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--opacity-100)"
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "100%. Fully shown, and the end of a fade-in. See-through colours are Alpha colour tokens, not opacity; disabled states use their own colour tokens. Tailwind: opacity-100.",
+          "valuesByMode": {
+            "Global": 100
+          }
+        },
+        {
+          "name": "Z-index/z-base",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--z-base)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "0. Page content. Code only: Figma uses layer order. Tailwind: z-base.",
+          "valuesByMode": {
+            "Global": 0
+          }
+        },
+        {
+          "name": "Z-index/z-sticky",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--z-sticky)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "100. Sticky bars: the NavBar. Code only. Tailwind: z-sticky.",
+          "valuesByMode": {
+            "Global": 100
+          }
+        },
+        {
+          "name": "Z-index/z-overlay",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--z-overlay)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "200. ModalOverlay with a Dialog or BottomSheet, above the NavBar. Code only. Tailwind: z-overlay.",
+          "valuesByMode": {
+            "Global": 200
+          }
+        },
+        {
+          "name": "Z-index/z-popover",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--z-popover)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "300. Menus and the lists of Select and Autocomplete. Above overlays, so a Select inside a Dialog opens over it. Code only. Tailwind: z-popover.",
+          "valuesByMode": {
+            "Global": 300
+          }
+        },
+        {
+          "name": "Z-index/z-tooltip",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--z-tooltip)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "400. Tooltips, above everything, including inside Dialogs. Code only. Tailwind: z-tooltip.",
+          "valuesByMode": {
+            "Global": 400
+          }
         }
       ]
     },
@@ -3259,27 +3354,6 @@
           }
         },
         {
-          "name": "Surface/Blur",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-surface-blur)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Default frosted fill for headers, nav bars, cards and floating controls. White 64% in Light, Black 64% in Dark, so 14px text stays AA over any content once blurred. Pair with the blur/*/bar, raised or floating effect style, and border/neutral/blur or a border/neutral/subtle bottom border.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Alpha/White/64"
-            },
-            "Dark": {
-              "alias": "Color/Alpha/Black/64"
-            }
-          }
-        },
-        {
           "name": "Background/Neutral/Subtlest Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -3297,6 +3371,27 @@
             },
             "Dark": {
               "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
+          "name": "Surface/Blur",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Default frosted fill for headers, nav bars, cards and floating controls. White 64% in Light, Black 64% in Dark, so 14px text stays AA over any content once blurred. Pair with the blur/*/bar, raised or floating effect style, and border/neutral/blur or a border/neutral/subtle bottom border.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/64"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/64"
             }
           }
         },
@@ -4078,27 +4173,6 @@
           }
         },
         {
-          "name": "Background/Accent/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-accent-hover)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch).",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Orchid/600"
-            },
-            "Dark": {
-              "alias": "Color/Orchid/600"
-            }
-          }
-        },
-        {
           "name": "Background/Danger/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4116,6 +4190,27 @@
             },
             "Dark": {
               "alias": "Color/Red/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/600"
             }
           }
         },
@@ -5183,26 +5278,6 @@
           }
         },
         {
-          "name": "Icon/Neutral/Disabled",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-icon-neutral-disabled)"
-          },
-          "scopes": [
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Disabled icons. Neutral 400 in both modes, the same as Text/Neutral/Disabled.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/400"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/400"
-            }
-          }
-        },
-        {
           "name": "Icon/Success/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -5219,6 +5294,26 @@
             },
             "Dark": {
               "alias": "Color/Green/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Disabled",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-disabled)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Disabled icons. Neutral 400 in both modes, the same as Text/Neutral/Disabled.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/400"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/400"
             }
           }
         },

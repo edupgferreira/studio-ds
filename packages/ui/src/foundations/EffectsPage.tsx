@@ -1,5 +1,5 @@
-import { effectStyles, type EffectStyle } from './data';
-import { Code, Page, Section, SubSection, ThemePanel } from './ui';
+import { cssName, effectStyles, primitives, primitiveValue, type EffectStyle } from './data';
+import { Cell, Code, Page, Row, Section, SubSection, Table, ThemePanel } from './ui';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 // Real classes, written out so each is found and built.
@@ -124,6 +124,37 @@ export function EffectsPage() {
             <Blurs mode="dark" />
           </ThemePanel>
         </SubSection>
+      </Section>
+      <Section
+        title="Opacity and z-index"
+        subtitle="Two opacities and five layers, and no others. See-through colours are colour tokens (the Alpha primitives, Surface/Blur), never opacity. The z-index layers are code only: Figma uses layer order."
+      >
+        <Table head={['Token', 'Value', 'Class', 'Use it for']}>
+          {[...primitives('Opacity/'), ...primitives('Z-index/')].map((v) => {
+            const isOpacity = v.name.startsWith('Opacity/');
+            return (
+              <Row key={v.name}>
+                <Cell>
+                  <Code>{v.name.split('/').pop()}</Code>
+                </Cell>
+                <Cell>
+                  {primitiveValue(v)}
+                  {isOpacity ? '%' : ''}
+                </Cell>
+                <Cell>
+                  <Code>{cssName(v).slice(2)}</Code>
+                </Cell>
+                <Cell wrap>
+                  <span className="text-neutral-subtle">
+                    {v.description
+                      .replace(/^\d+%?\. /, '')
+                      .replace(/ (Code only: .*)? ?Tailwind: .*$/, '')}
+                  </span>
+                </Cell>
+              </Row>
+            );
+          })}
+        </Table>
       </Section>
     </Page>
   );

@@ -410,11 +410,11 @@
 .doc-swatch-surface-blur-subtle {
   background-color: var(--color-surface-blur-subtle);
 }
-.doc-swatch-surface-blur {
-  background-color: var(--color-surface-blur);
-}
 .doc-swatch-bg-neutral-subtlest-hover {
   background-color: var(--color-bg-neutral-subtlest-hover);
+}
+.doc-swatch-surface-blur {
+  background-color: var(--color-surface-blur);
 }
 .doc-swatch-surface-blur-strong {
   background-color: var(--color-surface-blur-strong);
@@ -527,11 +527,11 @@
 .doc-swatch-bg-danger-default {
   background-color: var(--color-bg-danger-default);
 }
-.doc-swatch-bg-accent-hover {
-  background-color: var(--color-bg-accent-hover);
-}
 .doc-swatch-bg-danger-hover {
   background-color: var(--color-bg-danger-hover);
+}
+.doc-swatch-bg-accent-hover {
+  background-color: var(--color-bg-accent-hover);
 }
 .doc-swatch-text-neutral-subtlest {
   background-color: var(--color-text-neutral-subtlest);
@@ -689,11 +689,11 @@
 .doc-swatch-icon-info-hover {
   background-color: var(--color-icon-info-hover);
 }
-.doc-swatch-icon-neutral-disabled {
-  background-color: var(--color-icon-neutral-disabled);
-}
 .doc-swatch-icon-success-hover {
   background-color: var(--color-icon-success-hover);
+}
+.doc-swatch-icon-neutral-disabled {
+  background-color: var(--color-icon-neutral-disabled);
 }
 .doc-swatch-icon-warning-hover {
   background-color: var(--color-icon-warning-hover);

@@ -35,6 +35,14 @@ test.describe('ESLint: Tailwind classes that are not tokens', () => {
     'divide width 8': 'divide-x-8',
     'ring width': 'ring-2',
     'outline width': 'outline-2',
+    'opacity 50': 'opacity-50',
+    'opacity 5 behind a variant': 'hover:opacity-5',
+    'opacity 10': 'opacity-10',
+    'an opacity modifier on a background': 'bg-neutral-base/50',
+    'an opacity modifier on text': 'md:text-neutral-default/20',
+    'z-index 10': 'z-10',
+    'z-index 0': 'z-0',
+    'a negative z-index': '-z-10',
   };
   for (const [what, cls] of Object.entries(bad)) {
     test(`catches ${what} (${cls})`, async () => {
@@ -57,6 +65,8 @@ test.describe('ESLint: Tailwind classes that are not tokens', () => {
       'p-4 md:bg-neutral-base text-neutral-subtle',
       'border-1 border-2 border-4 border-t-2 divide-x-2 border-neutral-strong',
       'duration-fast ease-standard delay-tooltip motion-safe:transition-colors',
+      'opacity-0 opacity-100 md:opacity-0 z-base z-sticky z-overlay z-popover z-tooltip',
+      'w-1/2 basis-1/3 bg-neutral-base text-neutral-default',
       'focus-ring-edge data-focus-visible:focus-ring-outside touch-target relative',
       'body-md-regular heading-2xl-bold shadow-md blur-raised icon-neutral-default',
     ];

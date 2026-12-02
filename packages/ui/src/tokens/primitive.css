@@ -243,4 +243,15 @@
 
   /* Motion: delay */
   --delay-tooltip: 700ms;
+
+  /* Opacity */
+  --opacity-0: 0;
+  --opacity-100: 1;
+
+  /* Z-index (code only) */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-popover: 300;
+  --z-tooltip: 400;
 }

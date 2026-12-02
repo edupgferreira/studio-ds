@@ -54,6 +54,13 @@ const candidates = [
   'animate-spin',
   'blur-raised',
   'rounded-md',
+  'opacity-0',
+  'opacity-100',
+  'z-base',
+  'z-sticky',
+  'z-overlay',
+  'z-popover',
+  'z-tooltip',
 ];
 const compiler = await compile(fs.readFileSync(path.join(stylesDir, 'index.css'), 'utf8'), {
   base: stylesDir,
@@ -501,6 +508,40 @@ for (const theme of ['light', 'dark']) {
     ]);
     await page.context().close();
   }
+}
+
+// 6b. Opacity and z-index: the seven classes draw the token values
+{
+  const page = await openPage({ width: 800 });
+  const got = await page.evaluate(() => {
+    const read = (cls, prop) => {
+      const el = document.createElement('div');
+      el.className = `relative ${cls}`;
+      document.getElementById('stage').appendChild(el);
+      return getComputedStyle(el)[prop];
+    };
+    return {
+      opacity: ['opacity-0', 'opacity-100'].map((c) => read(c, 'opacity')),
+      zIndex: ['z-base', 'z-sticky', 'z-overlay', 'z-popover', 'z-tooltip'].map((c) =>
+        read(c, 'zIndex'),
+      ),
+    };
+  });
+  check('Opacity and z-index classes', [
+    {
+      what: 'opacity-0 is 0 and opacity-100 is 1',
+      ok: got.opacity.join() === '0,1',
+      expected: '0,1',
+      got: got.opacity.join(),
+    },
+    {
+      what: 'z-base to z-tooltip are 0, 100, 200, 300, 400',
+      ok: got.zIndex.join() === '0,100,200,300,400',
+      expected: '0,100,200,300,400',
+      got: got.zIndex.join(),
+    },
+  ]);
+  await page.context().close();
 }
 
 // 7. Fonts: every face loads from the files in the repo

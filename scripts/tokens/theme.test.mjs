@@ -92,6 +92,8 @@ for (const v of primitive) {
     expected.push([`delay-${css.slice('--delay-'.length)}`, `transition-delay: var(${css})`]);
   if (/^Easing\//.test(v.name))
     expected.push([css.slice(2), `transition-timing-function: var(${css})`]);
+  if (/^Opacity\//.test(v.name)) expected.push([css.slice(2), `opacity: var(${css})`]);
+  if (/^Z-index\//.test(v.name)) expected.push([css.slice(2), `z-index: var(${css})`]);
 }
 const typeClass = (name) => {
   const parts = name.split('/').flatMap((p) => p.split('-'));
@@ -150,8 +152,8 @@ test.describe('every token has its class', () => {
     }
     assert.deepEqual(missing, []);
     // 111 colours, 21 spacing, 8 radius, 9 + 9 + 7 type scales, 4 weights, 3 families,
-    // 5 containers, 3 border widths, 4 durations, 1 delay and 4 easings.
-    assert.equal(expected.length, 111 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 4 + 1 + 4);
+    // 5 containers, 3 border widths, 4 durations, 1 delay, 4 easings, 2 opacities and 5 z-indexes.
+    assert.equal(expected.length, 111 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 4 + 1 + 4 + 2 + 5);
   });
 
   test('the colour roles keep their own namespaces: the same name gives a different token', async () => {

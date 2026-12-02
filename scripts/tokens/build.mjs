@@ -14,11 +14,14 @@
 //        (16px = 1rem, the same values Figma's descriptions give: "12px (0.75rem)")
 //   px   radius, border width, blur and breakpoints
 //   ms   durations and delays
+//   plain numbers   opacity (Figma 0 to 100 becomes CSS 0 to 1) and z-index (no unit)
 const BASE_FONT_SIZE = 16;
 const trim = (n) => String(Math.round(n * 1e4) / 1e4);
 const rem = (n) => (n === 0 ? '0rem' : `${trim(n / BASE_FONT_SIZE)}rem`);
 const px = (n) => `${trim(n)}px`;
 const ms = (n) => `${trim(n)}ms`;
+const opacity = (n) => trim(n / 100);
+const zIndex = (n) => trim(n);
 
 // Blur: Figma's background-blur radius is twice the CSS blur() radius
 // ("16 in Figma (about CSS blur(8px))").
@@ -54,6 +57,8 @@ const PRIMITIVE_GROUPS = [
   { match: /^Duration\//, title: 'Motion: duration', unit: ms },
   { match: /^Easing\//, title: 'Motion: easing' },
   { match: /^Delay\//, title: 'Motion: delay', unit: ms },
+  { match: /^Opacity\//, title: 'Opacity', unit: opacity },
+  { match: /^Z-index\//, title: 'Z-index (code only)', unit: zIndex },
 ];
 
 // A generic family keyword after the Figma family, so text stays readable while the font loads.

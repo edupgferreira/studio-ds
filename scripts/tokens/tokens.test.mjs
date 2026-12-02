@@ -45,7 +45,7 @@ test.describe('inventory', () => {
     assert.deepEqual(
       data.collections.map((c) => [c.name, c.modes, c.variables.length]),
       [
-        ['Primitive', ['Global'], 223],
+        ['Primitive', ['Global'], 230],
         ['Semantic', ['Light', 'Dark'], 111],
         ['Layout', ['base', 'md', 'lg'], 14],
       ],
@@ -87,6 +87,8 @@ test.describe('inventory', () => {
       Duration: 4,
       Easing: 4,
       Delay: 1,
+      Opacity: 2,
+      'Z-index': 5,
     });
   });
 });

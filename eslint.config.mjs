@@ -4,6 +4,7 @@
 // CLAUDE.md: only Studio DS tokens exist, so these are errors in code:
 //   - Tailwind arbitrary values            p-[13px], bg-[#fff], ease-[…], [&>svg]:size-4
 //   - numeric durations and delays         duration-150, delay-300
+//   - other opacity and z-index values     opacity-50, z-10, bg-neutral-base/50
 //   - inline styles                        <div style={…} />
 // Hand-written CSS is checked separately (see docs/decisions.md).
 import js from '@eslint/js';
@@ -54,6 +55,22 @@ const tokenRules = [
     message:
       'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower or delay-tooltip.',
   },
+  ...classRules(
+    // opacity-50, opacity-5 (opacity-0 and opacity-100 are the two Opacity tokens)
+    `${START}opacity-(?!(0|100)($|[\\s"'\`]))[0-9]`,
+    'Only opacity-0 and opacity-100 exist (the Opacity tokens). See-through colours are colour tokens, never opacity.',
+  ),
+  ...classRules(
+    // bg-neutral-base/50, text-neutral-default/20: an opacity modifier on a colour
+    // (\x2f is a slash: esquery regex literals can't contain one)
+    `${START}(bg|text|border|icon|divide|outline|ring|shadow|fill|stroke)-[a-z-]+\\x2f[0-9]`,
+    'Colour opacity modifiers are not allowed. See-through colours are colour tokens (the Alpha primitives, Surface/Blur).',
+  ),
+  ...classRules(
+    // z-10, z-0, -z-10 (z-base, z-sticky, z-overlay, z-popover and z-tooltip are the tokens)
+    `${START}-?z-[0-9]`,
+    'Only z-base, z-sticky, z-overlay, z-popover and z-tooltip exist (the Z-index tokens).',
+  ),
   ...classRules(
     // Classes ending in -px (a raw 1px). Use border-1 for a line, or a spacing step.
     `${START}-?[a-z][a-z0-9-]*-px($|[\\s"'\`])`,

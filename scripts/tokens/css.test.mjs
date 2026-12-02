@@ -217,6 +217,17 @@ test.describe('units and values', () => {
     assert.equal(v('--ease-expressive'), 'cubic-bezier(0.4, 0.14, 0.3, 1)');
   });
 
+  test('opacity is 0 to 1 and z-index is a plain number', () => {
+    assert.deepEqual(
+      ['0', '100'].map((n) => v(`--opacity-${n}`)),
+      ['0', '1'],
+    );
+    assert.deepEqual(
+      ['base', 'sticky', 'overlay', 'popover', 'tooltip'].map((k) => v(`--z-${k}`)),
+      ['0', '100', '200', '300', '400'],
+    );
+  });
+
   test('font families name the Figma font, then a generic fallback; weights are numbers', () => {
     assert.equal(v('--font-sans'), '"Aileron", sans-serif');
     assert.equal(v('--font-mono'), '"Source Code Pro", monospace');

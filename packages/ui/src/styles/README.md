@@ -34,6 +34,8 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 | Blur styles | `blur-{bar,raised,floating}` | `blur-raised` (a background blur, plus a shadow) |
 | Motion | `duration-*`, `ease-*`, `delay-tooltip` | `duration-moderate ease-enter` |
 | Breakpoints | `sm:` `md:` `lg:` `xl:` | `md:p-8` (from 768px) |
+| Opacity | `opacity-0`, `opacity-100` (no others) | `opacity-0` hides content but keeps its space |
+| Z-index | `z-base`, `z-sticky`, `z-overlay`, `z-popover`, `z-tooltip` (no others) | `z-sticky` for the NavBar, `z-popover` for Menus |
 | Containers | `max-w-{xs,sm,md,lg,page}`, `@xs:` … | `max-w-xs` |
 | Focus ring | `focus-ring-edge`, `focus-ring-outside` | `data-focus-visible:focus-ring-edge` |
 | Touch target | `touch-target` | `relative touch-target` |
@@ -54,4 +56,4 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 
 ## What the lint rules block
 
-Tailwind can't switch off its bare-number classes, so ESLint blocks them in `packages/` and `apps/`: arbitrary values (`p-[13px]`), arbitrary properties and variants, numeric durations (`duration-150`), `-px` classes (`p-px`), border widths other than 1, 2 and 4 (`border-3`), and `ring-N` / `outline-N`. Inline `style` props are blocked too.
+Tailwind can't switch off its bare-number classes, so ESLint blocks them in `packages/` and `apps/`: arbitrary values (`p-[13px]`), arbitrary properties and variants, numeric durations (`duration-150`), other opacities (`opacity-50`), z-index numbers (`z-10`), opacity modifiers on colours (`bg-neutral-base/50`), `-px` classes (`p-px`), border widths other than 1, 2 and 4 (`border-3`), and `ring-N` / `outline-N`. Inline `style` props are blocked too.

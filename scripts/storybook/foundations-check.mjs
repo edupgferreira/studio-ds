@@ -77,7 +77,7 @@ const expected = {
   'foundations-typography--specs': { rows: textStyleRows + 9 + 9 + 7 },
   'foundations-spacing--overview': { rows: 21 + 9 * 0 },
   'foundations-radius-and-border--overview': { items: 8 + 3 },
-  'foundations-effects--overview': { items: 10 + 6 },
+  'foundations-effects--overview': { items: 10 + 6, rows: 2 + 5 },
   'foundations-motion--overview': { rows: 4 + 4 + 1 },
   'foundations-icons--library': { items: icons.lucide.length + 1 },
 };

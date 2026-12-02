@@ -54,6 +54,7 @@ export function buildTheme(data, textStyles, effectStyles) {
     /^Container$/,
     /^Blur /,
     /^Motion: easing$/,
+    /^Opacity$/,
   ];
   const themeBlocks = primitiveTable(data)
     .filter((g) => SAME_NAME.some((re) => re.test(g.title)))
@@ -118,6 +119,19 @@ export function buildTheme(data, textStyles, effectStyles) {
     if (m) motion.push(`  --transition-${m[1]}-${m[2]}: var(${css});`);
   }
   inline.push({ title: 'Motion: duration-* and delay-*', lines: motion });
+
+  // Z-index: z-base, z-sticky… Tailwind's key is --z-index-*, the variable is --z-*.
+  const zIndex = [...prim.values()]
+    .filter((v) => /^Z-index\//.test(v.name))
+    .sort((a, b) => a.valuesByMode.Global - b.valuesByMode.Global)
+    .map((v) => {
+      const css = cssName(v.codeSyntax.WEB);
+      return `  --z-index-${css.replace(/^--z-/, '')}: var(${css});`;
+    });
+  inline.push({
+    title: 'Z-index: z-base, z-sticky, z-overlay, z-popover, z-tooltip',
+    lines: zIndex,
+  });
 
   const render = (blocks) =>
     blocks.map((b) => `  /* ${b.title} */\n${b.lines.join('\n')}`).join('\n\n');

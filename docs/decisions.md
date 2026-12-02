@@ -299,7 +299,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The checks were tried against deliberate mistakes (a wrong hover colour, a missing touch target) and caught them.
 - **To do (owner):** `opacity-0` hides a loading Button's content, as Figma does (0% opacity). Opacity tokens don't exist yet, so the class is still allowed; it moves to a token when you add them.
 
-## 030 · Opacity and z-index tokens
+## 033 · Opacity and z-index tokens
 - **Decision:**
   - **Opacity:** two Primitive variables, `Opacity/opacity-0` (0) and `Opacity/opacity-100` (100). They're scoped to layer opacity, published, and have the code syntax `var(--opacity-0)` and `var(--opacity-100)`. The 81 layers at 0% in Components get bound to `opacity-0` once Foundations is published:
     - a loading Button's content
@@ -316,3 +316,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - **Opacity:** an audit found 0% to be the only opacity used. Anything see-through is already a colour token (Alpha primitives, Surface/Blur, the Focus Halo), and disabled states have their own colour tokens. A wider scale would invite greying things out with opacity and unpredictable contrast.
   - **Z-index:** popovers sit above overlays, so a Select inside a Dialog opens over it and the NavBar's language Menu opens over the NavBar. Tooltips sit on top of everything. Steps of 100 leave room for a new layer, such as a toast.
 - **For Claude Code:** refresh the export after Foundations is published, and give both groups a unit rule (opacity: 0–100 becomes 0–1; z-index has no unit). The variable descriptions suggest the class names (`opacity-0`, `opacity-100`, `z-sticky`, `z-tooltip`…). Use them, or record a different choice. Lint should block every other `opacity-N` and `z-N`.
+- **Done (Claude Code):**
+  - The export is refreshed: 230 Primitive variables (the 7 new ones), and the Semantic order follows Figma. Text and effect styles were unchanged.
+  - Opacity 0 to 100 becomes `0` and `1` in CSS; z-index is written as a plain number (`--z-base: 0` … `--z-tooltip: 400`). Both are in `primitive.css`.
+  - The classes are `opacity-0`, `opacity-100`, `z-base`, `z-sticky`, `z-overlay`, `z-popover` and `z-tooltip`. Tailwind's key for z-index is `--z-index-*`, so the theme maps `--z-index-sticky` to `var(--z-sticky)`.
+  - ESLint now blocks every other `opacity-N`, every `z-N` (including `z-0` and `-z-10`), and an opacity modifier on a colour (`bg-neutral-base/50`). Tailwind can't switch off its bare numbers, so the lint rule is what enforces this.
+  - The Effects page in Storybook shows the seven tokens.
+  - This entry was numbered 030 by the other session, which collided with "The Foundations pages in Storybook". It is 033 here.

@@ -86,6 +86,10 @@
   --ease-enter: cubic-bezier(0, 0, 0, 1);
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
   --ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+
+  /* Opacity */
+  --opacity-0: 0;
+  --opacity-100: 1;
 }
 
 @theme inline {
@@ -121,8 +125,8 @@
   --background-color-neutral-base-hover: var(--color-bg-neutral-base-hover);
   --background-color-neutral-subtlest: var(--color-bg-neutral-subtlest);
   --background-color-blur-subtle: var(--color-surface-blur-subtle);
-  --background-color-blur: var(--color-surface-blur);
   --background-color-neutral-subtlest-hover: var(--color-bg-neutral-subtlest-hover);
+  --background-color-blur: var(--color-surface-blur);
   --background-color-blur-strong: var(--color-surface-blur-strong);
   --background-color-blur-on-solid: var(--color-surface-blur-on-solid);
   --background-color-neutral-subtle: var(--color-bg-neutral-subtle);
@@ -160,8 +164,8 @@
   --background-color-danger-subtlest: var(--color-bg-danger-subtlest);
   --background-color-danger-subtle: var(--color-bg-danger-subtle);
   --background-color-danger-default: var(--color-bg-danger-default);
-  --background-color-accent-hover: var(--color-bg-accent-hover);
   --background-color-danger-hover: var(--color-bg-danger-hover);
+  --background-color-accent-hover: var(--color-bg-accent-hover);
   --background-color-accent-strong: var(--color-bg-accent-strong);
   --background-color-accent-strong-hover: var(--color-bg-accent-strong-hover);
 
@@ -199,8 +203,8 @@
   --icon-color-highlight-hover: var(--color-icon-highlight-hover);
   --icon-color-accent-hover: var(--color-icon-accent-hover);
   --icon-color-info-hover: var(--color-icon-info-hover);
-  --icon-color-neutral-disabled: var(--color-icon-neutral-disabled);
   --icon-color-success-hover: var(--color-icon-success-hover);
+  --icon-color-neutral-disabled: var(--color-icon-neutral-disabled);
   --icon-color-warning-hover: var(--color-icon-warning-hover);
   --icon-color-danger-hover: var(--color-icon-danger-hover);
   --icon-color-neutral-inverse: var(--color-icon-neutral-inverse);
@@ -237,6 +241,13 @@
   --transition-duration-slow: var(--duration-slow);
   --transition-duration-slower: var(--duration-slower);
   --transition-delay-tooltip: var(--delay-tooltip);
+
+  /* Z-index: z-base, z-sticky, z-overlay, z-popover, z-tooltip */
+  --z-index-base: var(--z-base);
+  --z-index-sticky: var(--z-sticky);
+  --z-index-overlay: var(--z-overlay);
+  --z-index-popover: var(--z-popover);
+  --z-index-tooltip: var(--z-tooltip);
 }
 
 /* Icon colour: icon-neutral-default, icon-highlight-hover… (the Icon tokens) */

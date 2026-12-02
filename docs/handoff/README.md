@@ -168,7 +168,7 @@ Regenerate whenever the export changes (see "Refreshing the tokens" above), then
 
 ## To settle
 
-1. **z-index and opacity tokens (yours to create in Figma).** Tailwind can't switch off `z-10` or `opacity-50`, so they stay allowed until the tokens exist. When you add them, give each variable a code syntax in Tailwind's names: `var(--z-index-modal)` makes `z-modal`, and `var(--opacity-disabled)` makes `opacity-disabled`. Then tell me. I refresh the export; the build needs one unit rule per new group (z-index and opacity are plain numbers), I add the classes and their tests, and the lint rule starts blocking `z-10` and `opacity-50`. About one pass of work.
+1. **z-index and opacity tokens: done** (decision 033). `opacity-0`, `opacity-100`, `z-base`, `z-sticky`, `z-overlay`, `z-popover` and `z-tooltip` exist, and the lint rule blocks every other `opacity-N` and `z-N`.
 
 ---
 

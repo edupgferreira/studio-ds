@@ -346,3 +346,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Chevron colour:** `Icon/Neutral/Subtle` (`icon-neutral-subtle`) in every state, selected included, as the owner specified.
 - **Selected replaces the default look** (hover included) instead of adding to it, so two fills never compete. This is the same rule as IconButton (decision 034).
 - **Tests:** `pnpm components:check` now has 1011 checks. It covers every Logo size and NavBarItem size, state and focus ring, in Light and Dark.
+
+## 037 · Space between NavBarItems
+- **Decision:** NavItems in the lg NavBar now have a `space-2` (8px) gap between items, bound to `Spacing/space-2`. There was no gap before. The full bar now needs 822px (was 798px), so it still fits from lg (1024px) and the burger below lg is unchanged. The NavBar and NavBarItem descriptions and the NavBar docs say so.
+- **Why:** with no gap, the hover and selected fills of neighbouring items touched or looked joined.
+- **For Claude Code:** the NavBar's link row is `flex gap-2`.

@@ -283,3 +283,18 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - MenuItem's `checkbox` and `radio` selection draw a Checkbox or Radio, so those two modes wait for them.
   - NavBar needs a logo, so the owner asked for a `Logo` component before NavBar.
 - **To do (owner):** create the z-index tokens in Figma before NavBar and the menus (sticky bar, popovers, overlays and tooltip all stack). See "To settle" in `docs/handoff/README.md`.
+
+## 032 · How components are written and tested
+- **Decision:**
+  - **Props:** the Figma names, in camelCase, with lowercase values (`variant`, `size`, `orientation`). Figma text properties drop the ✏️ (`label`). The states that come from props use React Aria's names: `isDisabled`, and `isLoading` (Button, and the others that load). They are not Figma properties, because `state` is design only.
+  - **Icons:** `iconBefore` and `iconAfter` take an icon component (`IconComponent`: a lucide-react icon or `Pix`), not an element, so the component sizes and colours the icon with token classes. They are `aria-hidden`.
+  - **Class names:** every class is a full literal in a lookup table (`variants`, `sizes`), so Tailwind sees it and the lint rules check it. `cx()` only joins them. Components don't take a `className` or `style`, so a consumer can't add a value that isn't a token.
+  - **React Aria:** each component wraps the React Aria component for its pattern (Button, Separator). Hover, pressed, focus and disabled come from its `data-*` attributes. `isLoading` is React Aria's `isPending` (presses are ignored, the button stays focusable), and `aria-busy` is set on the element, because React Aria doesn't pass it through.
+  - **Spinner** is exported (`Spinner`, with `size` and `tone`), because Button, IconButton and Select share it. It is `aria-hidden` and keeps turning under reduced motion.
+  - **Divider** adds `decorative`, which renders an `aria-hidden` element instead of a separator (the Figma description allows it).
+  - **Tests:** `pnpm build:ui && pnpm components:check` opens every component story in the built Storybook, in Light and Dark, and checks the sizes, radius, padding, colours (resolved from the tokens, per variant and state), type, touch target, focus ring, and the mouse and keyboard behaviour. Every story also gets axe (WCAG 2.1 A and AA) and a console check. The expected values are the ones bound in Figma. `scripts/storybook/harness.mjs` is shared with later checks.
+- **Why:**
+  - The same real browser that checks the Foundations is the one that can prove a class draws what Figma says, so no new test library is added.
+  - Resolving expected colours through the tokens means a Dark mode mistake fails too.
+  - The checks were tried against deliberate mistakes (a wrong hover colour, a missing touch target) and caught them.
+- **To do (owner):** `opacity-0` hides a loading Button's content, as Figma does (0% opacity). Opacity tokens don't exist yet, so the class is still allowed; it moves to a token when you add them.

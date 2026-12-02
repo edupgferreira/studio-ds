@@ -18,7 +18,8 @@
     "tokens": "node scripts/tokens/run.mjs",
     "tokens:browser": "node scripts/tokens/browser-check.mjs && node scripts/tokens/browser-styles.mjs",
     "lint:css": "stylelint \"packages/*/src/**/*.css\" \"apps/*/src/**/*.css\"",
-    "storybook:check": "node scripts/storybook/foundations-check.mjs"
+    "storybook:check": "node scripts/storybook/foundations-check.mjs",
+    "components:check": "node scripts/storybook/components-check.mjs"
   },
   "packageManager": "pnpm@10.34.9",
   "devDependencies": {

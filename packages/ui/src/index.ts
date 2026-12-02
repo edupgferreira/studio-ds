@@ -1,5 +1,10 @@
 // Public entry point for @studio/ui.
-// Export each component here as it's built, e.g.:
-// export { Button } from './components/Button/Button';
 export { Pix } from './icons/Pix';
 export type { PixProps } from './icons/Pix';
+export { Divider } from './components/Divider';
+export type { DividerProps } from './components/Divider';
+export { Spinner } from './components/Spinner';
+export type { SpinnerProps } from './components/Spinner';
+export { Button } from './components/Button';
+export type { ButtonProps } from './components/Button';
+export type { IconComponent } from './utils/icon';

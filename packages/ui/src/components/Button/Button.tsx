@@ -1,0 +1,111 @@
+import { useLayoutEffect, useRef } from 'react';
+import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
+import type { IconComponent } from '../../utils/icon';
+import { Spinner } from '../Spinner';
+
+export interface ButtonProps extends Omit<
+  AriaButtonProps,
+  'children' | 'className' | 'style' | 'isPending'
+> {
+  /** Emphasis runs primary, subtle, secondary, tertiary. Danger and highlight are roles. */
+  variant?: 'primary' | 'subtle' | 'secondary' | 'tertiary' | 'danger' | 'highlight';
+  /** sm (32px) is for desktop only; md is 40px with a 48px touch target; lg is 48px. */
+  size?: 'sm' | 'md' | 'lg';
+  label: string;
+  /** An icon component, for example a lucide-react icon. */
+  iconBefore?: IconComponent;
+  iconAfter?: IconComponent;
+  /** Keeps the width, hides the content and shows a Spinner. Sets aria-busy. */
+  isLoading?: boolean;
+}
+
+const base =
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none ' +
+  'data-disabled:cursor-not-allowed data-pending:cursor-progress';
+
+// Hover and pressed share one look. Strong fills show the focus ring 2px outside.
+const variants = {
+  primary:
+    'bg-neutral-strong text-neutral-inverse data-hovered:bg-neutral-strong-hover ' +
+    'data-pressed:bg-neutral-strong-hover data-disabled:bg-neutral-disabled ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-outside',
+  subtle:
+    'bg-neutral-subtle text-neutral-default data-hovered:bg-neutral-subtle-hover ' +
+    'data-pressed:bg-neutral-subtle-hover data-disabled:bg-neutral-disabled ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
+  secondary:
+    'border border-neutral-default bg-neutral-base text-neutral-default ' +
+    'data-hovered:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
+    'data-pressed:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
+    'data-disabled:border-neutral-disabled data-disabled:bg-neutral-base ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
+  tertiary:
+    'text-neutral-default data-hovered:bg-neutral-base-hover ' +
+    'data-pressed:bg-neutral-base-hover ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
+  danger:
+    'bg-danger-default text-neutral-on-solid data-hovered:bg-danger-hover ' +
+    'data-pressed:bg-danger-hover data-disabled:bg-neutral-disabled ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-outside',
+  highlight:
+    'bg-highlight-strong text-neutral-on-solid data-hovered:bg-highlight-strong-hover ' +
+    'data-pressed:bg-highlight-strong-hover data-disabled:bg-neutral-disabled ' +
+    'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-outside',
+} as const;
+
+const sizes = {
+  sm: 'h-8 rounded-sm px-3 body-sm-semibold',
+  md: 'touch-target h-10 rounded-md px-4 body-sm-semibold',
+  lg: 'h-12 rounded-lg px-5 body-md-semibold',
+} as const;
+
+// The gap between the icons and the label.
+const gaps = { sm: 'gap-1', md: 'gap-2', lg: 'gap-2' } as const;
+
+// Icon before is 16px in sm and 20px otherwise; the icon after is always 16px.
+const iconBeforeSize = { sm: 'size-4', md: 'size-5', lg: 'size-5' } as const;
+
+// The Spinner follows the label colour on strong fills and uses the highlight colour elsewhere.
+const strong = new Set(['primary', 'danger', 'highlight']);
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  label,
+  iconBefore: IconBefore,
+  iconAfter: IconAfter,
+  isLoading = false,
+  ...props
+}: ButtonProps) {
+  // React Aria's Button doesn't pass aria-busy through, so it is set here: the button says it is
+  // loading to screen readers while the Spinner is hidden.
+  const ref = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (isLoading) ref.current?.setAttribute('aria-busy', 'true');
+    else ref.current?.removeAttribute('aria-busy');
+  }, [isLoading]);
+
+  return (
+    <AriaButton
+      {...props}
+      ref={ref}
+      isPending={isLoading}
+      className={cx(base, variants[variant], sizes[size])}
+    >
+      <span className={cx('inline-flex items-center', gaps[size], isLoading && 'opacity-0')}>
+        {IconBefore && <IconBefore aria-hidden className={iconBeforeSize[size]} />}
+        <span>{label}</span>
+        {IconAfter && <IconAfter aria-hidden className="size-4" />}
+      </span>
+      {isLoading && (
+        <span className="absolute inset-0 flex items-center justify-center">
+          <Spinner
+            size={size === 'sm' ? 'sm' : 'md'}
+            tone={strong.has(variant) ? 'current' : 'highlight'}
+          />
+        </span>
+      )}
+    </AriaButton>
+  );
+}

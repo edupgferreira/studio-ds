@@ -3154,27 +3154,6 @@
           }
         },
         {
-          "name": "Surface/Scrim",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-surface-scrim)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Dimming layer behind modals and sheets.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Alpha/Black/40"
-            },
-            "Dark": {
-              "alias": "Color/Alpha/Black/64"
-            }
-          }
-        },
-        {
           "name": "Background/Neutral/Base",
           "type": "COLOR",
           "codeSyntax": {
@@ -3192,6 +3171,27 @@
             },
             "Dark": {
               "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
+          "name": "Surface/Scrim",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-scrim)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Dimming layer behind modals and sheets.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/Black/40"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/64"
             }
           }
         },
@@ -4078,27 +4078,6 @@
           }
         },
         {
-          "name": "Background/Danger/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-danger-hover)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch).",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Red/600"
-            },
-            "Dark": {
-              "alias": "Color/Red/600"
-            }
-          }
-        },
-        {
           "name": "Background/Accent/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4116,6 +4095,27 @@
             },
             "Dark": {
               "alias": "Color/Orchid/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/600"
             }
           }
         },
@@ -4460,26 +4460,6 @@
           }
         },
         {
-          "name": "Icon/Neutral/Subtle",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-icon-neutral-subtle)"
-          },
-          "scopes": [
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Secondary icons. Neutral 500 in Light, 600 in Dark, one step below Text/Neutral/Subtle in both modes.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/500"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/600"
-            }
-          }
-        },
-        {
           "name": "Text/Danger/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4496,6 +4476,26 @@
             },
             "Dark": {
               "alias": "Color/Red/200"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-subtle)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Secondary icons. Neutral 500 in Light, 600 in Dark, one step below Text/Neutral/Subtle in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/500"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/600"
             }
           }
         },
@@ -5183,26 +5183,6 @@
           }
         },
         {
-          "name": "Icon/Success/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-icon-success-hover)"
-          },
-          "scopes": [
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch) for standalone icon buttons.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Green/700"
-            },
-            "Dark": {
-              "alias": "Color/Green/400"
-            }
-          }
-        },
-        {
           "name": "Icon/Neutral/Disabled",
           "type": "COLOR",
           "codeSyntax": {
@@ -5219,6 +5199,26 @@
             },
             "Dark": {
               "alias": "Color/Neutral/Dark/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Success/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-success-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/700"
+            },
+            "Dark": {
+              "alias": "Color/Green/400"
             }
           }
         },
@@ -5374,7 +5374,7 @@
             "STROKE_COLOR"
           ],
           "hiddenFromPublishing": false,
-          "description": "Halo of the FocusRing component: a 4px outside stroke (border-width-4). Shows in full on outlined, transparent and subtle-filled components and 3px beyond the line on strong fills. Decorative only: Border/Highlight/Focus carries the contrast. Violet 500 (Light) or 300 (Dark) at 12%.",
+          "description": "Halo of the FocusRing component: a 4px outside stroke (border-width-4). Shows in full on outlined, transparent and subtle-filled components. On strong fills the ring sits 2px outside: the halo shows 3px beyond the line and also tints the 2px gap. Decorative only: Border/Highlight/Focus carries the contrast. Violet 500 (Light) or 300 (Dark) at 12%.",
           "valuesByMode": {
             "Light": "#864bca1f",
             "Dark": "#c6a0fe1f"

@@ -116,8 +116,8 @@
   --background-color-base: var(--color-surface-base);
   --background-color-alt: var(--color-surface-alt);
   --background-color-overlay: var(--color-surface-overlay);
-  --background-color-scrim: var(--color-surface-scrim);
   --background-color-neutral-base: var(--color-bg-neutral-base);
+  --background-color-scrim: var(--color-surface-scrim);
   --background-color-neutral-base-hover: var(--color-bg-neutral-base-hover);
   --background-color-neutral-subtlest: var(--color-bg-neutral-subtlest);
   --background-color-blur-subtle: var(--color-surface-blur-subtle);
@@ -160,8 +160,8 @@
   --background-color-danger-subtlest: var(--color-bg-danger-subtlest);
   --background-color-danger-subtle: var(--color-bg-danger-subtle);
   --background-color-danger-default: var(--color-bg-danger-default);
-  --background-color-danger-hover: var(--color-bg-danger-hover);
   --background-color-accent-hover: var(--color-bg-accent-hover);
+  --background-color-danger-hover: var(--color-bg-danger-hover);
   --background-color-accent-strong: var(--color-bg-accent-strong);
   --background-color-accent-strong-hover: var(--color-bg-accent-strong-hover);
 
@@ -199,8 +199,8 @@
   --icon-color-highlight-hover: var(--color-icon-highlight-hover);
   --icon-color-accent-hover: var(--color-icon-accent-hover);
   --icon-color-info-hover: var(--color-icon-info-hover);
-  --icon-color-success-hover: var(--color-icon-success-hover);
   --icon-color-neutral-disabled: var(--color-icon-neutral-disabled);
+  --icon-color-success-hover: var(--color-icon-success-hover);
   --icon-color-warning-hover: var(--color-icon-warning-hover);
   --icon-color-danger-hover: var(--color-icon-danger-hover);
   --icon-color-neutral-inverse: var(--color-icon-neutral-inverse);

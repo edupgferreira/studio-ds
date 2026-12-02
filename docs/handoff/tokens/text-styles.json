@@ -22,7 +22,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-2xl"
     },
-    "description": "Heading 28px / line-height 36px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 28px / line-height 36px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-2xl-bold."
   },
   {
     "name": "heading/2xl-semibold",
@@ -47,7 +47,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-2xl"
     },
-    "description": "Heading 28px / line-height 36px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 28px / line-height 36px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-2xl-semibold."
   },
   {
     "name": "heading/xl-bold",
@@ -72,7 +72,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xl"
     },
-    "description": "Heading 24px / line-height 32px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 24px / line-height 32px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-xl-bold."
   },
   {
     "name": "heading/xl-semibold",
@@ -97,7 +97,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xl"
     },
-    "description": "Heading 24px / line-height 32px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 24px / line-height 32px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-xl-semibold."
   },
   {
     "name": "heading/lg-bold",
@@ -122,7 +122,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-lg"
     },
-    "description": "Heading 20px / line-height 28px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 20px / line-height 28px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-lg-bold."
   },
   {
     "name": "heading/lg-semibold",
@@ -147,7 +147,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-lg"
     },
-    "description": "Heading 20px / line-height 28px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Heading 20px / line-height 28px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-lg-semibold."
   },
   {
     "name": "body/md/md-regular",
@@ -172,7 +172,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Body 16px / line-height 24px / Regular (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 16px / line-height 24px / Regular (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-md-regular."
   },
   {
     "name": "body/md/md-semibold",
@@ -197,7 +197,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Body 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-md-semibold."
   },
   {
     "name": "body/md/md-bold",
@@ -222,7 +222,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Body 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-md-bold."
   },
   {
     "name": "body/sm/sm-regular",
@@ -247,7 +247,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Body 14px / line-height 20px / Regular (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 14px / line-height 20px / Regular (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-sm-regular."
   },
   {
     "name": "body/sm/sm-semibold",
@@ -272,7 +272,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Body 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-sm-semibold."
   },
   {
     "name": "body/sm/sm-bold",
@@ -297,7 +297,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Body 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Body 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: body-sm-bold."
   },
   {
     "name": "body/xs/xs-regular",
@@ -322,7 +322,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Body 12px / line-height 16px / Regular (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+    "description": "Body 12px / line-height 16px / Regular (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: body-xs-regular."
   },
   {
     "name": "body/xs/xs-semibold",
@@ -347,7 +347,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Body 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+    "description": "Body 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: body-xs-semibold."
   },
   {
     "name": "body/xs/xs-bold",
@@ -372,7 +372,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Body 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+    "description": "Body 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: body-xs-bold."
   },
   {
     "name": "detail/md-light",
@@ -397,7 +397,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Detail 16px / line-height 24px / Light (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Detail 16px / line-height 24px / Light (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: detail-md-light."
   },
   {
     "name": "detail/sm-light",
@@ -422,7 +422,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Detail 14px / line-height 20px / Light (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+    "description": "Detail 14px / line-height 20px / Light (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: detail-sm-light."
   },
   {
     "name": "detail/xs-light",
@@ -447,7 +447,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Detail 12px / line-height 16px / Light (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+    "description": "Detail 12px / line-height 16px / Light (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: detail-xs-light."
   },
   {
     "name": "link/md-semibold",
@@ -472,7 +472,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Link 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-md-semibold."
   },
   {
     "name": "link/md-bold",
@@ -497,7 +497,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Link 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-md-bold."
   },
   {
     "name": "link/sm-semibold",
@@ -522,7 +522,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Link 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-sm-semibold."
   },
   {
     "name": "link/sm-bold",
@@ -547,7 +547,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Link 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-sm-bold."
   },
   {
     "name": "link/xs-semibold",
@@ -572,7 +572,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Link 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-xs-semibold."
   },
   {
     "name": "link/xs-bold",
@@ -597,7 +597,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Link 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+    "description": "Link 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined. Tailwind: link-xs-bold."
   },
   {
     "name": "code/md-regular",
@@ -622,7 +622,7 @@
       "fontFamily": "Typography/Font family/font-family-code",
       "lineHeight": "Typography/Line height/line-height-md"
     },
-    "description": "Code 16px / line-height 24px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Code 16px / line-height 24px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: code-md-regular."
   },
   {
     "name": "code/sm-regular",
@@ -647,7 +647,7 @@
       "fontFamily": "Typography/Font family/font-family-code",
       "lineHeight": "Typography/Line height/line-height-sm"
     },
-    "description": "Code 14px / line-height 20px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Code 14px / line-height 20px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: code-sm-regular."
   },
   {
     "name": "code/xs-regular",
@@ -672,7 +672,7 @@
       "fontFamily": "Typography/Font family/font-family-code",
       "lineHeight": "Typography/Line height/line-height-xs"
     },
-    "description": "Code 12px / line-height 16px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+    "description": "Code 12px / line-height 16px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: code-xs-regular."
   },
   {
     "name": "display/lg-semibold",
@@ -697,7 +697,7 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-lg/line-height"
     },
-    "description": "Display 64px / line-height 68px / SemiBold (Familjen Grotesk). Letter-spacing: -1.92px (-3% = -0.12rem) via letter-spacing-tightest. Responsive: mobile 48/52, -0.96px (Layout base). Tailwind: font-display text-4xl md:text-5xl."
+    "description": "Display 64px / line-height 68px / SemiBold (Familjen Grotesk). Letter-spacing: -1.92px (-3% = -0.12rem) via letter-spacing-tightest. Responsive: mobile 48/52, -0.96px (Layout base). Tailwind: display-lg-semibold (it changes size at md on its own)."
   },
   {
     "name": "display/md-semibold",
@@ -722,7 +722,7 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-md/line-height"
     },
-    "description": "Display 48px / line-height 52px / SemiBold (Familjen Grotesk). Letter-spacing: -0.96px (-2% = -0.06rem) via letter-spacing-tighter. Responsive: mobile 32/36, -0.64px (Layout base). Tailwind: font-display text-3xl md:text-4xl."
+    "description": "Display 48px / line-height 52px / SemiBold (Familjen Grotesk). Letter-spacing: -0.96px (-2% = -0.06rem) via letter-spacing-tighter. Responsive: mobile 32/36, -0.64px (Layout base). Tailwind: display-md-semibold (it changes size at md on its own)."
   },
   {
     "name": "display/sm-semibold",
@@ -747,7 +747,7 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-sm/line-height"
     },
-    "description": "Display 32px / line-height 36px / SemiBold (Familjen Grotesk). Letter-spacing: -0.32px (-1% = -0.02rem) via letter-spacing-snug. Responsive: mobile 28/32, same tracking (Layout base). Tailwind: font-display text-2xl md:text-3xl."
+    "description": "Display 32px / line-height 36px / SemiBold (Familjen Grotesk). Letter-spacing: -0.32px (-1% = -0.02rem) via letter-spacing-snug. Responsive: mobile 28/32, same tracking (Layout base). Tailwind: display-sm-semibold (it changes size at md on its own)."
   },
   {
     "name": "field/md-regular",
@@ -772,7 +772,7 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Field/field-md/line-height"
     },
-    "description": "Field text for Input md and Select sm and md (placeholder, value and MenuItem labels). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. Regular (Aileron), +0.16px via letter-spacing-relaxed. 16px on phones stops iOS Safari zooming in when the field is focused. Semibold version: field/md-semibold. Tailwind: text-base leading-6 md:text-sm md:leading-5 tracking-relaxed."
+    "description": "Field text for Input md and Select sm and md (placeholder, value and MenuItem labels). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. Regular (Aileron), +0.16px via letter-spacing-relaxed. 16px on phones stops iOS Safari zooming in when the field is focused. Semibold version: field/md-semibold. Tailwind: field-md-regular (it changes size at md on its own)."
   },
   {
     "name": "field/md-semibold",
@@ -797,6 +797,6 @@
       "fontFamily": "Typography/Font family/font-family-sans",
       "lineHeight": "Field/field-md/line-height"
     },
-    "description": "Field text, semibold: selected MenuItem labels in Select (sm, md). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. SemiBold (Aileron), +0.16px via letter-spacing-relaxed. Same Field tokens as field/md-regular, so it follows the same breakpoints. Tailwind: text-base leading-6 md:text-sm md:leading-5 font-semibold tracking-relaxed."
+    "description": "Field text, semibold: selected MenuItem labels in Select (sm, md). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. SemiBold (Aileron), +0.16px via letter-spacing-relaxed. Same Field tokens as field/md-regular, so it follows the same breakpoints. Tailwind: field-md-semibold (it changes size at md on its own)."
   }
 ]

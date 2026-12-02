@@ -38,7 +38,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": ""
+    "description": "Shadow xs (Light): two drop shadows, 0 2 8 -1 and 0 1 2 0 (x y blur spread). Tailwind: shadow-xs, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/light/sm",
@@ -79,7 +79,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": ""
+    "description": "Shadow sm (Light): two drop shadows, 0 4 12 -2 and 0 2 4 0 (x y blur spread). Tailwind: shadow-sm, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/light/md",
@@ -120,7 +120,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": ""
+    "description": "Shadow md (Light): two drop shadows, 0 12 24 -4 and 0 4 8 0 (x y blur spread). Tailwind: shadow-md, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/light/lg",
@@ -161,7 +161,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": ""
+    "description": "Shadow lg (Light): two drop shadows, 0 16 32 -8 and 0 8 16 -2 (x y blur spread). Tailwind: shadow-lg, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/light/xl",
@@ -202,7 +202,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": ""
+    "description": "Shadow xl (Light): two drop shadows, 0 32 64 -12 and 0 16 32 -2 (x y blur spread). Tailwind: shadow-xl, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/dark/xs",
@@ -243,7 +243,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": ""
+    "description": "Shadow xs (Dark): two drop shadows, 0 2 8 -1 and 0 1 2 0 (x y blur spread). Tailwind: shadow-xs, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/dark/sm",
@@ -284,7 +284,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": ""
+    "description": "Shadow sm (Dark): two drop shadows, 0 4 12 -2 and 0 2 4 0 (x y blur spread). Tailwind: shadow-sm, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/dark/md",
@@ -325,7 +325,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": ""
+    "description": "Shadow md (Dark): two drop shadows, 0 12 24 -4 and 0 4 8 0 (x y blur spread). Tailwind: shadow-md, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/dark/lg",
@@ -366,7 +366,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": ""
+    "description": "Shadow lg (Dark): two drop shadows, 0 16 32 -8 and 0 8 16 -2 (x y blur spread). Tailwind: shadow-lg, which switches between Light and Dark with the theme."
   },
   {
     "name": "shadows/dark/xl",
@@ -407,7 +407,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": ""
+    "description": "Shadow xl (Dark): two drop shadows, 0 32 64 -12 and 0 16 32 -2 (x y blur spread). Tailwind: shadow-xl, which switches between Light and Dark with the theme."
   },
   {
     "name": "blur/light/bar",
@@ -424,7 +424,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with surface/blur and a border/neutral/subtle bottom border."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur and a Border/Neutral/Subtle bottom border. Tailwind: blur-bar (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/light/raised",
@@ -473,7 +473,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": "Background blur 24 (Blur/blur-md) plus shadows/light/sm. Raised cards, tiles and illustration panels. Pair with surface/blur and border/neutral/blur."
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/light/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/light/floating",
@@ -522,7 +522,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": "Background blur 40 (Blur/blur-lg) plus shadows/light/md. FABs, floating nav and popovers. Pair with surface/blur (or blur-strong for dense text) and border/neutral/blur."
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/light/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/dark/bar",
@@ -539,7 +539,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with surface/blur and a border/neutral/subtle bottom border."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur and a Border/Neutral/Subtle bottom border. Tailwind: blur-bar (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/dark/raised",
@@ -588,7 +588,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": "Background blur 24 (Blur/blur-md) plus shadows/dark/sm. Raised cards, tiles and illustration panels. Pair with surface/blur and border/neutral/blur."
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/dark/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/dark/floating",
@@ -637,6 +637,6 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": "Background blur 40 (Blur/blur-lg) plus shadows/dark/md. FABs, floating nav and popovers. Pair with surface/blur (or blur-strong for dense text) and border/neutral/blur."
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/dark/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   }
 ]

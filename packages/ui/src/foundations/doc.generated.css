@@ -395,11 +395,11 @@
 .doc-swatch-surface-overlay {
   background-color: var(--color-surface-overlay);
 }
-.doc-swatch-surface-scrim {
-  background-color: var(--color-surface-scrim);
-}
 .doc-swatch-bg-neutral-base {
   background-color: var(--color-bg-neutral-base);
+}
+.doc-swatch-surface-scrim {
+  background-color: var(--color-surface-scrim);
 }
 .doc-swatch-bg-neutral-base-hover {
   background-color: var(--color-bg-neutral-base-hover);
@@ -527,11 +527,11 @@
 .doc-swatch-bg-danger-default {
   background-color: var(--color-bg-danger-default);
 }
-.doc-swatch-bg-danger-hover {
-  background-color: var(--color-bg-danger-hover);
-}
 .doc-swatch-bg-accent-hover {
   background-color: var(--color-bg-accent-hover);
+}
+.doc-swatch-bg-danger-hover {
+  background-color: var(--color-bg-danger-hover);
 }
 .doc-swatch-text-neutral-subtlest {
   background-color: var(--color-text-neutral-subtlest);
@@ -584,11 +584,11 @@
 .doc-swatch-text-danger-default {
   background-color: var(--color-text-danger-default);
 }
-.doc-swatch-icon-neutral-subtle {
-  background-color: var(--color-icon-neutral-subtle);
-}
 .doc-swatch-text-danger-hover {
   background-color: var(--color-text-danger-hover);
+}
+.doc-swatch-icon-neutral-subtle {
+  background-color: var(--color-icon-neutral-subtle);
 }
 .doc-swatch-icon-neutral-default {
   background-color: var(--color-icon-neutral-default);
@@ -689,11 +689,11 @@
 .doc-swatch-icon-info-hover {
   background-color: var(--color-icon-info-hover);
 }
-.doc-swatch-icon-success-hover {
-  background-color: var(--color-icon-success-hover);
-}
 .doc-swatch-icon-neutral-disabled {
   background-color: var(--color-icon-neutral-disabled);
+}
+.doc-swatch-icon-success-hover {
+  background-color: var(--color-icon-success-hover);
 }
 .doc-swatch-icon-warning-hover {
   background-color: var(--color-icon-warning-hover);

@@ -1,0 +1,13 @@
+node_modules
+dist
+storybook-static
+coverage
+site
+pnpm-lock.yaml
+# Generated from Figma by `pnpm tokens`. Never edited by hand.
+packages/ui/src/tokens
+docs/handoff/tokens
+packages/ui/src/fonts
+
+# Hand-written prose and tables: left as written
+*.md

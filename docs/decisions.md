@@ -144,3 +144,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:**
   - Timing follows Carbon's productive motion and the curves are Material 3's standard set. The expressive curve (Carbon "expressive") is for a few portfolio moments, such as a case study opening; components never use it.
   - One fixed width for example labels means every example starts at the same offset, so rows read as a grid, whatever the label length.
+
+## 022 · Workspace tooling: pinned pnpm, ESLint flat config, Prettier
+- **Decision:**
+  - `packageManager` pins pnpm 10.34.9 exactly; Node 26 comes from `.nvmrc`.
+  - ESLint uses a root flat config (`eslint.config.mjs`) with `typescript-eslint`. Its `no-restricted-syntax` rules turn these into errors: Tailwind arbitrary values, properties and variants (`p-[13px]`, `[&>svg]:size-4`), numeric durations and delays (`duration-150`, `delay-300`), and inline `style` props.
+  - Prettier uses single quotes and a 100-character line.
+  - TypeScript is pinned to 6.x.
+- **Why:**
+  - An exact pnpm version keeps local installs and the Pages workflow identical.
+  - The class rules match on string literals and template strings, so they also catch classes built in helper calls (`cn(…)`, variant maps) without depending on a Tailwind plugin.
+  - `typescript-eslint` doesn't support TypeScript 7 yet (its peer range stops below 6.1), so TypeScript stays on 6.x until it does.
+  - The generated token files, fonts and build output are ignored, since they're never edited by hand.

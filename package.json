@@ -7,6 +7,20 @@
     "dev:portfolio": "pnpm --filter @studio/portfolio dev",
     "build:ui": "pnpm --filter @studio/ui build-storybook",
     "build:portfolio": "pnpm --filter @studio/portfolio build",
-    "build": "pnpm build:portfolio && pnpm build:ui"
+    "build": "pnpm build:portfolio && pnpm build:ui",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "packageManager": "pnpm@10.34.9",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -3,18 +3,26 @@ import { Logo } from '../components/Logo';
 
 <Meta title="Introduction" />
 
-<div className="sb-unstyled flex flex-col gap-6">
-  <Logo size="4xl" label="Studio Design System" />
-  <p className="body-sm-regular text-neutral-subtle">Documentation</p>
+<div className="sb-unstyled flex flex-col gap-6 pb-4">
+  <Logo size="2xl" label="Eduardo Ferreira Studio" />
+  <p className="body-sm-regular text-neutral-subtle">Eduardo Ferreira Studio · Documentation</p>
 </div>
 
 # Studio Design System
 
-<div className="sb-unstyled max-w-lg">
+<div className="sb-unstyled flex max-w-lg flex-col gap-6 pt-2">
   <p className="body-md-regular text-neutral-subtle">
-    The Studio Design System in code: React components built with React Aria Components and Tailwind
-    CSS v4, from tokens generated out of Figma. Every value you see here comes from a token, so the
-    pages cannot disagree with the build.
+    The Eduardo Ferreira Studio design system (the logo reads “ef”) in code: React components built
+    from tokens generated out of Figma. Every value you see here comes from a token, so the pages
+    cannot disagree with the build.
+  </p>
+  <p className="body-md-regular text-neutral-subtle">
+    The stack: <span className="body-md-semibold text-neutral-default">React</span>,{' '}
+    <span className="body-md-semibold text-neutral-default">React Aria Components</span> for
+    behaviour and accessibility,{' '}
+    <span className="body-md-semibold text-neutral-default">Tailwind CSS v4</span> for styling,{' '}
+    <span className="body-md-semibold text-neutral-default">Storybook</span> for these pages and{' '}
+    <span className="body-md-semibold text-neutral-default">Figma</span> as the source of truth.
   </p>
 </div>
 

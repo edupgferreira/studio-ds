@@ -32,6 +32,8 @@ const meta = {
           '',
           '**Link or menu.** With an `href` it is an `<a>` (React Aria `Link`). The current page sets `isSelected`, which adds `aria-current="page"`. With `iconAfter` it is a `<button>` with a 16px chevron-down for an item that opens a Menu. Put it inside React Aria’s `MenuTrigger`, which sets `aria-expanded` and `aria-haspopup="menu"`.',
           '',
+          '**In the NavBar.** Items sit `space-2` (8px) apart, so neighbouring hover and selected fills never touch. The NavBar’s link row is `flex gap-2`; the item itself has no outer margin.',
+          '',
           '**Accessibility.** Items go inside `<nav aria-label="Main">`. There is no disabled state in the design, so there is no `isDisabled` prop.',
         ].join('\n'),
       },

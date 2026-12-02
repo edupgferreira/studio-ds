@@ -79,13 +79,13 @@
   margin-bottom: calc(var(--spacing) * 1);
 }
 
-/* Body text and lists. Prose stays at a readable line length. */
+/* Body text and lists: one step larger (text-lg), up to the page width (container-page). */
 .sbdocs.sbdocs-content p:not(.sb-unstyled *),
 .sbdocs.sbdocs-content li:not(.sb-unstyled *) {
-  max-width: var(--container-lg);
+  max-width: var(--container-page);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--leading-md);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
   letter-spacing: var(--tracking-relaxed);
   color: var(--color-text-neutral-subtle);
 }

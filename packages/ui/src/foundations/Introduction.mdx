@@ -10,30 +10,35 @@ import { Logo } from '../components/Logo';
 
 # Studio Design System
 
-<div className="sb-unstyled flex max-w-lg flex-col gap-6 pt-2">
-  <p className="body-md-regular text-neutral-subtle">
+<div className="sb-unstyled flex max-w-page flex-col gap-6 pt-2">
+  <p className="text-lg leading-lg text-neutral-subtle">
     The Eduardo Ferreira Studio design system (the logo reads “ef”) in code: React components built
     from tokens generated out of Figma. Every value you see here comes from a token, so the pages
     cannot disagree with the build.
   </p>
 </div>
 
-<div className="sb-unstyled mt-6 flex max-w-lg flex-col gap-2 rounded-md border border-highlight-default bg-highlight-subtlest p-4">
+<div className="sb-unstyled mt-6 flex max-w-page flex-col gap-2 rounded-md border border-highlight-default bg-highlight-subtlest p-4">
   <p className="heading-lg-semibold text-neutral-default">The stack</p>
-  <p className="body-md-regular text-neutral-subtle">
-    <span className="body-md-semibold text-neutral-default">React</span>,{' '}
-    <span className="body-md-semibold text-neutral-default">React Aria Components</span> for
-    behaviour and accessibility,{' '}
-    <span className="body-md-semibold text-neutral-default">Tailwind CSS v4</span> for styling,{' '}
-    <span className="body-md-semibold text-neutral-default">Storybook</span> for these pages and{' '}
-    <span className="body-md-semibold text-neutral-default">Figma</span> as the source of truth.
+  <p className="text-lg leading-lg text-neutral-subtle">
+    <span className="text-lg leading-lg font-semibold text-neutral-default">React</span>,{' '}
+    <span className="text-lg leading-lg font-semibold text-neutral-default">
+      React Aria Components
+    </span>{' '}
+    for behaviour and accessibility,{' '}
+    <span className="text-lg leading-lg font-semibold text-neutral-default">Tailwind CSS v4</span>{' '}
+    for styling,{' '}
+    <span className="text-lg leading-lg font-semibold text-neutral-default">Storybook</span> for
+    these pages and{' '}
+    <span className="text-lg leading-lg font-semibold text-neutral-default">Figma</span> as the
+    source of truth.
   </p>
 </div>
 
 ## Foundations
 
 <div className="sb-unstyled flex flex-col gap-4">
-  <p className="body-md-regular text-neutral-subtle max-w-lg">
+  <p className="text-lg leading-lg text-neutral-subtle max-w-page">
     The tokens the whole system is built on, drawn from the same exported data the CSS is generated
     from. Use the toolbar to switch between Light and Dark and between the Layout widths.
   </p>
@@ -112,7 +117,7 @@ import { Logo } from '../components/Logo';
 ## Components
 
 <div className="sb-unstyled flex flex-col gap-4">
-  <p className="body-md-regular text-neutral-subtle max-w-lg">
+  <p className="text-lg leading-lg text-neutral-subtle max-w-page">
     Each page has the purpose, every property with a working control, all the states, and the
     accessibility and code notes from Figma.
   </p>
@@ -230,7 +235,7 @@ import { Logo } from '../components/Logo';
       <span className="body-sm-regular text-neutral-subtle">Shows that something is loading.</span>
     </a>
   </div>
-  <p className="body-sm-regular text-neutral-subtle max-w-lg">
+  <p className="body-sm-regular text-neutral-subtle max-w-page">
     More components arrive in this order: Tag, the Menu family, the overlays, the NavBar, then the
     form controls.
   </p>

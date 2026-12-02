@@ -6,12 +6,17 @@ const meta = {
   title: 'Components/NavBarItem',
   component: NavBarItem,
   tags: ['autodocs'],
-  args: { label: 'Projects', href: '#projects', size: 'sm' },
+  args: { label: 'Projects', href: '#projects', size: 'sm', iconAfter: false },
   argTypes: {
     label: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     isSelected: { control: 'boolean' },
-    href: { control: 'text' },
+    iconAfter: {
+      control: 'boolean',
+      description:
+        'On: a button with a chevron, for an item that opens a Menu (no href). Off: a link.',
+    },
+    href: { control: 'text', description: 'The link’s address. Used when iconAfter is off.' },
     onPress: { action: 'pressed' },
   },
   parameters: {
@@ -37,7 +42,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+// iconAfter picks the element: on is the menu button (no href), off is the link.
+export const Playground: Story = {
+  render: ({ href, iconAfter, label, size, isSelected, onPress }) =>
+    iconAfter ? (
+      <NavBarItem label={label} size={size} isSelected={isSelected} onPress={onPress} iconAfter />
+    ) : (
+      <NavBarItem
+        label={label}
+        size={size}
+        isSelected={isSelected}
+        onPress={onPress}
+        href={href ?? '#projects'}
+      />
+    ),
+};
 
 export const Sizes: Story = {
   render: () => (

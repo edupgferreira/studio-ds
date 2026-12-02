@@ -21,14 +21,15 @@ type Removed = 'children' | 'className' | 'style' | 'render' | 'isDisabled';
 export interface NavBarItemLinkProps
   extends NavBarItemBase, Omit<AriaLinkProps, Removed | 'aria-current'> {
   href: string;
-  iconAfter?: never;
+  /** Off for a link. */
+  iconAfter?: false;
 }
 
 /** An item that opens a Menu: a `<button>` with a chevron. Put it inside a React Aria `MenuTrigger`. */
 export interface NavBarItemMenuProps
   extends NavBarItemBase, Omit<AriaButtonProps, Removed | 'aria-current'> {
   href?: never;
-  /** Shows a 16px chevron-down. */
+  /** On for an item that opens a Menu: shows a 16px chevron-down. */
   iconAfter: true;
 }
 
@@ -52,23 +53,23 @@ const looks = {
 } as const;
 
 export function NavBarItem(props: NavBarItemProps) {
-  const { label, size = 'sm', isSelected = false, ...rest } = props;
+  const { label, size = 'sm', isSelected = false, iconAfter, ...rest } = props;
   const className = cx(base, sizes[size], isSelected ? looks.selected : looks.default);
   const current = isSelected ? 'page' : undefined;
 
-  if (props.href !== undefined) {
-    const link = rest as Omit<NavBarItemLinkProps, keyof NavBarItemBase>;
+  if (!iconAfter) {
+    const link = rest as Omit<NavBarItemLinkProps, keyof NavBarItemBase | 'iconAfter'>;
     return (
       <AriaLink {...link} aria-current={current} className={className}>
         {label}
       </AriaLink>
     );
   }
-  const { iconAfter, ...button } = rest as Omit<NavBarItemMenuProps, keyof NavBarItemBase>;
+  const button = rest as Omit<NavBarItemMenuProps, keyof NavBarItemBase | 'iconAfter'>;
   return (
     <AriaButton {...button} type="button" aria-current={current} className={className}>
       {label}
-      {iconAfter && <ChevronDown aria-hidden="true" strokeWidth={2} className="size-4" />}
+      <ChevronDown aria-hidden="true" strokeWidth={2} className="size-4 icon-neutral-subtle" />
     </AriaButton>
   );
 }

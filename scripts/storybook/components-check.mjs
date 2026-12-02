@@ -1256,15 +1256,16 @@ for (const theme of ['light', 'dark']) {
     const chevron = await menu.locator('svg').evaluate((e) => ({
       w: parseFloat(getComputedStyle(e).width),
       hidden: e.getAttribute('aria-hidden'),
+      color: getComputedStyle(e).color,
     }));
     t.check(
-      `${name}: menu item is a button with a 16px chevron and the right gap`,
+      `${name}: menu item is a button with a 16px Icon/Neutral/Subtle chevron and the right gap`,
       m.height === `${z.h}px` &&
         m['column-gap'] ===
           (await resolve('padding-left', `calc(var(--spacing) * ${z.gap / 4})`)) &&
         chevron.w === 16 &&
         chevron.hidden === 'true' &&
-        m.color === r.color,
+        chevron.color === (await fg('Icon/Neutral/Subtle')),
       { gap: z.gap, chevron: 16 },
       [m, chevron],
     );
@@ -1342,6 +1343,30 @@ for (const theme of ['light', 'dark']) {
     false,
   );
   await context.close();
+}
+
+{
+  // The Playground's iconAfter control picks the element: off is a link, on is the menu button.
+  const off = await counter('components-navbaritem--playground');
+  const on = await counter('components-navbaritem--playground', 'iconAfter:!true');
+  t.check(
+    'NavBarItem Playground: iconAfter off is a link with an href and no chevron',
+    (await off.page.getByRole('link', { name: 'Projects' }).getAttribute('href')) === '#projects' &&
+      (await off.page.getByRole('link', { name: 'Projects' }).locator('svg').count()) === 0,
+    'link',
+    await off.page.locator('#storybook-root').innerHTML(),
+  );
+  const btn = on.page.getByRole('button', { name: 'Projects' });
+  t.check(
+    'NavBarItem Playground: iconAfter on is a button with a chevron and no href',
+    (await on.page.getByRole('link').count()) === 0 &&
+      (await btn.locator('svg').count()) === 1 &&
+      (await btn.getAttribute('href')) === null,
+    'button',
+    await on.page.locator('#storybook-root').innerHTML(),
+  );
+  await off.context.close();
+  await on.context.close();
 }
 
 await close();

@@ -343,6 +343,6 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **NavBarItem:** with an `href` it is a React Aria `Link` (`<a>`). With `iconAfter` it is a `Button` with a 16px chevron-down, for an item that opens a Menu (the Menu comes in step 5, and `MenuTrigger` will add `aria-expanded` and `aria-haspopup`). The two are separate types: a link cannot take `iconAfter`, and a menu item cannot take `href`.
 - **Selected** is `isSelected` (React Aria naming, as in IconButton) and sets `aria-current="page"`. The fill is `Background/Highlight/Selected`, kept on hover, and the label is `Text/Neutral/Default`. The weight never changes.
 - **No disabled state:** the design has none, so there is no `isDisabled` prop.
-- **Chevron colour:** Figma's chevron is a nested Icon instance whose colour I could not read, so it follows the label colour. Please check it against Figma.
+- **Chevron colour:** `Icon/Neutral/Subtle` (`icon-neutral-subtle`) in every state, selected included, as the owner specified.
 - **Selected replaces the default look** (hover included) instead of adding to it, so two fills never compete. This is the same rule as IconButton (decision 034).
 - **Tests:** `pnpm components:check` now has 1011 checks. It covers every Logo size and NavBarItem size, state and focus ring, in Light and Dark.

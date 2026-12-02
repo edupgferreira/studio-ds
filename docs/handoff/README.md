@@ -66,3 +66,68 @@ Work through it in this order. Show me a plan before step 1 and stop after each 
 - `pnpm build:ui` and lint pass, and no Tailwind default class exists in the build.
 - Storybook is live at `edupgferreira.github.io/studio-ds/design-system/`, and the push trigger is on.
 - `docs/decisions.md` records the choices made, and this README explains how to refresh tokens.
+
+---
+
+# Step 3 result: the token export
+
+The Foundations file is exported to `docs/handoff/tokens/` (read-only, through the Figma MCP):
+
+| File | Holds |
+|---|---|
+| `variables.json` | 347 variables in three collections. Primitive (222, one mode `Global`), Semantic (111, `Light` and `Dark`), Layout (14, `base`, `md`, `lg`). Each has its name, type, WEB code syntax, scopes, description and a value per mode. Aliases are kept as `{ "alias": "Color/Violet/500" }`. |
+| `text-styles.json` | 32 text styles, with the variable bound to each property. |
+| `effect-styles.json` | 16 effect styles (10 shadows, 6 blurs), with the variable bound to each colour and radius. |
+
+Numbers are rounded to four decimals, because Figma stores 32-bit floats (`-1.92` comes back as `-1.9199999570846558`). Nothing here is edited by hand.
+
+## Refreshing the tokens
+
+Do this whenever a value, name or description changes in Foundations. Figma changes first, then this.
+
+1. Ask Claude Code to run the export, or do it yourself. In the Figma MCP, run `docs/handoff/tokens/figma-export.js` with `use_figma` on the Foundations file (`wnZw8bbbrDSmkwSTbDGtl9`). It only reads. Run it once per file below, setting `MODE`, `COLLECTION`, `OFFSET` and `LIMIT` at the top, and keep each call to about 15 KB so the result isn't truncated:
+
+   | `MODE` | `COLLECTION`, `OFFSET`, `LIMIT` | Save `data` as |
+   |---|---|---|
+   | `variables` | `Primitive`, 0, 75 then 75, 75 then 150, 75 | `primitive.ndjson` (join the three chunks) |
+   | `variables` | `Semantic`, 0, 56 then 56, 56 | `semantic.ndjson` (join the two chunks) |
+   | `variables` | `Layout`, 0, 75 | `layout.ndjson` |
+   | `textStyles` | none | `textstyles.ndjson` |
+   | `effectStyles` | none | `effects.ndjson` |
+
+   If a collection has grown, add chunks. Each record is one line of JSON.
+
+2. Check each saved chunk against the `bytes` and `sum` that Figma returned:
+
+   ```bash
+   node scripts/tokens/checksum.mjs primitive.1.ndjson
+   ```
+
+   If they differ, the copy has a typo. Fix it before going on.
+
+3. Turn the raw files into JSON:
+
+   ```bash
+   pnpm tokens:ingest <folder with the five .ndjson files>
+   ```
+
+4. Check the result:
+
+   ```bash
+   pnpm tokens:check
+   ```
+
+   The tests check the counts, that every alias resolves, that every text and effect style equals the variables bound to it, and that the fonts exist. If a count or group size changed on purpose, update the expected numbers in `scripts/tokens/tokens.test.mjs` in the same commit.
+
+5. Regenerate the CSS (`pnpm tokens`, from step 4 of this brief) and commit the JSON and CSS together.
+
+## Open token gaps
+
+Found while exporting. None of them is fixed in code; each needs a decision in Figma first.
+
+1. **`--spacing` is not defined.** 30 Spacing and Sizing variables use `calc(var(--spacing) * N)`, but no variable provides `--spacing`. Each `space-N` is exactly N × 4px, so the base would be `4px`. It needs a token in Figma, or a decision that the build adds it.
+2. **Border width has no CSS variable.** `border-width-1`, `-2` and `-4` have the raw code syntax `1px`, `2px` and `4px`. Hand-written CSS can't use them as `var(--…)`.
+3. **A third font: Familjen Grotesk.** `font-family-display` is Familjen Grotesk, SemiBold only, used by the three `display/*` text styles (32px and up). The repo has Aileron and Source Code Pro, but not this one.
+4. **Fonts the styles actually use.** Aileron Light, Regular, SemiBold and Bold (no italics). Source Code Pro Regular. Familjen Grotesk SemiBold. The other files in `packages/ui/src/fonts` aren't needed and won't be loaded.
+5. **Motion values are plain numbers.** Durations are `100` to `400` and the tooltip delay is `700`, with no unit. The build adds `ms`, as the brief says. Easing values are full `cubic-bezier(…)` strings.
+6. **Duration, Easing and Delay have no scopes.** They are hidden from the pickers on purpose (decision 021), so nothing to do.

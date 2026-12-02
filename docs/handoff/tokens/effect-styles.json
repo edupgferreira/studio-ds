@@ -1,0 +1,642 @@
+[
+  {
+    "name": "shadows/light/xs",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": -1,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000f",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/6"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 2,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          1
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/light/sm",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 12,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000014",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/8"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 4,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/light/md",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 24,
+        "spread": -4,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000001a",
+        "offset": [
+          0,
+          12
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/10"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/light/lg",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 32,
+        "spread": -8,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000001f",
+        "offset": [
+          0,
+          16
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/12"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 16,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          8
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/light/xl",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 64,
+        "spread": -12,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000024",
+        "offset": [
+          0,
+          32
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/14"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 32,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          16
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/dark/xs",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": -1,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000052",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/32"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 2,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          1
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/dark/sm",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 12,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000066",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/40"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 4,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/dark/md",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 24,
+        "spread": -4,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000007a",
+        "offset": [
+          0,
+          12
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/48"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/dark/lg",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 32,
+        "spread": -8,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000008f",
+        "offset": [
+          0,
+          16
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/56"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 16,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          8
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": ""
+  },
+  {
+    "name": "shadows/dark/xl",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 64,
+        "spread": -12,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#000000a3",
+        "offset": [
+          0,
+          32
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/64"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 32,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          16
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": ""
+  },
+  {
+    "name": "blur/light/bar",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 40,
+        "boundVariables": {
+          "radius": "Blur/blur-lg"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Blur/blur-lg"
+    },
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with surface/blur and a border/neutral/subtle bottom border."
+  },
+  {
+    "name": "blur/light/raised",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 24,
+        "boundVariables": {
+          "radius": "Blur/blur-md"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 12,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000014",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/8"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 4,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/light/sm. Raised cards, tiles and illustration panels. Pair with surface/blur and border/neutral/blur."
+  },
+  {
+    "name": "blur/light/floating",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 40,
+        "boundVariables": {
+          "radius": "Blur/blur-lg"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 24,
+        "spread": -4,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000001a",
+        "offset": [
+          0,
+          12
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/10"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000000a",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/4"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/4"
+    },
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/light/md. FABs, floating nav and popovers. Pair with surface/blur (or blur-strong for dense text) and border/neutral/blur."
+  },
+  {
+    "name": "blur/dark/bar",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 40,
+        "boundVariables": {
+          "radius": "Blur/blur-lg"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Blur/blur-lg"
+    },
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with surface/blur and a border/neutral/subtle bottom border."
+  },
+  {
+    "name": "blur/dark/raised",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 24,
+        "boundVariables": {
+          "radius": "Blur/blur-md"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 12,
+        "spread": -2,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#00000066",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/40"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 4,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          2
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/dark/sm. Raised cards, tiles and illustration panels. Pair with surface/blur and border/neutral/blur."
+  },
+  {
+    "name": "blur/dark/floating",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 40,
+        "boundVariables": {
+          "radius": "Blur/blur-lg"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 24,
+        "spread": -4,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000007a",
+        "offset": [
+          0,
+          12
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/48"
+        }
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 8,
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false,
+        "color": "#0000003d",
+        "offset": [
+          0,
+          4
+        ],
+        "boundVariables": {
+          "color": "Color/Alpha/Black/24"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Color/Alpha/Black/24"
+    },
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/dark/md. FABs, floating nav and popovers. Pair with surface/blur (or blur-strong for dense text) and border/neutral/blur."
+  }
+]

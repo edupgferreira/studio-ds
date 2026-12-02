@@ -167,3 +167,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Relative paths mean no base-path setting changes when the domain moves.
   - The phone width is the 390px used in the Figma examples; md and lg are the Breakpoint tokens. The list moves to generated tokens once the token build exists.
   - Tailwind (`@tailwindcss/vite`) is installed, but no Tailwind CSS is imported yet. The first import comes with `theme.css`, which resets the defaults, so no default class can reach the build.
+
+## 024 · How the Foundations tokens are exported
+- **Decision:**
+  - The Foundations variables, text styles and effect styles are exported read-only through the Figma MCP with `docs/handoff/tokens/figma-export.js`. One line of JSON per record, in chunks of about 15 KB, each with a byte count and checksum that Figma returns and `scripts/tokens/checksum.mjs` reproduces.
+  - `pnpm tokens:ingest` turns the raw lines into `variables.json`, `text-styles.json` and `effect-styles.json`. Aliases stay as `{ "alias": … }`, HTML escapes in descriptions are removed, and numbers are rounded to four decimals.
+  - `pnpm tokens:check` runs 28 checks with Node's built-in test runner. They cover counts, aliases, code-syntax names, the 4px spacing step, the breakpoints, motion values, and that every text and effect style equals its bound variables. They also check that the font files exist.
+  - The check for the Familjen Grotesk files is marked `todo` until the files are added, so it is reported without failing.
+- **Why:**
+  - The REST Variables API needs an Enterprise plan, and the MCP truncates large results, so small chunks and checksums are the way to be sure nothing was mistyped between Figma and the repo.
+  - The JSON is the single input to the token build. The tests mean a Figma change that breaks an assumption (a renamed variable, a style no longer bound, a missing mode) fails here, not in the CSS.
+  - Rounding removes float noise (`-1.9199999570846558`) and keeps every real value.

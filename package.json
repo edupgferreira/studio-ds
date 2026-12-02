@@ -11,7 +11,10 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "tokens:ingest": "node scripts/tokens/ingest.mjs",
+    "tokens:check": "node --test scripts/tokens/",
+    "check": "pnpm lint && pnpm format:check && pnpm tokens:check"
   },
   "packageManager": "pnpm@10.34.9",
   "devDependencies": {

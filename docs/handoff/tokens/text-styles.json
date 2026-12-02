@@ -1,0 +1,802 @@
+[
+  {
+    "name": "heading/2xl-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 28,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 36
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-2xl",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-2xl"
+    },
+    "description": "Heading 28px / line-height 36px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "heading/2xl-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 28,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 36
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-2xl",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-2xl"
+    },
+    "description": "Heading 28px / line-height 36px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "heading/xl-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 24,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 32
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-xl",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xl"
+    },
+    "description": "Heading 24px / line-height 32px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "heading/xl-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 24,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 32
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-xl",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xl"
+    },
+    "description": "Heading 24px / line-height 32px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "heading/lg-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 20,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-lg",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-lg"
+    },
+    "description": "Heading 20px / line-height 28px / Bold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "heading/lg-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 20,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-lg",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-lg"
+    },
+    "description": "Heading 20px / line-height 28px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "body/md/md-regular",
+    "fontFamily": "Aileron",
+    "fontStyle": "Regular",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 8,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Body 16px / line-height 24px / Regular (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/md/md-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Body 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/md/md-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Body 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/sm/sm-regular",
+    "fontFamily": "Aileron",
+    "fontStyle": "Regular",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Body 14px / line-height 20px / Regular (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/sm/sm-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Body 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/sm/sm-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Body 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "body/xs/xs-regular",
+    "fontFamily": "Aileron",
+    "fontStyle": "Regular",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Body 12px / line-height 16px / Regular (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+  },
+  {
+    "name": "body/xs/xs-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Body 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+  },
+  {
+    "name": "body/xs/xs-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Body 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+  },
+  {
+    "name": "detail/md-light",
+    "fontFamily": "Aileron",
+    "fontStyle": "Light",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-light",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Detail 16px / line-height 24px / Light (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "detail/sm-light",
+    "fontFamily": "Aileron",
+    "fontStyle": "Light",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-light",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Detail 14px / line-height 20px / Light (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed."
+  },
+  {
+    "name": "detail/xs-light",
+    "fontFamily": "Aileron",
+    "fontStyle": "Light",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-light",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Detail 12px / line-height 16px / Light (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide."
+  },
+  {
+    "name": "link/md-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Link 16px / line-height 24px / SemiBold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "link/md-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Link 16px / line-height 24px / Bold (Aileron). Letter-spacing: +0.16px (+1% = +0.01em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "link/sm-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Link 14px / line-height 20px / SemiBold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "link/sm-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Link 14px / line-height 20px / Bold (Aileron). Letter-spacing: +0.16px (+1.143% = +0.01143em = +0.01rem) via letter-spacing-relaxed. Tailwind: tracking-relaxed. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "link/xs-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Link 12px / line-height 16px / SemiBold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "link/xs-bold",
+    "fontFamily": "Aileron",
+    "fontStyle": "Bold",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.24
+    },
+    "textDecoration": "UNDERLINE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-wide",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-bold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Link 12px / line-height 16px / Bold (Aileron). Letter-spacing: +0.24px (+2% = +0.02em = +0.015rem) via letter-spacing-wide. Tailwind: tracking-wide. Colour: Text/Info/Default (hover: Text/Info/Hover), underlined."
+  },
+  {
+    "name": "code/md-regular",
+    "fontFamily": "Source Code Pro",
+    "fontStyle": "Regular",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-base",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-code",
+      "lineHeight": "Typography/Line height/line-height-md"
+    },
+    "description": "Code 16px / line-height 24px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "code/sm-regular",
+    "fontFamily": "Source Code Pro",
+    "fontStyle": "Regular",
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-sm",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-code",
+      "lineHeight": "Typography/Line height/line-height-sm"
+    },
+    "description": "Code 14px / line-height 20px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "code/xs-regular",
+    "fontFamily": "Source Code Pro",
+    "fontStyle": "Regular",
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-xs",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-code",
+      "lineHeight": "Typography/Line height/line-height-xs"
+    },
+    "description": "Code 12px / line-height 16px / Regular (Source Code Pro). Letter-spacing: 0 (letter-spacing-regular). Tailwind: tracking-regular."
+  },
+  {
+    "name": "display/lg-semibold",
+    "fontFamily": "Familjen Grotesk",
+    "fontStyle": "SemiBold",
+    "fontSize": 48,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 52
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": -0.96
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Display/display-lg/letter-spacing",
+      "fontSize": "Display/display-lg/font-size",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-display",
+      "lineHeight": "Display/display-lg/line-height"
+    },
+    "description": "Display 64px / line-height 68px / SemiBold (Familjen Grotesk). Letter-spacing: -1.92px (-3% = -0.12rem) via letter-spacing-tightest. Responsive: mobile 48/52, -0.96px (Layout base). Tailwind: font-display text-4xl md:text-5xl."
+  },
+  {
+    "name": "display/md-semibold",
+    "fontFamily": "Familjen Grotesk",
+    "fontStyle": "SemiBold",
+    "fontSize": 32,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 36
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": -0.64
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Display/display-md/letter-spacing",
+      "fontSize": "Display/display-md/font-size",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-display",
+      "lineHeight": "Display/display-md/line-height"
+    },
+    "description": "Display 48px / line-height 52px / SemiBold (Familjen Grotesk). Letter-spacing: -0.96px (-2% = -0.06rem) via letter-spacing-tighter. Responsive: mobile 32/36, -0.64px (Layout base). Tailwind: font-display text-3xl md:text-4xl."
+  },
+  {
+    "name": "display/sm-semibold",
+    "fontFamily": "Familjen Grotesk",
+    "fontStyle": "SemiBold",
+    "fontSize": 28,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 32
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": -0.32
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Display/display-sm/letter-spacing",
+      "fontSize": "Display/display-sm/font-size",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-display",
+      "lineHeight": "Display/display-sm/line-height"
+    },
+    "description": "Display 32px / line-height 36px / SemiBold (Familjen Grotesk). Letter-spacing: -0.32px (-1% = -0.02rem) via letter-spacing-snug. Responsive: mobile 28/32, same tracking (Layout base). Tailwind: font-display text-2xl md:text-3xl."
+  },
+  {
+    "name": "field/md-regular",
+    "fontFamily": "Aileron",
+    "fontStyle": "Regular",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Field/field-md/font-size",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Field/field-md/line-height"
+    },
+    "description": "Field text for Input md and Select sm and md (placeholder, value and MenuItem labels). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. Regular (Aileron), +0.16px via letter-spacing-relaxed. 16px on phones stops iOS Safari zooming in when the field is focused. Semibold version: field/md-semibold. Tailwind: text-base leading-6 md:text-sm md:leading-5 tracking-relaxed."
+  },
+  {
+    "name": "field/md-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.16
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
+      "fontSize": "Field/field-md/font-size",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Field/field-md/line-height"
+    },
+    "description": "Field text, semibold: selected MenuItem labels in Select (sm, md). 16px / line-height 24px on small screens (Layout base); 14px / 20px from md (768px) up. SemiBold (Aileron), +0.16px via letter-spacing-relaxed. Same Field tokens as field/md-regular, so it follows the same breakpoints. Tailwind: text-base leading-6 md:text-sm md:leading-5 font-semibold tracking-relaxed."
+  }
+]

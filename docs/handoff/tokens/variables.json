@@ -1,0 +1,5697 @@
+{
+  "$comment": "Exported read-only from Figma with docs/handoff/tokens/figma-export.js. Do not edit by hand: refresh it (see docs/handoff/README.md).",
+  "source": {
+    "file": "Studio DS – Foundations",
+    "fileKey": "wnZw8bbbrDSmkwSTbDGtl9",
+    "exportedAt": "2026-12-02"
+  },
+  "collections": [
+    {
+      "name": "Primitive",
+      "modes": [
+        "Global"
+      ],
+      "variables": [
+        {
+          "name": "Typography/Font family/font-family-sans",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-sans)"
+          },
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Aileron. UI, body and heading text. Tailwind: font-sans.",
+          "valuesByMode": {
+            "Global": "Aileron"
+          }
+        },
+        {
+          "name": "Typography/Font family/font-family-code",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-mono)"
+          },
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Source Code Pro. Code and token names. Tailwind: font-mono.",
+          "valuesByMode": {
+            "Global": "Source Code Pro"
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-xs)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "12px (0.75rem). Tailwind: text-xs (theme value).",
+          "valuesByMode": {
+            "Global": 12
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-sm)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "14px (0.875rem). Tailwind: text-sm (theme value).",
+          "valuesByMode": {
+            "Global": 14
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-base",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-base)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px (1rem). Tailwind: text-base (theme value).",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-lg)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px (1.25rem). Tailwind: text-lg (theme value).",
+          "valuesByMode": {
+            "Global": 20
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-xl)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px (1.5rem). Tailwind: text-xl (theme value).",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-2xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-2xl)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "28px (1.75rem). Heading 2xl; display sm on mobile. Tailwind: text-2xl (theme value).",
+          "valuesByMode": {
+            "Global": 28
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-3xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-3xl)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px (2rem). Display sm; display md on mobile. Tailwind: text-3xl (theme value).",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-4xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-4xl)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "48px (3rem). Display md; display lg on mobile. Tailwind: text-4xl (theme value).",
+          "valuesByMode": {
+            "Global": 48
+          }
+        },
+        {
+          "name": "Typography/Font size/font-size-5xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--text-5xl)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "64px (4rem). Display lg. Tailwind: text-5xl (theme value).",
+          "valuesByMode": {
+            "Global": 64
+          }
+        },
+        {
+          "name": "Typography/Font weight/font-weight-bold",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-weight-bold)"
+          },
+          "scopes": [
+            "FONT_STYLE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "700 (Bold). Tailwind: font-bold.",
+          "valuesByMode": {
+            "Global": "Bold"
+          }
+        },
+        {
+          "name": "Typography/Font weight/font-weight-semibold",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-weight-semibold)"
+          },
+          "scopes": [
+            "FONT_STYLE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "600 (SemiBold). Tailwind: font-semibold.",
+          "valuesByMode": {
+            "Global": "SemiBold"
+          }
+        },
+        {
+          "name": "Typography/Font weight/font-weight-regular",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-weight-regular)"
+          },
+          "scopes": [
+            "FONT_STYLE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "400 (Regular). Tailwind: font-regular.",
+          "valuesByMode": {
+            "Global": "Regular"
+          }
+        },
+        {
+          "name": "Typography/Font weight/font-weight-light",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-weight-light)"
+          },
+          "scopes": [
+            "FONT_STYLE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "300 (Light). Tailwind: font-light.",
+          "valuesByMode": {
+            "Global": "Light"
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-xs)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px (1rem). Pairs with font-size-xs.",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-tightest",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-tightest)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display lg at 64px. -1.92px = -3% (-0.03em, -0.12rem). Tailwind: tracking-tightest. Size-matched: don't reuse at other sizes.",
+          "valuesByMode": {
+            "Global": -1.92
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-tighter",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-tighter)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display md at 48px, and display lg at 48px on mobile. -0.96px = -2% (-0.02em, -0.06rem). Tailwind: tracking-tighter. Size-matched: don't reuse at other sizes.",
+          "valuesByMode": {
+            "Global": -0.96
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-tight",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-tight)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display md at 32px on mobile. -0.64px = -2% (-0.02em, -0.04rem). Tailwind: tracking-tight. Size-matched: don't reuse at other sizes.",
+          "valuesByMode": {
+            "Global": -0.64
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-regular",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-regular)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "No tracking (0). Headings 2xl to lg (28-20px) and all code styles (monospace). Tailwind: tracking-regular",
+          "valuesByMode": {
+            "Global": 0
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-relaxed",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-relaxed)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Body, detail and link md/sm (16/14px). +0.16px = +1% at 16px, +1.14% at 14px (about +0.01em, +0.01rem). Tailwind: tracking-relaxed",
+          "valuesByMode": {
+            "Global": 0.16
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-wide",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-wide)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Body, detail and link xs (12px). +0.24px = +2% (+0.02em, +0.015rem). Tailwind: tracking-wide",
+          "valuesByMode": {
+            "Global": 0.24
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-sm)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px (1.25rem). Pairs with font-size-sm.",
+          "valuesByMode": {
+            "Global": 20
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-md)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px (1.5rem). Pairs with font-size-md.",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-lg)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "28px (1.75rem). Pairs with font-size-lg.",
+          "valuesByMode": {
+            "Global": 28
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-2xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-2xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "36px (2.25rem). Pairs with font-size-2xl (heading 28px).",
+          "valuesByMode": {
+            "Global": 36
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-3xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-3xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "36px (2.25rem). Pairs with font-size-3xl (display 32px). Display line heights are tighter than headings.",
+          "valuesByMode": {
+            "Global": 36
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-4xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-4xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "52px (3.25rem). Pairs with font-size-4xl (display 48px).",
+          "valuesByMode": {
+            "Global": 52
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-5xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-5xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "68px (4.25rem). Pairs with font-size-5xl (display 64px).",
+          "valuesByMode": {
+            "Global": 68
+          }
+        },
+        {
+          "name": "Typography/Line height/line-height-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px (2rem). Pairs with font-size-xl. Also display sm at 28px on mobile.",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/0",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-0)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 1.000 0.000 90 | 1.00:1 on white | Page bg",
+          "valuesByMode": {
+            "Global": "#ffffff"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.978 0.005 298 | 1.07:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f8f7fb"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.952 0.008 294 | 1.15:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f2f1f7"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.939 0.008 286 | 1.20:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#eaeaf0"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.009 286 | 1.23:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#e7e7ee"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.874 0.015 290 | 1.47:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#d5d4df"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.776 0.024 289 | 2.04:1 on white | Border",
+          "valuesByMode": {
+            "Global": "#b5b4c5"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.649 0.031 290 | 3.27:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#8e8ca1"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.546 0.039 289 | 4.99:1 on white | Text AA",
+          "valuesByMode": {
+            "Global": "#6f6d86"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.456 0.036 289 | 7.31:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#56546a"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.384 0.030 290 | 9.91:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#434153"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.316 0.023 289 | 12.96:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#31303d"
+          }
+        },
+        {
+          "name": "Color/Neutral/Light/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-light-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.245 0.019 290 | 16.29:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#201f29"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/0",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-0)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.185 0.008 297 | 1.00:1 on dark-0 | Page bg",
+          "valuesByMode": {
+            "Global": "#131216"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.215 0.008 286 | 1.06:1 on dark-0 | Surface",
+          "valuesByMode": {
+            "Global": "#19191d"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.246 0.009 286 | 1.15:1 on dark-0 | Surface",
+          "valuesByMode": {
+            "Global": "#202025"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.275 0.011 286 | 1.26:1 on dark-0 | Surface",
+          "valuesByMode": {
+            "Global": "#27272d"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.305 0.013 292 | 1.39:1 on dark-0 | Surface",
+          "valuesByMode": {
+            "Global": "#2f2e35"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.375 0.014 291 | 1.82:1 on dark-0 | Border",
+          "valuesByMode": {
+            "Global": "#414048"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.450 0.016 290 | 2.50:1 on dark-0 | Strong border",
+          "valuesByMode": {
+            "Global": "#55545e"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.536 0.017 290 | 3.61:1 on dark-0 | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#6d6c77"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.650 0.021 292 | 5.73:1 on dark-0 | Text AA",
+          "valuesByMode": {
+            "Global": "#8f8d9b"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.720 0.017 290 | 7.49:1 on dark-0 | Text AAA",
+          "valuesByMode": {
+            "Global": "#a4a3af"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.799 0.014 291 | 9.92:1 on dark-0 | Text AAA",
+          "valuesByMode": {
+            "Global": "#bdbcc6"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.870 0.010 293 | 12.55:1 on dark-0 | Text AAA",
+          "valuesByMode": {
+            "Global": "#d4d3da"
+          }
+        },
+        {
+          "name": "Color/Neutral/Dark/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-dark-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.008 286 | 15.15:1 on dark-0 | Text AAA",
+          "valuesByMode": {
+            "Global": "#e7e7ed"
+          }
+        },
+        {
+          "name": "Color/Green/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.984 0.015 152 | 1.04:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f3fdf5"
+          }
+        },
+        {
+          "name": "Color/Green/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.970 0.027 154 | 1.08:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#e8fbed"
+          }
+        },
+        {
+          "name": "Color/Green/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.952 0.038 152 | 1.14:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#ddf7e3"
+          }
+        },
+        {
+          "name": "Color/Green/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.054 153 | 1.21:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#cef3d7"
+          }
+        },
+        {
+          "name": "Color/Green/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.876 0.096 153 | 1.40:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#a5e9b8"
+          }
+        },
+        {
+          "name": "Color/Green/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.775 0.137 153 | 1.93:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#69cf8b"
+          }
+        },
+        {
+          "name": "Color/Green/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.647 0.166 153 | 3.04:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#01aa5b"
+          }
+        },
+        {
+          "name": "Color/Green/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.544 0.140 153 | 4.67:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#008646"
+          }
+        },
+        {
+          "name": "Color/Green/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.454 0.117 153 | 6.93:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#006835"
+          }
+        },
+        {
+          "name": "Color/Green/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.385 0.098 153 | 9.38:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#005229"
+          }
+        },
+        {
+          "name": "Color/Green/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.316 0.082 153 | 12.47:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#003d1c"
+          }
+        },
+        {
+          "name": "Color/Amber/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.985 0.016 88 | 1.04:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fffaee"
+          }
+        },
+        {
+          "name": "Color/Amber/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.970 0.030 87 | 1.09:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fef4df"
+          }
+        },
+        {
+          "name": "Color/Amber/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.952 0.045 86 | 1.15:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fdeece"
+          }
+        },
+        {
+          "name": "Color/Amber/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.065 85 | 1.23:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fce5b7"
+          }
+        },
+        {
+          "name": "Color/Amber/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.875 0.110 82 | 1.47:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#facf7f"
+          }
+        },
+        {
+          "name": "Color/Amber/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.775 0.155 76 | 2.08:1 on white | Warning fill (dark text) / border",
+          "valuesByMode": {
+            "Global": "#eea622"
+          }
+        },
+        {
+          "name": "Color/Amber/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.648 0.144 66 | 3.39:1 on white | UI >=3:1, warning icon",
+          "valuesByMode": {
+            "Global": "#c87900"
+          }
+        },
+        {
+          "name": "Color/Amber/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.545 0.131 58 | 5.16:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#a75900"
+          }
+        },
+        {
+          "name": "Color/Amber/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.455 0.117 52 | 7.66:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#873f00"
+          }
+        },
+        {
+          "name": "Color/Amber/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.385 0.105 48 | 10.22:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#6e2e00"
+          }
+        },
+        {
+          "name": "Color/Amber/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.315 0.085 46 | 13.33:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#532003"
+          }
+        },
+        {
+          "name": "Color/Red/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.985 0.007 17 | 1.05:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fff8f8"
+          }
+        },
+        {
+          "name": "Color/Red/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.971 0.014 28 | 1.09:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fff2f0"
+          }
+        },
+        {
+          "name": "Color/Red/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.951 0.024 24 | 1.16:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#ffe9e7"
+          }
+        },
+        {
+          "name": "Color/Red/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.929 0.036 24 | 1.25:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#ffdfdc"
+          }
+        },
+        {
+          "name": "Color/Red/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.876 0.066 25 | 1.49:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#ffc6c0"
+          }
+        },
+        {
+          "name": "Color/Red/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.776 0.131 25 | 2.14:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#ff938b"
+          }
+        },
+        {
+          "name": "Color/Red/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.649 0.171 25 | 3.52:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#e45c57"
+          }
+        },
+        {
+          "name": "Color/Red/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.545 0.190 25 | 5.46:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#c72d31"
+          }
+        },
+        {
+          "name": "Color/Red/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.454 0.182 25 | 8.05:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#a40419"
+          }
+        },
+        {
+          "name": "Color/Red/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.384 0.156 25 | 10.64:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#830011"
+          }
+        },
+        {
+          "name": "Color/Red/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.315 0.128 25 | 13.68:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#63000a"
+          }
+        },
+        {
+          "name": "Color/Blue/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.984 0.007 261 | 1.05:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f7faff"
+          }
+        },
+        {
+          "name": "Color/Blue/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.969 0.014 264 | 1.09:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f0f5ff"
+          }
+        },
+        {
+          "name": "Color/Blue/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.953 0.022 261 | 1.15:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#e7f0ff"
+          }
+        },
+        {
+          "name": "Color/Blue/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.931 0.033 261 | 1.23:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#dce9ff"
+          }
+        },
+        {
+          "name": "Color/Blue/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.875 0.061 261 | 1.46:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#c0d7ff"
+          }
+        },
+        {
+          "name": "Color/Blue/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.776 0.114 262 | 2.04:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#8eb6ff"
+          }
+        },
+        {
+          "name": "Color/Blue/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.648 0.171 262 | 3.33:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#528af5"
+          }
+        },
+        {
+          "name": "Color/Blue/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.544 0.190 262 | 5.15:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#2c67dc"
+          }
+        },
+        {
+          "name": "Color/Blue/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.455 0.183 262 | 7.57:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#144cba"
+          }
+        },
+        {
+          "name": "Color/Blue/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.385 0.160 262 | 10.16:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#0b3a97"
+          }
+        },
+        {
+          "name": "Color/Blue/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.314 0.130 262 | 13.28:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#062a72"
+          }
+        },
+        {
+          "name": "Color/Violet/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.985 0.008 301 | 1.04:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fbf9ff"
+          }
+        },
+        {
+          "name": "Color/Violet/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.971 0.016 301 | 1.09:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f7f3ff"
+          }
+        },
+        {
+          "name": "Color/Violet/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.951 0.028 302 | 1.16:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#f2ebff"
+          }
+        },
+        {
+          "name": "Color/Violet/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.041 303 | 1.24:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#ede2ff"
+          }
+        },
+        {
+          "name": "Color/Violet/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.875 0.074 302 | 1.49:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#decbff"
+          }
+        },
+        {
+          "name": "Color/Violet/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.775 0.136 302 | 2.13:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#c6a0fe"
+          }
+        },
+        {
+          "name": "Color/Violet/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.648 0.172 302 | 3.50:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#a370e4"
+          }
+        },
+        {
+          "name": "Color/Violet/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.545 0.190 302 | 5.42:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#864bca"
+          }
+        },
+        {
+          "name": "Color/Violet/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.454 0.182 302 | 8.04:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#6b30a8"
+          }
+        },
+        {
+          "name": "Color/Violet/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.384 0.160 302 | 10.66:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#552288"
+          }
+        },
+        {
+          "name": "Color/Violet/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.315 0.129 302 | 13.69:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#3f1866"
+          }
+        },
+        {
+          "name": "Color/Orchid/25",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-25)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.984 0.012 330 | 1.05:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fff7fe"
+          }
+        },
+        {
+          "name": "Color/Orchid/50",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-50)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.971 0.024 328 | 1.10:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fff0fe"
+          }
+        },
+        {
+          "name": "Color/Orchid/75",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-75)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.953 0.037 329 | 1.16:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fee7fc"
+          }
+        },
+        {
+          "name": "Color/Orchid/100",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-100)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.930 0.053 328 | 1.25:1 on white | Tint",
+          "valuesByMode": {
+            "Global": "#fcdcfa"
+          }
+        },
+        {
+          "name": "Color/Orchid/200",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-200)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.875 0.095 328 | 1.51:1 on white | Soft fill",
+          "valuesByMode": {
+            "Global": "#f9c0f6"
+          }
+        },
+        {
+          "name": "Color/Orchid/300",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-300)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.775 0.137 328 | 2.16:1 on white | Soft fill / border",
+          "valuesByMode": {
+            "Global": "#e595e2"
+          }
+        },
+        {
+          "name": "Color/Orchid/400",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-400)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.648 0.171 328 | 3.55:1 on white | UI >=3:1",
+          "valuesByMode": {
+            "Global": "#c463c2"
+          }
+        },
+        {
+          "name": "Color/Orchid/500",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-500)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.546 0.190 328 | 5.49:1 on white | Solid, white text AA",
+          "valuesByMode": {
+            "Global": "#a73ba7"
+          }
+        },
+        {
+          "name": "Color/Orchid/600",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-600)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.455 0.182 328 | 8.08:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#881f88"
+          }
+        },
+        {
+          "name": "Color/Orchid/700",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-700)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.385 0.159 328 | 10.69:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#6d136d"
+          }
+        },
+        {
+          "name": "Color/Orchid/800",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-800)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.314 0.130 327 | 13.78:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#510c52"
+          }
+        },
+        {
+          "name": "Sizing/size-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 4)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px (1rem). Fixed width/height for icons, avatars, controls. Tailwind: size-4.",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Sizing/size-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 5)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px (1.25rem). Fixed width/height for icons, avatars, controls. Tailwind: size-5.",
+          "valuesByMode": {
+            "Global": 20
+          }
+        },
+        {
+          "name": "Sizing/size-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 6)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px (1.5rem). Fixed width/height for icons, avatars, controls. Tailwind: size-6.",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Sizing/size-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 8)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px (2rem). Fixed width/height for icons, avatars, controls. Tailwind: size-8.",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
+          "name": "Sizing/size-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 10)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "40px (2.5rem). Fixed width/height for icons, avatars, controls. Tailwind: size-10.",
+          "valuesByMode": {
+            "Global": 40
+          }
+        },
+        {
+          "name": "Sizing/size-2xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 12)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "48px (3rem). Fixed width/height for icons, avatars, controls. Tailwind: size-12.",
+          "valuesByMode": {
+            "Global": 48
+          }
+        },
+        {
+          "name": "Sizing/size-3xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 14)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "56px (3.5rem). Fixed width/height for icons, avatars, controls. Tailwind: size-14.",
+          "valuesByMode": {
+            "Global": 56
+          }
+        },
+        {
+          "name": "Sizing/size-4xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 16)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "64px (4rem). Fixed width/height for icons, avatars, controls. Tailwind: size-16.",
+          "valuesByMode": {
+            "Global": 64
+          }
+        },
+        {
+          "name": "Sizing/size-5xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 20)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "80px (5rem). Fixed width/height for icons, avatars, controls. Tailwind: size-20.",
+          "valuesByMode": {
+            "Global": 80
+          }
+        },
+        {
+          "name": "Spacing/space-0",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 0)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "0px (0rem). Padding and gaps. Tailwind: p-0, gap-0.",
+          "valuesByMode": {
+            "Global": 0
+          }
+        },
+        {
+          "name": "Spacing/space-1",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 1)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4px (0.25rem). Padding and gaps. Tailwind: p-1, gap-1.",
+          "valuesByMode": {
+            "Global": 4
+          }
+        },
+        {
+          "name": "Spacing/space-2",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 2)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "8px (0.5rem). Padding and gaps. Tailwind: p-2, gap-2.",
+          "valuesByMode": {
+            "Global": 8
+          }
+        },
+        {
+          "name": "Spacing/space-3",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 3)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "12px (0.75rem). Padding and gaps. Tailwind: p-3, gap-3.",
+          "valuesByMode": {
+            "Global": 12
+          }
+        },
+        {
+          "name": "Spacing/space-4",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 4)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px (1rem). Padding and gaps. Tailwind: p-4, gap-4.",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Spacing/space-5",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 5)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px (1.25rem). Padding and gaps. Tailwind: p-5, gap-5.",
+          "valuesByMode": {
+            "Global": 20
+          }
+        },
+        {
+          "name": "Spacing/space-6",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 6)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px (1.5rem). Padding and gaps. Tailwind: p-6, gap-6.",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Spacing/space-7",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 7)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "28px (1.75rem). Padding and gaps. Tailwind: p-7, gap-7.",
+          "valuesByMode": {
+            "Global": 28
+          }
+        },
+        {
+          "name": "Spacing/space-8",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 8)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px (2rem). Padding and gaps. Tailwind: p-8, gap-8.",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
+          "name": "Spacing/space-9",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 9)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "36px (2.25rem). Padding and gaps. Tailwind: p-9, gap-9.",
+          "valuesByMode": {
+            "Global": 36
+          }
+        },
+        {
+          "name": "Spacing/space-10",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 10)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "40px (2.5rem). Padding and gaps. Tailwind: p-10, gap-10.",
+          "valuesByMode": {
+            "Global": 40
+          }
+        },
+        {
+          "name": "Spacing/space-11",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 11)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "44px (2.75rem). Padding and gaps. Tailwind: p-11, gap-11.",
+          "valuesByMode": {
+            "Global": 44
+          }
+        },
+        {
+          "name": "Spacing/space-12",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 12)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "48px (3rem). Padding and gaps. Tailwind: p-12, gap-12.",
+          "valuesByMode": {
+            "Global": 48
+          }
+        },
+        {
+          "name": "Spacing/space-13",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 13)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "52px (3.25rem). Padding and gaps. Tailwind: p-13, gap-13.",
+          "valuesByMode": {
+            "Global": 52
+          }
+        },
+        {
+          "name": "Spacing/space-14",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 14)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "56px (3.5rem). Padding and gaps. Tailwind: p-14, gap-14.",
+          "valuesByMode": {
+            "Global": 56
+          }
+        },
+        {
+          "name": "Spacing/space-15",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 15)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "60px (3.75rem). Padding and gaps. Tailwind: p-15, gap-15.",
+          "valuesByMode": {
+            "Global": 60
+          }
+        },
+        {
+          "name": "Spacing/space-16",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 16)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "64px (4rem). Padding and gaps. Tailwind: p-16, gap-16.",
+          "valuesByMode": {
+            "Global": 64
+          }
+        },
+        {
+          "name": "Spacing/space-17",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 17)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "68px (4.25rem). Padding and gaps. Tailwind: p-17, gap-17.",
+          "valuesByMode": {
+            "Global": 68
+          }
+        },
+        {
+          "name": "Spacing/space-18",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 18)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "72px (4.5rem). Padding and gaps. Tailwind: p-18, gap-18.",
+          "valuesByMode": {
+            "Global": 72
+          }
+        },
+        {
+          "name": "Spacing/space-19",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 19)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "76px (4.75rem). Padding and gaps. Tailwind: p-19, gap-19.",
+          "valuesByMode": {
+            "Global": 76
+          }
+        },
+        {
+          "name": "Spacing/space-20",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 20)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "80px (5rem). Padding and gaps. Tailwind: p-20, gap-20.",
+          "valuesByMode": {
+            "Global": 80
+          }
+        },
+        {
+          "name": "Border radius/radius-none",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-none)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "0px. Tailwind: rounded-none (theme value).",
+          "valuesByMode": {
+            "Global": 0
+          }
+        },
+        {
+          "name": "Border radius/radius-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-xs)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4px. Tailwind: rounded-xs (theme value).",
+          "valuesByMode": {
+            "Global": 4
+          }
+        },
+        {
+          "name": "Border radius/radius-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-sm)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "8px. Tailwind: rounded-sm (theme value).",
+          "valuesByMode": {
+            "Global": 8
+          }
+        },
+        {
+          "name": "Border radius/radius-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-md)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "12px. Tailwind: rounded-md (theme value).",
+          "valuesByMode": {
+            "Global": 12
+          }
+        },
+        {
+          "name": "Border radius/radius-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-lg)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px. Tailwind: rounded-lg (theme value).",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Border radius/radius-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-xl)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px. Tailwind: rounded-xl (theme value).",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Border radius/radius-2xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-2xl)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px. Tailwind: rounded-2xl (theme value).",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
+          "name": "Border radius/radius-full",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--radius-full)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Pill / circle (999px). Tailwind: rounded-full.",
+          "valuesByMode": {
+            "Global": 999
+          }
+        },
+        {
+          "name": "Border width/border-width-1",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "1px"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "1px border on frames and inputs. Tailwind: border.",
+          "valuesByMode": {
+            "Global": 1
+          }
+        },
+        {
+          "name": "Border width/border-width-2",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "2px"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px border on frames and inputs. Tailwind: border-2.",
+          "valuesByMode": {
+            "Global": 2
+          }
+        },
+        {
+          "name": "Border width/border-width-4",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "4px"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4px border on frames and inputs. Tailwind: border-4.",
+          "valuesByMode": {
+            "Global": 4
+          }
+        },
+        {
+          "name": "Breakpoint/breakpoint-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--breakpoint-sm)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "From 640px up. Tailwind prefix: sm:",
+          "valuesByMode": {
+            "Global": 640
+          }
+        },
+        {
+          "name": "Breakpoint/breakpoint-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--breakpoint-md)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "From 768px up. Tailwind prefix: md:",
+          "valuesByMode": {
+            "Global": 768
+          }
+        },
+        {
+          "name": "Breakpoint/breakpoint-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--breakpoint-lg)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "From 1024px up. Tailwind prefix: lg:",
+          "valuesByMode": {
+            "Global": 1024
+          }
+        },
+        {
+          "name": "Breakpoint/breakpoint-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--breakpoint-xl)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "From 1280px up. Tailwind prefix: xl:",
+          "valuesByMode": {
+            "Global": 1280
+          }
+        },
+        {
+          "name": "Container/container-page",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--container-page)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Max width for fixed layouts, margins included (1216px content at lg). Tailwind: mx-auto max-w-page",
+          "valuesByMode": {
+            "Global": 1280
+          }
+        },
+        {
+          "name": "Color/Green/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-green-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.246 0.064 153 | 15.85:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#002911"
+          }
+        },
+        {
+          "name": "Color/Amber/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.245 0.065 45 | 16.47:1 on white | Text AAA, text on warning fill",
+          "valuesByMode": {
+            "Global": "#391402"
+          }
+        },
+        {
+          "name": "Color/Red/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-red-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.244 0.095 25 | 16.80:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#430206"
+          }
+        },
+        {
+          "name": "Color/Blue/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.246 0.095 262 | 16.41:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#051c4d"
+          }
+        },
+        {
+          "name": "Color/Violet/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-violet-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.246 0.095 302 | 16.69:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#2a1045"
+          }
+        },
+        {
+          "name": "Color/Orchid/900",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-orchid-900)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "OKLCH 0.246 0.096 328 | 16.77:1 on white | Text AAA",
+          "valuesByMode": {
+            "Global": "#370837"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/4",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-4)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 4% | hover overlay, shadow layer",
+          "valuesByMode": {
+            "Global": "#0000000a"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/6",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-6)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 6% | shadow xs",
+          "valuesByMode": {
+            "Global": "#0000000f"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/8",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-8)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 8% | hover overlay, shadow sm",
+          "valuesByMode": {
+            "Global": "#00000014"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/10",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-10)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 10% | shadow md",
+          "valuesByMode": {
+            "Global": "#0000001a"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/12",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-12)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 12% | pressed overlay, shadow lg",
+          "valuesByMode": {
+            "Global": "#0000001f"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/14",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-14)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 14% | shadow xl",
+          "valuesByMode": {
+            "Global": "#00000024"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/16",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-16)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 16% | pressed overlay",
+          "valuesByMode": {
+            "Global": "#00000029"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/24",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-24)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 24% | shadow layer, disabled wash",
+          "valuesByMode": {
+            "Global": "#0000003d"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/32",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-32)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 32% | shadow (dark) xs, blur subtle (dark)",
+          "valuesByMode": {
+            "Global": "#00000052"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/40",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-40)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 40% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#00000066"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/48",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-48)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 48% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#0000007a"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/56",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-56)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 56% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#0000008f"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/64",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-64)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 64% | heavy scrim, shadow (dark) xl, blur (dark)",
+          "valuesByMode": {
+            "Global": "#000000a3"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/72",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-72)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 72% | heavy scrim",
+          "valuesByMode": {
+            "Global": "#000000b8"
+          }
+        },
+        {
+          "name": "Color/Alpha/Black/80",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-black-80)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Black at 80% | heavy scrim, blur strong (dark)",
+          "valuesByMode": {
+            "Global": "#000000cc"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/4",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-4)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 4% | hover overlay, shadow layer",
+          "valuesByMode": {
+            "Global": "#ffffff0a"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/6",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-6)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 6% | shadow xs",
+          "valuesByMode": {
+            "Global": "#ffffff0f"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/8",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-8)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 8% | hover overlay, shadow sm, blur on solid",
+          "valuesByMode": {
+            "Global": "#ffffff14"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/10",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-10)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 10% | shadow md",
+          "valuesByMode": {
+            "Global": "#ffffff1a"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/12",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-12)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 12% | pressed overlay, shadow lg",
+          "valuesByMode": {
+            "Global": "#ffffff1f"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/14",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-14)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 14% | shadow xl",
+          "valuesByMode": {
+            "Global": "#ffffff24"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/16",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-16)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 16% | pressed overlay, blur rim (dark)",
+          "valuesByMode": {
+            "Global": "#ffffff29"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/24",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-24)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 24% | shadow layer, disabled wash, blur subtle (light), blur rim on solid",
+          "valuesByMode": {
+            "Global": "#ffffff3d"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/32",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-32)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 32% | shadow (dark) xs",
+          "valuesByMode": {
+            "Global": "#ffffff52"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/40",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-40)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 40% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#ffffff66"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/48",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-48)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 48% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#ffffff7a"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/56",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-56)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 56% | scrim, shadow (dark)",
+          "valuesByMode": {
+            "Global": "#ffffff8f"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/64",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-64)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 64% | heavy scrim, shadow (dark) xl, blur (light)",
+          "valuesByMode": {
+            "Global": "#ffffffa3"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/72",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-72)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 72% | heavy scrim",
+          "valuesByMode": {
+            "Global": "#ffffffb8"
+          }
+        },
+        {
+          "name": "Color/Alpha/White/80",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-80)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 80% | heavy scrim, blur rim (light), blur strong (light)",
+          "valuesByMode": {
+            "Global": "#ffffffcc"
+          }
+        },
+        {
+          "name": "Blur/blur-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--blur-sm)"
+          },
+          "scopes": [
+            "EFFECT_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16 in Figma (about CSS blur(8px)). Spare step for small chips and tooltips.",
+          "valuesByMode": {
+            "Global": 16
+          }
+        },
+        {
+          "name": "Blur/blur-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--blur-md)"
+          },
+          "scopes": [
+            "EFFECT_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24 in Figma (about CSS blur(12px)). Raised cards and tiles: blur/*/raised.",
+          "valuesByMode": {
+            "Global": 24
+          }
+        },
+        {
+          "name": "Blur/blur-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--blur-lg)"
+          },
+          "scopes": [
+            "EFFECT_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "40 in Figma (about CSS blur(20px)). Bars and floating controls: blur/*/bar and blur/*/floating.",
+          "valuesByMode": {
+            "Global": 40
+          }
+        },
+        {
+          "name": "Typography/Letter spacing/letter-spacing-snug",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--tracking-snug)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display sm at 32px (and 28px on mobile). -0.32px = -1% at 32px (-0.01em, -0.02rem). Tailwind: tracking-snug. Size-matched: don't reuse at other sizes.",
+          "valuesByMode": {
+            "Global": -0.32
+          }
+        },
+        {
+          "name": "Typography/Font family/font-family-display",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--font-display)"
+          },
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Familjen Grotesk. Display styles only (32px and up). Load SemiBold only. Tailwind: font-display.",
+          "valuesByMode": {
+            "Global": "Familjen Grotesk"
+          }
+        },
+        {
+          "name": "Container/container-sm",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--container-sm)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Max width 400px for narrow layouts such as Dialog (sm). Tailwind: max-w-sm.",
+          "valuesByMode": {
+            "Global": 400
+          }
+        },
+        {
+          "name": "Container/container-md",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--container-md)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Max width 560px for narrow layouts such as Dialog (md). Tailwind: max-w-md.",
+          "valuesByMode": {
+            "Global": 560
+          }
+        },
+        {
+          "name": "Container/container-lg",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--container-lg)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Max width 720px for narrow layouts such as Dialog (lg). Tailwind: max-w-lg.",
+          "valuesByMode": {
+            "Global": 720
+          }
+        },
+        {
+          "name": "Container/container-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--container-xs)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Max width 240px for small floating labels such as Tooltip; longer text wraps to a second line. Tailwind: max-w-xs.",
+          "valuesByMode": {
+            "Global": 240
+          }
+        },
+        {
+          "name": "Duration/duration-fast",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--duration-fast)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "100ms. Colour and state changes on small things: hover, pressed, a Checkbox tick, a Tooltip fading.",
+          "valuesByMode": {
+            "Global": 100
+          }
+        },
+        {
+          "name": "Duration/duration-moderate",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--duration-moderate)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "200ms. Small movement near the trigger: Switch knob, Disclosure, Menu and Tooltip opening, Dialog closing.",
+          "valuesByMode": {
+            "Global": 200
+          }
+        },
+        {
+          "name": "Duration/duration-slow",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--duration-slow)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "300ms. Larger surfaces: Dialog and scrim opening, BottomSheet closing, Carousel slide, page transitions.",
+          "valuesByMode": {
+            "Global": 300
+          }
+        },
+        {
+          "name": "Duration/duration-slower",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--duration-slower)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "400ms. Long travel: BottomSheet sliding up from the bottom edge, expressive moments.",
+          "valuesByMode": {
+            "Global": 400
+          }
+        },
+        {
+          "name": "Easing/ease-standard",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--ease-standard)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "Changes in place: expand and collapse, Switch knob, Carousel slide, SegmentedControl selection, page transitions. Material 3 standard.",
+          "valuesByMode": {
+            "Global": "cubic-bezier(0.2, 0, 0, 1)"
+          }
+        },
+        {
+          "name": "Easing/ease-enter",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--ease-enter)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "Things arriving: Menus, Tooltips, Dialogs, BottomSheets opening. Material 3 standard decelerate, Carbon entrance.",
+          "valuesByMode": {
+            "Global": "cubic-bezier(0, 0, 0, 1)"
+          }
+        },
+        {
+          "name": "Easing/ease-exit",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--ease-exit)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "Things leaving: anything closing or dismissed. Material 3 standard accelerate, Carbon exit.",
+          "valuesByMode": {
+            "Global": "cubic-bezier(0.3, 0, 1, 1)"
+          }
+        },
+        {
+          "name": "Easing/ease-expressive",
+          "type": "STRING",
+          "codeSyntax": {
+            "WEB": "var(--ease-expressive)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "Rare portfolio moments only, such as a case study opening or the hero settling in. Never in components. Use with duration-slower. Carbon expressive.",
+          "valuesByMode": {
+            "Global": "cubic-bezier(0.4, 0.14, 0.3, 1)"
+          }
+        },
+        {
+          "name": "Delay/delay-tooltip",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--delay-tooltip)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "700ms before the first tooltip shows on hover. Keyboard focus shows it straight away, and the next one shows instantly (React Aria warm-up).",
+          "valuesByMode": {
+            "Global": 700
+          }
+        }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": [
+        {
+          "name": "Surface/Base",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-base)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Page ground. White in Light, the darkest layer in Dark. Cards: background/neutral/subtlest.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
+          "name": "Surface/Alt",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-alt)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Reverse page ground: Neutral 25 in Light, one step up in Dark. Cards: background/neutral/base.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/25"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/25"
+            }
+          }
+        },
+        {
+          "name": "Surface/Overlay",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-overlay)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Menus, popovers, dialogs.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
+          "name": "Surface/Scrim",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-scrim)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Dimming layer behind modals and sheets.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/Black/40"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/64"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Base",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-base)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Fill that matches surface/base: white in Light, the darkest layer in Dark. Card on surface/alt. Hover: background/neutral/base hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Base Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-base-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Base fills and transparent controls, such as inputs, rows and tertiary buttons. Neutral 25 in both modes: one step from Base, the same colour as Surface/Alt.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/25"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/25"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Quiet wash, ghost button, card on surface/base. Hover: background/neutral/subtlest hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/25"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/25"
+            }
+          }
+        },
+        {
+          "name": "Surface/Blur Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Faint frosted fill for decorative layers over imagery. Too transparent for text; use surface/blur or surface/blur-strong under copy.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/24"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/32"
+            }
+          }
+        },
+        {
+          "name": "Surface/Blur",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Default frosted fill for headers, nav bars, cards and floating controls. White 64% in Light, Black 64% in Dark, so 14px text stays AA over any content once blurred. Pair with the blur/*/bar, raised or floating effect style, and border/neutral/blur or a border/neutral/subtle bottom border.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/64"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/64"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Subtlest Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtlest-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Subtlest fills. Neutral 50 in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/50"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
+          "name": "Surface/Blur Strong",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur-strong)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Denser frosted fill (80%) for text-heavy panels, menus and popovers. Pair with blur/*/floating and border/neutral/blur.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/80"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Black/80"
+            }
+          }
+        },
+        {
+          "name": "Surface/Blur On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur-on-solid)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Frosted fill over dark or saturated surfaces such as banners and hero panels. White at 8% in both modes. Pair with border/neutral/blur-on-solid.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/8"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/White/8"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Inputs, grouped areas. Hover: background/neutral/subtle hover. Also the fill of subtle Button and IconButton.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/50"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Subtle Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtle-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Subtle fills. Neutral 75 in both modes. Also hover for subtle Button and IconButton.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/75"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/75"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Secondary button, chip. Neutral 75 in both modes. Hover: background/neutral/hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/75"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/75"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Default fills. Neutral 100 in both modes. Every other fill has its own Hover token (Base, Subtlest, Subtle, Strong).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/100"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/100"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Strong",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-strong)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Main action button, tooltip, toast, logo tile. Neutral Light 800 in Light, near-white Neutral Light 25 in Dark (never pure white). Text on it: text/neutral/inverse.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/800"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Light/25"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Strong Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-strong-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch). Neutral Light 700 in Light, Neutral Light 75 in Dark. Moves towards the middle of the scale, so it gets lighter in Light and darker in Dark; coloured fills always go darker.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/700"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Light/75"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Selected",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-selected)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Selected list item, row or nav item. Neutral 100 in both modes: a quiet fill, the same as Hover. Always pair it with a second cue: a semibold label, a check, a radio or an indicator bar. A selected item keeps this fill on hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/100"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/100"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Disabled",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-disabled)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Disabled control fill.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/50"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Violet 50 in Light, 900 in Dark. Hover: background/highlight/subtlest hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/50"
+            },
+            "Dark": {
+              "alias": "Color/Violet/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Subtlest Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-subtlest-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Highlight Subtlest fills. Violet 75 in Light, 800 in Dark (one step lighter, as 900 is already the darkest).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/75"
+            },
+            "Dark": {
+              "alias": "Color/Violet/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill and interactive tints such as chips. Also the selected MenuItem in a Select Menu, with a check and a semibold label. Violet 75 in Light, 700 in Dark. Static on tags and badges; when interactive, hover: background/highlight/subtle hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/75"
+            },
+            "Dark": {
+              "alias": "Color/Violet/700"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Subtle Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-subtle-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for interactive Highlight Subtle fills, such as chips. Violet 100 in Light, 800 in Dark.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/100"
+            },
+            "Dark": {
+              "alias": "Color/Violet/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid fill. Text on it: text/neutral/on-solid (white).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/500"
+            },
+            "Dark": {
+              "alias": "Color/Violet/500"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Highlight Default fills. Violet 600 in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/600"
+            },
+            "Dark": {
+              "alias": "Color/Violet/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Strong",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-strong)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Deep solid fill, darker than default in both modes. Text on it: text/neutral/on-solid.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/700"
+            },
+            "Dark": {
+              "alias": "Color/Violet/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Strong Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-strong-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/800"
+            },
+            "Dark": {
+              "alias": "Color/Violet/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Highlight/Selected",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-highlight-selected)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Selected row, active nav item. Violet 100 in Light, 800 in Dark. Pair it with a second cue, such as a semibold label, a check or an indicator bar. A selected item keeps this fill on hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/100"
+            },
+            "Dark": {
+              "alias": "Color/Violet/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Hover uses background/accent/subtle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/50"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill. Static (no hover token).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/100"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid fill. Text on it: text/neutral/on-solid (white).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/500"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/500"
+            }
+          }
+        },
+        {
+          "name": "Background/Info/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-info-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Hover uses background/info/subtle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/50"
+            },
+            "Dark": {
+              "alias": "Color/Blue/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Info/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-info-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill. Static (no hover token).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/100"
+            },
+            "Dark": {
+              "alias": "Color/Blue/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Info/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-info-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid fill. Text on it: text/neutral/on-solid (white).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/700"
+            },
+            "Dark": {
+              "alias": "Color/Blue/700"
+            }
+          }
+        },
+        {
+          "name": "Background/Info/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-info-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/800"
+            },
+            "Dark": {
+              "alias": "Color/Blue/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Success/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-success-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Hover uses background/success/subtle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/50"
+            },
+            "Dark": {
+              "alias": "Color/Green/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Success/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-success-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill. Static (no hover token).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/100"
+            },
+            "Dark": {
+              "alias": "Color/Green/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Success/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-success-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid fill. Text on it: text/neutral/on-solid. Green 600 in both modes (6.9:1 with white).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/600"
+            },
+            "Dark": {
+              "alias": "Color/Green/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Success/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-success-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch). Green 700 in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/700"
+            },
+            "Dark": {
+              "alias": "Color/Green/700"
+            }
+          }
+        },
+        {
+          "name": "Background/Warning/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-warning-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Hover uses background/warning/subtle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/50"
+            },
+            "Dark": {
+              "alias": "Color/Amber/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Warning/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-warning-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill. Static (no hover token).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/75"
+            },
+            "Dark": {
+              "alias": "Color/Amber/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Warning/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-warning-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid status fill. Amber 300 in both modes. Text on it: Text/Warning/On Solid (Amber 900, 7.9:1); icons: Icon/Warning/On Solid. Warning is the only role with dark text on its solid fill.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/300"
+            },
+            "Dark": {
+              "alias": "Color/Amber/300"
+            }
+          }
+        },
+        {
+          "name": "Background/Warning/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-warning-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch). Amber 400 in both modes. Text/Warning/On Solid stays 4.9:1 on it.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/400"
+            },
+            "Dark": {
+              "alias": "Color/Amber/400"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Banner, quiet wash. Hover uses background/danger/subtle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/50"
+            },
+            "Dark": {
+              "alias": "Color/Red/900"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Tag, badge, alert fill. Static (no hover token).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/100"
+            },
+            "Dark": {
+              "alias": "Color/Red/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Solid fill. Text on it: text/neutral/on-solid (white).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/500"
+            },
+            "Dark": {
+              "alias": "Color/Red/500"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/600"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-subtlest)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Captions, helper text, placeholder. Only on white and Neutral 25 surfaces. Falls below 4.5:1 on bg-neutral-subtle, default, hover and selected.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/500"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/500"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-subtle)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Secondary text. Neutral 600 in Light, 700 in Dark.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/600"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/700"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Headings, body, input values. Neutral 800 in Light, 900 in Dark.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/800"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/900"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/Disabled",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-disabled)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Disabled text (exempt from contrast rules). Neutral 400 in both modes, the same as Icon/Neutral/Disabled.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/400"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/400"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/Inverse",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-inverse)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Text on background/neutral/strong. Flips with the mode.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
+          "name": "Text/Neutral/On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-neutral-on-solid)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "White in Light, near-white (Neutral Light 25) in Dark. On every coloured default fill except Warning (use Text/Warning/On Solid), and on the Highlight and Accent Strong fills.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Light/25"
+            }
+          }
+        },
+        {
+          "name": "Text/Highlight/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-highlight-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Selected labels and highlighted text. Links use Text/Info/Default.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/600"
+            },
+            "Dark": {
+              "alias": "Color/Violet/300"
+            }
+          }
+        },
+        {
+          "name": "Text/Highlight/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-highlight-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/700"
+            },
+            "Dark": {
+              "alias": "Color/Violet/200"
+            }
+          }
+        },
+        {
+          "name": "Text/Accent/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-accent-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Supportive colour: badges, illustration, charts.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/300"
+            }
+          }
+        },
+        {
+          "name": "Text/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-accent-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/700"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/200"
+            }
+          }
+        },
+        {
+          "name": "Text/Info/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-info-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Informational status and links. Pair links with a link/* text style (underlined); hover: Text/Info/Hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/700"
+            },
+            "Dark": {
+              "alias": "Color/Blue/300"
+            }
+          }
+        },
+        {
+          "name": "Text/Info/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-info-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch), including link hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/800"
+            },
+            "Dark": {
+              "alias": "Color/Blue/200"
+            }
+          }
+        },
+        {
+          "name": "Text/Success/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-success-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Positive status.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/600"
+            },
+            "Dark": {
+              "alias": "Color/Green/300"
+            }
+          }
+        },
+        {
+          "name": "Text/Success/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-success-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/700"
+            },
+            "Dark": {
+              "alias": "Color/Green/200"
+            }
+          }
+        },
+        {
+          "name": "Text/Warning/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-warning-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Cautionary status.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/600"
+            },
+            "Dark": {
+              "alias": "Color/Amber/300"
+            }
+          }
+        },
+        {
+          "name": "Text/Warning/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-warning-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/700"
+            },
+            "Dark": {
+              "alias": "Color/Amber/200"
+            }
+          }
+        },
+        {
+          "name": "Text/Danger/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-danger-default)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Errors, destructive actions.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-subtle)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Secondary icons. Neutral 500 in Light, 600 in Dark, one step below Text/Neutral/Subtle in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/500"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/600"
+            }
+          }
+        },
+        {
+          "name": "Text/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-danger-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/700"
+            },
+            "Dark": {
+              "alias": "Color/Red/200"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Standard icons. Matches text/neutral/default (800 in Light, 900 in Dark).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/800"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/900"
+            }
+          }
+        },
+        {
+          "name": "Icon/Highlight/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-highlight-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Selection. Inside a control, use the control text token. Icons inside links use Icon/Info/Default.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/500"
+            },
+            "Dark": {
+              "alias": "Color/Violet/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Accent/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-accent-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Supportive colour: badges, illustration, charts. Inside a control, use the control text token.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/500"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Info/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-info-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Informational status and icons inside links. Inside a control, use the control text token.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/600"
+            },
+            "Dark": {
+              "alias": "Color/Blue/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Success/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-success-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Positive status. Inside a control, use the control text token.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/600"
+            },
+            "Dark": {
+              "alias": "Color/Green/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Warning/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-warning-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Cautionary status. Amber 400 in Light (3.4:1 on white), Amber 300 in Dark. Inside a control, use the control text token.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/400"
+            },
+            "Dark": {
+              "alias": "Color/Amber/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Danger/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-danger-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Errors, destructive actions. Inside a control, use the control text token.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-subtle)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Cards, dividers.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/200"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/200"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-default)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Cards and general outlines. Soft (about 2:1). For inputs and checkboxes use border/neutral/strong. Also the fill of the BottomSheet handle.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/300"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Default borders, such as secondary buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/400"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Strong",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-strong)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Input and checkbox outlines (3:1 contrast). Use instead of Default where the outline must be visible.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/400"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Strong Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-strong-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for input and checkbox outlines.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/500"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/500"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Disabled",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-disabled)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Disabled control outline.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/75"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/75"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Blur",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-blur)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Rim for frosted surfaces over content. Bright edge in Light, faint white edge in Dark. For headers use border/neutral/subtle instead.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/80"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/White/16"
+            }
+          }
+        },
+        {
+          "name": "Border/Neutral/Blur On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-neutral-blur-on-solid)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Rim for frosted fills on dark or saturated surfaces. White at 24% in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/24"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/White/24"
+            }
+          }
+        },
+        {
+          "name": "Border/Highlight/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-highlight-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Selection, and the dashed outline that marks main components in the docs.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/500"
+            },
+            "Dark": {
+              "alias": "Color/Violet/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Highlight/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-highlight-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/600"
+            },
+            "Dark": {
+              "alias": "Color/Violet/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Accent/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-accent-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Supportive colour: badges, illustration, charts.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/500"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-accent-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Info/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-info-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Informational status.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/500"
+            },
+            "Dark": {
+              "alias": "Color/Blue/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Info/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-info-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/600"
+            },
+            "Dark": {
+              "alias": "Color/Blue/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Success/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-success-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Positive status.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/500"
+            },
+            "Dark": {
+              "alias": "Color/Green/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Success/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-success-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/600"
+            },
+            "Dark": {
+              "alias": "Color/Green/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Warning/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-warning-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Cautionary status.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/500"
+            },
+            "Dark": {
+              "alias": "Color/Amber/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Warning/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-warning-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/600"
+            },
+            "Dark": {
+              "alias": "Color/Amber/300"
+            }
+          }
+        },
+        {
+          "name": "Border/Danger/Default",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-danger-default)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Errors, destructive actions.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/500"
+            },
+            "Dark": {
+              "alias": "Color/Red/400"
+            }
+          }
+        },
+        {
+          "name": "Border/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-danger-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/300"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Strong",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-strong)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Deep solid fill, darker than default in both modes. Text on it: text/neutral/on-solid.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/700"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/800"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Strong Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-strong-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/800"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/900"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons. Neutral Light 50 in Dark (near-white, never pure white), because Neutral 900 is already the default.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/900"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Light/50"
+            }
+          }
+        },
+        {
+          "name": "Icon/Highlight/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-highlight-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/600"
+            },
+            "Dark": {
+              "alias": "Color/Violet/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-accent-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/300"
+            }
+          }
+        },
+        {
+          "name": "Icon/Info/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-info-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Blue/700"
+            },
+            "Dark": {
+              "alias": "Color/Blue/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Success/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-success-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Green/700"
+            },
+            "Dark": {
+              "alias": "Color/Green/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Disabled",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-disabled)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Disabled icons. Neutral 400 in both modes, the same as Text/Neutral/Disabled.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/400"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Warning/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-warning-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons. Amber 500 in Light, Amber 200 in Dark.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/500"
+            },
+            "Dark": {
+              "alias": "Color/Amber/200"
+            }
+          }
+        },
+        {
+          "name": "Icon/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-danger-hover)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for standalone icon buttons.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/700"
+            },
+            "Dark": {
+              "alias": "Color/Red/400"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Inverse",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-inverse)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Icons on background/neutral/strong. Flips with the mode, like text/neutral/inverse.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-on-solid)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "White in Light, near-white (Neutral Light 25) in Dark, matching Text/Neutral/On Solid. Icons on every coloured default fill except Warning (use Icon/Warning/On Solid), and on the Highlight and Accent Strong fills. Inside a control, the control text token does the same.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Light/25"
+            }
+          }
+        },
+        {
+          "name": "Text/Warning/On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-warning-on-solid)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Text on Background/Warning/Default and Hover. Amber 900 in both modes (7.9:1 on Amber 300, 4.9:1 on Amber 400). Warning is the only role with dark text on its solid fill.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/900"
+            },
+            "Dark": {
+              "alias": "Color/Amber/900"
+            }
+          }
+        },
+        {
+          "name": "Icon/Warning/On Solid",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-warning-on-solid)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Icons on Background/Warning/Default and Hover. Amber 900 in both modes, matching Text/Warning/On Solid.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Amber/900"
+            },
+            "Dark": {
+              "alias": "Color/Amber/900"
+            }
+          }
+        },
+        {
+          "name": "Border/Highlight/Focus",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-highlight-focus)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Line of the FocusRing component, shown on every interactive component on keyboard focus. 1px, at least 3:1 against the page. Pair with Focus Halo.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Violet/700"
+            },
+            "Dark": {
+              "alias": "Color/Violet/200"
+            }
+          }
+        },
+        {
+          "name": "Border/Highlight/Focus Halo",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-border-highlight-focus-halo)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Halo of the FocusRing component: a 4px outside stroke (border-width-4). Shows in full on outlined, transparent and subtle-filled components and 3px beyond the line on strong fills. Decorative only: Border/Highlight/Focus carries the contrast. Violet 500 (Light) or 300 (Dark) at 12%.",
+          "valuesByMode": {
+            "Light": "#864bca1f",
+            "Dark": "#c6a0fe1f"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "modes": [
+        "base",
+        "md",
+        "lg"
+      ],
+      "variables": [
+        {
+          "name": "columns",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--grid-columns)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "Grid columns per layout: 4 / 8 / 12. Code: grid-cols-4 md:grid-cols-8 lg:grid-cols-12",
+          "valuesByMode": {
+            "base": 4,
+            "md": 8,
+            "lg": 12
+          }
+        },
+        {
+          "name": "gutter",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--grid-gutter)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Space between columns: 16 / 16 / 24. Code: gap-4 lg:gap-6",
+          "valuesByMode": {
+            "base": {
+              "alias": "Spacing/space-4"
+            },
+            "md": {
+              "alias": "Spacing/space-4"
+            },
+            "lg": {
+              "alias": "Spacing/space-6"
+            }
+          }
+        },
+        {
+          "name": "margin",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--grid-margin)"
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Side margin of the page: 16 / 32 / 32. Code: px-4 md:px-8",
+          "valuesByMode": {
+            "base": {
+              "alias": "Spacing/space-4"
+            },
+            "md": {
+              "alias": "Spacing/space-8"
+            },
+            "lg": {
+              "alias": "Spacing/space-8"
+            }
+          }
+        },
+        {
+          "name": "Display/display-lg/font-size",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-lg-size)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display lg font-size (base / md / lg): 48 / 64 / 64. Mobile uses the smaller value. Code: text-4xl md:text-5xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Font size/font-size-4xl"
+            },
+            "md": {
+              "alias": "Typography/Font size/font-size-5xl"
+            },
+            "lg": {
+              "alias": "Typography/Font size/font-size-5xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-lg/line-height",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-lg-leading)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display lg line-height (base / md / lg): 52 / 68 / 68. Mobile uses the smaller value. Code: leading-4xl md:leading-5xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Line height/line-height-4xl"
+            },
+            "md": {
+              "alias": "Typography/Line height/line-height-5xl"
+            },
+            "lg": {
+              "alias": "Typography/Line height/line-height-5xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-lg/letter-spacing",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-lg-tracking)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display lg letter-spacing (base / md / lg): -0.96 / -1.92 / -1.92px. Mobile uses the smaller value. Code: tracking-tighter md:tracking-tightest",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+            },
+            "md": {
+              "alias": "Typography/Letter spacing/letter-spacing-tightest"
+            },
+            "lg": {
+              "alias": "Typography/Letter spacing/letter-spacing-tightest"
+            }
+          }
+        },
+        {
+          "name": "Display/display-md/font-size",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-md-size)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display md font-size (base / md / lg): 32 / 48 / 48. Mobile uses the smaller value. Code: text-3xl md:text-4xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Font size/font-size-3xl"
+            },
+            "md": {
+              "alias": "Typography/Font size/font-size-4xl"
+            },
+            "lg": {
+              "alias": "Typography/Font size/font-size-4xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-md/line-height",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-md-leading)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display md line-height (base / md / lg): 36 / 52 / 52. Mobile uses the smaller value. Code: leading-3xl md:leading-4xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Line height/line-height-3xl"
+            },
+            "md": {
+              "alias": "Typography/Line height/line-height-4xl"
+            },
+            "lg": {
+              "alias": "Typography/Line height/line-height-4xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-md/letter-spacing",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-md-tracking)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display md letter-spacing (base / md / lg): -0.64 / -0.96 / -0.96px. Mobile uses the smaller value. Code: tracking-tight md:tracking-tighter",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Letter spacing/letter-spacing-tight"
+            },
+            "md": {
+              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+            },
+            "lg": {
+              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+            }
+          }
+        },
+        {
+          "name": "Display/display-sm/font-size",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-sm-size)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display sm font-size (base / md / lg): 28 / 32 / 32. Mobile uses the smaller value. Code: text-2xl md:text-3xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Font size/font-size-2xl"
+            },
+            "md": {
+              "alias": "Typography/Font size/font-size-3xl"
+            },
+            "lg": {
+              "alias": "Typography/Font size/font-size-3xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-sm/line-height",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-sm-leading)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display sm line-height (base / md / lg): 32 / 36 / 36. Mobile uses the smaller value. Code: leading-xl md:leading-3xl",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Line height/line-height-xl"
+            },
+            "md": {
+              "alias": "Typography/Line height/line-height-3xl"
+            },
+            "lg": {
+              "alias": "Typography/Line height/line-height-3xl"
+            }
+          }
+        },
+        {
+          "name": "Display/display-sm/letter-spacing",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--display-sm-tracking)"
+          },
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Display sm letter-spacing (base / md / lg): -0.32px (all). Mobile uses the smaller value. Code: tracking-snug",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Letter spacing/letter-spacing-snug"
+            },
+            "md": {
+              "alias": "Typography/Letter spacing/letter-spacing-snug"
+            },
+            "lg": {
+              "alias": "Typography/Letter spacing/letter-spacing-snug"
+            }
+          }
+        },
+        {
+          "name": "Field/field-md/font-size",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--field-md-size)"
+          },
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Input md text font-size (base / md / lg): 16 / 14 / 14. Small screens use 16px so iOS Safari never zooms into the field. Code: text-base md:text-sm",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Font size/font-size-base"
+            },
+            "md": {
+              "alias": "Typography/Font size/font-size-sm"
+            },
+            "lg": {
+              "alias": "Typography/Font size/font-size-sm"
+            }
+          }
+        },
+        {
+          "name": "Field/field-md/line-height",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--field-md-leading)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Input md text line-height (base / md / lg): 24 / 20 / 20. Pairs with field-md font-size. Code: leading-6 md:leading-5",
+          "valuesByMode": {
+            "base": {
+              "alias": "Typography/Line height/line-height-md"
+            },
+            "md": {
+              "alias": "Typography/Line height/line-height-sm"
+            },
+            "lg": {
+              "alias": "Typography/Line height/line-height-sm"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

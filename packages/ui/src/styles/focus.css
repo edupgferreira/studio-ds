@@ -1,0 +1,42 @@
+/* The FocusRing: a shared style, not a component (the FocusRing page in Components).
+   A 1px Border/Highlight/Focus line plus a 4px Border/Highlight/Focus Halo. The line is the
+   element's outline and the halo is a box-shadow, so both are measured from the border edge:
+   they work with or without a border, follow the control's radius, and the line stays visible in
+   forced-colours mode. Rings add to an element's own shadow instead of replacing it.
+
+   Add one of the two utilities, behind the variant that says when the ring shows:
+     data-focus-visible:focus-ring-edge          (React Aria)      focus-visible:focus-ring-edge
+     group-data-[focus-visible]:focus-ring-edge  (a box inside a labelled control)
+
+   focus-ring-edge     outlined, transparent and subtle-filled controls (an empty Checkbox or
+                       Radio, a Switch that's off): the line is an inside stroke on the edge and
+                       the 4px halo shows outside it.
+   focus-ring-outside  strong fills (primary, danger, highlight, a filled Checkbox or Radio, a
+                       Switch that's on) and anything in error: the ring sits 2px outside, at
+                       radius + 2px, so the line stays visible against the fill. Use it as
+                       aria-invalid:focus-ring-outside or data-[selected]:focus-ring-outside.
+
+   Figma leaves the 2px gap of the outside ring clear; here it carries the halo's 12% tint. */
+
+:root {
+  /* The one value Figma allows outside the tokens: the gap of an outside ring. */
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma: the ring sits 2px outside */
+  --focus-ring-offset: 2px;
+}
+
+/* --focus-halo and --shadow-layer are merged in one box-shadow by the ring and by the shadow-*
+   and blur-* utilities, so the order of the classes doesn't matter. */
+@utility focus-ring-edge {
+  outline: var(--border-width-1) solid var(--color-border-highlight-focus);
+  outline-offset: calc(var(--border-width-1) * -1);
+  --focus-halo: 0 0 0 var(--border-width-4) var(--color-border-highlight-focus-halo);
+  box-shadow: var(--focus-halo), var(--shadow-layer, 0 0 transparent);
+}
+
+@utility focus-ring-outside {
+  outline: var(--border-width-1) solid var(--color-border-highlight-focus);
+  outline-offset: var(--focus-ring-offset);
+  --focus-halo: 0 0 0 calc(var(--focus-ring-offset) + var(--border-width-4))
+    var(--color-border-highlight-focus-halo);
+  box-shadow: var(--focus-halo), var(--shadow-layer, 0 0 transparent);
+}

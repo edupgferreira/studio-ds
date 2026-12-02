@@ -8,24 +8,28 @@
     "build:ui": "pnpm --filter @studio/ui build-storybook",
     "build:portfolio": "pnpm --filter @studio/portfolio build",
     "build": "pnpm build:portfolio && pnpm build:ui",
-    "lint": "eslint .",
+    "lint": "eslint . && pnpm lint:css",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "tokens:ingest": "node scripts/tokens/ingest.mjs",
     "tokens:check": "node --test scripts/tokens/",
     "check": "pnpm lint && pnpm format:check && pnpm tokens:check",
-    "tokens": "node scripts/tokens/build.mjs",
-    "tokens:browser": "node scripts/tokens/browser-check.mjs"
+    "tokens": "node scripts/tokens/run.mjs",
+    "tokens:browser": "node scripts/tokens/browser-check.mjs && node scripts/tokens/browser-styles.mjs",
+    "lint:css": "stylelint \"packages/*/src/styles/**/*.css\" \"apps/*/src/**/*.css\""
   },
   "packageManager": "pnpm@10.34.9",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/node": "^4.3.5",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
     "lightningcss": "^1.33.0",
     "prettier": "^3.10.1",
+    "stylelint": "^18.2.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }

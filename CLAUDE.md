@@ -33,6 +33,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Missing tokens:** if a design needs a value that has no token, stop and flag it so the token can be added in Figma first. Never invent a value in code.
 - **Spacing:** `space-N` = N × 4px, which matches Tailwind's spacing step (`p-4` = 16px = `space-4`).
 - **Colour utilities:** map the semantic names cleanly, so you get `bg-neutral-base`, `text-neutral-subtle` and `border-neutral-strong`, not `bg-bg-…`.
+- **Class names:** every token class, and what the lint rules block, is listed in `packages/ui/src/styles/README.md` (decision 027). `pnpm tokens` generates the theme from the Figma export.
 - **Modes:**
   - Semantic Light/Dark: a `[data-theme="dark"]` attribute, with a Tailwind custom variant for it.
   - Layout base/md/lg: media queries using the Breakpoint tokens (md = 768px).

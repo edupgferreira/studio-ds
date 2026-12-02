@@ -1,6 +1,57 @@
 # Styles
 
-- `index.css`: imports Tailwind, the tokens and the theme. Apps import it once through `@studio/ui/styles.css`.
-- `theme.css`: the Tailwind v4 `@theme`. Every default namespace is reset first, so only Studio DS tokens become utilities.
-- `focus.css`: the shared FocusRing style (`:focus-visible`), on the edge or 2px outside.
-- `touch-target.css`: the 48px `::before` hit area for md controls.
+`index.css` is the entry point. Apps import it once, as `@studio/ui/styles.css`.
+
+| File | What it is |
+|---|---|
+| `index.css` | Imports everything below, in order: fonts, tokens, motion, theme, base, focus, touch target. |
+| `fonts.css` | `@font-face` for the fonts the text styles use, and only those. |
+| `theme.css` | The Tailwind v4 theme. Tailwind's default theme and its preflight are **not** imported, so no default colour, spacing, size, radius, font, shadow, breakpoint or easing exists. |
+| `theme.generated.css` | **Generated** (`pnpm tokens`). Every token mapping, the text and effect utilities. Don't edit by hand. |
+| `base.css` | A small reset and the page defaults (body/md/md-regular on Surface/Base), using tokens only. |
+| `motion.css` | Reduced motion: every duration collapses to `duration-fast`. |
+| `focus.css` | The FocusRing utilities and the one allowed raw value (the 2px gap). |
+| `touch-target.css` | The `touch-target` utility. |
+
+Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The two exceptions Figma allows are marked in place with a reason.
+
+## Class names
+
+Every class below comes from a token. If a token doesn't exist, the class doesn't either.
+
+| Token | Class | Examples |
+|---|---|---|
+| Background (and Surface) | `bg-{palette}-{word}`, `bg-{surface}` | `bg-neutral-base`, `bg-highlight-subtle`, `bg-danger-default`, `bg-base`, `bg-alt`, `bg-overlay`, `bg-scrim`, `bg-blur`, `bg-blur-strong` |
+| Text | `text-{palette}-{word}` | `text-neutral-default`, `text-neutral-subtle`, `text-info-default`, `text-warning-on-solid` |
+| Icon | `icon-{palette}-{word}` | `icon-neutral-default`, `icon-highlight-default` |
+| Border | `border-{palette}-{word}` (also `divide-*`) | `border-neutral-strong`, `border-highlight-focus` |
+| Border width | `border`, `border-1`, `border-2`, `border-4` (and the sides) | `border border-neutral-subtle`, `border-t-2` |
+| Spacing, sizing | steps 0 to 20 only | `p-4`, `gap-2`, `mx-8`, `size-5`, `w-10` |
+| Radius | `rounded-{none…2xl, full}` | `rounded-md` |
+| Type scale | `text-{xs…5xl}`, `leading-*`, `tracking-*`, `font-{light,regular,semibold,bold}`, `font-{sans,mono,display}` | `text-sm`, `font-semibold` |
+| Text styles | the Figma name without its group path | `body-md-regular`, `heading-2xl-bold`, `detail-sm-light`, `link-md-semibold`, `code-xs-regular`, `field-md-regular`, `display-lg-semibold` |
+| Shadows | `shadow-{xs…xl}` | `shadow-md` (switches with the theme) |
+| Blur styles | `blur-{bar,raised,floating}` | `blur-raised` (a background blur, plus a shadow) |
+| Motion | `duration-*`, `ease-*`, `delay-tooltip` | `duration-moderate ease-enter` |
+| Breakpoints | `sm:` `md:` `lg:` `xl:` | `md:p-8` (from 768px) |
+| Containers | `max-w-{xs,sm,md,lg,page}`, `@xs:` … | `max-w-xs` |
+| Focus ring | `focus-ring-edge`, `focus-ring-outside` | `data-focus-visible:focus-ring-edge` |
+| Touch target | `touch-target` | `relative touch-target` |
+
+**The role is in the class prefix, not the token name.** `bg-neutral-strong`, `border-neutral-strong` and `icon-neutral-strong` are three different tokens; `text-neutral-strong` doesn't exist because there is no `Text/Neutral/Strong`. A Surface token drops its role: `Surface/Scrim` is `bg-scrim`.
+
+**Primitive colours are not classes.** `bg-violet-500` doesn't exist: components use the semantic tokens. (Storybook's colour page reads the Primitives straight from the CSS variables.)
+
+**Dark mode is automatic.** The semantic tokens switch on `[data-theme="dark"]`, so `bg-neutral-base` is right in both themes. The `dark:` variant exists for the rare class that should differ.
+
+**Text styles and responsive sizes.** `display-*` and `field-*` use the Layout variables, so they change size at md on their own. Paragraph spacing isn't a CSS property, so `body/md/md-regular`'s 8px is left to the layout.
+
+## Ring, touch target and motion
+
+- **Focus ring.** Add `focus-ring-edge`, or `focus-ring-outside` for strong fills and errors, behind the variant that says when to show it: `data-focus-visible:focus-ring-edge` (React Aria), `focus-visible:…`, or `group-data-[focus-visible]:…` for a box inside a labelled control. Use `aria-invalid:focus-ring-outside` or `data-[selected]:focus-ring-outside` to switch. The line is an outline and the halo a box-shadow, so it works with or without a border, and it merges with a `shadow-*` on the same element.
+- **Touch target.** `relative touch-target` on an md control brings its hit area to 48px without changing the layout.
+- **Reduced motion.** Never write a numeric duration or a custom curve. Movement (slide, rise, scale) goes behind `motion-safe:`. The Spinner (`animate-spin`) keeps turning.
+
+## What the lint rules block
+
+Tailwind can't switch off its bare-number classes, so ESLint blocks them in `packages/` and `apps/`: arbitrary values (`p-[13px]`), arbitrary properties and variants, numeric durations (`duration-150`), `-px` classes (`p-px`), border widths other than 1, 2 and 4 (`border-3`), and `ring-N` / `outline-N`. Inline `style` props are blocked too.

@@ -1,0 +1,11 @@
+/* Reduced motion (the Motion page in Foundations).
+   When someone turns on "Reduce motion", every duration collapses to duration-fast. Utilities such
+   as duration-slow read these variables, so one media query covers every component. Movement
+   (slide, rise, scale) also goes behind motion-safe: in components. The Spinner keeps turning. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-moderate: var(--duration-fast);
+    --duration-slow: var(--duration-fast);
+    --duration-slower: var(--duration-fast);
+  }
+}

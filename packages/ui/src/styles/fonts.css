@@ -1,0 +1,51 @@
+/* The fonts the text styles use, and only those:
+   Aileron Light, Regular, SemiBold and Bold; Source Code Pro Regular; Familjen Grotesk SemiBold.
+   A test checks that every family and weight in Figma's text styles has a face here. */
+
+@font-face {
+  font-family: 'Aileron';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/aileron/Aileron-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Aileron';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/aileron/Aileron-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Aileron';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/aileron/Aileron-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Aileron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/aileron/Aileron-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/source-code-pro/SourceCodePro-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/familjen-grotesk/FamiljenGrotesk-SemiBold.woff2') format('woff2');
+}

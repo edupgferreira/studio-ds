@@ -14,6 +14,12 @@ import prettier from 'eslint-config-prettier';
 // A Tailwind class starts a string or follows whitespace, a colon (variant) or "!" (important).
 const START = '(^|[\\s:!])';
 
+// A rule for string literals and template strings that contain a matching Tailwind class.
+const classRules = (regex, message) => [
+  { selector: `Literal[value=/${regex}/]`, message },
+  { selector: `TemplateElement[value.raw=/${regex}/]`, message },
+];
+
 const tokenRules = [
   {
     // p-[13px], bg-[#fff], ease-[cubic-bezier(…)], -mt-[3px], md:w-[calc(…)]
@@ -48,6 +54,21 @@ const tokenRules = [
     message:
       'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower or delay-tooltip.',
   },
+  ...classRules(
+    // Classes ending in -px (a raw 1px). Use border-1 for a line, or a spacing step.
+    `${START}-?[a-z][a-z0-9-]*-px($|[\\s"'\`])`,
+    'A class ending in -px is a raw 1px. Use a spacing step, or border-1 for a line.',
+  ),
+  ...classRules(
+    // border-3, border-t-5, divide-x-8: widths that are not Border width tokens (1, 2, 4).
+    `${START}(border|divide)(-[xytrblse])?-(3|[5-9]|[1-9][0-9]+)($|[\\s"'\`])`,
+    'Border widths are border-1, border-2 and border-4 (the Border width tokens).',
+  ),
+  ...classRules(
+    // ring-2, outline-2: raw widths. The focus ring has its own utilities.
+    `${START}(ring|outline)(-inset)?-[0-9]`,
+    'ring-N and outline-N use raw widths. For keyboard focus use focus-ring-edge or focus-ring-outside.',
+  ),
   {
     selector: "JSXAttribute[name.name='style']",
     message:
@@ -67,6 +88,7 @@ export default tseslint.config(
       'packages/ui/src/tokens/**',
       'packages/ui/src/fonts/**',
       'docs/handoff/tokens/**',
+      '**/*.generated.*',
     ],
   },
   js.configs.recommended,
@@ -78,6 +100,11 @@ export default tseslint.config(
       sourceType: 'module',
       globals: { ...globals.browser, ...globals.node },
     },
+  },
+  {
+    // The token rules are for the code that makes the UI. The scripts that test them, and the
+    // config files, contain bad examples on purpose.
+    files: ['packages/**/*.{js,mjs,cjs,ts,tsx,jsx}', 'apps/**/*.{js,mjs,cjs,ts,tsx,jsx}'],
     rules: {
       'no-restricted-syntax': ['error', ...tokenRules],
     },

@@ -1,0 +1,18 @@
+/* The TouchTarget: an invisible hit area, not a component (the TouchTarget page in Components).
+   md controls are 40px tall; this brings the clickable area up to 48px (size-2xl) without
+   changing the layout. md Button: full width, 48px tall. md IconButton: 48 × 48. sm (desktop only)
+   and lg (48px already) don't use it.
+
+   Add the touch-target utility to the control, which must be positioned (relative). */
+
+@utility touch-target {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, calc(var(--spacing) * 12));
+    height: max(100%, calc(var(--spacing) * 12));
+    translate: -50% -50%;
+  }
+}

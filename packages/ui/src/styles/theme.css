@@ -1,0 +1,25 @@
+/* The Tailwind v4 theme for Studio DS.
+
+   Only Studio DS tokens exist. Tailwind's default theme and its preflight are not imported, so no
+   default colour, spacing, size, radius, font, shadow, breakpoint or easing can appear: if a token
+   doesn't exist, neither does the class. theme.generated.css (from the Figma export) holds every
+   token mapping and the text and effect utilities. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.generated.css';
+
+/* Dark mode follows the data-theme attribute, not the system setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* The Spinner's turn: the one linear motion, so it isn't a token (the Motion page in Foundations). */
+@theme {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma: one turn per second */
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

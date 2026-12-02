@@ -1,16 +1,10 @@
 // Builds the token CSS from docs/handoff/tokens/variables.json (the Figma export).
 //
-//   pnpm tokens         writes packages/ui/src/tokens/{primitive,semantic,layout}.css
+//   Used by scripts/tokens/run.mjs (`pnpm tokens`).
 //
 // Names come from each variable's WEB code syntax in Figma. Semantic and Layout values point at
 // Primitive variables with var(--…) instead of copying values. Nothing here is edited by hand:
 // change Figma, refresh the export (docs/handoff/README.md), then run this.
-import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-
-const root = path.resolve(import.meta.dirname, '../..');
-const OUT_DIR = path.join(root, 'packages/ui/src/tokens');
 
 // ─── Units ──────────────────────────────────────────────────────────────────────────────────
 // Figma stores plain numbers (pixels, milliseconds). The unit each group gets in CSS is set here,
@@ -85,24 +79,17 @@ function render(blocks, indent = '  ') {
     .join('\n\n');
 }
 
-// ─── Build ──────────────────────────────────────────────────────────────────────────────────
-export function buildCss(data) {
-  const col = (name) => data.collections.find((c) => c.name === name);
-  const primitive = col('Primitive');
-  const semantic = col('Semantic');
-  const layout = col('Layout');
-  const prim = new Map(primitive.variables.map((v) => [v.name, v]));
+// Font weights are names in Figma ("SemiBold"); the description starts with the number.
+export function weightOf(v) {
+  const n = Number(v.description.match(/^(\d{3}) \(/)?.[1]);
+  if (!n) throw new Error(`${v.name}: the description doesn't start with the weight number`);
+  return n;
+}
 
-  // How another variable refers to a Primitive: its CSS variable, or its calc() when it has none
-  // (Spacing and Sizing derive from --spacing).
-  const ref = (name) => {
-    const v = prim.get(name);
-    if (!v) throw new Error(`Alias to unknown Primitive variable: ${name}`);
-    return cssName(v.codeSyntax.WEB) ? `var(${cssName(v.codeSyntax.WEB)})` : v.codeSyntax.WEB;
-  };
-  const resolve = (x) => (x && typeof x === 'object' ? ref(x.alias) : x);
-
-  // ── primitive.css
+// The Primitive variables that have a CSS name, grouped and sorted for output.
+// Each declaration keeps its variable, so the theme build can reuse the same values.
+export function primitiveTable(data) {
+  const primitive = data.collections.find((c) => c.name === 'Primitive');
   const primitiveBlocks = [];
   const covered = new Set();
   for (const group of PRIMITIVE_GROUPS) {
@@ -130,7 +117,7 @@ export function buildCss(data) {
       } else if (group.quote) value = `"${x}", ${FALLBACK[name.slice(2)] ?? 'sans-serif'}`;
       else if (group.weight) value = String(weightOf(v));
       else value = x;
-      return `${name}: ${value};`;
+      return { name, value, v, text: `${name}: ${value};` };
     });
     primitiveBlocks.push({ title: group.title, decls });
   }
@@ -146,12 +133,31 @@ export function buildCss(data) {
     }
   }
 
-  // Font weights are names in Figma ("SemiBold"); the description starts with the number.
-  function weightOf(v) {
-    const n = Number(v.description.match(/^(\d{3}) \(/)?.[1]);
-    if (!n) throw new Error(`${v.name}: the description doesn't start with the weight number`);
-    return n;
-  }
+  return primitiveBlocks;
+}
+
+// ─── Build ──────────────────────────────────────────────────────────────────────────────────
+export function buildCss(data) {
+  const col = (name) => data.collections.find((c) => c.name === name);
+  const primitive = col('Primitive');
+  const semantic = col('Semantic');
+  const layout = col('Layout');
+  const prim = new Map(primitive.variables.map((v) => [v.name, v]));
+
+  // How another variable refers to a Primitive: its CSS variable, or its calc() when it has none
+  // (Spacing and Sizing derive from --spacing).
+  const ref = (name) => {
+    const v = prim.get(name);
+    if (!v) throw new Error(`Alias to unknown Primitive variable: ${name}`);
+    return cssName(v.codeSyntax.WEB) ? `var(${cssName(v.codeSyntax.WEB)})` : v.codeSyntax.WEB;
+  };
+  const resolve = (x) => (x && typeof x === 'object' ? ref(x.alias) : x);
+
+  // ── primitive.css
+  const primitiveBlocks = primitiveTable(data).map(({ title, decls }) => ({
+    title,
+    decls: decls.map((d) => d.text),
+  }));
 
   const primitiveCss =
     header(data, 'Primitive tokens: raw scales.') + `\n:root {\n${render(primitiveBlocks)}\n}\n`;
@@ -236,17 +242,4 @@ export function buildCss(data) {
     `\n:root {\n${baseDecls.map((d) => `  ${d}`).join('\n')}\n}\n\n${queries.join('\n\n')}\n`;
 
   return { 'primitive.css': primitiveCss, 'semantic.css': semanticCss, 'layout.css': layoutCss };
-}
-
-// ─── CLI ────────────────────────────────────────────────────────────────────────────────────
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = JSON.parse(
-    fs.readFileSync(path.join(root, 'docs/handoff/tokens/variables.json'), 'utf8'),
-  );
-  const files = buildCss(data);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  for (const [file, css] of Object.entries(files)) {
-    fs.writeFileSync(path.join(OUT_DIR, file), css);
-    console.log(`Wrote packages/ui/src/tokens/${file} (${css.split('\n').length - 1} lines)`);
-  }
 }

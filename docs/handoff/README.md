@@ -151,3 +151,19 @@ Regenerate whenever the export changes (see "Refreshing the tokens" above), then
 - **Border width:** Tailwind has no theme namespace for it, so step 5 defines `border`, `border-2` and `border-4` as custom utilities on `--border-width-1`, `-2` and `-4`.
 - **Checks:** `pnpm tokens:check` parses the CSS, confirms every reference resolves, every variable is written once, the units are right, and that the files match a fresh build, so nothing is edited by hand. `pnpm tokens:browser` (needs Playwright) applies every token in Chromium and compares the computed values with the export.
 
+---
+
+# Step 5 result: theme, shared styles and lint
+
+`packages/ui/src/styles/` now holds the Tailwind theme, the fonts, the base styles, the focus ring, the touch target and the reduced-motion rule. `pnpm tokens` also writes `styles/theme.generated.css` (every token mapping, the text and effect utilities), `tokens/effects.css` and the Storybook viewports. The class names and the rules behind them are in `packages/ui/src/styles/README.md` and decision 027.
+
+- **Checks:** `pnpm check` (ESLint, Stylelint, Prettier, 100 token, theme and lint-rule tests) and `pnpm tokens:browser` (the generated CSS and the compiled stylesheet, computed in Chromium at 390, 768 and 1024px, Light and Dark).
+- **Figma kept in step:** the `Spacing/space-unit` description now says how the theme uses it (decision 027).
+
+## To settle
+
+1. **Bare-number classes with no token.** Tailwind can't switch off `z-10`, `opacity-50`, `order-2`, `grid-cols-5` and similar, and Figma has no z-index or opacity tokens. They are allowed for now. Do you want tokens for them, or a lint rule?
+2. **The gap in the outside focus ring.** In code it carries the halo's 12% tint; Figma leaves it clear. The two look almost the same. Either Figma's FocusRing shows the tint, or we accept the difference.
+3. **The Motion page's code snippet in Figma.** It shows `@utility duration-fast` and a hand-written `@theme`. The real theme maps `--transition-duration-*` and the generator writes it. Updating the snippet is a text edit in Figma; say if you want it.
+4. **Paragraph spacing.** Only `body/md/md-regular` has one (8px). It isn't a CSS property, so it isn't in the utility.
+

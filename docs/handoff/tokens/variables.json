@@ -3076,7 +3076,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "4px (0.25rem). The base step: every Spacing and Sizing value is N × this, so space-N = N × 4px. Code only, as the --spacing multiplier behind calc(var(--spacing) * N). Never bind it to a layer: use space-N or size-*. Tailwind: the --spacing theme value.",
+          "description": "4px (0.25rem). The base step: every Spacing and Sizing value is N × this, so space-N = N × 4px. Code only, as the --spacing variable behind calc(var(--spacing) * N). Never bind it to a layer: use space-N or size-*. Tailwind: p-N, gap-N and size-N come from the --spacing-N steps, which are built on it.",
           "valuesByMode": {
             "Global": 4
           }

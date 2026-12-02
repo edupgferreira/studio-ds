@@ -208,3 +208,24 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - A fallback keyword keeps text readable while a font loads, and it is not a design value.
   - Tests compare the generated files with a fresh build, so a hand edit fails the check.
 
+## 027 · The Tailwind theme, class names and the shared styles
+- **Decision:**
+  - Tailwind's default theme and its preflight are never imported (`theme.css` imports only its utilities), so no default token can exist. `theme.generated.css`, built from the Figma export, holds every mapping, starting with `--*: initial`.
+  - **Colour** has one namespace per role, so the same name gives a different token by prefix: `bg-neutral-strong`, `border-neutral-strong`, `icon-neutral-strong`. The role is the prefix and the token name follows it (`Background/Neutral/Base` is `bg-neutral-base`, `Text/Neutral/Subtle` is `text-neutral-subtle`). A Surface token drops its role (`bg-scrim`, `bg-base`, `bg-blur`). Icons get an `icon-*` utility, not `text-icon-*`. Primitive colours are not classes.
+  - **Spacing** is the steps `--spacing-0` to `--spacing-20` (each `calc(var(--spacing) * N)`), not Tailwind's open-ended multiplier, so `p-37` and `p-0.5` don't exist.
+  - **Tokens that share a name with a Tailwind theme key** (`--radius-md`, `--text-xs`, `--ease-standard`…) go into the theme with their value, written by the same code as `primitive.css`. Mapping them with `var()` would make a variable that points at itself.
+  - **Text styles** become utilities named after Figma without the group path (`body-md-regular`). **Shadows** are `shadow-xs` to `shadow-xl`, and the blur styles are `blur-bar`, `blur-raised` and `blur-floating` (a background blur, plus the shadow of the same size). `effects.css` switches the shadow variables with the theme, so one class serves Light and Dark. The generator stops if a blur style's shadows match no shadow style, or if Light and Dark differ in more than colour.
+  - **Border widths:** `border-1`, `border-2` and `border-4` use the tokens, and `border` and its sides are overridden to use Border width 1.
+  - **Motion:** `duration-*` and `delay-*` keep pointing at the variables, so one media query (`motion.css`) collapses every duration to `duration-fast` under reduced motion. `animate-spin` is the one linear motion.
+  - **Focus ring:** `focus-ring-edge` and `focus-ring-outside`. The line is a 1px outline (offset −1px, or 2px), the halo a box-shadow (4px, or 6px). They are added behind a variant (`data-focus-visible:`), merge with a shadow-* on the same element, and need no border, pseudo-element or `relative`. Figma leaves the 2px gap of the outside ring clear; in code it carries the halo's 12% tint.
+  - **Touch target:** `touch-target`, a centred `::before` of `calc(var(--spacing) * 12)`, on a `relative` control.
+  - **Base styles:** our own small reset using tokens only, since preflight carries Tailwind's default font stacks. The page defaults are body/md/md-regular on Surface/Base.
+  - **Fonts:** `@font-face` for exactly the families and weights the text styles use, checked by a test in both directions.
+  - **Lint:** Stylelint blocks raw lengths, colours, times and curves in hand-written CSS (a few Figma-allowed values are marked in place with a reason). ESLint also blocks, in `packages/` and `apps/`, the bare-number classes Tailwind can't switch off: `-px` classes, border widths other than 1, 2 and 4, and `ring-N` / `outline-N`.
+  - **Storybook viewports** are generated from the Breakpoint tokens, plus a phone preview at 390 (the Figma frame width, not a breakpoint).
+- **Why:**
+  - Not importing the default theme is stronger than resetting it, and a test compiles the real stylesheet to prove no default class, palette or font stack exists.
+  - The three roles need their own namespaces because `Background`, `Text` and `Border` tokens share names. Generating the mapping from the export means a new token gets its class without anyone editing a list.
+  - Outlines follow the radius, stay visible in forced-colours mode and don't depend on a border; a pseudo-element halo was tried first and sat 1px out of place on bordered controls.
+  - `pnpm tokens:check` (100 checks), `pnpm tokens:browser` (over 1,000 computed-style checks in Chromium) and the lint-rule tests keep all of this honest.
+

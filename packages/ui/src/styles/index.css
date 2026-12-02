@@ -1,2 +1,12 @@
-/* Entry point for @studio/ui styles. The tokens, theme, focus ring and touch target are
-   added in steps 4 and 5 of the session 1 brief. */
+/* Entry point for @studio/ui styles. Apps import it once, as @studio/ui/styles.css.
+   Order matters: the tokens first, then the theme that maps them, then the base styles. */
+@import './fonts.css';
+@import '../tokens/primitive.css';
+@import '../tokens/semantic.css';
+@import '../tokens/layout.css';
+@import '../tokens/effects.css';
+@import './motion.css';
+@import './theme.css';
+@import './base.css';
+@import './focus.css';
+@import './touch-target.css';

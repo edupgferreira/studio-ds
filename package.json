@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "tokens:ingest": "node scripts/tokens/ingest.mjs",
-    "tokens:check": "node --test scripts/tokens/",
+    "tokens:check": "node --test \"scripts/tokens/*.test.mjs\"",
     "check": "pnpm lint && pnpm format:check && pnpm tokens:check",
     "tokens": "node scripts/tokens/run.mjs",
     "tokens:browser": "node scripts/tokens/browser-check.mjs && node scripts/tokens/browser-styles.mjs",

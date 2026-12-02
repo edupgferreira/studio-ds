@@ -2,15 +2,14 @@
 #   /design-system/  Storybook (always)
 #   /                the portfolio once it exists; until then, a redirect to /design-system/
 #
-# Manual for now (Actions tab → "Deploy to GitHub Pages" → Run workflow).
-# Once Storybook builds, uncomment the push trigger.
+# Runs on every push to main, and by hand (Actions tab → "Deploy to GitHub Pages" → Run workflow).
 
 name: Deploy to GitHub Pages
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read

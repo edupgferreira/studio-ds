@@ -46,8 +46,8 @@
 .sbdocs.sbdocs-content h4:not(.sb-unstyled *) {
   font-family: var(--font-sans);
   font-weight: var(--font-weight-semibold);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-base);
+  line-height: var(--leading-md);
   letter-spacing: var(--tracking-regular);
   color: var(--color-text-neutral-subtle);
 }
@@ -79,7 +79,7 @@
   margin-bottom: calc(var(--spacing) * 1);
 }
 
-/* Body text and lists: one step larger (text-lg), up to the page width (container-page). */
+/* Body text and lists: 16/24, running up to the page width (container-page). */
 .sbdocs.sbdocs-content p:not(.sb-unstyled *),
 .sbdocs.sbdocs-content li:not(.sb-unstyled *) {
   max-width: var(--container-page);

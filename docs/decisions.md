@@ -363,3 +363,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Storybook's interface:** `.storybook/manager.ts` sets Aileron and Source Code Pro, and `manager-head.html` loads the font files, served from `/fonts` (`staticDirs` in `main.ts`). The interface stays Storybook's light theme.
 - **Introduction:** a Logo header, then cards that link to every Foundations page and every component page. Add a card when a component lands.
 - **Not done:** the props table still lists every inherited React Aria prop (onPressStart, aria-*, form props). Hiding them is a separate choice.
+
+## 040 · Tag
+- **Parts:** `TagGroup` (React Aria `TagGroup` and `TagList`, a row of tags with `gap-2`) and `Tag` (`id`, `label`, `variant`, `iconBefore`, and `href` for a link). Figma has no group, so the `gap-2` between tags is my choice.
+- **`removable`** is not a Tag prop. It is the group's `onRemove`: when set, every tag shows a ✕ and Backspace or Delete removes the focused tag. In Storybook `removable` is a boolean control that supplies the handler.
+- **Hover** uses CSS `:hover`, because React Aria's Tag does not report hover. Hover and focus fills apply only to tags that are removable or links.
+- **Text and icon on strong fills:** `new`, `highlight`, `danger` and `success` use `Text/Neutral/On Solid` and `Icon/Neutral/On Solid`. Figma binds `Inverse`, which turns near-black in Dark and fails contrast (3.40, 3.44, 3.42 and 2.69, against 4.5:1). Light is identical. Figma is not changed; the owner decides.
+- **Focus ring:** React Aria makes every tag focusable, so the ring shows on all tags, not only interactive ones. Edge ring on `default`, outside ring on the others.
+- **iconBefore colour:** unreadable in Figma (hidden), so it uses the label's icon family (`Icon/Neutral/Default` for default and neutral, `On Solid` on strong fills).
+- **Link tag:** React Aria renders `div[role=row]` with `data-href`, not an `<a>`.
+- **✕ hit area** is 20×16, as drawn.
+- **Tests:** `pnpm components:check` now has 1264 checks, including every variant in Light and Dark, removing by ✕, Backspace and Delete, arrow keys and links.

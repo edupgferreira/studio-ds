@@ -73,7 +73,7 @@ export async function openStory(browser, origin, id, theme = 'light', viewport) 
     theme,
     { timeout: 15000 },
   );
-  await page.waitForSelector('#storybook-root > *', { timeout: 15000 });
+  await page.waitForSelector('#storybook-root > :not(template)', { timeout: 15000 });
   await page.evaluate(() => document.fonts.ready);
   return { page, context, problems };
 }

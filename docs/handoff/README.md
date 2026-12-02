@@ -200,7 +200,7 @@ Order (decision 031), each with its docs page, all states and tests, and a push 
 6. BottomSheet, Dialog and Tooltip, then NavBar.
 7. Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select and Autocomplete, then MenuItem's `checkbox` and `radio` modes.
 
-**Done:** step 1 (Divider, Spinner, Button), step 2 (IconButton, CloseButton) and step 3 (Logo, NavBarItem). Check it with `pnpm build:ui && pnpm components:check` (needs Playwright), and see decision 032 for how components are written.
+**Done:** step 1 (Divider, Spinner, Button), step 2 (IconButton, CloseButton), step 3 (Logo, NavBarItem) and step 4 (Tag). Check it with `pnpm build:ui && pnpm components:check` (needs Playwright), and see decision 032 for how components are written.
 
 Before each component, read its Figma description (`GxqI3smoGzUIyWJlTQgHaH`). Stories, docs and tests follow `CLAUDE.md`. Ask before any decision it doesn't cover.
 

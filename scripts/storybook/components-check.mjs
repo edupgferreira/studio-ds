@@ -1394,6 +1394,7 @@ for (const theme of ['light', 'dark']) {
             {
               control: v.control ? (v.control.type ?? v.control) : null,
               disabled: v.control?.disable === true,
+              hidden: v.table?.disable === true,
               options: v.options ?? null,
               action: !!v.action,
             },
@@ -1404,7 +1405,7 @@ for (const theme of ['light', 'dark']) {
     const html0 = await base.page.locator('#storybook-root').innerHTML();
     await base.context.close();
     for (const [prop, a] of Object.entries(info.at)) {
-      if (a.action) continue;
+      if (a.action || a.hidden) continue;
       if (a.disabled || !a.control) {
         t.check(
           `${title} controls: ${prop} has a control`,
@@ -1469,6 +1470,314 @@ for (const theme of ['light', 'dark']) {
   );
   const none = await icon('components-button--playground', '');
   t.check('Button controls: both icons are off by default', none.length === 0, 0, none);
+}
+
+// ─── Tag, against the Figma Tag set (node 2127:16740) ───────────────────────────────────────
+// [fill, hover fill, label, x icon, ring]
+// new, highlight, danger and success use the On Solid text and icon: Figma has Inverse, which
+// turns near-black in Dark on these fills and fails contrast (2.7 to 3.4). Same value in Light.
+const TAGS = {
+  default: [
+    'Background/Neutral/Base',
+    'Background/Neutral/Base Hover',
+    'Text/Neutral/Default',
+    'Icon/Neutral/Subtle',
+    'edge',
+  ],
+  neutral: [
+    'Background/Neutral/Subtle',
+    'Background/Neutral/Subtle Hover',
+    'Text/Neutral/Default',
+    'Icon/Neutral/Subtle',
+    'outside',
+  ],
+  new: [
+    'Background/Accent/Default',
+    'Background/Accent/Hover',
+    'Text/Neutral/On Solid',
+    'Icon/Neutral/On Solid',
+    'outside',
+  ],
+  highlight: [
+    'Background/Highlight/Default',
+    'Background/Highlight/Hover',
+    'Text/Neutral/On Solid',
+    'Icon/Neutral/On Solid',
+    'outside',
+  ],
+  'highlight-subtle': [
+    'Background/Highlight/Subtle',
+    'Background/Highlight/Subtle Hover',
+    'Text/Neutral/Default',
+    'Icon/Neutral/Default',
+    'outside',
+  ],
+  warning: [
+    'Background/Warning/Default',
+    'Background/Warning/Hover',
+    'Text/Warning/On Solid',
+    'Icon/Warning/On Solid',
+    'outside',
+  ],
+  danger: [
+    'Background/Danger/Default',
+    'Background/Danger/Hover',
+    'Text/Neutral/On Solid',
+    'Icon/Neutral/On Solid',
+    'outside',
+  ],
+  success: [
+    'Background/Success/Default',
+    'Background/Success/Hover',
+    'Text/Neutral/On Solid',
+    'Icon/Neutral/On Solid',
+    'outside',
+  ],
+  beta: [
+    'Background/Highlight/Strong',
+    'Background/Highlight/Strong Hover',
+    'Text/Neutral/On Solid',
+    'Icon/Neutral/On Solid',
+    'outside',
+  ],
+};
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-tag--variants', theme);
+  const resolve = resolver(page);
+  const col = (f, prop = 'background-color') => resolve(prop, `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  for (const [variant, [fill, hover, text, x, ring]] of Object.entries(TAGS)) {
+    const name = `Tag ${variant} (${theme})`;
+    const tag = page.getByRole('row', { name: variant, exact: true });
+    const s = await css(tag, [
+      'height',
+      'border-top-left-radius',
+      'padding-left',
+      'padding-right',
+      'column-gap',
+      'background-color',
+      'color',
+      'border-left-width',
+      'border-left-color',
+      'font-size',
+      'line-height',
+      'font-weight',
+    ]);
+    t.check(
+      `${name}: 24px, radius-xs, 4px padding and gap`,
+      s.height === '24px' &&
+        s['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-xs)')) &&
+        s['padding-left'] === (await sp(1)) &&
+        s['padding-right'] === (await sp(1)) &&
+        s['column-gap'] === (await sp(1)),
+      'size-md',
+      s,
+    );
+    t.check(
+      `${name}: label 12/16 bold`,
+      s['font-size'] === '12px' && s['line-height'] === '16px' && s['font-weight'] === '700',
+      '12/16 700',
+      [s['font-size'], s['line-height'], s['font-weight']],
+    );
+    t.check(
+      `${name}: fill and label colour`,
+      s['background-color'] === (await col(fill)) && s.color === (await col(text, 'color')),
+      [fill, text],
+      s,
+    );
+    t.check(
+      `${name}: ${variant === 'default' ? '1px Border/Neutral/Default' : 'no border'}`,
+      variant === 'default'
+        ? s['border-left-width'] === '1px' &&
+            s['border-left-color'] === (await col('Border/Neutral/Default', 'border-left-color'))
+        : s['border-left-width'] === '0px',
+      variant,
+      [s['border-left-width'], s['border-left-color']],
+    );
+    const rm = tag.getByRole('button', { name: `Remove ${variant}`, exact: true });
+    const xs = await rm.locator('svg').evaluate((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      c: getComputedStyle(e).color,
+      hidden: e.getAttribute('aria-hidden'),
+    }));
+    t.check(
+      `${name}: ✕ is a 16px ${x} button named "Remove ${variant}"`,
+      xs.w === 16 &&
+        xs.c === (await col(x, 'color')) &&
+        xs.hidden === 'true' &&
+        (await rm.count()) === 1,
+      x,
+      xs,
+    );
+    const rmBox = await css(rm, ['padding-left', 'height']);
+    t.check(
+      `${name}: ✕ frame is 20 by 16 (4px before the icon)`,
+      rmBox['padding-left'] === (await sp(1)) && rmBox.height === '16px',
+      '4px / 16px',
+      rmBox,
+    );
+    await tag.hover();
+    t.check(
+      `${name}: hover is ${hover}`,
+      (await css(tag, ['background-color']))['background-color'] === (await col(hover)),
+      hover,
+      await css(tag, ['background-color']),
+    );
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await tag.focus();
+    const f = await css(tag, [
+      'outline-style',
+      'outline-width',
+      'outline-offset',
+      'outline-color',
+      'box-shadow',
+      'background-color',
+    ]);
+    t.check(
+      `${name}: focus ring ${ring}, Hover fill`,
+      f['outline-style'] === 'solid' &&
+        f['outline-width'] === '1px' &&
+        f['outline-offset'] === (ring === 'edge' ? '-1px' : '2px') &&
+        f['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')) &&
+        f['box-shadow'].includes(
+          await resolve('color', 'var(--color-border-highlight-focus-halo)'),
+        ) &&
+        f['background-color'] === (await col(hover)),
+      ring,
+      f,
+    );
+    await tag.blur();
+  }
+  await context.close();
+}
+{
+  // not removable: no ✕, no hover fill
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-tag--not-removable',
+    'light',
+  );
+  const resolve = resolver(page);
+  const tag = page.getByRole('row', { name: 'neutral', exact: true });
+  t.check(
+    'Tag not removable: no ✕ button',
+    (await tag.getByRole('button').count()) === 0,
+    0,
+    await tag.getByRole('button').count(),
+  );
+  const before = (await css(tag, ['background-color']))['background-color'];
+  await tag.hover();
+  t.check(
+    'Tag not removable: hover does not change the fill',
+    (await css(tag, ['background-color']))['background-color'] === before &&
+      before === (await resolve('background-color', 'var(--color-bg-neutral-subtle)')),
+    before,
+    await css(tag, ['background-color']),
+  );
+  const w = await tag.evaluate((e) => e.getBoundingClientRect().width);
+  t.check(
+    'Tag not removable: label with 4px padding both sides',
+    Math.abs(w - (await tag.locator('span').evaluate((e) => e.getBoundingClientRect().width)) - 8) <
+      0.5,
+    'label + 8',
+    w,
+  );
+  await context.close();
+}
+{
+  // links react to hover, and have no ✕
+  const { page, context } = await openStory(browser, origin, 'components-tag--links', 'light');
+  const resolve = resolver(page);
+  const tag = page.getByRole('row', { name: 'Code', exact: true });
+  await tag.hover();
+  t.check(
+    'Tag link: hover is Background/Neutral/Subtle Hover',
+    (await css(tag, ['background-color']))['background-color'] ===
+      (await resolve('background-color', 'var(--color-bg-neutral-subtle-hover)')),
+    'Subtle Hover',
+    await css(tag, ['background-color']),
+  );
+  t.check(
+    'Tag link: React Aria link row with the href and no ✕',
+    (await tag.getAttribute('data-href')) === '#code' &&
+      (await tag.getByRole('button').count()) === 0,
+    '#code',
+    await tag.getAttribute('data-href'),
+  );
+  await context.close();
+}
+{
+  // icons
+  const { page, context } = await openStory(browser, origin, 'components-tag--with-icons', 'light');
+  const ok = [];
+  for (const variant of Object.keys(TAGS)) {
+    const tag = page.getByRole('row', { name: variant, exact: true });
+    const icon = tag.locator('svg').first();
+    const r = await icon.evaluate((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      hidden: e.getAttribute('aria-hidden'),
+      cls: e.getAttribute('class'),
+    }));
+    ok.push(r.w === 16 && r.hidden === 'true' && /lucide-star/.test(r.cls));
+  }
+  t.check(
+    'Tag icons: a 16px decorative icon before the label, in every variant',
+    ok.every(Boolean),
+    'all',
+    ok,
+  );
+  await context.close();
+}
+{
+  // removing: the ✕, Backspace and Delete
+  const { page, context } = await openStory(browser, origin, 'components-tag--removing', 'light');
+  const left = async () => (await page.getByLabel('Left').textContent()).trim();
+  await page.getByRole('button', { name: 'Remove Aria' }).click();
+  t.check(
+    'Tag removing: the ✕ removes its tag',
+    (await left()) === 'React, Tailwind, Figma',
+    'React, Tailwind, Figma',
+    await left(),
+  );
+  await page.keyboard.press('Tab');
+  await page.getByRole('row', { name: 'Tailwind', exact: true }).focus();
+  await page.keyboard.press('Backspace');
+  t.check(
+    'Tag removing: Backspace removes the focused tag',
+    !(await left()).includes('Tailwind'),
+    'no Tailwind',
+    await left(),
+  );
+  await page.keyboard.press('Tab');
+  await page.getByRole('row', { name: 'React', exact: true }).focus();
+  await page.keyboard.press('Delete');
+  t.check(
+    'Tag removing: Delete removes the focused tag',
+    (await left()) === 'Figma',
+    'Figma',
+    await left(),
+  );
+  await context.close();
+  const arrows = await openStory(browser, origin, 'components-tag--removing', 'light');
+  await arrows.page.keyboard.press('Tab');
+  const rows = arrows.page.getByRole('row');
+  await rows.nth(0).focus();
+  await arrows.page.keyboard.press('ArrowRight');
+  t.check(
+    'Tag group: the right arrow moves to the next tag',
+    await rows.nth(1).evaluate((e) => e === document.activeElement),
+    true,
+    false,
+  );
+  t.check(
+    'Tag group: role=grid with an aria-label',
+    (await arrows.page.getByRole('grid', { name: 'Stack' }).count()) === 1,
+    1,
+    await arrows.page.getByRole('grid').count(),
+  );
+  await arrows.context.close();
 }
 
 await close();

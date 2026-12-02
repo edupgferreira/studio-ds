@@ -20,3 +20,5 @@ export type {
   NavBarItemLinkProps,
   NavBarItemMenuProps,
 } from './components/NavBarItem';
+export { Tag, TagGroup } from './components/Tag';
+export type { TagProps, TagGroupProps } from './components/Tag';

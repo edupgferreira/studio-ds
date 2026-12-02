@@ -2232,7 +2232,7 @@
           "name": "Border width/border-width-1",
           "type": "FLOAT",
           "codeSyntax": {
-            "WEB": "1px"
+            "WEB": "var(--border-width-1)"
           },
           "scopes": [
             "STROKE_FLOAT"
@@ -2247,7 +2247,7 @@
           "name": "Border width/border-width-2",
           "type": "FLOAT",
           "codeSyntax": {
-            "WEB": "2px"
+            "WEB": "var(--border-width-2)"
           },
           "scopes": [
             "STROKE_FLOAT"
@@ -2262,7 +2262,7 @@
           "name": "Border width/border-width-4",
           "type": "FLOAT",
           "codeSyntax": {
-            "WEB": "4px"
+            "WEB": "var(--border-width-4)"
           },
           "scopes": [
             "STROKE_FLOAT"
@@ -3066,6 +3066,19 @@
           "description": "700ms before the first tooltip shows on hover. Keyboard focus shows it straight away, and the next one shows instantly (React Aria warm-up).",
           "valuesByMode": {
             "Global": 700
+          }
+        },
+        {
+          "name": "Spacing/space-unit",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--spacing)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "4px (0.25rem). The base step: every Spacing and Sizing value is N × this, so space-N = N × 4px. Code only, as the --spacing multiplier behind calc(var(--spacing) * N). Never bind it to a layer: use space-N or size-*. Tailwind: the --spacing theme value.",
+          "valuesByMode": {
+            "Global": 4
           }
         }
       ]

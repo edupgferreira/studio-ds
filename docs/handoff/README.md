@@ -75,7 +75,7 @@ The Foundations file is exported to `docs/handoff/tokens/` (read-only, through t
 
 | File | Holds |
 |---|---|
-| `variables.json` | 347 variables in three collections. Primitive (222, one mode `Global`), Semantic (111, `Light` and `Dark`), Layout (14, `base`, `md`, `lg`). Each has its name, type, WEB code syntax, scopes, description and a value per mode. Aliases are kept as `{ "alias": "Color/Violet/500" }`. |
+| `variables.json` | 348 variables in three collections. Primitive (223, one mode `Global`), Semantic (111, `Light` and `Dark`), Layout (14, `base`, `md`, `lg`). Each has its name, type, WEB code syntax, scopes, description and a value per mode. Aliases are kept as `{ "alias": "Color/Violet/500" }`. |
 | `text-styles.json` | 32 text styles, with the variable bound to each property. |
 | `effect-styles.json` | 16 effect styles (10 shadows, 6 blurs), with the variable bound to each colour and radius. |
 
@@ -89,7 +89,7 @@ Do this whenever a value, name or description changes in Foundations. Figma chan
 
    | `MODE` | `COLLECTION`, `OFFSET`, `LIMIT` | Save `data` as |
    |---|---|---|
-   | `variables` | `Primitive`, 0, 75 then 75, 75 then 150, 75 | `primitive.ndjson` (join the three chunks) |
+   | `variables` | `Primitive`, 0, 75 then 75, 75 then 150, 75 | `primitive.ndjson` (join the three chunks; the last has 73 records) |
    | `variables` | `Semantic`, 0, 56 then 56, 56 | `semantic.ndjson` (join the two chunks) |
    | `variables` | `Layout`, 0, 75 | `layout.ndjson` |
    | `textStyles` | none | `textstyles.ndjson` |
@@ -121,13 +121,13 @@ Do this whenever a value, name or description changes in Foundations. Figma chan
 
 5. Regenerate the CSS (`pnpm tokens`, from step 4 of this brief) and commit the JSON and CSS together.
 
-## Open token gaps
+## Token gaps
 
-Found while exporting. None of them is fixed in code; each needs a decision in Figma first.
+Found while exporting. Two were fixed in Figma (decision 025); the rest need your input.
 
-1. **`--spacing` is not defined.** 30 Spacing and Sizing variables use `calc(var(--spacing) * N)`, but no variable provides `--spacing`. Each `space-N` is exactly N × 4px, so the base would be `4px`. It needs a token in Figma, or a decision that the build adds it.
-2. **Border width has no CSS variable.** `border-width-1`, `-2` and `-4` have the raw code syntax `1px`, `2px` and `4px`. Hand-written CSS can't use them as `var(--…)`.
-3. **A third font: Familjen Grotesk.** `font-family-display` is Familjen Grotesk, SemiBold only, used by the three `display/*` text styles (32px and up). The repo has Aileron and Source Code Pro, but not this one.
+1. **Fixed: `--spacing`.** The 30 Spacing and Sizing variables use `calc(var(--spacing) * N)`. A new hidden Primitive variable, `Spacing/space-unit` (4, code syntax `var(--spacing)`, no scopes), now defines it.
+2. **Fixed: border width.** `border-width-1`, `-2` and `-4` now have the code syntax `var(--border-width-1)`, `-2` and `-4`. Tailwind has no border-width theme namespace, so the theme step defines `border`, `border-2` and `border-4` as custom utilities on these variables.
+3. **Open: a third font, Familjen Grotesk.** `font-family-display` is Familjen Grotesk, SemiBold only, used by the three `display/*` text styles (32px and up). The repo has Aileron and Source Code Pro. The Familjen Grotesk files are to be added in `packages/ui/src/fonts/familjen-grotesk/`; `pnpm tokens:check` reports it as a `todo` until they are.
 4. **Fonts the styles actually use.** Aileron Light, Regular, SemiBold and Bold (no italics). Source Code Pro Regular. Familjen Grotesk SemiBold. The other files in `packages/ui/src/fonts` aren't needed and won't be loaded.
 5. **Motion values are plain numbers.** Durations are `100` to `400` and the tooltip delay is `700`, with no unit. The build adds `ms`, as the brief says. Easing values are full `cubic-bezier(…)` strings.
 6. **Duration, Easing and Delay have no scopes.** They are hidden from the pickers on purpose (decision 021), so nothing to do.

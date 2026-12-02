@@ -45,7 +45,7 @@ test.describe('inventory', () => {
     assert.deepEqual(
       data.collections.map((c) => [c.name, c.modes, c.variables.length]),
       [
-        ['Primitive', ['Global'], 222],
+        ['Primitive', ['Global'], 223],
         ['Semantic', ['Light', 'Dark'], 111],
         ['Layout', ['base', 'md', 'lg'], 14],
       ],
@@ -77,7 +77,7 @@ test.describe('inventory', () => {
       'Color/Violet': 12,
       'Color/Orchid': 12,
       Sizing: 9,
-      Spacing: 21,
+      Spacing: 22,
       'Border radius': 8,
       'Border width': 3,
       Breakpoint: 4,
@@ -168,13 +168,31 @@ test.describe('variables', () => {
       assert.doesNotMatch(v.description, /&(#\d+|gt|lt|amp|quot);/, v.name);
   });
 
-  test('Spacing and Sizing follow the 4px step their code syntax uses', () => {
-    for (const v of primitive.variables.filter((x) => /^(Spacing|Sizing)\//.test(x.name))) {
+  test('--spacing is defined once, as 4px, and Spacing and Sizing follow that step', () => {
+    const unit = prim.get('Spacing/space-unit');
+    assert.ok(unit, 'Spacing/space-unit exists');
+    assert.equal(unit.codeSyntax.WEB, 'var(--spacing)');
+    assert.equal(unit.valuesByMode.Global, 4);
+    assert.deepEqual(unit.scopes, [], 'code only: not offered in any Figma picker');
+    const step = unit.valuesByMode.Global;
+    const users = primitive.variables.filter(
+      (x) => /^(Spacing|Sizing)\//.test(x.name) && x !== unit,
+    );
+    assert.equal(users.length, 30);
+    for (const v of users) {
       const n = Number(v.codeSyntax.WEB.match(/^calc\(var\(--spacing\) \* (\d+)\)$/)?.[1]);
       assert.ok(Number.isInteger(n), `${v.name} code syntax is calc(var(--spacing) * N)`);
-      assert.equal(v.valuesByMode.Global, n * 4, v.name);
+      assert.equal(v.valuesByMode.Global, n * step, v.name);
     }
-    for (let n = 0; n <= 20; n++) assert.equal(primValue(`Spacing/space-${n}`), n * 4);
+    for (let n = 0; n <= 20; n++) assert.equal(primValue(`Spacing/space-${n}`), n * step);
+  });
+
+  test('border widths have CSS variables and the values 1, 2 and 4', () => {
+    for (const n of [1, 2, 4]) {
+      const v = prim.get(`Border width/border-width-${n}`);
+      assert.equal(v.codeSyntax.WEB, `var(--border-width-${n})`);
+      assert.equal(v.valuesByMode.Global, n);
+    }
   });
 
   test('breakpoints, containers and radius are the documented values', () => {
@@ -394,22 +412,22 @@ test.describe('fonts in the repo', () => {
   );
 });
 
-// Not failures: values the token build can't turn into a CSS variable yet.
-test.describe('gaps to settle in Figma', () => {
-  test('lists them', (t) => {
+// Every code syntax must be something the token build can write to CSS: a CSS variable,
+// or a calc() that only uses --spacing. Anything else (a raw `1px`) is a gap to fix in Figma.
+test.describe('every variable can become a CSS variable', () => {
+  test('no raw values and no calc() on an undefined variable', () => {
     const defined = new Set(
       allVariables
         .map((v) => v.codeSyntax.WEB.match(/^var\((--[a-z0-9-]+)\)$/)?.[1])
         .filter(Boolean),
     );
-    const usesSpacing = allVariables.filter((v) => v.codeSyntax.WEB.includes('var(--spacing)'));
-    const raw = allVariables.filter((v) => /^-?\d+(\.\d+)?px$/.test(v.codeSyntax.WEB));
-    t.diagnostic(
-      `--spacing is used by ${usesSpacing.length} variables and ${defined.has('--spacing') ? 'is' : 'is NOT'} defined by any variable`,
-    );
-    t.diagnostic(
-      `raw px code syntax (no CSS variable): ${raw.map((v) => v.name).join(', ') || 'none'}`,
-    );
-    assert.ok(true);
+    for (const v of allVariables) {
+      const web = v.codeSyntax.WEB;
+      if (/^var\(--[a-z0-9-]+\)$/.test(web)) continue;
+      const used = [...web.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]);
+      assert.ok(used.length > 0, `${v.name}: "${web}" has no CSS variable`);
+      for (const name of used)
+        assert.ok(defined.has(name), `${v.name} uses ${name}, which no variable defines`);
+    }
   });
 });

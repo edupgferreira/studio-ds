@@ -3,7 +3,7 @@ import { Logo } from '../components/Logo';
 
 <Meta title="Introduction" />
 
-<div className="sb-unstyled flex flex-col gap-6 pb-4">
+<div className="sb-unstyled flex flex-col gap-3 pb-4">
   <Logo size="2xl" label="Eduardo Ferreira Studio" />
   <p className="body-sm-regular text-neutral-subtle">Eduardo Ferreira Studio · Documentation</p>
 </div>
@@ -16,8 +16,12 @@ import { Logo } from '../components/Logo';
     from tokens generated out of Figma. Every value you see here comes from a token, so the pages
     cannot disagree with the build.
   </p>
+</div>
+
+<div className="sb-unstyled mt-6 flex max-w-lg flex-col gap-2 rounded-md border border-highlight-default bg-highlight-subtlest p-4">
+  <p className="heading-lg-semibold text-neutral-default">The stack</p>
   <p className="body-md-regular text-neutral-subtle">
-    The stack: <span className="body-md-semibold text-neutral-default">React</span>,{' '}
+    <span className="body-md-semibold text-neutral-default">React</span>,{' '}
     <span className="body-md-semibold text-neutral-default">React Aria Components</span> for
     behaviour and accessibility,{' '}
     <span className="body-md-semibold text-neutral-default">Tailwind CSS v4</span> for styling,{' '}
@@ -188,6 +192,14 @@ import { Logo } from '../components/Logo';
     >
       <span className="heading-lg-semibold text-neutral-default">MenuMessage</span>
       <span className="body-sm-regular text-neutral-subtle">No results, or still loading.</span>
+    </a>
+    <a
+      href="./?path=/docs/components-tooltip--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Tooltip</span>
+      <span className="body-sm-regular text-neutral-subtle">A short label on hover or focus.</span>
     </a>
     <a
       href="./?path=/docs/components-tag--docs"

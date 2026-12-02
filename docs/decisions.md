@@ -388,3 +388,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Not done: scrolling.** Figma says the list scrolls after about six items, but no token gives a maximum height (six md items are 240px, and spacing and sizing stop at 80px). Flagged for a token.
 - **Not done: motion.** No enter or exit animation yet.
 - **Tests:** `pnpm components:check` now has 1419 checks: sizes, radii, fills, text styles, parts, states and keyboard, in Light and Dark.
+
+## 042 · Tooltip
+- **Parts:** `Tooltip` (`label`, `placement`) and `TooltipTrigger`, React Aria's `TooltipTrigger` with `delay` set to `delay-tooltip` (700ms). Use `<TooltipTrigger><IconButton … /><Tooltip label="…" /></TooltipTrigger>`.
+- **Look:** `Background/Neutral/Strong`, `radius-sm`, `space-1` by `space-2` padding, `body/xs/xs-regular` in `Text/Neutral/On Solid`, centred, `max-w-xs`, `line-clamp-2`, no arrow, 8px offset, `z-tooltip`. It fades in with `ease-enter` and out with `ease-exit` at `duration-fast`, through React Aria's `data-entering` and `data-exiting`.
+- **Docs:** `placement` is code only in Figma, so the Playground shows the bubble alone (`TooltipBubble`, not exported) and its control is hidden; “On a trigger” shows the real thing.
+- **Tests:** the 700ms delay, immediate show on keyboard focus, Esc, 8px offset, `aria-describedby`, the two-line clamp and the Figma values in Light and Dark. Playwright's `hover()` jumps onto an element without a pointer arriving, which React Aria ignores, so the check moves the mouse in steps.
+- **Rest of step 6:** Dialog, BottomSheet and NavBar are not built yet.

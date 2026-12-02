@@ -30,3 +30,5 @@ export { MenuSectionHeader } from './components/MenuSectionHeader';
 export type { MenuSectionHeaderProps } from './components/MenuSectionHeader';
 export { MenuMessage } from './components/MenuMessage';
 export type { MenuMessageProps } from './components/MenuMessage';
+export { Tooltip, TooltipTrigger } from './components/Tooltip';
+export type { TooltipProps } from './components/Tooltip';

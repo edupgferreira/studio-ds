@@ -2170,5 +2170,137 @@ for (const theme of ['light', 'dark']) {
   await sub.context.close();
 }
 
+// ─── Tooltip, against the Figma Tooltip (node 2276:1643) ────────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-tooltip--playground',
+    theme,
+  );
+  const resolve = resolver(page);
+  const bubble = page.locator('#storybook-root span').first();
+  const b = await css(bubble, [
+    'background-color',
+    'border-top-left-radius',
+    'padding-left',
+    'padding-top',
+    'font-size',
+    'line-height',
+    'font-weight',
+    'color',
+    'text-align',
+  ]);
+  t.check(
+    `Tooltip (${theme}): Neutral/Strong fill, radius-sm, 8px by 4px padding, 12/16 regular, On Solid, centred`,
+    b['background-color'] ===
+      (await resolve('background-color', `var(${tokenVar('Background/Neutral/Strong')})`)) &&
+      b['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-sm)')) &&
+      b['padding-left'] === (await resolve('padding-left', 'calc(var(--spacing) * 2)')) &&
+      b['padding-top'] === (await resolve('padding-left', 'calc(var(--spacing) * 1)')) &&
+      b['font-size'] === '12px' &&
+      b['line-height'] === '16px' &&
+      b['font-weight'] === '400' &&
+      b.color === (await resolve('color', `var(${tokenVar('Text/Neutral/On Solid')})`)) &&
+      b['text-align'] === 'center',
+    'tooltip',
+    b,
+  );
+  await context.close();
+}
+{
+  const long = await openStory(browser, origin, 'components-tooltip--long-label', 'light');
+  const lb = long.page.locator('#storybook-root span').first();
+  const m = await lb.evaluate((e) => ({
+    w: e.getBoundingClientRect().width,
+    h: e.getBoundingClientRect().height,
+    clamp: getComputedStyle(e).webkitLineClamp,
+  }));
+  t.check(
+    'Tooltip: at most 240px wide and two lines (16px each plus 4px padding), then truncated',
+    m.w <= 240 + 0.5 && m.clamp === '2' && m.h <= 2 * 16 + 8 + 0.5,
+    '≤240 wide, 2 lines',
+    m,
+  );
+  await long.context.close();
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-tooltip--on-a-trigger',
+    'light',
+  );
+  const trigger = page.getByRole('button', { name: 'Bookmark' });
+  // Playwright's hover() jumps straight onto the element; React Aria needs a pointer that arrives.
+  const at = await trigger.boundingBox();
+  await page.mouse.move(5, 5);
+  await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2, { steps: 8 });
+  await page.waitForTimeout(300);
+  t.check(
+    'Tooltip: not shown before 700ms of hover',
+    (await page.getByRole('tooltip').count()) === 0,
+    0,
+    await page.getByRole('tooltip').count(),
+  );
+  await page.waitForTimeout(700);
+  const tip = page.getByRole('tooltip');
+  t.check(
+    'Tooltip: shown after 700ms (delay-tooltip) of hover',
+    (await tip.count()) === 1,
+    1,
+    await tip.count(),
+  );
+  const tb = await trigger.boundingBox();
+  const bb = await tip.boundingBox();
+  t.check(
+    'Tooltip: 8px above the trigger, centred on it',
+    Math.abs(tb.y - (bb.y + bb.height) - 8) < 1 &&
+      Math.abs(tb.x + tb.width / 2 - (bb.x + bb.width / 2)) < 1.5,
+    '8px, centred',
+    [tb.y - (bb.y + bb.height), tb.x + tb.width / 2 - (bb.x + bb.width / 2)],
+  );
+  t.check(
+    'Tooltip: linked with aria-describedby, and the trigger keeps its own name',
+    ((await trigger.getAttribute('aria-describedby')) ?? '').includes(
+      (await tip.getAttribute('id')) ?? 'none',
+    ),
+    'described',
+    await trigger.getAttribute('aria-describedby'),
+  );
+  t.check(
+    'Tooltip: sits at z-tooltip (400)',
+    Number(
+      await tip.evaluate((e) => {
+        let x = e;
+        while (x && x !== document.body) {
+          const z = getComputedStyle(x).zIndex;
+          if (z !== 'auto') return z;
+          x = x.parentElement;
+        }
+        return 0;
+      }),
+    ) >= 400,
+    '>=400',
+    0,
+  );
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  t.check(
+    'Tooltip: Esc closes it',
+    (await page.getByRole('tooltip').count()) === 0,
+    0,
+    await page.getByRole('tooltip').count(),
+  );
+  await page.mouse.move(0, 0);
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(150);
+  t.check(
+    'Tooltip: shows straight away on keyboard focus',
+    (await page.getByRole('tooltip').count()) === 1,
+    1,
+    await page.getByRole('tooltip').count(),
+  );
+  await context.close();
+}
+
 await close();
 t.finish();

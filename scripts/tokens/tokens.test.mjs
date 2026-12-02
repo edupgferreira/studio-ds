@@ -325,6 +325,12 @@ test.describe('text styles', () => {
     ]);
   });
 
+  test('no text style carries paragraph spacing or indent (decision 028)', () => {
+    for (const s of textStyles) {
+      assert.equal(s.paragraphSpacing, 0, `${s.name} paragraph spacing`);
+    }
+  });
+
   test('links are underlined, and nothing else is', () => {
     for (const s of textStyles) {
       assert.equal(s.textDecoration, s.name.startsWith('link/') ? 'UNDERLINE' : 'NONE', s.name);

@@ -217,7 +217,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - **Text styles** become utilities named after Figma without the group path (`body-md-regular`). **Shadows** are `shadow-xs` to `shadow-xl`, and the blur styles are `blur-bar`, `blur-raised` and `blur-floating` (a background blur, plus the shadow of the same size). `effects.css` switches the shadow variables with the theme, so one class serves Light and Dark. The generator stops if a blur style's shadows match no shadow style, or if Light and Dark differ in more than colour.
   - **Border widths:** `border-1`, `border-2` and `border-4` use the tokens, and `border` and its sides are overridden to use Border width 1.
   - **Motion:** `duration-*` and `delay-*` keep pointing at the variables, so one media query (`motion.css`) collapses every duration to `duration-fast` under reduced motion. `animate-spin` is the one linear motion.
-  - **Focus ring:** `focus-ring-edge` and `focus-ring-outside`. The line is a 1px outline (offset −1px, or 2px), the halo a box-shadow (4px, or 6px). They are added behind a variant (`data-focus-visible:`), merge with a shadow-* on the same element, and need no border, pseudo-element or `relative`. Figma leaves the 2px gap of the outside ring clear; in code it carries the halo's 12% tint.
+  - **Focus ring:** `focus-ring-edge` and `focus-ring-outside`. The line is a 1px outline (offset −1px, or 2px), the halo a box-shadow (4px, or 6px). They are added behind a variant (`data-focus-visible:`), merge with a shadow-* on the same element, and need no border, pseudo-element or `relative`. The 2px gap of the outside ring carries the halo's 12% tint, in Figma and in code (decision 028).
   - **Touch target:** `touch-target`, a centred `::before` of `calc(var(--spacing) * 12)`, on a `relative` control.
   - **Base styles:** our own small reset using tokens only, since preflight carries Tailwind's default font stacks. The page defaults are body/md/md-regular on Surface/Base.
   - **Fonts:** `@font-face` for exactly the families and weights the text styles use, checked by a test in both directions.
@@ -228,4 +228,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The three roles need their own namespaces because `Background`, `Text` and `Border` tokens share names. Generating the mapping from the export means a new token gets its class without anyone editing a list.
   - Outlines follow the radius, stay visible in forced-colours mode and don't depend on a border; a pseudo-element halo was tried first and sat 1px out of place on bordered controls.
   - `pnpm tokens:check` (100 checks), `pnpm tokens:browser` (over 1,000 computed-style checks in Chromium) and the lint-rule tests keep all of this honest.
+
+## 028 · Figma shows exactly what the code does
+- **Decision:** where the code differs from Figma and the code's version is the one we ship, Figma is changed to match, so that any change is asked for from a design that already shows the real result.
+  - **FocusRing:** the component has a new hidden shape, `HaloGap`, inset 2px from the ring frame with a 2px outside stroke (bound to `border-width-2`) in the halo's colour at 12%. It is switched on, with the control's radius, in every instance where the ring sits 2px outside (109 instances: Button, IconButton, Input, Select, Autocomplete, Tag, Checkbox, Radio and Switch). Edge rings are unchanged. The description says so.
+  - **Motion page:** the code block now shows the real files: `theme.generated.css` (`--*: initial` and the easing curves, then `@theme inline` for `duration-*` and `delay-*`), `theme.css` (`animate-spin`), `primitive.css` and `motion.css`.
+  - **Paragraph spacing:** removed from `body/md/md-regular` (it was 8). No text style carries paragraph spacing or indent for now, and a test keeps it that way.
+- **Why:**
+  - The only difference between the two focus rings was the tint in the gap, which a box-shadow can't leave clear. Matching Figma to code costs nothing in code, and the design now shows what will ship.
+  - A code sample that differs from the real theme sends people looking for a `@utility` that doesn't exist.
+  - Paragraph spacing isn't a CSS property, so one style carrying it made Figma promise something the code doesn't do.
+- **Note:** changes in the Foundations file reach the other files when the library is published in Figma. The FocusRing changes are in the Components file itself.
 

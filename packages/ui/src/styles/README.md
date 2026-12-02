@@ -44,7 +44,7 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 
 **Dark mode is automatic.** The semantic tokens switch on `[data-theme="dark"]`, so `bg-neutral-base` is right in both themes. The `dark:` variant exists for the rare class that should differ.
 
-**Text styles and responsive sizes.** `display-*` and `field-*` use the Layout variables, so they change size at md on their own. Paragraph spacing isn't a CSS property, so `body/md/md-regular`'s 8px is left to the layout.
+**Text styles and responsive sizes.** `display-*` and `field-*` use the Layout variables, so they change size at md on their own. Text styles carry no paragraph spacing (decision 028), so spacing between paragraphs is the layout's job.
 
 ## Ring, touch target and motion
 

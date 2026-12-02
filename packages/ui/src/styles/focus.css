@@ -16,7 +16,8 @@
                        radius + 2px, so the line stays visible against the fill. Use it as
                        aria-invalid:focus-ring-outside or data-[selected]:focus-ring-outside.
 
-   Figma leaves the 2px gap of the outside ring clear; here it carries the halo's 12% tint. */
+   The 2px gap of the outside ring carries the halo's 12% tint, in Figma too (the FocusRing's
+   HaloGap), so the two match. */
 
 :root {
   /* The one value Figma allows outside the tokens: the gap of an outside ring. */

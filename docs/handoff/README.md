@@ -160,10 +160,12 @@ Regenerate whenever the export changes (see "Refreshing the tokens" above), then
 - **Checks:** `pnpm check` (ESLint, Stylelint, Prettier, 100 token, theme and lint-rule tests) and `pnpm tokens:browser` (the generated CSS and the compiled stylesheet, computed in Chromium at 390, 768 and 1024px, Light and Dark).
 - **Figma kept in step:** the `Spacing/space-unit` description now says how the theme uses it (decision 027).
 
+## Settled in step 5b (decision 028)
+
+- **The focus ring's gap:** Figma now shows the halo's tint in the gap, like the code. 109 FocusRing instances were updated.
+- **The Motion page snippet:** it shows the real theme files.
+- **Paragraph spacing:** removed from the text style.
+
 ## To settle
 
-1. **Bare-number classes with no token.** Tailwind can't switch off `z-10`, `opacity-50`, `order-2`, `grid-cols-5` and similar, and Figma has no z-index or opacity tokens. They are allowed for now. Do you want tokens for them, or a lint rule?
-2. **The gap in the outside focus ring.** In code it carries the halo's 12% tint; Figma leaves it clear. The two look almost the same. Either Figma's FocusRing shows the tint, or we accept the difference.
-3. **The Motion page's code snippet in Figma.** It shows `@utility duration-fast` and a hand-written `@theme`. The real theme maps `--transition-duration-*` and the generator writes it. Updating the snippet is a text edit in Figma; say if you want it.
-4. **Paragraph spacing.** Only `body/md/md-regular` has one (8px). It isn't a CSS property, so it isn't in the utility.
-
+1. **z-index and opacity tokens (yours to create in Figma).** Tailwind can't switch off `z-10` or `opacity-50`, so they stay allowed until the tokens exist. When you add them, give each variable a code syntax in Tailwind's names: `var(--z-index-modal)` makes `z-modal`, and `var(--opacity-disabled)` makes `opacity-disabled`. Then tell me. I refresh the export; the build needs one unit rule per new group (z-index and opacity are plain numbers), I add the classes and their tests, and the lint rule starts blocking `z-10` and `opacity-50`. About one pass of work.

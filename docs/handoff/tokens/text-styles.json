@@ -164,7 +164,7 @@
     },
     "textDecoration": "NONE",
     "textCase": "ORIGINAL",
-    "paragraphSpacing": 8,
+    "paragraphSpacing": 0,
     "boundVariables": {
       "letterSpacing": "Typography/Letter spacing/letter-spacing-relaxed",
       "fontSize": "Typography/Font size/font-size-base",

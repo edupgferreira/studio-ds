@@ -298,3 +298,21 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Resolving expected colours through the tokens means a Dark mode mistake fails too.
   - The checks were tried against deliberate mistakes (a wrong hover colour, a missing touch target) and caught them.
 - **To do (owner):** `opacity-0` hides a loading Button's content, as Figma does (0% opacity). Opacity tokens don't exist yet, so the class is still allowed; it moves to a token when you add them.
+
+## 030 · Opacity and z-index tokens
+- **Decision:**
+  - **Opacity:** two Primitive variables, `Opacity/opacity-0` (0) and `Opacity/opacity-100` (100). They're scoped to layer opacity, published, and have the code syntax `var(--opacity-0)` and `var(--opacity-100)`. The 81 layers at 0% in Components get bound to `opacity-0` once Foundations is published:
+    - a loading Button's content
+    - a loading IconButton's icon
+    - an unselected MenuItem's check
+  - **Z-index:** five code-only Primitive variables, with no scopes and hidden from publishing, like `space-unit`:
+    - `z-base` 0
+    - `z-sticky` 100, the NavBar
+    - `z-overlay` 200, ModalOverlay with Dialog or BottomSheet
+    - `z-popover` 300, Menu and the Select and Autocomplete lists
+    - `z-tooltip` 400
+  - **Documentation:** both groups are documented on Primitives / Effects in Foundations.
+- **Why:**
+  - **Opacity:** an audit found 0% to be the only opacity used. Anything see-through is already a colour token (Alpha primitives, Surface/Blur, the Focus Halo), and disabled states have their own colour tokens. A wider scale would invite greying things out with opacity and unpredictable contrast.
+  - **Z-index:** popovers sit above overlays, so a Select inside a Dialog opens over it and the NavBar's language Menu opens over the NavBar. Tooltips sit on top of everything. Steps of 100 leave room for a new layer, such as a toast.
+- **For Claude Code:** refresh the export after Foundations is published, and give both groups a unit rule (opacity: 0–100 becomes 0–1; z-index has no unit). The variable descriptions suggest the class names (`opacity-0`, `opacity-100`, `z-sticky`, `z-tooltip`…). Use them, or record a different choice. Lint should block every other `opacity-N` and `z-N`.

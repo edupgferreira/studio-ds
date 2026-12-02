@@ -1,0 +1,458 @@
+{
+  "$comment": "Exported read-only from the Icons & Media file with docs/handoff/tokens/figma-export-icons.js. Do not edit by hand: refresh it (see docs/handoff/README.md).",
+  "source": {
+    "file": "Studio DS – Icons & Media",
+    "fileKey": "USzxlnwDtPdVNDUKOAE3YL",
+    "page": "Icon library",
+    "exportedAt": "2026-12-02"
+  },
+  "sizes": [
+    16,
+    20,
+    24,
+    32,
+    48
+  ],
+  "lucide": [
+    {
+      "name": "house",
+      "component": "House"
+    },
+    {
+      "name": "chevron-left",
+      "component": "ChevronLeft"
+    },
+    {
+      "name": "chevron-right",
+      "component": "ChevronRight"
+    },
+    {
+      "name": "chevron-up",
+      "component": "ChevronUp"
+    },
+    {
+      "name": "chevron-down",
+      "component": "ChevronDown"
+    },
+    {
+      "name": "arrow-left",
+      "component": "ArrowLeft"
+    },
+    {
+      "name": "arrow-right",
+      "component": "ArrowRight"
+    },
+    {
+      "name": "arrow-up",
+      "component": "ArrowUp"
+    },
+    {
+      "name": "arrow-down",
+      "component": "ArrowDown"
+    },
+    {
+      "name": "menu",
+      "component": "Menu"
+    },
+    {
+      "name": "ellipsis",
+      "component": "Ellipsis"
+    },
+    {
+      "name": "ellipsis-vertical",
+      "component": "EllipsisVertical"
+    },
+    {
+      "name": "link",
+      "component": "Link"
+    },
+    {
+      "name": "link-2",
+      "component": "Link2"
+    },
+    {
+      "name": "external-link",
+      "component": "ExternalLink"
+    },
+    {
+      "name": "search",
+      "component": "Search"
+    },
+    {
+      "name": "plus",
+      "component": "Plus"
+    },
+    {
+      "name": "minus",
+      "component": "Minus"
+    },
+    {
+      "name": "circle-plus",
+      "component": "CirclePlus"
+    },
+    {
+      "name": "pencil",
+      "component": "Pencil"
+    },
+    {
+      "name": "x",
+      "component": "X"
+    },
+    {
+      "name": "square-x",
+      "component": "SquareX"
+    },
+    {
+      "name": "copy",
+      "component": "Copy"
+    },
+    {
+      "name": "trash",
+      "component": "Trash"
+    },
+    {
+      "name": "download",
+      "component": "Download"
+    },
+    {
+      "name": "upload",
+      "component": "Upload"
+    },
+    {
+      "name": "share-2",
+      "component": "Share2"
+    },
+    {
+      "name": "funnel",
+      "component": "Funnel"
+    },
+    {
+      "name": "sliders-horizontal",
+      "component": "SlidersHorizontal"
+    },
+    {
+      "name": "refresh-cw",
+      "component": "RefreshCw"
+    },
+    {
+      "name": "settings",
+      "component": "Settings"
+    },
+    {
+      "name": "log-in",
+      "component": "LogIn"
+    },
+    {
+      "name": "log-out",
+      "component": "LogOut"
+    },
+    {
+      "name": "eye",
+      "component": "Eye"
+    },
+    {
+      "name": "eye-off",
+      "component": "EyeOff"
+    },
+    {
+      "name": "key",
+      "component": "Key"
+    },
+    {
+      "name": "lock",
+      "component": "Lock"
+    },
+    {
+      "name": "lock-open",
+      "component": "LockOpen"
+    },
+    {
+      "name": "heart",
+      "component": "Heart"
+    },
+    {
+      "name": "star",
+      "component": "Star"
+    },
+    {
+      "name": "bookmark",
+      "component": "Bookmark"
+    },
+    {
+      "name": "bookmark-plus",
+      "component": "BookmarkPlus"
+    },
+    {
+      "name": "bookmark-minus",
+      "component": "BookmarkMinus"
+    },
+    {
+      "name": "bookmark-check",
+      "component": "BookmarkCheck"
+    },
+    {
+      "name": "bookmark-x",
+      "component": "BookmarkX"
+    },
+    {
+      "name": "tag",
+      "component": "Tag"
+    },
+    {
+      "name": "tags",
+      "component": "Tags"
+    },
+    {
+      "name": "tag-plus",
+      "component": "TagPlus"
+    },
+    {
+      "name": "tag-x",
+      "component": "TagX"
+    },
+    {
+      "name": "check",
+      "component": "Check"
+    },
+    {
+      "name": "circle-check",
+      "component": "CircleCheck"
+    },
+    {
+      "name": "circle-x",
+      "component": "CircleX"
+    },
+    {
+      "name": "circle-exclamation-point",
+      "component": "CircleExclamationPoint"
+    },
+    {
+      "name": "triangle-exclamation-point",
+      "component": "TriangleExclamationPoint"
+    },
+    {
+      "name": "info",
+      "component": "Info"
+    },
+    {
+      "name": "circle-question-mark",
+      "component": "CircleQuestionMark"
+    },
+    {
+      "name": "bell",
+      "component": "Bell"
+    },
+    {
+      "name": "loader-circle",
+      "component": "LoaderCircle"
+    },
+    {
+      "name": "circle",
+      "component": "Circle"
+    },
+    {
+      "name": "circle-dot",
+      "component": "CircleDot"
+    },
+    {
+      "name": "sun",
+      "component": "Sun"
+    },
+    {
+      "name": "cloud-sun",
+      "component": "CloudSun"
+    },
+    {
+      "name": "moon",
+      "component": "Moon"
+    },
+    {
+      "name": "moon-star",
+      "component": "MoonStar"
+    },
+    {
+      "name": "user",
+      "component": "User"
+    },
+    {
+      "name": "circle-user",
+      "component": "CircleUser"
+    },
+    {
+      "name": "square-user",
+      "component": "SquareUser"
+    },
+    {
+      "name": "user-check",
+      "component": "UserCheck"
+    },
+    {
+      "name": "user-pen",
+      "component": "UserPen"
+    },
+    {
+      "name": "user-plus",
+      "component": "UserPlus"
+    },
+    {
+      "name": "user-shield",
+      "component": "UserShield"
+    },
+    {
+      "name": "user-cog",
+      "component": "UserCog"
+    },
+    {
+      "name": "users",
+      "component": "Users"
+    },
+    {
+      "name": "user-x",
+      "component": "UserX"
+    },
+    {
+      "name": "user-minus",
+      "component": "UserMinus"
+    },
+    {
+      "name": "user-group",
+      "component": "UserGroup"
+    },
+    {
+      "name": "mail",
+      "component": "Mail"
+    },
+    {
+      "name": "message-circle",
+      "component": "MessageCircle"
+    },
+    {
+      "name": "phone",
+      "component": "Phone"
+    },
+    {
+      "name": "send",
+      "component": "Send"
+    },
+    {
+      "name": "image",
+      "component": "Image"
+    },
+    {
+      "name": "file",
+      "component": "File"
+    },
+    {
+      "name": "file-text",
+      "component": "FileText"
+    },
+    {
+      "name": "folder",
+      "component": "Folder"
+    },
+    {
+      "name": "paperclip",
+      "component": "Paperclip"
+    },
+    {
+      "name": "play",
+      "component": "Play"
+    },
+    {
+      "name": "pause",
+      "component": "Pause"
+    },
+    {
+      "name": "banknote",
+      "component": "Banknote"
+    },
+    {
+      "name": "banknote-check",
+      "component": "BanknoteCheck"
+    },
+    {
+      "name": "banknote-arrow-down",
+      "component": "BanknoteArrowDown"
+    },
+    {
+      "name": "banknote-arrow-up",
+      "component": "BanknoteArrowUp"
+    },
+    {
+      "name": "hand-coins",
+      "component": "HandCoins"
+    },
+    {
+      "name": "wallet",
+      "component": "Wallet"
+    },
+    {
+      "name": "piggy-bank",
+      "component": "PiggyBank"
+    },
+    {
+      "name": "credit-card",
+      "component": "CreditCard"
+    },
+    {
+      "name": "shopping-cart",
+      "component": "ShoppingCart"
+    },
+    {
+      "name": "chart-column",
+      "component": "ChartColumn"
+    },
+    {
+      "name": "trending-up",
+      "component": "TrendingUp"
+    },
+    {
+      "name": "map-pin",
+      "component": "MapPin"
+    },
+    {
+      "name": "globe",
+      "component": "Globe"
+    },
+    {
+      "name": "scan",
+      "component": "Scan"
+    },
+    {
+      "name": "scan-barcode",
+      "component": "ScanBarcode"
+    },
+    {
+      "name": "barcode",
+      "component": "Barcode"
+    },
+    {
+      "name": "qr-code",
+      "component": "QrCode"
+    },
+    {
+      "name": "smartphone",
+      "component": "Smartphone"
+    },
+    {
+      "name": "calendar",
+      "component": "Calendar"
+    },
+    {
+      "name": "clock",
+      "component": "Clock"
+    },
+    {
+      "name": "clipboard-clock",
+      "component": "ClipboardClock"
+    }
+  ],
+  "custom": [
+    {
+      "name": "pix",
+      "component": "Pix",
+      "svg": "docs/handoff/icons/pix.svg",
+      "description": "Custom (not in Lucide). Drawn on the 24px grid with a 2px stroke. Developers: export as SVG."
+    }
+  ]
+}

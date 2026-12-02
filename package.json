@@ -17,12 +17,14 @@
     "check": "pnpm lint && pnpm format:check && pnpm tokens:check",
     "tokens": "node scripts/tokens/run.mjs",
     "tokens:browser": "node scripts/tokens/browser-check.mjs && node scripts/tokens/browser-styles.mjs",
-    "lint:css": "stylelint \"packages/*/src/styles/**/*.css\" \"apps/*/src/**/*.css\""
+    "lint:css": "stylelint \"packages/*/src/**/*.css\" \"apps/*/src/**/*.css\"",
+    "storybook:check": "node scripts/storybook/foundations-check.mjs"
   },
   "packageManager": "pnpm@10.34.9",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/node": "^4.3.5",
+    "axe-core": "^4.14.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",

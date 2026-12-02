@@ -72,7 +72,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - One story file per component, with `args` and controls that mirror the Figma properties.
 - Docs pages use the Figma description: purpose, props table, accessibility and code notes.
 - **Add-ons:** accessibility, a theme switcher (Light/Dark via `data-theme`), and viewports at the Layout breakpoints.
-- Foundations pages: colour, typography, spacing, radius and shadows, rendered from the token files.
+- Foundations pages: colour, typography, spacing, radius and shadows, rendered from the token files. They are in `packages/ui/src/foundations/`, and `pnpm build:ui && pnpm storybook:check` tests them in a real browser (Light and Dark, with axe).
 - Storybook is built to `/design-system/` on the Pages site, so set its base path accordingly.
 
 ## Kick-off (first session)

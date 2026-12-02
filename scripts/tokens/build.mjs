@@ -210,8 +210,11 @@ export function buildCss(data) {
       }));
   };
   const semanticCss =
-    header(data, 'Semantic tokens: Light on :root, Dark on [data-theme="dark"].') +
-    `\n:root {\n${render(semBlocks('Light'))}\n}\n\n[data-theme="dark"] {\n${render(semBlocks('Dark'))}\n}\n`;
+    header(
+      data,
+      'Semantic tokens: Light on :root and [data-theme="light"], Dark on [data-theme="dark"].',
+    ) +
+    `\n:root,\n[data-theme="light"] {\n${render(semBlocks('Light'))}\n}\n\n[data-theme="dark"] {\n${render(semBlocks('Dark'))}\n}\n`;
 
   // ── layout.css
   const valueOf = (v, mode) => {

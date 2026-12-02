@@ -2,12 +2,14 @@
 //
 //   tokens/primitive.css, semantic.css, layout.css   (build.mjs)
 //   tokens/effects.css, styles/theme.generated.css, .storybook/viewports.generated.ts   (theme.mjs)
+//   foundations/doc.generated.css, icons.generated.ts, .storybook/storybook.generated.css   (foundations.mjs)
 //
 // Change Figma, refresh the export (docs/handoff/README.md), then run this.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCss } from './build.mjs';
 import { buildTheme } from './theme.mjs';
+import { buildFoundations } from './foundations.mjs';
 
 export const root = path.resolve(import.meta.dirname, '../..');
 const readJson = (file) =>
@@ -19,9 +21,11 @@ export function buildAll() {
   const tokens = Object.fromEntries(
     Object.entries(buildCss(data)).map(([file, css]) => [`packages/ui/src/tokens/${file}`, css]),
   );
+  const textStyles = readJson('text-styles.json');
   return {
     ...tokens,
-    ...buildTheme(data, readJson('text-styles.json'), readJson('effect-styles.json')),
+    ...buildTheme(data, textStyles, readJson('effect-styles.json')),
+    ...buildFoundations(data, textStyles, readJson('icons.json')),
   };
 }
 

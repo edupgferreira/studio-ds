@@ -169,3 +169,18 @@ Regenerate whenever the export changes (see "Refreshing the tokens" above), then
 ## To settle
 
 1. **z-index and opacity tokens (yours to create in Figma).** Tailwind can't switch off `z-10` or `opacity-50`, so they stay allowed until the tokens exist. When you add them, give each variable a code syntax in Tailwind's names: `var(--z-index-modal)` makes `z-modal`, and `var(--opacity-disabled)` makes `opacity-disabled`. Then tell me. I refresh the export; the build needs one unit rule per new group (z-index and opacity are plain numbers), I add the classes and their tests, and the lint rule starts blocking `z-10` and `opacity-50`. About one pass of work.
+
+---
+
+# Step 6 result: the Foundations pages
+
+Storybook has a page for each Foundation, in `packages/ui/src/foundations/`: **Colour** (primitives, and the semantic tokens with their Light and Dark values), **Typography** (overview and specs), **Spacing** (spacing, sizing, layout grid, breakpoints, containers), **Radius and border**, **Effects** (shadows and blur), **Motion** (with a live demo) and **Icons** (108 Lucide icons and Pix, with a search). They are drawn from the exported tokens, so a refresh of the export updates them.
+
+- **Check them:** `pnpm build:ui && pnpm storybook:check` (needs Playwright). It opens every page in Light and Dark and checks the console, the counts, the drawn colours, type and shadows against the export, and axe.
+- **Refreshing the icons:** run `docs/handoff/tokens/figma-export-icons.js` with `use_figma` on the Icons & Media file (`USzxlnwDtPdVNDUKOAE3YL`), save the list as `docs/handoff/tokens/icons.json` and the custom icon as `docs/handoff/icons/pix.svg` (check it with `scripts/tokens/checksum.mjs`), update `Pix.tsx` if the paths changed, then run `pnpm tokens`. `pnpm tokens:check` fails if a Lucide name doesn't exist or the Pix paths differ.
+- **Docs-only pieces** (`ui.tsx`, the pages, `foundations.css`) are not exported from `@studio/ui`.
+
+## Still to do in session 1
+
+Step 7: run the "Deploy to GitHub Pages" workflow, then turn on its push trigger.
+

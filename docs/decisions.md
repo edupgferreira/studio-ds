@@ -252,3 +252,18 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Figma can't add 2px to a variable. New tokens would exist only to feed Figma, and code would never use them. One documented exception is simpler, and the owner chose it.
   - Using the border width token for the gap keeps code and Figma on the same token.
 - **To do (Claude Code):** run `pnpm check`, which couldn't run here. After Foundations is published, refresh the token export, because some descriptions changed.
+
+## 030 · The Foundations pages in Storybook
+- **Decision:**
+  - The pages (Colour: primitives and semantic; Typography: overview and specs; Spacing, sizing and layout; Radius and border; Effects; Motion; Icons) are React stories in `packages/ui/src/foundations/`. They read the same exported JSON the CSS is generated from, so they can't disagree with the build. Colours, widths and sizes are drawn with classes generated from the tokens (`doc.generated.css`), so nothing uses an inline style, and the pages show the real utilities (text styles, shadows, blur styles, radius, motion).
+  - Storybook has its own stylesheet, `storybook.generated.css`: the real styles, the docs styles and a safelist of the utilities the pages build names for.
+  - Light is now on `:root` and on `[data-theme="light"]` (semantic colours and shadows), and `color-scheme` follows any themed container. A Light panel and a Dark panel can sit side by side on one page, whatever the toolbar says.
+  - Icons come from the Icons & Media file: `docs/handoff/tokens/icons.json` (108 Lucide names with their component names) is generated into `icons.generated.ts`, which imports each icon by name. The custom Pix icon is the SVG from Figma (`docs/handoff/icons/pix.svg`) as `Pix`, with `size` and `color` like a Lucide icon, exported from `@studio/ui`.
+  - `pnpm storybook:check` opens every page in the built Storybook, in Light and Dark, and checks that nothing errors, every token is on its page, the colours, type styles and shadows the browser draws are the exported ones, and that axe finds no WCAG 2.1 A or AA violation.
+  - Figma's Effects page labelled the light shadows `#24242E`; the tokens are black at 4 to 14%, so the 10 labels now say `#000000`.
+- **Why:**
+  - The brief asks for pages rendered from the token files, and one check of the real pages in a real browser is stronger than reading the code.
+  - Utilities are only written when a class appears in the source, and the pages build class names from data, so the safelist is generated from the same data.
+  - Nested themes make the Light and Dark values comparable without switching the toolbar.
+  - The tests also check the data the pages use (the icon list, the Pix paths), so a Figma change that breaks them fails before it reaches a page.
+

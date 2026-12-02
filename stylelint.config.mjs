@@ -6,7 +6,14 @@
 // in place with a stylelint-disable comment that says why.
 export default {
   reportNeedlessDisables: true,
-  ignoreFiles: ['**/node_modules/**', '**/dist/**', '**/storybook-static/**', '**/*.generated.css'],
+  ignoreFiles: [
+    '**/node_modules/**',
+    '**/dist/**',
+    '**/storybook-static/**',
+    '**/*.generated.css',
+    // The tokens are where the raw values live.
+    '**/tokens/**',
+  ],
   rules: {
     'declaration-property-value-disallowed-list': [
       {

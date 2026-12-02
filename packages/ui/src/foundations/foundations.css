@@ -1,0 +1,49 @@
+/* Docs-only styles for the Foundations pages in Storybook. Tokens only, like everything else.
+   The swatch, space and size classes are generated (doc.generated.css). */
+
+/* A checkerboard behind a colour, so transparency shows (the Alpha colours, scrims, blurs). */
+.doc-checker {
+  background-color: var(--color-neutral-light-0);
+  background-image: conic-gradient(
+    var(--color-neutral-light-75) 25%,
+    transparent 0 50%,
+    var(--color-neutral-light-75) 0 75%,
+    transparent 0
+  );
+  background-size: calc(var(--spacing) * 3) calc(var(--spacing) * 3);
+}
+
+[data-theme='dark'] .doc-checker {
+  background-color: var(--color-neutral-dark-0);
+  background-image: conic-gradient(
+    var(--color-neutral-dark-100) 25%,
+    transparent 0 50%,
+    var(--color-neutral-dark-100) 0 75%,
+    transparent 0
+  );
+}
+
+/* The page grid, drawn from the Layout tokens: it changes at md and lg like a real page. */
+.doc-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  padding-inline: var(--grid-margin);
+}
+
+/* A wrap of cards, each at least as wide as the container-xs token. */
+.doc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--container-xs), 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Extra grid cells fall into rows of no height, so only --grid-columns cells show. */
+.doc-layout-grid {
+  grid-auto-rows: 0;
+  overflow: hidden;
+}
+
+.doc-layout-grid > * {
+  min-height: calc(var(--spacing) * 12);
+}

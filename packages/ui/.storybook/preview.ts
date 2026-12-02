@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
-import '../src/styles/index.css';
+import './storybook.generated.css';
 import { viewports } from './viewports.generated';
 
 const preview: Preview = {

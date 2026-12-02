@@ -172,7 +172,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Decision:**
   - The Foundations variables, text styles and effect styles are exported read-only through the Figma MCP with `docs/handoff/tokens/figma-export.js`. One line of JSON per record, in chunks of about 15 KB, each with a byte count and checksum that Figma returns and `scripts/tokens/checksum.mjs` reproduces.
   - `pnpm tokens:ingest` turns the raw lines into `variables.json`, `text-styles.json` and `effect-styles.json`. Aliases stay as `{ "alias": … }`, HTML escapes in descriptions are removed, and numbers are rounded to four decimals.
-  - `pnpm tokens:check` runs 29 checks with Node's built-in test runner. They cover counts, aliases, code-syntax names, the 4px spacing step, the breakpoints, motion values, and that every text and effect style equals its bound variables. They also check that the font files exist.
+  - `pnpm tokens:check` runs the token checks with Node's built-in test runner. They cover counts, aliases, code-syntax names, the 4px spacing step, the breakpoints, motion values, and that every text and effect style equals its bound variables. They also check that the font files exist.
   - The check for the Familjen Grotesk files is marked `todo` until the files are added, so it is reported without failing.
 - **Why:**
   - The REST Variables API needs an Enterprise plan, and the MCP truncates large results, so small chunks and checksums are the way to be sure nothing was mistyped between Figma and the repo.
@@ -188,4 +188,23 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The 30 `calc(var(--spacing) * N)` values had nothing defining `--spacing`, so every one of them would have resolved to nothing. The unit is 4px because every `space-N` is exactly N × 4px, and it matches Tailwind's own `--spacing` base.
   - Hand-written CSS can only use `var(--…)` tokens (decision 002), and a raw `1px` isn't one. Tailwind v4 has no border-width theme namespace, so the theme step maps `border`, `border-2` and `border-4` to these variables with custom utilities.
   - The unit is code only. Binding it to a layer would hide which `space-N` a gap really is, so it has no scopes. Nothing in the Components or Icons files uses it, and the library does not need republishing for the code build, which reads the Foundations file directly.
+
+## 026 · How the token CSS is built, and its units
+- **Decision:**
+  - `pnpm tokens` writes `primitive.css`, `semantic.css` and `layout.css` from `docs/handoff/tokens/variables.json`. Property names are each variable's WEB code syntax. Semantic and Layout values point at Primitives with `var(--…)`; Dark is written in full under `[data-theme="dark"]`.
+  - Units are set in one table in `scripts/tokens/build.mjs`:
+    - **rem** for font size, line height, letter spacing, `--spacing` (0.25rem) and containers, at 16px = 1rem;
+    - **px** for radius, border width, breakpoints and blur;
+    - **ms** for durations and the tooltip delay.
+  - Blur is half the Figma value (`blur-lg` is 40 in Figma and `20px` in CSS), as the Figma descriptions say.
+  - Font families get a generic fallback after the Figma name (`"Aileron", sans-serif`; `monospace` for code). Font weights are the numbers in the descriptions (Light 300, Regular 400, SemiBold 600, Bold 700).
+  - Spacing and Sizing have no property of their own. `--spacing` is the only one, and a Layout value that points at a space becomes `calc(var(--spacing) * 4)`.
+  - Layout's md and lg overrides sit in media queries whose widths are written out from the Breakpoint tokens when the file is built, because a media query can't read a variable.
+  - A kind of token with no unit rule stops the build, so a new group is a decision, not a guess.
+  - `pnpm tokens:browser` applies every token in Chromium, in Light and Dark at 390, 768 and 1024px, and compares the computed values with the export.
+- **Why:**
+  - rem keeps type and layout in proportion when someone raises their browser's default text size. The Figma descriptions already give rem next to px (`12px (0.75rem)`, `-1.92px = -0.12rem`), and the generated values match those figures exactly. At the default size nothing differs from the px design. Switching a group back to px is one line in the unit table.
+  - Radius, borders, blur and breakpoints are fixed measures that should not follow text size.
+  - A fallback keyword keeps text readable while a font loads, and it is not a design value.
+  - Tests compare the generated files with a fresh build, so a hand edit fails the check.
 

@@ -131,3 +131,23 @@ Found while exporting. Two were fixed in Figma (decision 025); the rest need you
 4. **Fonts the styles actually use.** Aileron Light, Regular, SemiBold and Bold (no italics). Source Code Pro Regular. Familjen Grotesk SemiBold. The other files in `packages/ui/src/fonts` aren't needed and won't be loaded.
 5. **Motion values are plain numbers.** Durations are `100` to `400` and the tooltip delay is `700`, with no unit. The build adds `ms`, as the brief says. Easing values are full `cubic-bezier(…)` strings.
 6. **Duration, Easing and Delay have no scopes.** They are hidden from the pickers on purpose (decision 021), so nothing to do.
+
+---
+
+# Step 4 result: the token CSS
+
+`pnpm tokens` turns `docs/handoff/tokens/variables.json` into three files in `packages/ui/src/tokens/`:
+
+| File | Holds |
+|---|---|
+| `primitive.css` | The raw scales on `:root`: font families, weights, sizes, line heights, tracking, colours, `--spacing`, radius, border width, breakpoints, containers, blur and motion. |
+| `semantic.css` | Light values on `:root` and Dark values on `[data-theme="dark"]`, all pointing at Primitives. |
+| `layout.css` | The base values on `:root`, then md and lg overrides in media queries at the Breakpoint tokens. |
+
+Regenerate whenever the export changes (see "Refreshing the tokens" above), then run `pnpm check` and `pnpm tokens:browser`.
+
+- **Units:** rem for type, spacing and containers; px for radius, border width, breakpoints and blur; ms for motion. They are set in one table in `scripts/tokens/build.mjs` (decision 026).
+- **Spacing and Sizing** have no CSS variable per step. `--spacing` (0.25rem) is the only one, and Tailwind's `p-4` is `calc(var(--spacing) * 4)`.
+- **Border width:** Tailwind has no theme namespace for it, so step 5 defines `border`, `border-2` and `border-4` as custom utilities on `--border-width-1`, `-2` and `-4`.
+- **Checks:** `pnpm tokens:check` parses the CSS, confirms every reference resolves, every variable is written once, the units are right, and that the files match a fresh build, so nothing is edited by hand. `pnpm tokens:browser` (needs Playwright) applies every token in Chromium and compares the computed values with the export.
+

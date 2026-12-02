@@ -401,15 +401,11 @@ test.describe('fonts in the repo', () => {
     assert.ok(fs.existsSync(path.join(fonts, 'source-code-pro/OFL.txt')));
   });
 
-  test(
-    'Familjen Grotesk SemiBold is in the repo (display styles)',
-    { todo: 'Waiting for the font files: the display styles use Familjen Grotesk, not yet added' },
-    () => {
-      const dir = path.join(fonts, 'familjen-grotesk');
-      assert.ok(fs.existsSync(dir), 'packages/ui/src/fonts/familjen-grotesk exists');
-      assert.ok(fs.readdirSync(dir).some((f) => /SemiBold.*\.woff2$/i.test(f)));
-    },
-  );
+  test('Familjen Grotesk SemiBold (display styles) is there, plus its licence', () => {
+    const dir = path.join(fonts, 'familjen-grotesk');
+    assert.ok(fs.existsSync(path.join(dir, 'FamiljenGrotesk-SemiBold.woff2')));
+    assert.ok(fs.existsSync(path.join(dir, 'OFL.txt')));
+  });
 });
 
 // Every code syntax must be something the token build can write to CSS: a CSS variable,

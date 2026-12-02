@@ -29,7 +29,7 @@ The portfolio imports `@studio/ui` straight from the workspace. Nothing is publi
 
 ## Getting started
 
-Requirements: Node (version in `.nvmrc`) and pnpm (`corepack enable`).
+Requirements: Node 22.12 or later (Node 26 is recommended: it is the version in `.nvmrc`, which CI uses) and pnpm 10 (`corepack enable`). On an older Node, pnpm warns when you install.
 
 ```bash
 pnpm install

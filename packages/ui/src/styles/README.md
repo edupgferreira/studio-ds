@@ -10,10 +10,10 @@
 | `theme.generated.css` | **Generated** (`pnpm tokens`). Every token mapping, the text and effect utilities. Don't edit by hand. |
 | `base.css` | A small reset and the page defaults (body/md/md-regular on Surface/Base), using tokens only. |
 | `motion.css` | Reduced motion: every duration collapses to `duration-fast`. |
-| `focus.css` | The FocusRing utilities and the one allowed raw value (the 2px gap). |
+| `focus.css` | The FocusRing utilities. The 2px gap is `border-width-2`, and the radius + 2px of an outside ring comes from the browser, so no raw value is needed. |
 | `touch-target.css` | The `touch-target` utility. |
 
-Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The two exceptions Figma allows are marked in place with a reason.
+Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The one exception Figma allows (the Spinner's one turn per second in `theme.css`) is marked in place with a reason.
 
 ## Class names
 

@@ -20,9 +20,9 @@
    HaloGap), so the two match. */
 
 :root {
-  /* The one value Figma allows outside the tokens: the gap of an outside ring. */
-  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma: the ring sits 2px outside */
-  --focus-ring-offset: 2px;
+  /* The gap of an outside ring: Border width 2, the same token as the FocusRing's HaloGap stroke
+     in Figma. The ring's radius needs no value: the browser draws the outline at radius + offset. */
+  --focus-ring-offset: var(--border-width-2);
 }
 
 /* --focus-halo and --shadow-layer are merged in one box-shadow by the ring and by the shadow-*

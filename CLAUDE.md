@@ -52,7 +52,8 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **FocusRing** is not a component in code. It's a shared `:focus-visible` style:
   - A 1px `Border/Highlight/Focus` line plus a 4px `Border/Highlight/Focus Halo`.
   - On outlined, transparent and subtle-filled controls (including an empty Checkbox or Radio and a Switch that's off): on the edge.
-  - On strong fills (primary, danger, highlight, selected IconButton, a filled Checkbox or Radio, a Switch that's on) and fields or controls in error: 2px outside, radius + 2px.
+  - On strong fills (primary, danger, highlight, selected IconButton, a filled Checkbox or Radio, a Switch that's on) and fields or controls in error: 2px outside (`border-width-2`), radius + 2px, with the halo's 12% tint in the gap (Figma's HaloGap).
+  - In code the outline draws radius + offset by itself, so no radius value is written. In Figma the offset ring's radii (6, 10, 14, 18px) are the only raw values; the HaloGap uses the control's radius token.
   - It follows the control's radius. On Checkbox, Radio and Switch it wraps the box, circle or track, not the label.
 - **TouchTarget** is not a component either. It's a centred `::before` hit area that brings md (40px) controls to 48px without changing layout.
 - **Fields:** md text uses `field/md-regular` (16px on phones, so iOS Safari never zooms). Never block zoom in the viewport tag.

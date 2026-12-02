@@ -240,3 +240,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Paragraph spacing isn't a CSS property, so one style carrying it made Figma promise something the code doesn't do.
 - **Note:** changes in the Foundations file reach the other files when the library is published in Figma. The FocusRing changes are in the Components file itself.
 
+
+## 029 · FocusRing corners: tokens where they exist, one documented exception
+- **Decision:**
+  - The HaloGap in all 109 outside rings is bound to its control's radius token (`radius-xs`, `radius-sm`, `radius-md`, `radius-lg` or `radius-full`). It had been set to raw numbers.
+  - The offset ring and its Halo keep radius + 2px (6, 10, 14 and 18px; full stays `radius-full`). These stay the only raw values in the system, as the docs already allowed. No offset radius tokens are added.
+  - In code the gap is `var(--border-width-2)`, the same token as the HaloGap stroke in Figma, so `focus.css` has no raw value or Stylelint exception left. The ring's radius needs no value: the browser draws an outline at radius + offset by itself.
+  - The FocusRing description, its doc column, the Foundations focus note, the Focus Halo description, `CLAUDE.md` and the styles README now say so.
+  - Text and effect style descriptions in Foundations name their generated classes (`body-md-regular`, `shadow-md`, `blur-floating`), and the Semantic notes and Input's Responsive text use the class names from decision 027.
+- **Why:**
+  - Figma can't add 2px to a variable. New tokens would exist only to feed Figma, and code would never use them. One documented exception is simpler, and the owner chose it.
+  - Using the border width token for the gap keeps code and Figma on the same token.
+- **To do (Claude Code):** run `pnpm check`, which couldn't run here. After Foundations is published, refresh the token export, because some descriptions changed.

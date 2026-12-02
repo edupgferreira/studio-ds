@@ -22,6 +22,10 @@
     "components:check": "node scripts/storybook/components-check.mjs"
   },
   "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12",
+    "pnpm": ">=10"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/node": "^4.3.5",

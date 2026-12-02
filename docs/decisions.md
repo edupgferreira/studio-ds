@@ -331,3 +331,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Loading:** the icon is hidden with `opacity-0` (keeping its space) and a Spinner sits on top. Presses are ignored, focus is kept.
 - **CloseButton:** `sm` is 24px and `md` is 32px, round, with the hover circle and icon colour from Figma. The 24px size has no touch-target growth (it meets WCAG 2.5.8).
 - **Tests:** `pnpm components:check` now covers both (866 checks).
+
+## 035 · Supported Node versions
+- **Decision:** the root `package.json` has `"engines": { "node": ">=22.12", "pnpm": ">=10" }`. Node 22.12 is the lowest version Vite 8 supports; the project is developed and deployed on Node 26 (`.nvmrc`, CI).
+- **Why:** it says plainly that Node 22 works (the cloud sandbox runs on it), and warns anyone on an older Node. It is a floor, not a pin, so moving up to 24 or 26 needs no change. Node 22 reaches end of life in April 2027, and the floor can rise then.
+- **Not enabled:** `engine-strict`, so pnpm warns instead of refusing to install.

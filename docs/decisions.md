@@ -267,3 +267,19 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Nested themes make the Light and Dark values comparable without switching the toolbar.
   - The tests also check the data the pages use (the icon list, the Pix paths), so a Figma change that breaks them fails before it reaches a page.
 
+## 031 · Component build order (session 2)
+- **Decision:** components are built in this order, each with its docs page, all states and tests, and pushed after each step:
+  1. Divider, Spinner and Button.
+  2. IconButton and CloseButton.
+  3. Logo and NavBarItem.
+  4. Tag.
+  5. The menu family: MenuItem, MenuSectionHeader, MenuMessage and Menu.
+  6. The overlays: BottomSheet, Dialog and Tooltip, then NavBar.
+  7. The rest: Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select and Autocomplete. MenuItem's `checkbox` and `radio` selection modes are added here, once Checkbox and Radio exist.
+- **Why:** the owner's order was checked against the Figma descriptions and changed where a component needs another one that did not exist yet:
+  - Button has a loading state, so Spinner comes with it.
+  - NavBar's language button opens a Menu and its phone menu opens a BottomSheet, so NavBar comes after the overlays. NavBarItem has no such need and stays early.
+  - MenuItem can show a trailing Tag, so Tag comes first.
+  - MenuItem's `checkbox` and `radio` selection draw a Checkbox or Radio, so those two modes wait for them.
+  - NavBar needs a logo, so the owner asked for a `Logo` component before NavBar.
+- **To do (owner):** create the z-index tokens in Figma before NavBar and the menus (sticky bar, popovers, overlays and tooltip all stack). See "To settle" in `docs/handoff/README.md`.

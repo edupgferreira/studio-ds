@@ -9,4 +9,4 @@ Button/
   index.ts
 ```
 
-Build order: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → SegmentedControlItem → SegmentedControl → Tag → MenuItem → MenuSectionHeader → MenuMessage → Menu → Select → Autocomplete → BottomSheet → Dialog → Tooltip → NavBarItem → NavBar.
+Build order (decision 031): Divider, Spinner, Button → IconButton, CloseButton → Logo, NavBarItem → Tag → MenuItem, MenuSectionHeader, MenuMessage, Menu → BottomSheet, Dialog, Tooltip, NavBar → Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select, Autocomplete.

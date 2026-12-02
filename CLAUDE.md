@@ -41,7 +41,7 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 - **Text styles and effect styles:** utilities or component classes built from the same tokens (e.g. `field/md-regular` = 16/24 on base, 14/20 from md).
 
 ## Components
-- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Autocomplete`, `Menu`, `MenuItem`, `MenuSectionHeader`, `MenuMessage`, `Tag`, `Divider`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `SegmentedControl`, `SegmentedControlItem`, `Dialog`, `BottomSheet`, `Tooltip`, `NavBarItem`, `NavBar`).
+- **Names:** PascalCase, as in Figma (`Button`, `IconButton`, `CloseButton`, `Input`, `Select`, `Autocomplete`, `Menu`, `MenuItem`, `MenuSectionHeader`, `MenuMessage`, `Tag`, `Divider`, `Logo`, `Spinner`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `SegmentedControl`, `SegmentedControlItem`, `Dialog`, `BottomSheet`, `Tooltip`, `NavBarItem`, `NavBar`).
 - **Props:**
   - Match the Figma property names exactly: lowercase camelCase, lowercase values (`size="md"`, `variant="subtle"`, `validation="error"`, `isMulti`, `clearable`, `iconBefore`).
   - Figma text properties drop the ✏️ (`✏️ label` → `label`).
@@ -81,10 +81,10 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 3. **Tokens:** generate `src/tokens/*.css` from the Figma variables (Primitive, Semantic Light/Dark, Layout base/md/lg). Build `src/styles/theme.css` with the defaults reset.
 4. **Foundations stories** first (colour, typography, spacing, radius, shadows, icons).
 5. **Ship Storybook early:**
-   - Once the Foundations stories build, run the "Deploy to GitHub Pages" workflow and turn on its push trigger.
+   - Done: the "Deploy to GitHub Pages" workflow runs on every push to `main`.
    - Storybook goes live at `/design-system/`. The root redirects there until the portfolio exists.
    - Keep Storybook's asset paths relative, so it works both on `edupgferreira.github.io/studio-ds/design-system/` and on the custom domain later.
-6. **Components**, in this order, each with its docs page, all states and tests: Divider → Button → IconButton → CloseButton → Input → Checkbox → CheckboxGroup → Radio → RadioGroup → Switch → SegmentedControlItem → SegmentedControl → Tag → MenuItem → MenuSectionHeader → MenuMessage → Menu → Select → Autocomplete → BottomSheet → Dialog → Tooltip → NavBarItem → NavBar.
+6. **Components**, in this order (decision 031), each with its docs page, all states and tests: Divider, Spinner, Button → IconButton, CloseButton → Logo, NavBarItem → Tag → MenuItem, MenuSectionHeader, MenuMessage, Menu → BottomSheet, Dialog, Tooltip, NavBar → Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select, Autocomplete (then MenuItem's `checkbox` and `radio` modes).
 7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
 ## Quality bar

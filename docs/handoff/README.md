@@ -182,5 +182,23 @@ Storybook has a page for each Foundation, in `packages/ui/src/foundations/`: **C
 
 ## Still to do in session 1
 
-Step 7: run the "Deploy to GitHub Pages" workflow, then turn on its push trigger.
+Nothing. Session 1 is complete (see below).
+
+# Step 7 result: shipped
+
+Storybook is live at `https://edupgferreira.github.io/studio-ds/design-system/`. The "Deploy to GitHub Pages" workflow ran and succeeded, and its push trigger is on, so every push to `main` redeploys. The root redirects to `/design-system/` until the portfolio exists.
+
+# Session 2: components
+
+Order (decision 031), each with its docs page, all states and tests, and a push after each step. Stop after each step for the owner to check.
+
+1. Divider, Spinner and Button.
+2. IconButton and CloseButton.
+3. Logo and NavBarItem.
+4. Tag.
+5. MenuItem, MenuSectionHeader, MenuMessage and Menu (without MenuItem's `checkbox` and `radio` modes).
+6. BottomSheet, Dialog and Tooltip, then NavBar.
+7. Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select and Autocomplete, then MenuItem's `checkbox` and `radio` modes.
+
+Before each component, read its Figma description (`GxqI3smoGzUIyWJlTQgHaH`). Stories, docs and tests follow `CLAUDE.md`. Ask before any decision it doesn't cover.
 

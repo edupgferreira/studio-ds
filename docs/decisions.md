@@ -336,3 +336,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Decision:** the root `package.json` has `"engines": { "node": ">=22.12", "pnpm": ">=10" }`. Node 22.12 is the lowest version Vite 8 supports; the project is developed and deployed on Node 26 (`.nvmrc`, CI).
 - **Why:** it says plainly that Node 22 works (the cloud sandbox runs on it), and warns anyone on an older Node. It is a floor, not a pin, so moving up to 24 or 26 needs no change. Node 22 reaches end of life in April 2027, and the floor can rise then.
 - **Not enabled:** `engine-strict`, so pnpm warns instead of refusing to install.
+
+## 036 · Logo and NavBarItem
+- **Logo** (read from the Foundations file, node 689:678): a tile in `Background/Neutral/Strong` with the mark in `Icon/Neutral/Inverse`. Sizes md 24, lg 32, xl 40, 2xl 48, 4xl 64. The radius steps up with the size (`radius-xs` for md and lg, `radius-sm` for xl and 2xl, `radius-md` for 4xl). The mark is one SVG on a 24 by 24 grid that scales with the tile. Figma smooths the tile's corners and CSS cannot, so the corners look slightly tighter in code.
+- **Logo label (my choice):** `label` is optional. With it the Logo is an image with that name. Without it the Logo is hidden from screen readers, for use inside the NavBar's "Home" link, which names itself.
+- **NavBarItem:** with an `href` it is a React Aria `Link` (`<a>`). With `iconAfter` it is a `Button` with a 16px chevron-down, for an item that opens a Menu (the Menu comes in step 5, and `MenuTrigger` will add `aria-expanded` and `aria-haspopup`). The two are separate types: a link cannot take `iconAfter`, and a menu item cannot take `href`.
+- **Selected** is `isSelected` (React Aria naming, as in IconButton) and sets `aria-current="page"`. The fill is `Background/Highlight/Selected`, kept on hover, and the label is `Text/Neutral/Default`. The weight never changes.
+- **No disabled state:** the design has none, so there is no `isDisabled` prop.
+- **Chevron colour:** Figma's chevron is a nested Icon instance whose colour I could not read, so it follows the label colour. Please check it against Figma.
+- **Selected replaces the default look** (hover included) instead of adding to it, so two fills never compete. This is the same rule as IconButton (decision 034).
+- **Tests:** `pnpm components:check` now has 1011 checks. It covers every Logo size and NavBarItem size, state and focus ring, in Light and Dark.

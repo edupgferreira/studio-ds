@@ -1062,5 +1062,287 @@ for (const theme of ['light', 'dark']) {
   await context.close();
 }
 
+// ─── Logo, against the Foundations Logo component (node 689:678) ────────────────────────────
+const LOGO = {
+  md: { box: 24, radius: '--radius-xs' },
+  lg: { box: 32, radius: '--radius-xs' },
+  xl: { box: 40, radius: '--radius-sm' },
+  '2xl': { box: 48, radius: '--radius-sm' },
+  '4xl': { box: 64, radius: '--radius-md' },
+};
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-logo--sizes', theme);
+  const resolve = resolver(page);
+  for (const [size, z] of Object.entries(LOGO)) {
+    const name = `Logo ${size} (${theme})`;
+    const el = page.getByRole('img', { name: `Logo ${size}`, exact: true });
+    const s = await css(el, [
+      'width',
+      'height',
+      'border-top-left-radius',
+      'background-color',
+      'color',
+    ]);
+    t.check(`${name}: size`, s.width === `${z.box}px` && s.height === `${z.box}px`, z.box, [
+      s.width,
+      s.height,
+    ]);
+    t.check(
+      `${name}: radius`,
+      s['border-top-left-radius'] === (await resolve('border-radius', `var(${z.radius})`)),
+      z.radius,
+      s['border-top-left-radius'],
+    );
+    t.check(
+      `${name}: tile is Background/Neutral/Strong`,
+      s['background-color'] ===
+        (await resolve('background-color', `var(${tokenVar('Background/Neutral/Strong')})`)),
+      'Background/Neutral/Strong',
+      s['background-color'],
+    );
+    t.check(
+      `${name}: mark is Icon/Neutral/Inverse`,
+      s.color === (await resolve('color', `var(${tokenVar('Icon/Neutral/Inverse')})`)),
+      'Icon/Neutral/Inverse',
+      s.color,
+    );
+    const mark = await el.locator('svg').evaluate((e) => ({
+      w: e.getBoundingClientRect().width,
+      fill: getComputedStyle(e.querySelector('path')).fill,
+      paths: e.querySelectorAll('path').length,
+    }));
+    t.check(
+      `${name}: the mark fills the tile and uses the text colour`,
+      mark.w === z.box && mark.paths === 3 && mark.fill === s.color,
+      { w: z.box, paths: 3, fill: s.color },
+      mark,
+    );
+  }
+  await context.close();
+}
+{
+  const { page, context } = await openStory(browser, origin, 'components-logo--in-a-link', 'light');
+  const link = page.getByRole('link', { name: 'Home', exact: true });
+  t.check(
+    'Logo in a link: hidden from screen readers, the link names it',
+    (await link.count()) === 1 &&
+      (await link.locator('span').first().getAttribute('aria-hidden')) === 'true' &&
+      (await link.locator('[role=img]').count()) === 0,
+    'aria-hidden',
+    await link.innerHTML(),
+  );
+  await link.focus();
+  await page.keyboard.press('Tab');
+  await link.focus();
+  const f = await css(link, ['outline-style', 'outline-offset']);
+  t.check('Logo in a link: focus ring on the link', f['outline-style'] === 'solid', 'solid', f);
+  await context.close();
+}
+
+// ─── NavBarItem, against the Figma NavBarItem set (node 2199:3118) ──────────────────────────
+const NAV = {
+  sm: { h: 32, radius: '--radius-sm', px: 12, gap: 4 },
+  md: { h: 40, radius: '--radius-md', px: 16, gap: 8 },
+};
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-navbaritem--matrix',
+    theme,
+  );
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const px = (n) => resolve('padding-left', `calc(var(--spacing) * ${n / 4})`);
+  for (const [size, z] of Object.entries(NAV)) {
+    const rest = page.getByRole('link', { name: `${size} rest`, exact: true });
+    const sel = page.getByRole('link', { name: `${size} selected`, exact: true });
+    const menu = page.getByRole('button', { name: `${size} menu`, exact: true });
+    const props = [
+      'height',
+      'padding-left',
+      'padding-right',
+      'border-top-left-radius',
+      'background-color',
+      'color',
+      'font-size',
+      'font-weight',
+      'line-height',
+    ];
+    const name = `NavBarItem ${size} (${theme})`;
+    const r = await css(rest, props);
+    t.check(
+      `${name}: height, padding, radius`,
+      r.height === `${z.h}px` &&
+        r['padding-left'] === (await px(z.px)) &&
+        r['padding-right'] === (await px(z.px)) &&
+        r['border-top-left-radius'] === (await resolve('border-radius', `var(${z.radius})`)),
+      z,
+      r,
+    );
+    t.check(
+      `${name}: label 14/20 semibold`,
+      r['font-size'] === '14px' && r['line-height'] === '20px' && r['font-weight'] === '600',
+      '14/20 600',
+      [r['font-size'], r['line-height'], r['font-weight']],
+    );
+    t.check(
+      `${name}: rest has no fill, Text/Neutral/Subtle`,
+      r['background-color'] === 'rgba(0, 0, 0, 0)' && r.color === (await fg('Text/Neutral/Subtle')),
+      'Text/Neutral/Subtle',
+      r,
+    );
+    const widthRest = (await rest.boundingBox()).width;
+    await rest.hover();
+    const h = await css(rest, ['background-color', 'color', 'font-weight']);
+    t.check(
+      `${name}: hover is Background/Highlight/Subtlest Hover`,
+      h['background-color'] === (await bg('Background/Highlight/Subtlest Hover')) &&
+        h.color === (await fg('Text/Neutral/Subtle')),
+      'Subtlest Hover',
+      h,
+    );
+    t.check(
+      `${name}: hover does not change the width`,
+      (await rest.boundingBox()).width === widthRest,
+      widthRest,
+      (await rest.boundingBox()).width,
+    );
+    await page.mouse.move(0, 0);
+    const s = await css(sel, ['background-color', 'color', 'font-weight']);
+    t.check(
+      `${name}: selected fill, label and aria-current`,
+      s['background-color'] === (await bg('Background/Highlight/Selected')) &&
+        s.color === (await fg('Text/Neutral/Default')) &&
+        s['font-weight'] === '600' &&
+        (await sel.getAttribute('aria-current')) === 'page' &&
+        (await rest.getAttribute('aria-current')) === null,
+      'Selected',
+      [s, await sel.getAttribute('aria-current')],
+    );
+    await sel.hover();
+    t.check(
+      `${name}: selected keeps its fill on hover`,
+      (await css(sel, ['background-color']))['background-color'] ===
+        (await bg('Background/Highlight/Selected')),
+      'Selected',
+      await css(sel, ['background-color']),
+    );
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await rest.focus();
+    const f = await css(rest, [
+      'outline-style',
+      'outline-width',
+      'outline-offset',
+      'outline-color',
+      'box-shadow',
+    ]);
+    t.check(
+      `${name}: focus ring on the edge`,
+      f['outline-style'] === 'solid' &&
+        f['outline-width'] === '1px' &&
+        f['outline-offset'] === '-1px' &&
+        f['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')) &&
+        f['box-shadow'].includes(
+          await resolve('color', 'var(--color-border-highlight-focus-halo)'),
+        ),
+      'edge ring',
+      f,
+    );
+    await rest.blur();
+    const m = await css(menu, ['height', 'column-gap', 'color']);
+    const chevron = await menu.locator('svg').evaluate((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      hidden: e.getAttribute('aria-hidden'),
+    }));
+    t.check(
+      `${name}: menu item is a button with a 16px chevron and the right gap`,
+      m.height === `${z.h}px` &&
+        m['column-gap'] ===
+          (await resolve('padding-left', `calc(var(--spacing) * ${z.gap / 4})`)) &&
+        chevron.w === 16 &&
+        chevron.hidden === 'true' &&
+        m.color === r.color,
+      { gap: z.gap, chevron: 16 },
+      [m, chevron],
+    );
+    t.check(
+      `${name}: a link has no chevron`,
+      (await rest.locator('svg').count()) === 0,
+      0,
+      await rest.locator('svg').count(),
+    );
+    const ms = page.getByRole('button', { name: `${size} menu selected`, exact: true });
+    t.check(
+      `${name}: selected menu item`,
+      (await css(ms, ['background-color']))['background-color'] ===
+        (await bg('Background/Highlight/Selected')) &&
+        (await ms.getAttribute('aria-current')) === 'page',
+      'Selected',
+      await css(ms, ['background-color']),
+    );
+  }
+  await context.close();
+}
+{
+  // behaviour: click, Enter, current page switches in a nav
+  const { page, context } = await counter('components-navbaritem--press-counter');
+  const link = page.getByRole('link', { name: 'Projects' });
+  const n = async () => Number(await page.getByLabel('Presses').textContent());
+  await link.click();
+  await link.focus();
+  await page.keyboard.press('Enter');
+  t.check('NavBarItem: click and Enter press the link', (await n()) === 2, 2, await n());
+  await context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-navbaritem--in-a-nav-bar',
+    'light',
+  );
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  const items = nav.getByRole('link');
+  t.check(
+    'NavBarItem in a nav: Work is current',
+    (await items.nth(0).getAttribute('aria-current')) === 'page' &&
+      (await nav.locator('[aria-current]').count()) === 1,
+    'Work',
+    await nav.locator('[aria-current]').count(),
+  );
+  await items.nth(2).click();
+  t.check(
+    'NavBarItem in a nav: pressing another item moves aria-current',
+    (await items.nth(2).getAttribute('aria-current')) === 'page' &&
+      (await nav.locator('[aria-current]').count()) === 1,
+    'Writing',
+    await nav.locator('[aria-current]').count(),
+  );
+  const gaps = await items.evaluateAll((els) =>
+    els
+      .slice(1)
+      .map((e, i) => e.getBoundingClientRect().left - els[i].getBoundingClientRect().right),
+  );
+  t.check(
+    'NavBarItem in a nav: no gap between items',
+    gaps.every((g) => Math.abs(g) < 0.5),
+    0,
+    gaps,
+  );
+  await page.keyboard.press('Tab');
+  await items.nth(0).focus();
+  await page.keyboard.press('Tab');
+  t.check(
+    'NavBarItem in a nav: Tab moves from item to item',
+    await items.nth(1).evaluate((e) => e === document.activeElement),
+    true,
+    false,
+  );
+  await context.close();
+}
+
 await close();
 t.finish();

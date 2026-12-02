@@ -1,0 +1,127 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { NavBarItem } from './NavBarItem';
+
+const meta = {
+  title: 'Components/NavBarItem',
+  component: NavBarItem,
+  tags: ['autodocs'],
+  args: { label: 'Projects', href: '#projects', size: 'sm' },
+  argTypes: {
+    label: { control: 'text' },
+    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    isSelected: { control: 'boolean' },
+    href: { control: 'text' },
+    onPress: { action: 'pressed' },
+  },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: [
+          'One link in the NavBar. It is not used on its own.',
+          '',
+          '**Sizes.** `sm` is 32px (`size-lg`) with `radius-sm`, side padding `space-3` and a `space-1` gap. It is the size the NavBar uses. `md` is 40px with `radius-md`, `space-4` padding and a `space-2` gap, kept for larger bars. The label is always 14px semibold (`body/sm/sm-semibold`).',
+          '',
+          '**States.** The label is `Text/Neutral/Subtle`. Hover adds `Background/Highlight/Subtlest Hover`. A selected item has `Background/Highlight/Selected` and a `Text/Neutral/Default` label; it keeps that fill on hover. The weight never changes, so nothing shifts. Keyboard focus shows the focus ring on the edge, following the radius.',
+          '',
+          '**Link or menu.** With an `href` it is an `<a>` (React Aria `Link`). The current page sets `isSelected`, which adds `aria-current="page"`. With `iconAfter` it is a `<button>` with a 16px chevron-down for an item that opens a Menu. Put it inside React Aria’s `MenuTrigger`, which sets `aria-expanded` and `aria-haspopup="menu"`.',
+          '',
+          '**Accessibility.** Items go inside `<nav aria-label="Main">`. There is no disabled state in the design, so there is no `isDisabled` prop.',
+        ].join('\n'),
+      },
+    },
+  },
+} satisfies Meta<typeof NavBarItem>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <NavBarItem href="#sm" label="Small" size="sm" />
+      <NavBarItem href="#md" label="Medium" size="md" />
+    </div>
+  ),
+};
+
+export const Selected: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <NavBarItem href="#sm" label="Small selected" size="sm" isSelected />
+      <NavBarItem href="#md" label="Medium selected" size="md" isSelected />
+    </div>
+  ),
+};
+
+export const WithMenu: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <NavBarItem label="Sm menu" iconAfter size="sm" />
+      <NavBarItem label="Md menu" iconAfter size="md" />
+      <NavBarItem label="Selected menu" iconAfter isSelected />
+    </div>
+  ),
+};
+
+export const InANavBar: Story = {
+  render: () => {
+    const links = ['Work', 'About', 'Writing', 'Contact'];
+    const [current, setCurrent] = useState('Work');
+    return (
+      <nav aria-label="Main" className="flex">
+        {links.map((link) => (
+          <NavBarItem
+            key={link}
+            href={`#${link.toLowerCase()}`}
+            label={link}
+            isSelected={link === current}
+            onPress={() => setCurrent(link)}
+          />
+        ))}
+      </nav>
+    );
+  },
+};
+
+export const Matrix: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+      {(['sm', 'md'] as const).flatMap((size) => [
+        <NavBarItem key={`${size}-rest`} href={`#${size}`} label={`${size} rest`} size={size} />,
+        <NavBarItem
+          key={`${size}-selected`}
+          href={`#${size}s`}
+          label={`${size} selected`}
+          size={size}
+          isSelected
+        />,
+        <NavBarItem key={`${size}-menu`} label={`${size} menu`} size={size} iconAfter />,
+        <NavBarItem
+          key={`${size}-menu-selected`}
+          label={`${size} menu selected`}
+          size={size}
+          iconAfter
+          isSelected
+        />,
+      ])}
+    </div>
+  ),
+};
+
+export const PressCounter: Story = {
+  render: (args) => {
+    const [n, setN] = useState(0);
+    return (
+      <div className="flex items-center gap-4 body-md-regular text-neutral-default">
+        <NavBarItem {...args} onPress={() => setN((v) => v + 1)} />
+        <span>
+          Presses: <output aria-label="Presses">{n}</output>
+        </span>
+      </div>
+    );
+  },
+};

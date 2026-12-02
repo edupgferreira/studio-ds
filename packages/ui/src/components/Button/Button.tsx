@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
+import { useBusy } from '../../utils/useBusy';
 import { Spinner } from '../Spinner';
 
 export interface ButtonProps extends Omit<
@@ -78,13 +79,8 @@ export function Button({
   isLoading = false,
   ...props
 }: ButtonProps) {
-  // React Aria's Button doesn't pass aria-busy through, so it is set here: the button says it is
-  // loading to screen readers while the Spinner is hidden.
   const ref = useRef<HTMLButtonElement>(null);
-  useLayoutEffect(() => {
-    if (isLoading) ref.current?.setAttribute('aria-busy', 'true');
-    else ref.current?.removeAttribute('aria-busy');
-  }, [isLoading]);
+  useBusy(ref, isLoading);
 
   return (
     <AriaButton

@@ -323,3 +323,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - ESLint now blocks every other `opacity-N`, every `z-N` (including `z-0` and `-z-10`), and an opacity modifier on a colour (`bg-neutral-base/50`). Tailwind can't switch off its bare numbers, so the lint rule is what enforces this.
   - The Effects page in Storybook shows the seven tokens.
   - This entry was numbered 030 by the other session, which collided with "The Foundations pages in Storybook". It is 033 here.
+
+## 034 · IconButton and CloseButton
+- **IconButton selection:** `subtle`, `secondary` and `tertiary` can be a toggle. Passing `isSelected`, `defaultSelected` or `onChange` makes it one (`aria-pressed`). The types forbid these props on the other variants. A selected IconButton looks the same for all three: `Background/Neutral/Strong`, `Icon/Neutral/Inverse`, no border, 2px outside focus ring. Selected and disabled uses `Background/Neutral/Selected`.
+- **Selected replaces the variant classes** instead of adding to them, so two fills never compete in the CSS.
+- **Labels:** `label` is required on both and becomes the `aria-label`. Icons are `aria-hidden`.
+- **Loading:** the icon is hidden with `opacity-0` (keeping its space) and a Spinner sits on top. Presses are ignored, focus is kept.
+- **CloseButton:** `sm` is 24px and `md` is 32px, round, with the hover circle and icon colour from Figma. The 24px size has no touch-target growth (it meets WCAG 2.5.8).
+- **Tests:** `pnpm components:check` now covers both (866 checks).

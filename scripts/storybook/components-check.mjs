@@ -385,7 +385,7 @@ const counter = (id, args = '') => openStory(browser, origin, `${id}&args=${args
   const { page, context } = await openStory(browser, origin, 'components-button--loading', 'light');
   const resolve = resolver(page);
   for (const [variant, spec] of Object.entries(VARIANTS)) {
-    const svg = page.getByRole('button', { name: variant, exact: true }).locator('svg');
+    const svg = page.getByRole('button', { name: variant, exact: true }).locator('svg').last();
     const c = (await css(svg, ['color']))['color'];
     t.check(
       `Button ${variant} loading: spinner colour`,
@@ -523,6 +523,541 @@ const counter = (id, args = '') => openStory(browser, origin, `${id}&args=${args
     (await page.getByRole('separator').count()) === 0,
     0,
     await page.getByRole('separator').count(),
+  );
+  await context.close();
+}
+
+// ─── IconButton, against the Figma IconButton page (node 2028:3158) ─────────────────────────
+const IB_SIZES = {
+  sm: { box: 32, radius: '--radius-sm', icon: 16 },
+  md: { box: 40, radius: '--radius-md', icon: 20 },
+  lg: { box: 48, radius: '--radius-lg', icon: 24 },
+};
+const IB_DISABLED = { bg: 'Background/Neutral/Disabled', icon: 'Icon/Neutral/Disabled' };
+const IB_VARIANTS = {
+  primary: {
+    default: { bg: 'Background/Neutral/Strong', icon: 'Icon/Neutral/Inverse' },
+    hover: { bg: 'Background/Neutral/Strong Hover' },
+    disabled: IB_DISABLED,
+    ring: 'outside',
+    spinner: 'Icon/Neutral/Inverse',
+  },
+  subtle: {
+    default: { bg: 'Background/Neutral/Subtle', icon: 'Icon/Neutral/Default' },
+    hover: { bg: 'Background/Neutral/Subtle Hover' },
+    disabled: IB_DISABLED,
+    ring: 'edge',
+    spinner: 'Icon/Highlight/Default',
+  },
+  secondary: {
+    default: {
+      bg: 'Background/Neutral/Base',
+      icon: 'Icon/Neutral/Default',
+      border: 'Border/Neutral/Default',
+    },
+    hover: { bg: 'Background/Neutral/Base Hover', border: 'Border/Neutral/Hover' },
+    disabled: {
+      bg: 'Background/Neutral/Base',
+      icon: 'Icon/Neutral/Disabled',
+      border: 'Border/Neutral/Disabled',
+    },
+    ring: 'edge',
+    spinner: 'Icon/Highlight/Default',
+  },
+  tertiary: {
+    default: { bg: null, icon: 'Icon/Neutral/Default' },
+    hover: { bg: 'Background/Neutral/Base Hover' },
+    disabled: { bg: null, icon: 'Icon/Neutral/Disabled' },
+    ring: 'edge',
+    spinner: 'Icon/Highlight/Default',
+  },
+  danger: {
+    default: { bg: 'Background/Danger/Default', icon: 'Icon/Neutral/On Solid' },
+    hover: { bg: 'Background/Danger/Hover' },
+    disabled: IB_DISABLED,
+    ring: 'outside',
+    spinner: 'Icon/Neutral/On Solid',
+  },
+  highlight: {
+    default: { bg: 'Background/Highlight/Strong', icon: 'Icon/Neutral/On Solid' },
+    hover: { bg: 'Background/Highlight/Strong Hover' },
+    disabled: IB_DISABLED,
+    ring: 'outside',
+    spinner: 'Icon/Neutral/On Solid',
+  },
+};
+// subtle, secondary and tertiary can be selected: all three look the same
+const IB_SELECTED = {
+  default: { bg: 'Background/Neutral/Strong', icon: 'Icon/Neutral/Inverse' },
+  hover: { bg: 'Background/Neutral/Strong Hover' },
+  disabled: { bg: 'Background/Neutral/Selected', icon: 'Icon/Neutral/Disabled' },
+  spinner: 'Icon/Neutral/Inverse',
+};
+
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-iconbutton--matrix',
+    theme,
+  );
+  const resolve = resolver(page);
+  const colour = async (figma, prop = 'background-color') =>
+    figma ? resolve(prop, `var(${tokenVar(figma)})`) : TRANSPARENT;
+  const btn = (v, z) => page.getByRole('button', { name: `${v} ${z}`, exact: true });
+  for (const [variant, spec] of Object.entries(IB_VARIANTS)) {
+    for (const [size, z] of Object.entries(IB_SIZES)) {
+      const name = `IconButton ${variant} ${size} (${theme})`;
+      const b = btn(variant, size);
+      const s = await css(b, [
+        'width',
+        'height',
+        'border-top-left-radius',
+        'background-color',
+        'color',
+        'border-left-width',
+        'border-left-color',
+      ]);
+      t.check(
+        `${name}: size`,
+        s.width === `${z.box}px` && s.height === `${z.box}px`,
+        `${z.box}px`,
+        [s.width, s.height],
+      );
+      t.check(
+        `${name}: radius`,
+        s['border-top-left-radius'] === (await resolve('border-radius', `var(${z.radius})`)),
+        z.radius,
+        s['border-top-left-radius'],
+      );
+      t.check(
+        `${name}: fill`,
+        s['background-color'] === (await colour(spec.default.bg)),
+        spec.default.bg,
+        s['background-color'],
+      );
+      t.check(
+        `${name}: icon colour`,
+        s.color === (await colour(spec.default.icon, 'color')),
+        spec.default.icon,
+        s.color,
+      );
+      t.check(
+        `${name}: border`,
+        spec.default.border
+          ? s['border-left-color'] === (await colour(spec.default.border, 'border-left-color')) &&
+              s['border-left-width'] === '1px'
+          : s['border-left-width'] === '0px',
+        spec.default.border ?? 'none',
+        [s['border-left-width'], s['border-left-color']],
+      );
+      const svg = await b.locator('svg').evaluate((e) => parseFloat(getComputedStyle(e).width));
+      t.check(`${name}: icon size`, svg === z.icon, z.icon, svg);
+      const touch = await css(b, ['height'], '::before');
+      t.check(
+        `${name}: touch target`,
+        size === 'md' ? touch.height === '48px' : ['auto', '0px', ''].includes(touch.height),
+        size === 'md' ? '48px' : 'none',
+        touch,
+      );
+    }
+    const b = btn(variant, 'md');
+    await b.hover();
+    t.check(
+      `IconButton ${variant} hover (${theme})`,
+      (await css(b, ['background-color']))['background-color'] === (await colour(spec.hover.bg)),
+      spec.hover.bg,
+      await css(b, ['background-color']),
+    );
+    if (spec.hover.border)
+      t.check(
+        `IconButton ${variant} hover border (${theme})`,
+        (await css(b, ['border-left-color']))['border-left-color'] ===
+          (await colour(spec.hover.border, 'border-left-color')),
+        spec.hover.border,
+        await css(b, ['border-left-color']),
+      );
+    await page.mouse.down();
+    t.check(
+      `IconButton ${variant} pressed (${theme})`,
+      (await css(b, ['background-color']))['background-color'] === (await colour(spec.hover.bg)),
+      spec.hover.bg,
+      await css(b, ['background-color']),
+    );
+    await page.mouse.up();
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await b.focus();
+    const f = await css(b, [
+      'outline-style',
+      'outline-width',
+      'outline-offset',
+      'outline-color',
+      'box-shadow',
+    ]);
+    t.check(
+      `IconButton ${variant} focus ring (${theme})`,
+      f['outline-style'] === 'solid' &&
+        f['outline-width'] === '1px' &&
+        f['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')) &&
+        f['outline-offset'] === (spec.ring === 'edge' ? '-1px' : '2px') &&
+        f['box-shadow'].includes(
+          await resolve('color', 'var(--color-border-highlight-focus-halo)'),
+        ),
+      `${spec.ring} ring`,
+      f,
+    );
+    await b.blur();
+  }
+  await context.close();
+}
+{
+  // shape circle: fully round at every size
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-iconbutton--circle',
+    'light',
+  );
+  const resolve = resolver(page);
+  const full = await resolve('border-radius', 'var(--radius-full)');
+  for (const size of Object.keys(IB_SIZES)) {
+    const s = await css(page.getByRole('button', { name: `${size} circle`, exact: true }), [
+      'border-top-left-radius',
+      'width',
+    ]);
+    t.check(
+      `IconButton circle ${size}: radius-full`,
+      s['border-top-left-radius'] === full,
+      full,
+      s,
+    );
+  }
+  await context.close();
+}
+{
+  // selected and disabled, per variant
+  const light = await openStory(browser, origin, 'components-iconbutton--selected', 'light');
+  const resolve = resolver(light.page);
+  const colour = (figma, prop = 'background-color') => resolve(prop, `var(${tokenVar(figma)})`);
+  for (const variant of ['subtle', 'secondary', 'tertiary']) {
+    const on = light.page.getByRole('button', { name: `${variant} selected`, exact: true });
+    const off = light.page.getByRole('button', { name: `${variant} not selected`, exact: true });
+    const s = await css(on, ['background-color', 'color', 'border-left-width']);
+    t.check(
+      `IconButton ${variant} selected: strong fill, inverse icon, no border`,
+      s['background-color'] === (await colour(IB_SELECTED.default.bg)) &&
+        s.color === (await colour(IB_SELECTED.default.icon, 'color')) &&
+        s['border-left-width'] === '0px',
+      IB_SELECTED.default,
+      s,
+    );
+    t.check(
+      `IconButton ${variant}: aria-pressed`,
+      (await on.getAttribute('aria-pressed')) === 'true' &&
+        (await off.getAttribute('aria-pressed')) === 'false',
+      'true / false',
+      [await on.getAttribute('aria-pressed'), await off.getAttribute('aria-pressed')],
+    );
+    await on.hover();
+    t.check(
+      `IconButton ${variant} selected hover`,
+      (await css(on, ['background-color']))['background-color'] ===
+        (await colour(IB_SELECTED.hover.bg)),
+      IB_SELECTED.hover.bg,
+      await css(on, ['background-color']),
+    );
+    await light.page.mouse.move(0, 0);
+    await light.page.keyboard.press('Tab');
+    await on.focus();
+    const f = await css(on, ['outline-offset']);
+    t.check(
+      `IconButton ${variant} selected: focus ring 2px outside`,
+      f['outline-offset'] === '2px',
+      '2px',
+      f,
+    );
+    await on.blur();
+  }
+  await light.context.close();
+  const dis = await openStory(browser, origin, 'components-iconbutton--disabled', 'light');
+  const rd = resolver(dis.page);
+  for (const variant of ['subtle', 'secondary', 'tertiary']) {
+    const b = dis.page.getByRole('button', { name: `${variant} selected`, exact: true });
+    const s = await css(b, ['background-color', 'color']);
+    t.check(
+      `IconButton ${variant} selected disabled`,
+      s['background-color'] ===
+        (await rd('background-color', `var(${tokenVar(IB_SELECTED.disabled.bg)})`)) &&
+        s.color === (await rd('color', `var(${tokenVar(IB_SELECTED.disabled.icon)})`)),
+      IB_SELECTED.disabled,
+      s,
+    );
+  }
+  for (const [variant, spec] of Object.entries(IB_VARIANTS)) {
+    const b = dis.page.getByRole('button', { name: variant, exact: true });
+    const s = await css(b, ['background-color', 'color', 'border-left-color']);
+    t.check(
+      `IconButton ${variant} disabled: fill and icon`,
+      s['background-color'] ===
+        (spec.disabled.bg
+          ? await rd('background-color', `var(${tokenVar(spec.disabled.bg)})`)
+          : TRANSPARENT) && s.color === (await rd('color', `var(${tokenVar(spec.disabled.icon)})`)),
+      spec.disabled,
+      s,
+    );
+    if (spec.disabled.border)
+      t.check(
+        `IconButton ${variant} disabled: border`,
+        s['border-left-color'] ===
+          (await rd('border-left-color', `var(${tokenVar(spec.disabled.border)})`)),
+        spec.disabled.border,
+        s,
+      );
+    t.check(`IconButton ${variant} disabled: not focusable`, await b.isDisabled(), true, false);
+  }
+  await dis.context.close();
+}
+{
+  // behaviour: press, Enter, Space; toggle; loading and disabled ignore presses
+  const { page, context } = await counter('components-iconbutton--press-counter');
+  const b = page.getByRole('button', { name: 'Like' });
+  const n = async () => Number(await page.getByLabel('Presses').textContent());
+  await b.click();
+  await b.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  t.check('IconButton: click, Enter and Space press', (await n()) === 3, 3, await n());
+  t.check(
+    'IconButton: the label is the aria-label and the icon is hidden',
+    (await b.getAttribute('aria-label')) === 'Like' &&
+      (await b.locator('svg').getAttribute('aria-hidden')) === 'true',
+    'Like',
+    await b.getAttribute('aria-label'),
+  );
+  await context.close();
+}
+{
+  const { page, context } = await counter('components-iconbutton--toggle-counter');
+  const b = page.getByRole('button', { name: 'Like' });
+  const changes = async () => Number(await page.getByLabel('Changes').textContent());
+  await b.click();
+  t.check(
+    'IconButton toggle: click selects',
+    (await b.getAttribute('aria-pressed')) === 'true' && (await changes()) === 1,
+    'true, 1',
+    [await b.getAttribute('aria-pressed'), await changes()],
+  );
+  await b.focus();
+  await page.keyboard.press('Space');
+  t.check(
+    'IconButton toggle: Space deselects',
+    (await b.getAttribute('aria-pressed')) === 'false' && (await changes()) === 2,
+    'false, 2',
+    [await b.getAttribute('aria-pressed'), await changes()],
+  );
+  await context.close();
+  const loading = await counter('components-iconbutton--toggle-counter', 'isLoading:!true');
+  const lb = loading.page.getByRole('button', { name: 'Like' });
+  await lb.click({ force: true });
+  t.check(
+    'IconButton toggle loading: presses ignored and still unselected',
+    (await loading.page.getByLabel('Changes').textContent()) === '0' &&
+      (await lb.getAttribute('aria-pressed')) === 'false',
+    '0, false',
+    await lb.getAttribute('aria-pressed'),
+  );
+  await loading.context.close();
+}
+{
+  const plain = await counter('components-iconbutton--press-counter');
+  const loading = await counter('components-iconbutton--press-counter', 'isLoading:!true');
+  const pb = plain.page.getByRole('button', { name: 'Like' });
+  const lb = loading.page.getByRole('button', { name: 'Like' });
+  const pbox = await pb.boundingBox();
+  const lbox = await lb.boundingBox();
+  t.check(
+    'IconButton loading: keeps its size',
+    pbox.width === lbox.width && pbox.height === lbox.height,
+    [pbox.width, pbox.height],
+    [lbox.width, lbox.height],
+  );
+  t.check(
+    'IconButton loading: aria-busy, icon hidden, spinner hidden from screen readers and turning',
+    (await lb.getAttribute('aria-busy')) === 'true' &&
+      (await css(lb.locator('> span').first(), ['opacity'])).opacity === '0' &&
+      (await lb.locator('svg').nth(1).getAttribute('aria-hidden')) === 'true' &&
+      (await css(lb.locator('svg').nth(1), ['animation-name']))['animation-name'] === 'spin',
+    true,
+    await lb.getAttribute('aria-busy'),
+  );
+  await lb.click({ force: true });
+  t.check(
+    'IconButton loading: presses ignored, still focusable',
+    (await loading.page.getByLabel('Presses').textContent()) === '0' &&
+      (await lb.evaluate((el) => (el.focus(), document.activeElement === el))),
+    true,
+    false,
+  );
+  await plain.context.close();
+  await loading.context.close();
+  const dis = await counter('components-iconbutton--press-counter', 'isDisabled:!true');
+  await dis.page.getByRole('button', { name: 'Like' }).click({ force: true });
+  t.check(
+    'IconButton disabled: presses ignored',
+    (await dis.page.getByLabel('Presses').textContent()) === '0',
+    '0',
+    await dis.page.getByLabel('Presses').textContent(),
+  );
+  await dis.context.close();
+}
+{
+  // Spinner colour and size on the Loading story
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-iconbutton--loading',
+    'light',
+  );
+  const resolve = resolver(page);
+  for (const [variant, spec] of Object.entries(IB_VARIANTS)) {
+    const svg = page.getByRole('button', { name: variant, exact: true }).locator('svg').last();
+    const c = (await css(svg, ['color']))['color'];
+    t.check(
+      `IconButton ${variant} loading: spinner colour`,
+      c === (await resolve('color', `var(${tokenVar(spec.spinner)})`)),
+      spec.spinner,
+      c,
+    );
+  }
+  for (const variant of ['subtle', 'secondary', 'tertiary']) {
+    const svg = page
+      .getByRole('button', { name: `${variant} selected`, exact: true })
+      .locator('svg')
+      .last();
+    const c = (await css(svg, ['color']))['color'];
+    t.check(
+      `IconButton ${variant} selected loading: spinner follows the icon`,
+      c === (await resolve('color', `var(${tokenVar(IB_SELECTED.spinner)})`)),
+      IB_SELECTED.spinner,
+      c,
+    );
+  }
+  await context.close();
+}
+
+// ─── CloseButton, against the Figma CloseButton page (node 2129:17758) ──────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-closebutton--sizes',
+    theme,
+  );
+  const resolve = resolver(page);
+  const colour = (figma, prop = 'color') => resolve(prop, `var(${tokenVar(figma)})`);
+  for (const [size, z] of Object.entries({
+    sm: { box: 24, icon: 16, name: 'Clear' },
+    md: { box: 32, icon: 20, name: 'Close' },
+  })) {
+    const b = page.getByRole('button', { name: z.name, exact: true });
+    const s = await css(b, [
+      'width',
+      'height',
+      'border-top-left-radius',
+      'background-color',
+      'color',
+    ]);
+    const name = `CloseButton ${size} (${theme})`;
+    t.check(
+      `${name}: size, round, no fill, subtle icon`,
+      s.width === `${z.box}px` &&
+        s.height === `${z.box}px` &&
+        s['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-full)')) &&
+        s['background-color'] === TRANSPARENT &&
+        s.color === (await colour('Icon/Neutral/Subtle')),
+      z,
+      s,
+    );
+    const icon = await b.locator('svg').evaluate((e) => parseFloat(getComputedStyle(e).width));
+    t.check(`${name}: icon size`, icon === z.icon, z.icon, icon);
+    await b.hover();
+    const h = await css(b, ['background-color', 'color']);
+    t.check(
+      `${name}: hover circle and icon`,
+      h['background-color'] ===
+        (await colour('Background/Neutral/Subtle Hover', 'background-color')) &&
+        h.color === (await colour('Icon/Neutral/Hover')),
+      'Subtle Hover / Icon Hover',
+      h,
+    );
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await b.focus();
+    const f = await css(b, [
+      'outline-style',
+      'outline-width',
+      'outline-offset',
+      'outline-color',
+      'box-shadow',
+    ]);
+    t.check(
+      `${name}: focus ring on the edge`,
+      f['outline-style'] === 'solid' &&
+        f['outline-width'] === '1px' &&
+        f['outline-offset'] === '-1px' &&
+        f['outline-color'] === (await colour('Border/Highlight/Focus')) &&
+        f['box-shadow'].includes(await colour('Border/Highlight/Focus Halo')),
+      'edge ring',
+      f,
+    );
+    await b.blur();
+    t.check(
+      `${name}: no touch-target growth (24px meets WCAG 2.5.8)`,
+      ['auto', '0px', ''].includes((await css(b, ['height'], '::before')).height),
+      'none',
+      await css(b, ['height'], '::before'),
+    );
+  }
+  await context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-closebutton--disabled',
+    'light',
+  );
+  const resolve = resolver(page);
+  for (const name of ['Clear', 'Close']) {
+    const b = page.getByRole('button', { name, exact: true });
+    const s = await css(b, ['color', 'background-color']);
+    t.check(
+      `CloseButton ${name} disabled: icon colour, no fill, not focusable`,
+      s.color === (await resolve('color', 'var(--color-icon-neutral-disabled)')) &&
+        s['background-color'] === TRANSPARENT &&
+        (await b.isDisabled()),
+      'Icon/Neutral/Disabled',
+      s,
+    );
+  }
+  await context.close();
+}
+{
+  const { page, context } = await counter('components-closebutton--press-counter');
+  const b = page.getByRole('button', { name: 'Close' });
+  const n = async () => Number(await page.getByLabel('Presses').textContent());
+  await b.click();
+  await b.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  t.check('CloseButton: click, Enter and Space press', (await n()) === 3, 3, await n());
+  t.check(
+    'CloseButton: type=button, labelled, icon hidden',
+    (await b.getAttribute('type')) === 'button' &&
+      (await b.locator('svg').getAttribute('aria-hidden')) === 'true',
+    'button',
+    await b.getAttribute('type'),
   );
   await context.close();
 }

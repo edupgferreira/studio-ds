@@ -356,3 +356,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Icons:** Figma has `iconBefore` and `iconAfter` as on/off switches, so Button's controls are booleans that map to a lucide-react icon (Plus before, ArrowRight after). IconButton's `icon` is an instance swap in Figma, so its control is a pick from six lucide-react icons (Heart, Bookmark, Bell, Plus, Search, Settings). The components still take an icon component.
 - **Test:** `pnpm components:check` walks every control of every component, sets each option through the URL and fails if nothing changes or the story logs an error. It also checks that the icon controls draw the icon they name. A new component's stories are covered without any new code.
 - **Found by:** the owner, in the Button docs table (`iconBefore` and `iconAfter` had no control).
+
+## 039 · Storybook's docs pages and interface use the Studio DS fonts and tokens
+- **Problem:** the Autodocs pages and Introduction used Storybook's own theme (Nunito Sans, its colours), and Storybook's sidebar and toolbar did too, so only the Foundations pages looked like the design system.
+- **Docs pages:** `src/foundations/docs.css` restyles them with tokens only: Familjen Grotesk (`display/md`) for the page title, Aileron for text, the heading sizes, links in `Text/Info/*`, code on `Background/Neutral/Subtlest`, the props table, controls and preview box. It follows Light and Dark. Stories inside a page (`.sb-unstyled`) are left alone, so a link-based component keeps its own look.
+- **Storybook's interface:** `.storybook/manager.ts` sets Aileron and Source Code Pro, and `manager-head.html` loads the font files, served from `/fonts` (`staticDirs` in `main.ts`). The interface stays Storybook's light theme.
+- **Introduction:** a Logo header, then cards that link to every Foundations page and every component page. Add a card when a component lands.
+- **Not done:** the props table still lists every inherited React Aria prop (onPressStart, aria-*, form props). Hiding them is a separate choice.

@@ -1,6 +1,8 @@
 /* Docs-only styles for the Foundations pages in Storybook. Tokens only, like everything else.
    The swatch, space and size classes are generated (doc.generated.css). */
 
+@import './docs.css';
+
 /* A checkerboard behind a colour, so transparency shows (the Alpha colours, scrims, blurs). */
 .doc-checker {
   background-color: var(--color-neutral-light-0);

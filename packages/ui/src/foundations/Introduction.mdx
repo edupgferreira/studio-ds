@@ -1,24 +1,175 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Logo } from '../components/Logo';
 
 <Meta title="Introduction" />
 
+<div className="sb-unstyled flex flex-col gap-6">
+  <Logo size="4xl" label="Studio Design System" />
+  <p className="body-sm-regular text-neutral-subtle">Documentation</p>
+</div>
+
 # Studio Design System
 
-The Studio Design System in code: React components built with React Aria Components and
-Tailwind CSS v4, from tokens generated out of Figma.
+<div className="sb-unstyled max-w-lg">
+  <p className="body-md-regular text-neutral-subtle">
+    The Studio Design System in code: React components built with React Aria Components and Tailwind
+    CSS v4, from tokens generated out of Figma. Every value you see here comes from a token, so the
+    pages cannot disagree with the build.
+  </p>
+</div>
 
 ## Foundations
 
-The Foundations pages show the tokens the whole system is built on. They are drawn from the same
-exported data the CSS is generated from, so they can't disagree with the build. Use the toolbar to
-switch between Light and Dark and between the Layout widths.
-
-- **Colour:** the primitive palette, and the semantic tokens with their Light and Dark values.
-- **Typography:** every text style in its own class, the fonts and the scales.
-- **Spacing:** one 4px step for spacing and sizing, the layout grid, breakpoints and containers.
-- **Radius and border**, **Effects** (shadows and blur) and **Motion** (with a live demo).
-- **Icons:** the Lucide library, plus the custom Pix icon.
+<div className="sb-unstyled flex flex-col gap-4">
+  <p className="body-md-regular text-neutral-subtle max-w-lg">
+    The tokens the whole system is built on, drawn from the same exported data the CSS is generated
+    from. Use the toolbar to switch between Light and Dark and between the Layout widths.
+  </p>
+  <div className="doc-cards">
+    <a
+      href="?path=/story/foundations-colour--semantic"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Colour</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        The primitive palette, and the semantic tokens with their Light and Dark values.
+      </span>
+    </a>
+    <a
+      href="?path=/story/foundations-typography--overview"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Typography</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Every text style in its own class, the fonts and the scales.
+      </span>
+    </a>
+    <a
+      href="?path=/story/foundations-spacing--overview"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Spacing</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        One 4px step for spacing and sizing, the layout grid, breakpoints and containers.
+      </span>
+    </a>
+    <a
+      href="?path=/story/foundations-radius-and-border--overview"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Radius and border</span>
+      <span className="body-sm-regular text-neutral-subtle">Corner radii and border widths.</span>
+    </a>
+    <a
+      href="?path=/story/foundations-effects--overview"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Effects</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Shadows, blur, opacity and z-index.
+      </span>
+    </a>
+    <a
+      href="?path=/story/foundations-motion--overview"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Motion</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Durations and easing, with a live demo.
+      </span>
+    </a>
+    <a
+      href="?path=/story/foundations-icons--library"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Icons</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        The Lucide library, plus the custom Pix icon.
+      </span>
+    </a>
+  </div>
+</div>
 
 ## Components
 
-Components arrive next, starting with Divider.
+<div className="sb-unstyled flex flex-col gap-4">
+  <p className="body-md-regular text-neutral-subtle max-w-lg">
+    Each page has the purpose, every property with a working control, all the states, and the
+    accessibility and code notes from Figma.
+  </p>
+  <div className="doc-cards">
+    <a
+      href="?path=/docs/components-button--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Button</span>
+      <span className="body-sm-regular text-neutral-subtle">Triggers an action.</span>
+    </a>
+    <a
+      href="?path=/docs/components-iconbutton--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">IconButton</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        An icon-only button, which can be selected.
+      </span>
+    </a>
+    <a
+      href="?path=/docs/components-closebutton--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">CloseButton</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Clears a field or closes a surface.
+      </span>
+    </a>
+    <a
+      href="?path=/docs/components-navbaritem--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">NavBarItem</span>
+      <span className="body-sm-regular text-neutral-subtle">One link in the NavBar.</span>
+    </a>
+    <a
+      href="?path=/docs/components-logo--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Logo</span>
+      <span className="body-sm-regular text-neutral-subtle">The logo mark, in five sizes.</span>
+    </a>
+    <a
+      href="?path=/docs/components-divider--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Divider</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Separates content into clear groups.
+      </span>
+    </a>
+    <a
+      href="?path=/docs/components-spinner--docs"
+      target="_top"
+      className="border border-neutral-subtle bg-base hover:bg-neutral-subtlest flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="heading-lg-semibold text-neutral-default">Spinner</span>
+      <span className="body-sm-regular text-neutral-subtle">Shows that something is loading.</span>
+    </a>
+  </div>
+  <p className="body-sm-regular text-neutral-subtle max-w-lg">
+    More components arrive in this order: Tag, the Menu family, the overlays, the NavBar, then the
+    form controls.
+  </p>
+</div>

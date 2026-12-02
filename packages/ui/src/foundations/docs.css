@@ -1,0 +1,231 @@
+/* Docs-only styles for Storybook's own docs pages (the Autodocs pages, Introduction.mdx).
+   They make those pages look like the Foundations pages: Studio DS fonts, text styles and colours,
+   in Light and Dark. Tokens only, like everything else. Storybook styles these elements with
+   its own theme, so the selectors start with .sbdocs to win over it. */
+
+.sbdocs.sbdocs-wrapper {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-neutral-default);
+  font-family: var(--font-sans);
+}
+
+.sbdocs.sbdocs-content {
+  max-width: var(--container-page);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-md);
+  letter-spacing: var(--tracking-relaxed);
+  color: var(--color-text-neutral-default);
+}
+
+/* Everything below applies to the page's own text, not to the stories inside it (Storybook marks
+   a story with .sb-unstyled), so a NavBarItem link in a preview keeps its own look. */
+
+/* Headings: display/md for the page title, heading/xl and heading/lg below it. */
+.sbdocs .sbdocs-title,
+.sbdocs.sbdocs-content h1:not(.sb-unstyled *) {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--display-md-size);
+  line-height: var(--display-md-leading);
+  letter-spacing: var(--display-md-tracking);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs.sbdocs-content h2:not(.sb-unstyled *) {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: var(--tracking-regular);
+  color: var(--color-text-neutral-default);
+  border-bottom: 0;
+}
+
+.sbdocs.sbdocs-content h3:not(.sb-unstyled *),
+.sbdocs.sbdocs-content h4:not(.sb-unstyled *) {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  letter-spacing: var(--tracking-regular);
+  color: var(--color-text-neutral-subtle);
+}
+
+/* Vertical rhythm: the base reset removes every margin, so the page text sets its own. */
+.sbdocs .sbdocs-title {
+  margin-top: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.sbdocs.sbdocs-content h2:not(.sb-unstyled *) {
+  margin-top: calc(var(--spacing) * 12);
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.sbdocs.sbdocs-content h3:not(.sb-unstyled *),
+.sbdocs.sbdocs-content h4:not(.sb-unstyled *) {
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 3);
+}
+
+.sbdocs.sbdocs-content p:not(.sb-unstyled *),
+.sbdocs.sbdocs-content ul:not(.sb-unstyled *),
+.sbdocs.sbdocs-content ol:not(.sb-unstyled *) {
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.sbdocs.sbdocs-content li:not(.sb-unstyled *) {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+/* Body text and lists. Prose stays at a readable line length. */
+.sbdocs.sbdocs-content p:not(.sb-unstyled *),
+.sbdocs.sbdocs-content li:not(.sb-unstyled *) {
+  max-width: var(--container-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-md);
+  letter-spacing: var(--tracking-relaxed);
+  color: var(--color-text-neutral-subtle);
+}
+
+.sbdocs.sbdocs-content strong:not(.sb-unstyled *) {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-neutral-default);
+}
+
+/* Links: semibold and underlined, Text/Info/Default, Text/Info/Hover on hover. */
+.sbdocs.sbdocs-content a:not(.sb-unstyled *) {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-info-default);
+  text-decoration-line: underline;
+}
+
+.sbdocs.sbdocs-content a:not(.sb-unstyled *):hover {
+  color: var(--color-text-info-hover);
+}
+
+/* Inline code and code blocks: the code text style on a subtle fill. */
+.sbdocs.sbdocs-content code:not(.sb-unstyled *),
+.sbdocs.sbdocs-content pre:not(.sb-unstyled *) {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-regular);
+}
+
+.sbdocs.sbdocs-content :not(pre) > code:not(.sb-unstyled *) {
+  padding-inline: calc(var(--spacing) * 1);
+  border: var(--border-width-1) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-neutral-subtlest);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs.sbdocs-content pre:not(.sb-unstyled *) {
+  border: var(--border-width-1) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-neutral-subtlest);
+  color: var(--color-text-neutral-default);
+}
+
+/* The story preview box and its toolbar. */
+.sbdocs .sbdocs-preview {
+  border: var(--border-width-1) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-base);
+  box-shadow: none;
+}
+
+.sbdocs .sbdocs-preview .docs-story {
+  background-color: var(--color-surface-base);
+}
+
+.sbdocs .docblock-code-toggle,
+.sbdocs .sbdocs-preview-actions button {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-text-neutral-subtle);
+}
+
+/* The props table. */
+.sbdocs .docblock-argstable {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-text-neutral-subtle);
+}
+
+.sbdocs .docblock-argstable.docblock-argstable th,
+.sbdocs .docblock-argstable.docblock-argstable td {
+  border-color: var(--color-border-neutral-subtle);
+  background-color: transparent;
+  color: var(--color-text-neutral-subtle);
+}
+
+.sbdocs .docblock-argstable th {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs .docblock-argstable.docblock-argstable td:first-of-type {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs .docblock-argstable tbody {
+  border-color: var(--color-border-neutral-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-base);
+  box-shadow: none;
+}
+
+.sbdocs .docblock-argstable.docblock-argstable tbody tr {
+  background-color: transparent;
+}
+
+/* The toolbar above the story (zoom and open in a new tab). */
+.sbdocs .sbdocs-preview > div:first-child {
+  background-color: var(--color-surface-base);
+  border-color: var(--color-border-neutral-subtle);
+}
+
+.sbdocs .sbdocs-preview > div:first-child button {
+  color: var(--color-icon-neutral-subtle);
+}
+
+/* The radio and checkbox labels in the controls, and the reset and copy buttons. */
+.sbdocs .docblock-argstable label {
+  background-color: var(--color-bg-neutral-subtle);
+}
+
+.sbdocs .docblock-argstable button {
+  background-color: var(--color-bg-neutral-subtle);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs .docblock-argstable code,
+.sbdocs .docblock-argstable span[class*='css-'] {
+  font-family: var(--font-mono);
+}
+
+/* The controls inside the table (inputs, selects, radios) take the page text style. */
+.sbdocs .docblock-argstable input,
+.sbdocs .docblock-argstable select,
+.sbdocs .docblock-argstable textarea,
+.sbdocs .docblock-argstable label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-neutral-default);
+}
+
+.sbdocs .docblock-argstable input[type='text'],
+.sbdocs .docblock-argstable input[type='number'],
+.sbdocs .docblock-argstable select,
+.sbdocs .docblock-argstable textarea {
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-base);
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--color-border-neutral-default);
+}

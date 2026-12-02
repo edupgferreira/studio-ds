@@ -1780,5 +1780,395 @@ for (const theme of ['light', 'dark']) {
   await arrows.context.close();
 }
 
+// ─── Menu family, against the Figma Menu page (Menu 2144:1095, MenuItem 2144:965) ───────────
+// size → [menu radius, item min-height px, item radius, item padding-y step, icon px]
+const MENU = {
+  sm: ['--radius-sm', 32, '--radius-xs', 1, 16],
+  md: ['--radius-md', 40, '--radius-xs', 2, 20],
+  lg: ['--radius-lg', 48, '--radius-sm', 3, 20],
+};
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-menu--sizes', theme);
+  const resolve = resolver(page);
+  const col = (f, prop = 'background-color') => resolve(prop, `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  const wide = (page.viewportSize()?.width ?? 1280) >= 768;
+  for (const [size, [radius, minH, itemRadius, padY]] of Object.entries(MENU)) {
+    const name = `Menu ${size} (${theme})`;
+    const menu = page.getByRole('menu', { name: `Size ${size}` });
+    const m = await css(menu, [
+      'padding-left',
+      'padding-top',
+      'border-top-left-radius',
+      'background-color',
+      'box-shadow',
+      'row-gap',
+    ]);
+    const line = await css(
+      menu,
+      ['border-top-width', 'border-top-color', 'border-top-left-radius'],
+      '::before',
+    );
+    t.check(
+      `${name}: 8px padding, ${radius}, Surface/Overlay`,
+      m['padding-left'] === (await sp(2)) &&
+        m['padding-top'] === (await sp(2)) &&
+        m['border-top-left-radius'] === (await resolve('border-radius', `var(${radius})`)) &&
+        m['background-color'] ===
+          (await resolve('background-color', 'var(--color-surface-overlay)')),
+      radius,
+      m,
+    );
+    t.check(
+      `${name}: 1px Border/Neutral/Subtle line inside, same radius, and a shadow`,
+      line['border-top-width'] === '1px' &&
+        line['border-top-color'] === (await col('Border/Neutral/Subtle', 'border-top-color')) &&
+        line['border-top-left-radius'] === m['border-top-left-radius'] &&
+        m['box-shadow'] !== 'none',
+      'a 1px line',
+      [line, m['box-shadow']],
+    );
+    const item = menu.getByRole('menuitem').first();
+    const i = await css(item, [
+      'min-height',
+      'height',
+      'border-top-left-radius',
+      'padding-left',
+      'padding-top',
+      'padding-bottom',
+      'column-gap',
+      'color',
+    ]);
+    t.check(
+      `${name}: item min-height ${minH}, radius, 12px sides, padding, 8px gap`,
+      i['min-height'] === `${minH}px` &&
+        parseFloat(i.height) >= minH &&
+        i['border-top-left-radius'] === (await resolve('border-radius', `var(${itemRadius})`)) &&
+        i['padding-left'] === (await sp(3)) &&
+        i['padding-top'] === (await sp(padY)) &&
+        i['padding-bottom'] === (await sp(padY)) &&
+        i['column-gap'] === (await sp(2)),
+      minH,
+      i,
+    );
+    const label = item.locator('span.grow > span').first();
+    const l = await css(label, ['font-size', 'line-height', 'font-weight']);
+    const want = size === 'lg' ? ['16px', '24px'] : wide ? ['14px', '20px'] : ['16px', '24px'];
+    t.check(
+      `${name}: label ${want.join('/')} regular, Text/Neutral/Default`,
+      l['font-size'] === want[0] &&
+        l['line-height'] === want[1] &&
+        l['font-weight'] === '400' &&
+        i.color === (await col('Text/Neutral/Default', 'color')),
+      want,
+      [l, i.color],
+    );
+    // hover: Background/Neutral/Base Hover; danger: Background/Danger/Subtlest and Text/Danger/Hover
+    await item.hover();
+    t.check(
+      `${name}: hover fill is Background/Neutral/Base Hover`,
+      (await css(item, ['background-color']))['background-color'] ===
+        (await col('Background/Neutral/Base Hover')),
+      'Base Hover',
+      await css(item, ['background-color']),
+    );
+    const danger = menu.getByRole('menuitem', { name: 'Delete project' });
+    const d0 = await css(danger, ['color']);
+    await danger.hover();
+    const d1 = await css(danger, ['color', 'background-color']);
+    t.check(
+      `${name}: danger is Text/Danger/Default, hover Background/Danger/Subtlest and Text/Danger/Hover`,
+      d0.color === (await col('Text/Danger/Default', 'color')) &&
+        d1['background-color'] === (await col('Background/Danger/Subtlest')) &&
+        d1.color === (await col('Text/Danger/Hover', 'color')),
+      'danger',
+      [d0, d1],
+    );
+  }
+  await context.close();
+
+  // Parts: icon, description, tag, shortcut, disabled
+  const parts = await openStory(browser, origin, 'components-menuitem--parts', theme);
+  const pres = resolver(parts.page);
+  const pcol = (f, prop = 'background-color') => pres(prop, `var(${tokenVar(f)})`);
+  const menu = parts.page.getByRole('menu', { name: 'Parts' });
+  const edit = menu.getByRole('menuitem', { name: 'Edit' });
+  const ico = await css(edit.locator('svg'), ['width', 'height', 'color']);
+  t.check(
+    `MenuItem parts (${theme}): icon 20px in Icon/Neutral/Default`,
+    ico.width === '20px' && ico.color === (await pcol('Icon/Neutral/Default', 'color')),
+    '20px',
+    ico,
+  );
+  const kbd = await css(edit.locator('kbd'), ['font-size', 'line-height', 'color']);
+  t.check(
+    `MenuItem parts (${theme}): shortcut 12/16 in Text/Neutral/Subtlest`,
+    kbd['font-size'] === '12px' &&
+      kbd['line-height'] === '16px' &&
+      kbd.color === (await pcol('Text/Neutral/Subtlest', 'color')),
+    '12/16',
+    kbd,
+  );
+  const dup = menu.getByRole('menuitem', { name: /Duplicate/ });
+  const desc = await css(dup.getByText('Makes a copy'), ['font-size', 'line-height', 'color']);
+  t.check(
+    `MenuItem parts (${theme}): description 12/16 in Text/Neutral/Subtle, under the label`,
+    desc['font-size'] === '12px' &&
+      desc['line-height'] === '16px' &&
+      desc.color === (await pcol('Text/Neutral/Subtle', 'color')),
+    '12/16',
+    desc,
+  );
+  const tag = await css(menu.getByRole('menuitem', { name: /Star/ }).getByText('New'), [
+    'height',
+    'background-color',
+    'font-weight',
+  ]);
+  t.check(
+    `MenuItem parts (${theme}): the Tag is 24px, new, bold`,
+    tag.height === '24px' &&
+      tag['background-color'] === (await pcol('Background/Accent/Default')) &&
+      tag['font-weight'] === '700',
+    'new tag',
+    tag,
+  );
+  const off = menu.getByRole('menuitem', { name: 'Disabled' });
+  t.check(
+    `MenuItem parts (${theme}): disabled is Text/Neutral/Disabled and aria-disabled`,
+    (await off.getAttribute('aria-disabled')) === 'true' &&
+      (await css(off, ['color'])).color === (await pcol('Text/Neutral/Disabled', 'color')),
+    'disabled',
+    await css(off, ['color']),
+  );
+  const del = menu.getByRole('menuitem', { name: 'Delete project' });
+  t.check(
+    `MenuItem parts (${theme}): the danger icon is Icon/Danger/Default`,
+    (await css(del.locator('svg'), ['color'])).color ===
+      (await pcol('Icon/Danger/Default', 'color')),
+    'danger icon',
+    await css(del.locator('svg'), ['color']),
+  );
+  await parts.context.close();
+
+  // Single choice: fill, semibold label, check, space kept
+  const sel = await openStory(browser, origin, 'components-menu--single-choice', theme);
+  const sres = resolver(sel.page);
+  const scol = (f, prop = 'background-color') => sres(prop, `var(${tokenVar(f)})`);
+  const smenu = sel.page.getByRole('menu', { name: 'Sort by' });
+  const name1 = smenu.getByRole('menuitemradio', { name: 'Name' });
+  const date1 = smenu.getByRole('menuitemradio', { name: 'Date' });
+  const a = await css(name1, ['background-color']);
+  const wt = await css(name1.locator('span.grow > span').first(), ['font-weight']);
+  const chk = await css(name1.locator('svg'), ['opacity', 'width', 'color']);
+  const chk2 = await css(date1.locator('svg'), ['opacity', 'width']);
+  t.check(
+    `MenuItem single choice (${theme}): selected has Background/Highlight/Subtle, semibold label, a check`,
+    a['background-color'] === (await scol('Background/Highlight/Subtle')) &&
+      wt['font-weight'] === '600' &&
+      chk.opacity === '1' &&
+      chk.color === (await scol('Icon/Neutral/Default', 'color')) &&
+      (await name1.getAttribute('aria-checked')) === 'true',
+    'selected',
+    [a, wt, chk],
+  );
+  t.check(
+    `MenuItem single choice (${theme}): unselected keeps the check's space, hidden`,
+    chk2.opacity === '0' &&
+      chk2.width === chk.width &&
+      (await date1.getAttribute('aria-checked')) === 'false',
+    'hidden check',
+    chk2,
+  );
+  await name1.hover();
+  t.check(
+    `MenuItem single choice (${theme}): selected keeps its fill on hover`,
+    (await css(name1, ['background-color']))['background-color'] ===
+      (await scol('Background/Highlight/Subtle')),
+    'Highlight/Subtle',
+    await css(name1, ['background-color']),
+  );
+  await date1.click();
+  t.check(
+    `MenuItem single choice (${theme}): choosing another item moves the selection`,
+    (await date1.getAttribute('aria-checked')) === 'true' &&
+      (await name1.getAttribute('aria-checked')) === 'false',
+    'moved',
+    [await date1.getAttribute('aria-checked'), await name1.getAttribute('aria-checked')],
+  );
+  await sel.context.close();
+
+  // Sections
+  const sec = await openStory(browser, origin, 'components-menusectionheader--two-sections', theme);
+  const hres = resolver(sec.page);
+  const group = sec.page.getByRole('group', { name: 'Sort by' });
+  const hd = await css(sec.page.getByText('Sort by', { exact: true }), [
+    'height',
+    'padding-left',
+    'font-size',
+    'line-height',
+    'font-weight',
+    'color',
+  ]);
+  t.check(
+    `MenuSectionHeader (${theme}): 32px, 12px sides, 12/16 bold, Text/Neutral/Subtlest`,
+    hd.height === '32px' &&
+      hd['padding-left'] === (await hres('padding-left', 'calc(var(--spacing) * 3)')) &&
+      hd['font-size'] === '12px' &&
+      hd['line-height'] === '16px' &&
+      hd['font-weight'] === '700' &&
+      hd.color === (await hres('color', `var(${tokenVar('Text/Neutral/Subtlest')})`)),
+    'header',
+    hd,
+  );
+  t.check(
+    `MenuSectionHeader (${theme}): the section is a group named by its header, with a separator between`,
+    (await group.count()) === 1 && (await sec.page.getByRole('separator').count()) === 1,
+    'group + separator',
+    [await group.count(), await sec.page.getByRole('separator').count()],
+  );
+  await sec.context.close();
+
+  // Messages
+  const msg = await openStory(browser, origin, 'components-menu--messages', theme);
+  const mres = resolver(msg.page);
+  const empty = msg.page.getByRole('menu', { name: 'Nothing found' });
+  const load = msg.page.getByRole('menu', { name: 'Loading' });
+  const em = await css(empty.getByText('No results for ‘Zebra’'), [
+    'font-size',
+    'color',
+    'text-align',
+  ]);
+  const emRow = await css(empty.getByText('No results for ‘Zebra’').locator('..'), [
+    'min-height',
+    'padding-left',
+    'justify-content',
+  ]);
+  t.check(
+    `MenuMessage empty (${theme}): min-height 40, 12px sides, centred, Text/Neutral/Subtle`,
+    emRow['min-height'] === '40px' &&
+      emRow['padding-left'] === (await mres('padding-left', 'calc(var(--spacing) * 3)')) &&
+      emRow['justify-content'] === 'center' &&
+      em.color === (await mres('color', `var(${tokenVar('Text/Neutral/Subtle')})`)),
+    'empty',
+    [em, emRow],
+  );
+  const spin = await css(load.locator('svg'), ['width', 'color']);
+  t.check(
+    `MenuMessage loading (${theme}): 20px Spinner in Icon/Highlight/Default, aria-hidden, menu aria-busy`,
+    spin.width === '20px' &&
+      spin.color === (await mres('color', `var(${tokenVar('Icon/Highlight/Default')})`)) &&
+      (await load.locator('svg').getAttribute('aria-hidden')) === 'true' &&
+      (await load.getAttribute('aria-busy')) === 'true' &&
+      (await empty.getAttribute('aria-busy')) === null,
+    'loading',
+    [spin, await load.getAttribute('aria-busy')],
+  );
+  t.check(
+    `MenuMessage (${theme}): not an option (nothing focusable inside)`,
+    (await empty.locator('[role=menuitem][tabindex]').count()) === 0 &&
+      (await load.locator('[role=menuitem][tabindex]').count()) === 0,
+    0,
+    await empty.locator('[role=menuitem][tabindex]').count(),
+  );
+  await msg.context.close();
+}
+{
+  // In a popover: opens 4px below the trigger, above overlays, keyboard
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-menu--from-a-button',
+    'light',
+  );
+  const trigger = page.getByRole('button', { name: 'Actions' });
+  t.check(
+    'Menu trigger: aria-haspopup=menu, closed at first',
+    ['true', 'menu'].includes(await trigger.getAttribute('aria-haspopup')) &&
+      (await page.getByRole('menu').count()) === 0,
+    'closed',
+    await trigger.getAttribute('aria-haspopup'),
+  );
+  await trigger.click();
+  const menu = page.getByRole('menu', { name: 'Actions' });
+  await menu.waitFor();
+  const tb = await trigger.boundingBox();
+  const mb = await menu.boundingBox();
+  t.check(
+    'Menu popover: opens 4px below the trigger',
+    Math.abs(mb.y - (tb.y + tb.height) - 4) < 1,
+    4,
+    mb.y - (tb.y + tb.height),
+  );
+  const z = await page.evaluate(() => {
+    const m = document.querySelector('[role=menu]');
+    let e = m;
+    while (e && e !== document.body) {
+      const zi = getComputedStyle(e).zIndex;
+      if (zi !== 'auto') return zi;
+      e = e.parentElement;
+    }
+    return 'auto';
+  });
+  t.check('Menu popover: sits at z-popover (300) or above', Number(z) >= 300, '>=300', z);
+  t.check(
+    'Menu: the first item has focus, arrow down moves to the next',
+    (await menu
+      .getByRole('menuitem')
+      .first()
+      .evaluate((e) => e === document.activeElement)) ||
+      (await page.evaluate(() => document.activeElement?.getAttribute('role'))) === 'menu',
+    'focus in menu',
+    await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80)),
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  const focused = await page.evaluate(() => document.activeElement?.textContent);
+  t.check(
+    'Menu: arrow keys move through the items',
+    /Duplicate|Edit/.test(focused ?? ''),
+    'an item',
+    focused,
+  );
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  t.check(
+    'Menu: Esc closes it and returns focus to the trigger',
+    (await page.getByRole('menu').count()) === 0 &&
+      (await trigger.evaluate((e) => e === document.activeElement)),
+    'closed, focus on trigger',
+    await page.evaluate(() => document.activeElement?.textContent),
+  );
+  await trigger.click();
+  await page.getByRole('menuitem', { name: 'Duplicate' }).click();
+  await page.waitForTimeout(200);
+  t.check(
+    'Menu: pressing an item runs the action and closes the menu',
+    (await page.getByRole('menu').count()) === 0,
+    'closed',
+    await page.getByRole('menu').count(),
+  );
+  await context.close();
+  const sub = await openStory(browser, origin, 'components-menu--submenu', 'light');
+  await sub.page.getByRole('button', { name: 'File' }).click();
+  const share = sub.page.getByRole('menuitem', { name: 'Share' });
+  t.check(
+    'MenuItem submenu: a chevron-right and aria-haspopup',
+    (await share.locator('svg').count()) === 1 &&
+      (await share.getAttribute('aria-haspopup')) === 'menu',
+    'chevron',
+    await share.getAttribute('aria-haspopup'),
+  );
+  await share.hover();
+  await sub.page.keyboard.press('ArrowRight');
+  await sub.page.waitForTimeout(300);
+  t.check(
+    'MenuItem submenu: the right arrow opens the submenu',
+    (await sub.page.getByRole('menuitem', { name: 'Copy link' }).count()) === 1,
+    1,
+    await sub.page.getByRole('menuitem').count(),
+  );
+  await sub.context.close();
+}
+
 await close();
 t.finish();

@@ -114,6 +114,11 @@ const looks = {
 const base =
   'inline-flex h-6 shrink-0 items-center gap-1 rounded-xs px-1 outline-none body-xs-bold';
 
+/** A tag that only looks like one, for other components (the Tag in a MenuItem). Not interactive. */
+export function TagBadge({ label, variant = 'new' }: Pick<TagProps, 'label' | 'variant'>) {
+  return <span className={cx(base, looks[variant].rest)}>{label}</span>;
+}
+
 export function Tag({ id, label, variant = 'default', iconBefore: IconBefore, ...link }: TagProps) {
   const look = looks[variant];
   return (

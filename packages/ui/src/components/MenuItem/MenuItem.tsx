@@ -1,0 +1,171 @@
+import { Check, ChevronRight } from 'lucide-react';
+import {
+  MenuItem as AriaMenuItem,
+  MenuSection,
+  type MenuItemProps as AriaMenuItemProps,
+} from 'react-aria-components';
+import { cx } from '../../utils/cx';
+import type { IconComponent } from '../../utils/icon';
+import { useMenuSize, type MenuSize } from '../Menu/context';
+import { TagBadge } from '../Tag/Tag';
+
+export interface MenuItemProps extends Pick<
+  AriaMenuItemProps,
+  'id' | 'onAction' | 'href' | 'target' | 'rel' | 'isDisabled' | 'textValue'
+> {
+  label: string;
+  /** Takes the Menu's size when left out. Use the same size as the Menu. */
+  size?: MenuSize;
+  /** `danger` is for destructive actions, and only goes with an item that has no selection. */
+  variant?: 'default' | 'danger';
+  /** A few words under the label. */
+  description?: string;
+  /** The keyboard shortcut, for example ⌘E. Shown at the end, for people who use it. */
+  shortcut?: string;
+  /** The text of a Tag (the `new` variant) at the end of the item. */
+  tag?: string;
+  /** An icon component, for example a lucide-react icon. It is decorative (aria-hidden). */
+  iconBefore?: IconComponent;
+}
+
+// Min-height size-lg, size-xl or size-2xl, the padding to match, and the text style. The radius is
+// the Menu's minus its 8px padding, so the corners nest: radius-xs for sm and md, radius-sm for lg.
+const sizes = {
+  sm: {
+    box: 'min-h-8 rounded-xs py-1 field-md-regular',
+    semibold: 'field-md-semibold',
+    description: 'body-xs-regular',
+    icon: 'size-4',
+  },
+  md: {
+    box: 'min-h-10 rounded-xs py-2 field-md-regular',
+    semibold: 'field-md-semibold',
+    description: 'body-xs-regular',
+    icon: 'size-5',
+  },
+  lg: {
+    box: 'min-h-12 rounded-sm py-3 body-md-regular',
+    semibold: 'body-md-semibold',
+    description: 'body-sm-regular',
+    icon: 'size-5',
+  },
+} as const;
+
+const base = 'flex w-full cursor-default items-center gap-2 px-3 outline-none';
+
+// Hover is also the keyboard-active item (React Aria moves focus to the item under the pointer
+// too), so both use the same fill. A selected item keeps its own fill on hover, so the fill
+// replaces the hover one instead of adding to it.
+const looks = {
+  default:
+    'text-neutral-default data-hovered:bg-neutral-base-hover data-focused:bg-neutral-base-hover',
+  danger:
+    'text-danger-default data-hovered:bg-danger-subtlest data-hovered:text-danger-hover ' +
+    'data-focused:bg-danger-subtlest data-focused:text-danger-hover',
+  selected: 'bg-highlight-subtle text-neutral-default',
+  disabled: 'text-neutral-disabled',
+} as const;
+
+export function MenuItem({
+  label,
+  size,
+  variant = 'default',
+  description,
+  shortcut,
+  tag,
+  iconBefore: IconBefore,
+  textValue,
+  ...props
+}: MenuItemProps) {
+  const menuSize = useMenuSize();
+  const s = sizes[size ?? menuSize];
+  return (
+    <AriaMenuItem
+      {...props}
+      textValue={textValue ?? label}
+      className={({ isSelected, isDisabled, selectionMode }) =>
+        cx(
+          base,
+          s.box,
+          isDisabled
+            ? looks.disabled
+            : selectionMode === 'single' && isSelected
+              ? looks.selected
+              : looks[variant],
+        )
+      }
+    >
+      {({ isSelected, isDisabled, selectionMode, hasSubmenu }) => {
+        const hasCheck = selectionMode === 'single';
+        return (
+          <>
+            {IconBefore && (
+              <IconBefore
+                aria-hidden
+                className={cx(
+                  s.icon,
+                  'shrink-0',
+                  isDisabled
+                    ? 'icon-neutral-disabled'
+                    : variant === 'danger'
+                      ? 'icon-danger-default'
+                      : 'icon-neutral-default',
+                )}
+              />
+            )}
+            <span className="flex min-w-0 grow flex-col">
+              <span className={cx(hasCheck && isSelected && s.semibold)}>{label}</span>
+              {description && (
+                <span
+                  className={cx(
+                    s.description,
+                    isDisabled ? 'text-neutral-disabled' : 'text-neutral-subtle',
+                  )}
+                >
+                  {description}
+                </span>
+              )}
+            </span>
+            {tag && <TagBadge label={tag} />}
+            {shortcut && (
+              <kbd
+                className={cx(
+                  'body-xs-regular',
+                  isDisabled ? 'text-neutral-disabled' : 'text-neutral-subtlest',
+                )}
+              >
+                {shortcut}
+              </kbd>
+            )}
+            {hasSubmenu && (
+              <ChevronRight
+                aria-hidden="true"
+                strokeWidth={2}
+                className="size-5 shrink-0 icon-neutral-subtle"
+              />
+            )}
+            {hasCheck && (
+              <Check
+                aria-hidden="true"
+                strokeWidth={2}
+                // Unselected items keep the check's space so the labels line up.
+                className={cx(
+                  s.icon,
+                  'shrink-0',
+                  isSelected
+                    ? isDisabled
+                      ? 'icon-neutral-disabled'
+                      : 'icon-neutral-default'
+                    : 'opacity-0',
+                )}
+              />
+            )}
+          </>
+        );
+      }}
+    </AriaMenuItem>
+  );
+}
+
+/** Groups MenuItems under a MenuSectionHeader: React Aria's `MenuSection`. */
+export { MenuSection };

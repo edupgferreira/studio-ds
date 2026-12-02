@@ -22,3 +22,11 @@ export type {
 } from './components/NavBarItem';
 export { Tag, TagGroup } from './components/Tag';
 export type { TagProps, TagGroupProps } from './components/Tag';
+export { Menu } from './components/Menu';
+export type { MenuProps } from './components/Menu';
+export { MenuItem, MenuSection } from './components/MenuItem';
+export type { MenuItemProps } from './components/MenuItem';
+export { MenuSectionHeader } from './components/MenuSectionHeader';
+export type { MenuSectionHeaderProps } from './components/MenuSectionHeader';
+export { MenuMessage } from './components/MenuMessage';
+export type { MenuMessageProps } from './components/MenuMessage';

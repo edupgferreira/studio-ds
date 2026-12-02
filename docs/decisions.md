@@ -374,3 +374,17 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Link tag:** React Aria renders `div[role=row]` with `data-href`, not an `<a>`.
 - **✕ hit area** is 20×16, as drawn.
 - **Tests:** `pnpm components:check` now has 1264 checks, including every variant in Light and Dark, removing by ✕, Backspace and Delete, arrow keys and links.
+
+## 041 · Menu, MenuItem, MenuSectionHeader and MenuMessage
+- **Menu** is React Aria's `Popover` with a `Menu`, for actions: put it after a trigger inside `MenuTrigger` (Button, IconButton or NavBarItem). It opens 4px (`space-1`) below the trigger and sits at `z-popover`. `size` (sm, md, lg) sets the radius (`radius-sm`, `radius-md`, `radius-lg`). The 1px `Border/Neutral/Subtle` line is drawn inside by `::before`, so the 8px padding is measured from the outer edge, as in Figma. The shadow is `shadow-md`. `MenuPanel` is the same look without the popover, used by the stories to show a menu on the page (not exported from the package).
+- **Size flows down:** MenuItem and MenuMessage take the Menu's size from a context unless they get a `size`, because Figma says to use items of the same size as the Menu.
+- **MenuItem:** `label`, `description`, `shortcut`, `tag` (a static `new` Tag, `TagBadge`, because a React Aria Tag only works inside a TagGroup), `iconBefore`, `variant` (default or danger), plus React Aria's `isDisabled`, `onAction` and `id`. The submenu chevron appears when the item sits in a `SubmenuTrigger`. Selection comes from the Menu: `selectionMode="single"` draws the `check` look (fill `Background/Highlight/Subtle`, semibold label, trailing check, fill kept on hover, unselected check hidden with `opacity-0` so labels line up). `checkbox` and `radio` come later with the Checkbox and Radio. When they do, `single` on a Menu becomes `radio`, and the check look moves to the Select's list.
+- **Hover is the keyboard-active item** (Figma), so `data-hovered` and `data-focused` share one fill and there is no focus ring on items.
+- **Danger text on hover:** Figma's description says `Text/Danger/Default`, but its hover variants use `Text/Danger/Hover`. The code follows the variants. Icon stays `Icon/Danger/Default`.
+- **Accessible name:** the item's name is everything it shows (label, description, shortcut), not only the label. React Aria's label and description slots made the name differ from the visible text, which axe flags (WCAG 2.5.3 Label in Name).
+- **MenuSectionHeader** is React Aria's `Header`. Wrap a header and its items in `MenuSection` (re-exported from the MenuItem folder), and put a Divider between sections.
+- **MenuMessage** goes in the Menu's `renderEmptyState`; the Menu's `isLoading` sets `aria-busy`. React Aria wraps the empty state in a `role="menuitem"` that cannot be focused.
+- **Icon colours I chose:** Figma hides them. `iconBefore` is `Icon/Neutral/Default` (`Icon/Danger/Default` in danger, `Icon/Neutral/Disabled` when disabled), and the submenu chevron is `Icon/Neutral/Subtle`.
+- **Not done: scrolling.** Figma says the list scrolls after about six items, but no token gives a maximum height (six md items are 240px, and spacing and sizing stop at 80px). Flagged for a token.
+- **Not done: motion.** No enter or exit animation yet.
+- **Tests:** `pnpm components:check` now has 1419 checks: sizes, radii, fills, text styles, parts, states and keyboard, in Light and Dark.

@@ -156,3 +156,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The class rules match on string literals and template strings, so they also catch classes built in helper calls (`cn(…)`, variant maps) without depending on a Tailwind plugin.
   - `typescript-eslint` doesn't support TypeScript 7 yet (its peer range stops below 6.1), so TypeScript stays on 6.x until it does.
   - The generated token files, fonts and build output are ignored, since they're never edited by hand.
+
+## 023 · Storybook 11 in `packages/ui`, with relative asset paths
+- **Decision:**
+  - `packages/ui` is a Vite 8 + React 19 + TypeScript 6 library (`vite build`, ES module output), and Storybook 11 (`@storybook/react-vite`) runs from the same Vite setup with the docs, a11y and themes add-ons.
+  - Light and Dark switch with `withThemeByDataAttribute` on `data-theme`. Viewports come from `.storybook/viewports.ts`: phone (390), md (768) and lg (1024). Accessibility violations fail in tests (`a11y.test: 'error'`).
+  - Storybook builds with `base: './'`, so the same output works at `/design-system/` on `edupgferreira.github.io/studio-ds` and on the custom domain.
+  - The package's `exports` still point at `src`, so the portfolio imports the source straight from the workspace.
+- **Why:**
+  - Relative paths mean no base-path setting changes when the domain moves.
+  - The phone width is the 390px used in the Figma examples; md and lg are the Breakpoint tokens. The list moves to generated tokens once the token build exists.
+  - Tailwind (`@tailwindcss/vite`) is installed, but no Tailwind CSS is imported yet. The first import comes with `theme.css`, which resets the defaults, so no default class can reach the build.

@@ -1,0 +1,22 @@
+import type { Preview } from '@storybook/react-vite';
+import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import '../src/styles/index.css';
+import { viewports } from './viewports';
+
+const preview: Preview = {
+  decorators: [
+    // Light and Dark come from the semantic variable modes, switched with [data-theme].
+    withThemeByDataAttribute({
+      themes: { light: 'light', dark: 'dark' },
+      defaultTheme: 'light',
+      attributeName: 'data-theme',
+    }),
+  ],
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { options: viewports },
+    a11y: { test: 'error' },
+  },
+};
+
+export default preview;

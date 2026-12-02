@@ -351,3 +351,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Decision:** NavItems in the lg NavBar now have a `space-2` (8px) gap between items, bound to `Spacing/space-2`. There was no gap before. The full bar now needs 822px (was 798px), so it still fits from lg (1024px) and the burger below lg is unchanged. The NavBar and NavBarItem descriptions and the NavBar docs say so.
 - **Why:** with no gap, the hover and selected fills of neighbouring items touched or looked joined.
 - **For Claude Code:** the NavBar's link row is `flex gap-2`.
+## 038 · Every Storybook control must work
+- **Rule:** each prop of a component has a working control in its first story (Playground), or is switched off on purpose (`defaultSelected` and `onChange` on IconButton, and event handlers). Switching a prop must change what is drawn.
+- **Icons:** Figma has `iconBefore` and `iconAfter` as on/off switches, so Button's controls are booleans that map to a lucide-react icon (Plus before, ArrowRight after). IconButton's `icon` is an instance swap in Figma, so its control is a pick from six lucide-react icons (Heart, Bookmark, Bell, Plus, Search, Settings). The components still take an icon component.
+- **Test:** `pnpm components:check` walks every control of every component, sets each option through the URL and fails if nothing changes or the story logs an error. It also checks that the icon controls draw the icon they name. A new component's stories are covered without any new code.
+- **Found by:** the owner, in the Button docs table (`iconBefore` and `iconAfter` had no control).

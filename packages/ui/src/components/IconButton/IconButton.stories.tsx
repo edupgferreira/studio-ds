@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Bookmark, Heart } from 'lucide-react';
+import { Bell, Bookmark, Heart, Plus, Search, Settings } from 'lucide-react';
 import { IconButton, type IconButtonPressProps } from './IconButton';
 
 const variants = ['primary', 'subtle', 'secondary', 'tertiary', 'danger', 'highlight'] as const;
@@ -17,7 +17,12 @@ const meta = {
     size: { control: 'inline-radio', options: sizes },
     shape: { control: 'inline-radio', options: ['default', 'circle'] },
     label: { control: 'text' },
-    icon: { control: false },
+    // The icon is an instance swap in Figma. Here it is a pick from a few lucide-react icons.
+    icon: {
+      control: 'select',
+      options: ['Heart', 'Bookmark', 'Bell', 'Plus', 'Search', 'Settings'],
+      mapping: { Heart, Bookmark, Bell, Plus, Search, Settings },
+    },
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isSelected: { control: 'boolean' },

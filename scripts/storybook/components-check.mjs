@@ -1328,9 +1328,9 @@ for (const theme of ['light', 'dark']) {
       .map((e, i) => e.getBoundingClientRect().left - els[i].getBoundingClientRect().right),
   );
   t.check(
-    'NavBarItem in a nav: no gap between items',
-    gaps.every((g) => Math.abs(g) < 0.5),
-    0,
+    'NavBarItem in a nav: 8px (space-2) between items',
+    gaps.every((g) => Math.abs(g - 8) < 0.5),
+    8,
     gaps,
   );
   await page.keyboard.press('Tab');
@@ -1367,6 +1367,108 @@ for (const theme of ['light', 'dark']) {
   );
   await off.context.close();
   await on.context.close();
+}
+
+// ─── Controls: every control in a Playground changes what is drawn ──────────────────────────
+// Storybook's Controls panel is how the owner tries each Figma property. A control that does
+// nothing (or that is switched off) is a bug in the story, so this walks every one of them.
+{
+  // Props with no control on purpose: uncontrolled starting state and change callbacks.
+  const NO_CONTROL = new Set(['defaultSelected', 'onChange']);
+  const firstOf = new Map();
+  for (const s of componentStories) if (!firstOf.has(s.title)) firstOf.set(s.title, s.id);
+  for (const [title, id] of firstOf) {
+    const base = await openStory(browser, origin, id, 'light');
+    const info = await base.page.evaluate(() => {
+      const st = window.__STORYBOOK_PREVIEW__.currentRender.story;
+      return {
+        args: Object.fromEntries(
+          Object.entries(st.initialArgs).map(([k, v]) => [
+            k,
+            typeof v === 'function' || (v && typeof v === 'object') ? '[component]' : v,
+          ]),
+        ),
+        at: Object.fromEntries(
+          Object.entries(st.argTypes).map(([k, v]) => [
+            k,
+            {
+              control: v.control ? (v.control.type ?? v.control) : null,
+              disabled: v.control?.disable === true,
+              options: v.options ?? null,
+              action: !!v.action,
+            },
+          ]),
+        ),
+      };
+    });
+    const html0 = await base.page.locator('#storybook-root').innerHTML();
+    await base.context.close();
+    for (const [prop, a] of Object.entries(info.at)) {
+      if (a.action) continue;
+      if (a.disabled || !a.control) {
+        t.check(
+          `${title} controls: ${prop} has a control`,
+          NO_CONTROL.has(prop),
+          'a control',
+          'switched off',
+        );
+        continue;
+      }
+      const cur = info.args[prop];
+      const values =
+        a.control === 'boolean'
+          ? [!cur]
+          : a.options
+            ? a.options.filter((o) => o !== cur && o !== '[component]')
+            : ['Changed'];
+      for (const val of values) {
+        const enc = typeof val === 'boolean' ? `!${val}` : String(val).replace(/ /g, '+');
+        const p = await openStory(browser, origin, `${id}&args=${prop}:${enc}`, 'light');
+        const html = await p.page.locator('#storybook-root').innerHTML();
+        // The icon pick starts on Heart: choosing Heart again draws the same thing.
+        const same = html === html0;
+        t.check(
+          `${title} controls: ${prop}=${val} changes the story`,
+          !same && p.problems.length === 0,
+          'a change',
+          same ? 'no change' : p.problems,
+        );
+        await p.context.close();
+      }
+    }
+  }
+  // The icon controls draw the icon they name, at the right size.
+  const icon = async (id, args) => {
+    const p = await openStory(browser, origin, `${id}&args=${args}`, 'light');
+    const out = await p.page.locator('#storybook-root button svg').evaluateAll((els) =>
+      els.map((e) =>
+        e
+          .getAttribute('class')
+          .split(' ')
+          .find((c) => c.startsWith('lucide-')),
+      ),
+    );
+    await p.context.close();
+    return out;
+  };
+  for (const n of ['Heart', 'Bookmark', 'Bell', 'Plus', 'Search', 'Settings']) {
+    const got = await icon('components-iconbutton--playground', `icon:${n}`);
+    t.check(
+      `IconButton controls: icon=${n} draws ${n.toLowerCase()}`,
+      got.length === 1 && got[0] === `lucide-${n.toLowerCase()}`,
+      `lucide-${n.toLowerCase()}`,
+      got,
+    );
+  }
+  const both = await icon('components-button--playground', 'iconBefore:!true;iconAfter:!true');
+  t.check(
+    'Button controls: iconBefore and iconAfter draw an icon each',
+    both.join() === 'lucide-plus,lucide-arrow-right',
+    'plus, arrow-right',
+    both,
+  );
+  const none = await icon('components-button--playground', '');
+  t.check('Button controls: both icons are off by default', none.length === 0, 0, none);
 }
 
 await close();

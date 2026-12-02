@@ -91,7 +91,7 @@ export const InANavBar: Story = {
     const links = ['Work', 'About', 'Writing', 'Contact'];
     const [current, setCurrent] = useState('Work');
     return (
-      <nav aria-label="Main" className="flex">
+      <nav aria-label="Main" className="flex gap-2">
         {links.map((link) => (
           <NavBarItem
             key={link}

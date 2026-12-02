@@ -15,8 +15,10 @@ const meta = {
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
     label: { control: 'text' },
-    iconBefore: { control: false },
-    iconAfter: { control: false },
+    // Figma has these as on/off switches. In code they take an icon component, so the switch maps
+    // to a lucide-react icon.
+    iconBefore: { control: 'boolean', mapping: { true: Plus, false: undefined } },
+    iconAfter: { control: 'boolean', mapping: { true: ArrowRight, false: undefined } },
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     onPress: { action: 'pressed' },

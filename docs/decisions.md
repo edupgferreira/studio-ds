@@ -587,3 +587,18 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - A 2px halo was compared on the Drafts page ("FocusRing Halo · 4px vs 2px"). It still touched the Menu in error and made focus look fainter everywhere, and it wouldn't change accessibility, because the 1px line carries the contrast.
   - 8px matches the Tooltip's offset and React Aria's default Popover offset.
 - **For Claude Code:** set the Popover `offset` to 8 in Menu (`popoverOffset`), Select (`parts.tsx`) and Autocomplete, or simply use React Aria's default. Update the code comments and the docs that say 4px (Menu and Autocomplete stories), and the geometry checks.
+
+## 060 · MenuItem check is optional (showCheck, off by default)
+- **Decision:**
+  - MenuItem has a new boolean property, `showCheck` (default false), that shows the trailing check in `selection=check` items.
+  - When it's off, a selected item is marked by `Background/Highlight/Subtle` and the semibold label, and unselected items no longer keep space for a check.
+  - When it's on, the check shows on the selected item and unselected items keep its space, as before.
+  - Every existing instance now follows the default, so Select examples and NavBarMenu show no check.
+  - The MenuItem, NavBarMenu and Select docs say so.
+- **Why:** the fill and the weight already mark the choice, so the check repeated it. Leaving it out reads calmer, and it stays available for long lists or where the fill is hard to see.
+- **Still open:** a disabled, selected check item has no fill and a regular label, so with `showCheck` off it looks the same as an unselected one. Either keep the check for disabled selected items, or give them the semibold label. The owner decides.
+- **For Claude Code:**
+  - Add `showCheck` to MenuItem (default false) and pass it through Menu, Select's options and NavBarMenu, all off by default.
+  - With it off, render no check and reserve no space. With it on, render the check for the selected item and keep the space for the rest.
+  - `aria-selected` and `aria-current` are unchanged.
+  - Update the stories, with one showing `showCheck` on, and the geometry checks.

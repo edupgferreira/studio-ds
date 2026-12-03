@@ -1418,6 +1418,14 @@ for (const theme of ['light', 'dark']) {
     await base.context.close();
     for (const [prop, a] of Object.entries(info.at)) {
       if (a.action || a.hidden) continue;
+      // A JSON editor means the prop's type was not narrowed (for example `string & {}`).
+      if (a.control === 'object')
+        t.check(
+          `${title} controls: ${prop} is not a JSON editor`,
+          false,
+          'a simple control',
+          'object',
+        );
       if (a.disabled || !a.control) {
         t.check(
           `${title} controls: ${prop} has a control`,
@@ -3293,6 +3301,40 @@ for (const theme of ['light', 'dark']) {
     f,
   );
   await ph.context.close();
+
+  // type: a select with the six types, text by default, and the field takes the chosen type
+  {
+    const ty = await openStory(
+      browser,
+      origin,
+      'components-input--playground&args=type:email',
+      'light',
+    );
+    const attrs = await ty.page.evaluate(() => {
+      const st = window.__STORYBOOK_PREVIEW__.currentRender.story;
+      return {
+        control: st.argTypes.type.control.type,
+        options: st.argTypes.type.options,
+        def: st.initialArgs.type,
+      };
+    });
+    t.check('Input type: a select control', attrs.control === 'select', 'select', attrs.control);
+    t.check(
+      'Input type: text, email, tel, url, password, search',
+      JSON.stringify(attrs.options) ===
+        JSON.stringify(['text', 'email', 'tel', 'url', 'password', 'search']),
+      'the six types',
+      attrs.options,
+    );
+    t.check('Input type: text by default', attrs.def === 'text', 'text', attrs.def);
+    t.check(
+      'Input type: email reaches the input',
+      (await ty.page.locator('input').first().getAttribute('type')) === 'email',
+      'email',
+      await ty.page.locator('input').first().getAttribute('type'),
+    );
+    await ty.context.close();
+  }
 
   // behaviour: typing, the clear button, Esc, and the label
   const { page, context } = await openStory(

@@ -16,6 +16,7 @@ const meta = {
     description: 'Auxiliary text',
     optional: false,
     hideLabel: false,
+    type: 'text',
     clearable: false,
     isDisabled: false,
     isReadOnly: false,
@@ -42,6 +43,8 @@ const meta = {
     optional: { control: 'boolean' },
     // Figma's iconBefore is a boolean with an icon swap. Here it is off, or the search icon.
     iconBefore: { control: 'boolean', mapping: { true: Search, false: undefined } },
+    // Code only (Figma has no type variant). A select, so the options are the six real types.
+    type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'search'] },
     clearable: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
     isReadOnly: { control: 'boolean' },
@@ -65,6 +68,8 @@ const meta = {
           '**States.** `isReadOnly` keeps the value readable and focusable on a `Background/Neutral/Subtle` fill. `isDisabled` greys everything out.',
           '',
           '**Icon and clearing.** `iconBefore` is a 20px icon at the start. `clearable` shows a CloseButton (sm, “Clear”) once the field has a value, never when read-only; focus goes back to the field after clearing, and Esc clears too. It is built on React Aria’s `SearchField`, so a search box is an Input with `iconBefore` and `clearable`.',
+          '',
+          '**Type.** `type` is code only (Figma has no type variant): `text`, `email`, `tel`, `url`, `password` or `search`. It sets the phone keyboard, autofill and the browser’s own checks, not the look, so pair it with `autoComplete`. A search box is an Input with `iconBefore` and `clearable`.',
           '',
           '**Accessibility.** Built on React Aria’s `TextField` (a native `<input>` with a `<label>`). `hideLabel` hides the label visually and keeps it for screen readers. The description is linked with `aria-describedby`, and the StatusIcon and icon are `aria-hidden`.',
         ].join('\n'),

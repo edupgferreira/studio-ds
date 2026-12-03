@@ -31,7 +31,6 @@ export interface InputProps extends Pick<
   | 'isReadOnly'
   | 'isRequired'
   | 'name'
-  | 'type'
   | 'autoComplete'
   | 'autoFocus'
   | 'inputMode'
@@ -59,6 +58,11 @@ export interface InputProps extends Pick<
   optional?: boolean;
   /** An icon component, for example a lucide-react icon. It is decorative. */
   iconBefore?: IconComponent;
+  /**
+   * Code only: Figma has no type variant. It sets the phone keyboard, autofill and the browser's own
+   * checks, not the look. Pair it with `autoComplete`. A search box is an Input with `iconBefore` and `clearable`.
+   */
+  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search';
   /** Shows a CloseButton (sm) that clears the value once there is one. Never when read-only. Uses React Aria's SearchField. */
   clearable?: boolean;
 }
@@ -76,7 +80,7 @@ export function Input({
   clearable = false,
   isDisabled,
   isReadOnly,
-  type,
+  type = 'text',
   ...props
 }: InputProps) {
   const invalid = validation === 'error';

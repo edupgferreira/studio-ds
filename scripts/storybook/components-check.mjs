@@ -1995,26 +1995,84 @@ for (const theme of ['light', 'dark']) {
   const date1 = smenu.getByRole('menuitemradio', { name: 'Date' });
   const a = await css(name1, ['background-color']);
   const wt = await css(name1.locator('span.grow > span').first(), ['font-weight']);
-  const chk = await css(name1.locator('svg'), ['opacity', 'width', 'color']);
-  const chk2 = await css(date1.locator('svg'), ['opacity', 'width']);
   t.check(
-    `MenuItem single choice (${theme}): selected has Background/Highlight/Subtle, semibold label, a check`,
+    `MenuItem single choice (${theme}): selected has Background/Highlight/Subtle and a semibold label, no check`,
     a['background-color'] === (await scol('Background/Highlight/Subtle')) &&
       wt['font-weight'] === '600' &&
-      chk.opacity === '1' &&
-      chk.color === (await scol('Icon/Neutral/Default', 'color')) &&
+      (await name1.locator('svg').count()) === 0 &&
       (await name1.getAttribute('aria-checked')) === 'true',
-    'selected',
-    [a, wt, chk],
+    'selected, no check',
+    [a, wt],
   );
+  const lx = async (loc) => (await loc.locator('span.grow').boundingBox()).x;
   t.check(
-    `MenuItem single choice (${theme}): unselected keeps the check's space, hidden`,
-    chk2.opacity === '0' &&
-      chk2.width === chk.width &&
-      (await date1.getAttribute('aria-checked')) === 'false',
-    'hidden check',
-    chk2,
+    `MenuItem single choice (${theme}): unselected has no check and no space for one`,
+    (await date1.locator('svg').count()) === 0 &&
+      (await date1.getAttribute('aria-checked')) === 'false' &&
+      Math.abs((await lx(name1)) - (await lx(date1))) < 0.5 &&
+      Math.abs(
+        (await name1.boundingBox()).x +
+          (await name1.boundingBox()).width -
+          ((await name1.locator('span.grow').boundingBox()).x +
+            (await name1.locator('span.grow').boundingBox()).width) -
+          12,
+      ) < 1,
+    'no check, no space',
+    await date1.locator('svg').count(),
   );
+  {
+    const wc = await openStory(browser, origin, 'components-menu--single-choice-with-check', theme);
+    const wcol = resolver(wc.page);
+    const wm = wc.page.getByRole('menu', { name: 'Sort by with check' });
+    const n2 = wm.getByRole('menuitemradio', { name: 'Name' });
+    const d2 = wm.getByRole('menuitemradio', { name: 'Date' });
+    const k1 = await css(n2.locator('svg'), ['opacity', 'width', 'color']);
+    const k2 = await css(d2.locator('svg'), ['opacity', 'width']);
+    t.check(
+      `MenuItem showCheck (${theme}): the selected item shows the check, the others keep its space`,
+      k1.opacity === '1' &&
+        k1.color === (await wcol('color', `var(${tokenVar('Icon/Neutral/Default')})`)) &&
+        k2.opacity === '0' &&
+        k2.width === k1.width &&
+        (await n2.getAttribute('aria-checked')) === 'true',
+      'check and space',
+      [k1, k2],
+    );
+    await wc.context.close();
+  }
+  {
+    const b1 = await name1.boundingBox();
+    const b2 = await date1.boundingBox();
+    const mbx = await smenu.boundingBox();
+    t.check(
+      `Menu (${theme}): items sit 4px apart (space-1) inside 8px padding`,
+      Math.abs(b2.y - (b1.y + b1.height) - 4) < 0.5 &&
+        Math.abs(b1.y - mbx.y - 8) < 1 &&
+        Math.abs(mbx.height - (16 + 3 * b1.height + 2 * 4)) < 1,
+      'gap 4, padding 8',
+      [b2.y - (b1.y + b1.height), b1.y - mbx.y, mbx.height],
+    );
+  }
+  {
+    const ds = await openStory(browser, origin, 'components-menu--disabled-selected', theme);
+    const dsr = resolver(ds.page);
+    const dm = ds.page.getByRole('menu', { name: 'Disabled and selected' });
+    const dsel = dm.getByRole('menuitemradio', { name: 'Date' });
+    const dun = dm.getByRole('menuitemradio', { name: 'Size' });
+    const dsc = await css(dsel, ['background-color']);
+    const dw = await css(dsel.locator('span.grow > span').first(), ['font-weight', 'color']);
+    const duw = await css(dun.locator('span.grow > span').first(), ['font-weight']);
+    t.check(
+      `MenuItem disabled and selected (${theme}): semibold, disabled colour, no fill; unselected stays regular`,
+      dw['font-weight'] === '600' &&
+        dw.color === (await dsr('color', `var(${tokenVar('Text/Neutral/Disabled')})`)) &&
+        dsc['background-color'] === 'rgba(0, 0, 0, 0)' &&
+        duw['font-weight'] === '400',
+      'semibold, no fill',
+      [dsc, dw, duw],
+    );
+    await ds.context.close();
+  }
   await name1.hover();
   t.check(
     `MenuItem single choice (${theme}): selected keeps its fill on hover`,
@@ -2109,7 +2167,7 @@ for (const theme of ['light', 'dark']) {
   await msg.context.close();
 }
 {
-  // In a popover: opens 4px below the trigger, above overlays, keyboard
+  // In a popover: opens 8px below the trigger, above overlays, keyboard
   const { page, context } = await openStory(
     browser,
     origin,
@@ -2130,9 +2188,9 @@ for (const theme of ['light', 'dark']) {
   const tb = await trigger.boundingBox();
   const mb = await menu.boundingBox();
   t.check(
-    'Menu popover: opens 4px below the trigger',
-    Math.abs(mb.y - (tb.y + tb.height) - 4) < 1,
-    4,
+    'Menu popover: opens 8px below the trigger',
+    Math.abs(mb.y - (tb.y + tb.height) - 8) < 1,
+    8,
     mb.y - (tb.y + tb.height),
   );
   const z = await page.evaluate(() => {
@@ -5502,12 +5560,22 @@ for (const theme of ['light', 'dark']) {
   const lt =
     (await list.boundingBox()).y -
     ((await fieldBox.boundingBox()).y + (await fieldBox.boundingBox()).height);
+  {
+    const ib = await items.first().boundingBox();
+    const ib2 = await items.nth(1).boundingBox();
+    t.check(
+      `Select (${theme}): options sit 4px apart (space-1)`,
+      Math.abs(ib2.y - (ib.y + ib.height) - 4) < 0.5,
+      4,
+      ib2.y - (ib.y + ib.height),
+    );
+  }
   t.check(
-    `Select (${theme}): opening shows a Menu-style list of six options, as wide as the field, 4px below it`,
+    `Select (${theme}): opening shows a Menu-style list of six options, as wide as the field, 8px below it`,
     (await items.count()) === 6 &&
       Math.abs(lw - fw) <= 1 &&
-      lt >= 3.5 &&
-      lt <= 4.5 &&
+      lt >= 7.5 &&
+      lt <= 8.5 &&
       lc['padding-top'] === '8px' &&
       lc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
       lc['background-color'] ===
@@ -5551,11 +5619,11 @@ for (const theme of ['light', 'dark']) {
   await list.waitFor();
   const sel = list.getByRole('option', { name: 'Germany' });
   const selc = await css(sel, ['background-color']);
-  const selCheck = await sel.locator('svg').evaluate((e) => getComputedStyle(e).opacity);
+  const selCheck = await sel.locator('svg').count();
   t.check(
-    `Select (${theme}): the chosen option is Background/Highlight/Subtle with a check, aria-selected`,
+    `Select (${theme}): the chosen option is Background/Highlight/Subtle with no check, aria-selected`,
     selc['background-color'] === (await bg('Background/Highlight/Subtle')) &&
-      selCheck === '1' &&
+      selCheck === 0 &&
       (await sel.getAttribute('aria-selected')) === 'true',
     'selected',
     [selc, selCheck],
@@ -5953,10 +6021,10 @@ for (const theme of ['light', 'dark']) {
   const mb = await menu.boundingBox();
   const fb = await box.boundingBox();
   t.check(
-    `Autocomplete (${theme}): typing opens a Menu-style list as wide as the field, 4px below it`,
+    `Autocomplete (${theme}): typing opens a Menu-style list as wide as the field, 8px below it`,
     Math.abs(mb.width - fb.width) <= 1 &&
-      mb.y - (fb.y + fb.height) >= 3.5 &&
-      mb.y - (fb.y + fb.height) <= 4.5 &&
+      mb.y - (fb.y + fb.height) >= 7.5 &&
+      mb.y - (fb.y + fb.height) <= 8.5 &&
       lc['padding-top'] === '8px' &&
       lc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
       lc['background-color'] ===

@@ -28,7 +28,7 @@ export interface MenuProps extends Pick<
 // is measured from the outer edge, as in Figma), 8px padding and the medium shadow. The radius
 // follows the size, on the box and on its line.
 export const menuPanel =
-  'relative flex flex-col bg-overlay p-2 shadow-md outline-none ' +
+  'relative flex flex-col gap-1 bg-overlay p-2 shadow-md outline-none ' +
   'before:pointer-events-none before:absolute before:inset-0 before:border before:border-neutral-subtle';
 
 export const menuRadii = {
@@ -37,8 +37,8 @@ export const menuRadii = {
   lg: 'rounded-lg before:rounded-lg',
 } as const;
 
-// A Menu opens 4px (space-1) below its trigger.
-const popoverOffset = 4;
+// A Menu opens 8px (space-2) below its trigger, so the trigger's focus halo never touches it.
+const popoverOffset = 8;
 
 /**
  * The Menu's look without the popover. Menu uses it, and so do the docs, to show a menu on the page.

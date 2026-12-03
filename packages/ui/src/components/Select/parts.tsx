@@ -7,7 +7,7 @@ import { menuPanel, menuRadii } from '../Menu/Menu';
 import { MenuMessage } from '../MenuMessage/MenuMessage';
 
 // The options list of a Select or Autocomplete: a Menu look on a React Aria ListBox, in a popover
-// as wide as the field, 4px (space-1) below it and above overlays (z-popover). The MenuItems in
+// as wide as the field, 8px (space-2) below it and above overlays (z-popover). The MenuItems in
 // it become ListBoxItems. With nothing to show it shows a MenuMessage (loading, or empty).
 export function OptionsList({
   size,
@@ -24,7 +24,7 @@ export function OptionsList({
   return (
     <Popover
       triggerRef={triggerRef}
-      offset={4}
+      offset={8}
       className="z-popover flex popover-trigger-width flex-col"
     >
       <MenuSizeContext.Provider value={size}>

@@ -42,7 +42,7 @@ const meta: Meta<MenuProps> = {
         component: [
           'A floating list of MenuItems: a menu of actions opened from a button. (The options of a Select use the same look, and come with the Select.)',
           '',
-          '**Look.** `Surface/Overlay`, a 1px `Border/Neutral/Subtle` line, 8px padding (`space-2`) and the medium shadow (`shadow-md`, which switches with the theme). `size` sets the radius to match the trigger: `radius-sm`, `radius-md` or `radius-lg`; use MenuItems of the same size, which take it from the Menu. It opens 4px below its trigger and sits above overlays (`z-popover`).',
+          '**Look.** `Surface/Overlay`, a 1px `Border/Neutral/Subtle` line, 8px padding (`space-2`), 4px between items (`space-1`) and the medium shadow (`shadow-md`, which switches with the theme). `size` sets the radius to match the trigger: `radius-sm`, `radius-md` or `radius-lg`; use MenuItems of the same size, which take it from the Menu. It opens 8px (`space-2`) below its trigger and sits above overlays (`z-popover`).',
           '',
           '**Content.** MenuItems, grouped with `MenuSection` and a `MenuSectionHeader`, with a Divider between groups. When nothing matches or results are loading, give a MenuMessage to `renderEmptyState` and set `isLoading`.',
           '',
@@ -154,6 +154,42 @@ export const SingleChoice: Story = {
       </div>
     );
   },
+};
+
+export const SingleChoiceWithCheck: Story = {
+  name: 'Single choice with check',
+  tags: ['!autodocs'],
+  render: () => {
+    const [selected, setSelected] = useState<Selection>(new Set(['name']));
+    return (
+      <div className="w-full max-w-xs">
+        <MenuPanel
+          aria-label="Sort by with check"
+          selectionMode="single"
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+        >
+          <MenuItem id="name" label="Name" showCheck />
+          <MenuItem id="date" label="Date" showCheck />
+          <MenuItem id="size" label="Size" showCheck />
+        </MenuPanel>
+      </div>
+    );
+  },
+};
+
+export const DisabledSelected: Story = {
+  name: 'Disabled and selected',
+  tags: ['!autodocs'],
+  render: () => (
+    <div className="w-full max-w-xs">
+      <MenuPanel aria-label="Disabled and selected" selectionMode="single" selectedKeys={['date']}>
+        <MenuItem id="name" label="Name" />
+        <MenuItem id="date" label="Date" isDisabled />
+        <MenuItem id="size" label="Size" isDisabled />
+      </MenuPanel>
+    </div>
+  ),
 };
 
 export const Messages: Story = {

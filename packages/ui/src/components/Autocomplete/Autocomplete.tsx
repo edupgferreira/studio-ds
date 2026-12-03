@@ -211,7 +211,7 @@ export function Autocomplete({
         onOpenChange={setOpen}
         isNonModal
         placement="bottom start"
-        offset={4}
+        offset={8}
         className="z-popover flex popover-trigger-width flex-col"
       >
         <MenuSizeContext.Provider value={size}>

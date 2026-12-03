@@ -3,7 +3,8 @@ import { Check, ChevronRight } from 'lucide-react';
 import {
   ListBoxItem,
   MenuItem as AriaMenuItem,
-  MenuSection,
+  MenuSection as AriaMenuSection,
+  type MenuSectionProps,
   type MenuItemProps as AriaMenuItemProps,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
@@ -29,6 +30,12 @@ export interface MenuItemProps extends Pick<
   tag?: string;
   /** An icon component, for example a lucide-react icon. It is decorative (aria-hidden). */
   iconBefore?: IconComponent;
+  /**
+   * Shows the trailing check on the selected item of a checked list (a Select's options, a single
+   * selection Menu), and keeps its space on the others. Off: the Highlight fill and the semibold
+   * label alone mark the choice, with no check and no space for one. `aria-selected` is the same.
+   */
+  showCheck?: boolean;
 }
 
 // Min-height size-lg, size-xl or size-2xl, the padding to match, and the text style. The radius is
@@ -91,6 +98,7 @@ export function MenuItem({
   shortcut,
   tag,
   iconBefore: IconBefore,
+  showCheck = false,
   textValue,
   hrefLang,
   ...props
@@ -123,7 +131,8 @@ export function MenuItem({
       }
     >
       {({ isSelected, isDisabled, selectionMode, hasSubmenu }) => {
-        const hasCheck = isChecked(selectionMode);
+        const isMarked = isChecked(selectionMode);
+        const hasCheck = isMarked && showCheck;
         return (
           <>
             {IconBefore && (
@@ -141,7 +150,7 @@ export function MenuItem({
               />
             )}
             <span className="flex min-w-0 grow flex-col">
-              <span className={cx(hasCheck && isSelected && s.semibold)}>
+              <span className={cx(isMarked && isSelected && s.semibold)}>
                 <Highlighted label={label} match={match} />
               </span>
               {description && (
@@ -196,5 +205,10 @@ export function MenuItem({
   );
 }
 
-/** Groups MenuItems under a MenuSectionHeader: React Aria's `MenuSection`. */
-export { MenuSection };
+/**
+ * Groups MenuItems under a MenuSectionHeader: React Aria's `MenuSection`, with the same 4px
+ * (`space-1`) between its header and items as the Menu has between its items.
+ */
+export function MenuSection(props: MenuSectionProps<object>) {
+  return <AriaMenuSection {...props} className="flex flex-col gap-1" />;
+}

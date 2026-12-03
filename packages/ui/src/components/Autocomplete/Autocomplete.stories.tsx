@@ -70,7 +70,7 @@ const meta = {
           '',
           '**Field.** Built like `Input`: `md` is 40px (`radius-md`), `lg` 48px (`radius-lg`). `md` text is `field/md-regular` (16px on phones so iOS never zooms, 14px from 768px up); `lg` is always 16px. The search icon and the Clear button are on by default (`iconBefore={null}` and `clearable={false}` remove them); Clear shows once there is text. There is no chevron: suggestions appear only as people type.',
           '',
-          '**Suggestions.** Typing opens a Menu 4px below, as wide as the field, of `MenuItem`s with an `id` each. The list is filtered as people type, and the part of each label that matches is semibold. Arrow keys move through it, Enter picks (the label becomes the text and `onSelect` gets the `id`), and Esc closes it, then clears the text. When nothing matches, or while loading, it shows a `MenuMessage`.',
+          '**Suggestions.** Typing opens a Menu 8px below, as wide as the field, of `MenuItem`s with an `id` each. The list is filtered as people type, and the part of each label that matches is semibold. Arrow keys move through it, Enter picks (the label becomes the text and `onSelect` gets the `id`), and Esc closes it, then clears the text. When nothing matches, or while loading, it shows a `MenuMessage`.',
           '',
           '**Value.** The text is the value: pass `value` and `onChange` (controlled) or `defaultValue`.',
           '',

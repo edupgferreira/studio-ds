@@ -262,7 +262,7 @@ function DocCard({ href, title, text }: { href: string; title: string; text: str
 export function IntroductionPage() {
   return (
     <div className="sb-unstyled flex flex-col gap-12">
-      <header className="flex flex-col gap-6 pb-8">
+      <header className="flex flex-col gap-6 pb-4">
         <div className="flex flex-col gap-3">
           <Logo size="2xl" />
           <p className="body-sm-regular text-neutral-subtle">

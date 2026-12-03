@@ -17,6 +17,7 @@ const meta = {
     optional: false,
     hideLabel: false,
     type: 'text',
+    revealable: false,
     clearable: false,
     isDisabled: false,
     isReadOnly: false,
@@ -45,6 +46,10 @@ const meta = {
     iconBefore: { control: 'boolean', mapping: { true: Search, false: undefined } },
     // Code only (Figma has no type variant). A select, so the options are the six real types.
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'search'] },
+    revealable: { control: 'boolean' },
+    showPasswordLabel: { control: 'text' },
+    hidePasswordLabel: { control: 'text' },
+    autoComplete: { control: 'text' },
     clearable: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
     isReadOnly: { control: 'boolean' },
@@ -70,6 +75,8 @@ const meta = {
           '**Icon and clearing.** `iconBefore` is a 20px icon at the start. `clearable` shows a CloseButton (sm, “Clear”) once the field has a value, never when read-only; focus goes back to the field after clearing, and Esc clears too. It is built on React Aria’s `SearchField`, so a search box is an Input with `iconBefore` and `clearable`.',
           '',
           '**Type.** `type` is code only (Figma has no type variant): `text`, `email`, `tel`, `url`, `password` or `search`. It sets the phone keyboard, autofill and the browser’s own checks, not the look, so pair it with `autoComplete`. A search box is an Input with `iconBefore` and `clearable`.',
+          '',
+          '**Password.** `revealable` (for `type="password"`) adds an IconButton (sm, tertiary, circle) at the end of the field: `eye` while the password is hidden and `eye-off` while it shows. It is a `<button type="button">` whose `aria-label` switches between `showPasswordLabel` (“Show password”) and `hidePasswordLabel` (“Hide password”), so both can be translated. It switches the input between `type="password"` and `type="text"`, keeps focus on the button and is disabled with the field. Pair it with `autoComplete="current-password"` (sign in) or `"new-password"` (sign up).',
           '',
           '**Accessibility.** Built on React Aria’s `TextField` (a native `<input>` with a `<label>`). `hideLabel` hides the label visually and keeps it for screen readers. The description is linked with `aria-describedby`, and the StatusIcon and icon are `aria-hidden`.',
         ].join('\n'),
@@ -148,6 +155,82 @@ export const HiddenLabel: Story = {
   render: (args) => (
     <div className="max-w-xs">
       <Input {...args} label="Search the site" hideLabel iconBefore={Search} placeholder="Search" />
+    </div>
+  ),
+};
+
+// The Types section in Figma: type is code only, so these show what to set for each one.
+export const TypeSearch: Story = {
+  name: 'Type: search',
+  render: (args) => (
+    <div className="max-w-xs">
+      <Input
+        {...args}
+        label="Search"
+        type="search"
+        iconBefore={Search}
+        clearable
+        defaultValue="case studies"
+        placeholder={undefined}
+        description={undefined}
+      />
+    </div>
+  ),
+};
+
+export const TypePassword: Story = {
+  name: 'Type: password',
+  render: (args) => (
+    <div className="max-w-xs">
+      <Input
+        {...args}
+        label="Password"
+        type="password"
+        revealable
+        autoComplete="current-password"
+        defaultValue="••••••••••"
+        placeholder={undefined}
+        description={undefined}
+      />
+    </div>
+  ),
+};
+
+export const TypePasswordShown: Story = {
+  name: 'Type: password, shown',
+  render: (args) => (
+    <div className="max-w-xs">
+      <Input
+        {...args}
+        label="Password"
+        type="password"
+        revealable
+        autoComplete="current-password"
+        defaultValue="studio-2026"
+        placeholder={undefined}
+        description={undefined}
+      />
+    </div>
+  ),
+  // Presses the reveal button once, so the story shows the shown state.
+  play: async ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLButtonElement>('button[aria-label="Show password"]')?.click();
+  },
+};
+
+export const TypeEmail: Story = {
+  name: 'Type: email',
+  render: (args) => (
+    <div className="max-w-xs">
+      <Input
+        {...args}
+        label="Email"
+        type="email"
+        iconBefore={Mail}
+        autoComplete="email"
+        placeholder="name@example.com"
+        description={undefined}
+      />
     </div>
   ),
 };

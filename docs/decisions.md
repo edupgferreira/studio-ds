@@ -516,6 +516,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Pass `autoComplete` through.
   - Add stories for each type, matching the Figma Types section: search, password hidden and shown, and email with `iconBefore` (Mail).
   - Check the other components for props shown as JSON editors.
+- **Built:** `type` is narrowed to the six values, so Storybook shows a select. `revealable` is an IconButton (sm, tertiary, circle) at the end of the field, with `showPasswordLabel` and `hidePasswordLabel` props. It is ignored together with `clearable`, which uses SearchField's own button. The Types stories are Type: search, password, password shown and email. A check fails if any component story has a JSON editor control.
 
 ## 055 · Select and Autocomplete
 - **Select is two React Aria patterns behind one component** (chosen by the owner, because Figma wants typing and filtering as well as `isMulti`, and React Aria has no single component for both): a single Select is a `ComboBox` (typing filters the list, role `combobox`, the arrow keys then Enter pick, Esc closes then clears), and `isMulti` is a `Select` with several choices (the field is one button, so the choices are display-only neutral Tags; Backspace removes the last one, choosing again in the list removes any, and it does not filter as you type).

@@ -3336,6 +3336,148 @@ for (const theme of ['light', 'dark']) {
     await ty.context.close();
   }
 
+  // revealable: the show/hide button at the end of a password field (Figma Types section)
+  {
+    const rv = await openStory(browser, origin, 'components-input--type-password', 'light');
+    const pg = rv.page;
+    const field = pg.getByLabel('Password', { exact: true });
+    const btn = pg.getByRole('button', { name: 'Show password' });
+    t.check(
+      'Input revealable: the field starts as type=password',
+      (await field.getAttribute('type')) === 'password',
+      'password',
+      await field.getAttribute('type'),
+    );
+    t.check(
+      'Input revealable: autoComplete passes through',
+      (await field.getAttribute('autocomplete')) === 'current-password',
+      'current-password',
+      await field.getAttribute('autocomplete'),
+    );
+    const box = await btn.boundingBox();
+    t.check(
+      'Input revealable: IconButton sm is 32px',
+      Math.round(box.width) === 32 && Math.round(box.height) === 32,
+      '32x32',
+      box,
+    );
+    t.check(
+      'Input revealable: it is a type=button',
+      (await btn.getAttribute('type')) === 'button',
+      'button',
+      await btn.getAttribute('type'),
+    );
+    t.check(
+      'Input revealable: circle',
+      (await btn.evaluate((e) => getComputedStyle(e).borderRadius)) !== '0px',
+      'round',
+      await btn.evaluate((e) => getComputedStyle(e).borderRadius),
+    );
+    t.check(
+      'Input revealable: the eye icon is 16px',
+      (await btn.locator('svg').evaluate((e) => e.getBoundingClientRect().width)) === 16,
+      16,
+      null,
+    );
+    const near = await pg.evaluate(() => {
+      const b = document
+        .querySelector('button[aria-label="Show password"]')
+        .getBoundingClientRect();
+      const g = document.querySelector('input').parentElement.getBoundingClientRect();
+      return Math.round(g.right - b.right);
+    });
+    t.check(
+      'Input revealable: at the end of the field, space-3 from the edge',
+      near === 12,
+      12,
+      near,
+    );
+    await btn.click();
+    t.check(
+      'Input revealable: pressing shows the text (type=text)',
+      (await field.getAttribute('type')) === 'text',
+      'text',
+      await field.getAttribute('type'),
+    );
+    const hide = pg.getByRole('button', { name: 'Hide password' });
+    t.check(
+      'Input revealable: the label switches to Hide password',
+      (await hide.count()) === 1,
+      1,
+      await hide.count(),
+    );
+    t.check(
+      'Input revealable: focus stays on the button',
+      await hide.evaluate((e) => e === document.activeElement),
+      true,
+      null,
+    );
+    await hide.click();
+    t.check(
+      'Input revealable: pressing again hides it',
+      (await field.getAttribute('type')) === 'password',
+      'password',
+      await field.getAttribute('type'),
+    );
+    await rv.context.close();
+
+    const sh = await openStory(browser, origin, 'components-input--type-password-shown', 'light');
+    await sh.page.getByRole('button', { name: 'Hide password' }).waitFor();
+    t.check(
+      'Input revealable: the shown story is type=text',
+      (await sh.page.getByLabel('Password', { exact: true }).getAttribute('type')) === 'text',
+      'text',
+      null,
+    );
+    await sh.context.close();
+
+    const dis = await openStory(
+      browser,
+      origin,
+      'components-input--type-password&args=isDisabled:!true',
+      'light',
+    );
+    t.check(
+      'Input revealable: disabled with the field',
+      await dis.page.getByRole('button', { name: 'Show password' }).isDisabled(),
+      true,
+      null,
+    );
+    await dis.context.close();
+
+    const tl = await openStory(
+      browser,
+      origin,
+      'components-input--type-password&args=showPasswordLabel:Mostrar',
+      'light',
+    );
+    t.check(
+      'Input revealable: the labels are props',
+      (await tl.page.getByRole('button', { name: 'Mostrar' }).count()) === 1,
+      1,
+      null,
+    );
+    await tl.context.close();
+
+    const se = await openStory(browser, origin, 'components-input--type-search', 'light');
+    t.check(
+      'Input type search: iconBefore and Clear',
+      (await se.page.getByRole('button', { name: 'Clear' }).count()) === 1,
+      1,
+      null,
+    );
+    await se.context.close();
+    const em = await openStory(browser, origin, 'components-input--type-email', 'light');
+    t.check(
+      'Input type email: type=email and autocomplete=email',
+      (await em.page.locator('input').getAttribute('type')) === 'email' &&
+        (await em.page.locator('input').getAttribute('autocomplete')) === 'email',
+      'email',
+      null,
+    );
+    await em.context.close();
+  }
+
   // behaviour: typing, the clear button, Esc, and the label
   const { page, context } = await openStory(
     browser,

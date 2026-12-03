@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { CircleAlert } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { CircleAlert, Eye, EyeOff } from 'lucide-react';
 import {
   Group,
   Input as AriaInput,
@@ -12,6 +12,7 @@ import {
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
 import { CloseButton } from '../CloseButton';
+import { IconButton } from '../IconButton';
 import {
   fieldBox,
   fieldBoxSizes,
@@ -63,6 +64,15 @@ export interface InputProps extends Pick<
    * checks, not the look. Pair it with `autoComplete`. A search box is an Input with `iconBefore` and `clearable`.
    */
   type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search';
+  /**
+   * For `type="password"`: a show/hide IconButton (sm, tertiary, circle) at the end of the field,
+   * eye while the text is hidden and eye-off while it shows. Not used together with `clearable`.
+   */
+  revealable?: boolean;
+  /** The reveal button's `aria-label` while the password is hidden. Set it to translate it. */
+  showPasswordLabel?: string;
+  /** The reveal button's `aria-label` while the password shows. Set it to translate it. */
+  hidePasswordLabel?: string;
   /** Shows a CloseButton (sm) that clears the value once there is one. Never when read-only. Uses React Aria's SearchField. */
   clearable?: boolean;
 }
@@ -81,15 +91,22 @@ export function Input({
   isDisabled,
   isReadOnly,
   type = 'text',
+  revealable = false,
+  showPasswordLabel = 'Show password',
+  hidePasswordLabel = 'Hide password',
   ...props
 }: InputProps) {
   const invalid = validation === 'error';
   const Root = clearable ? SearchField : TextField;
   const inputRef = useRef<HTMLInputElement>(null);
+  const [shown, setShown] = useState(false);
+  const reveal = revealable && !clearable;
+  // A revealable field switches between password and text; the button keeps focus.
+  const fieldType = reveal ? (shown ? 'text' : 'password') : type;
   return (
     <Root
       {...props}
-      {...(clearable ? {} : { type })}
+      {...(clearable ? {} : { type: fieldType })}
       isDisabled={isDisabled}
       isReadOnly={isReadOnly}
       isInvalid={invalid}
@@ -125,6 +142,17 @@ export function Input({
                 <CircleAlert aria-hidden className="size-5 shrink-0 icon-danger-default" />
               )}
               {clearable && !isEmpty && !isReadOnly && <CloseButton label="Clear" size="sm" />}
+              {reveal && (
+                <IconButton
+                  icon={shown ? EyeOff : Eye}
+                  label={shown ? hidePasswordLabel : showPasswordLabel}
+                  size="sm"
+                  variant="tertiary"
+                  shape="circle"
+                  isDisabled={isDisabled}
+                  onPress={() => setShown((v) => !v)}
+                />
+              )}
             </Group>
             {description && (
               <Text

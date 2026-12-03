@@ -26,8 +26,7 @@ The library is ready for the portfolio. Every component in the Figma Components 
 ## Open items
 
 1. **Icons used in code that are missing from the Figma Icons library (by that name).** `trash-2`, `list`, `layout-grid` and `monitor` are not in Figma. `circle-alert` is there under the newer name `circle-exclamation-point` (the same glyph); Input and Autocomplete draw it as the error StatusIcon. Add the four, and decide whether code should follow Figma's name. Only stories use `Trash2`, `Monitor` and `CircleAlert` outside Input and Autocomplete.
-2. **BottomSheet's menu variant has no gap between its MenuItems** (decision 061, "Not yet"). Menu, Select and Autocomplete have `space-1`.
-3. **The Spinner keeps turning under `prefers-reduced-motion`** (see `motion.css`). A turning loader is the only signal that something is loading, so this is deliberate, but the CLAUDE.md line says it respects the setting. Decide which wording is right.
+2. ~~BottomSheet's menu gap~~ and 3. ~~the Spinner under reduced motion~~: settled in decision 066 (no gap in BottomSheet; the Spinner keeps turning).
 4. **A 1px difference in field content inset** (Figma 13px, code 12px) was left alone and still needs an answer.
 5. **`useFieldRules` warnings** (both `isRequired` and `optional`, or `isRequired` with no `errorMessage`) only show in development, so they can only be checked under `storybook dev`.
 6. **Figma descriptions contain HTML-escaped entities** that the local token export has unescaped. The hash comparison tolerates it, but it is worth fixing at the source.

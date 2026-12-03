@@ -576,3 +576,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - **Validation:** every field uses `validationBehavior="native"`. The error comes from React Aria's render props and the `validation="error"` prop still forces it. Native validation re-checks a text field on the `change` event (on blur), so `useClearWhenValid` fires it while people type, and a Select re-checks after an option is picked. That is how an error clears as soon as the value is valid.
   - **Form:** `Form` is re-exported from `@studio/ui` (React Aria's). The Input stories have the "Form" story. Select, Autocomplete and CheckboxGroup have a Required story each, for the checks.
   - **Select Tags:** every Tag in a multi-select is removable. They are a TagGroup with `onRemove`, so each shows its ✕, Tab moves to them, Delete removes the focused one, and removing the last returns focus to the field. The trigger button holds the placeholder and the chosen values for screen readers; the list anchors to the whole field. A check fails if a component renders a Tag without `onRemove`.
+
+## 059 · Menus open 8px below their trigger
+- **Decision:**
+  - Menus open **8px (`space-2`)** below their trigger, not 4px. That covers the Select and Autocomplete lists and action menus opened from a Button, IconButton or NavBarItem.
+  - The FocusRing halo stays 4px.
+  - **Figma:** the Menu, Select and Autocomplete descriptions, the Select and Autocomplete usage captions, and every field-and-Menu example (Select, Autocomplete, Menu's "opened") now use `space-2`.
+- **Why:**
+  - With a 4px gap, the 4px halo filled the space between a focused field and its Menu. An error ring, which sits 2px outside, reached into the Menu.
+  - A 2px halo was compared on the Drafts page ("FocusRing Halo · 4px vs 2px"). It still touched the Menu in error and made focus look fainter everywhere, and it wouldn't change accessibility, because the 1px line carries the contrast.
+  - 8px matches the Tooltip's offset and React Aria's default Popover offset.
+- **For Claude Code:** set the Popover `offset` to 8 in Menu (`popoverOffset`), Select (`parts.tsx`) and Autocomplete, or simply use React Aria's default. Update the code comments and the docs that say 4px (Menu and Autocomplete stories), and the geometry checks.

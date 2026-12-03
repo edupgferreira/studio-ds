@@ -555,3 +555,19 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Docs:** the Tooltip description, and the `On Solid` descriptions in Foundations ("never on Background/Neutral/Strong") now say so.
 - **For Claude Code:** change the Tooltip label to `text-neutral-inverse`. Add a check that compares the Tooltip's text against its background in both modes (at least 4.5:1), and search for any other `-on-solid` text or icon on `bg-neutral-strong`.
 - **Built:** Tooltip uses `text-neutral-inverse`. `components:check` compares its text with its background in Light and Dark (at least 4.5:1) and scans the component sources for any class string that sets `bg-neutral-strong` with an `-on-solid` colour. It found none (Switch's knob and the Choice marks use On Solid on Highlight and Danger fills only). The token export is refreshed for the two On Solid descriptions.
+
+## 058 · Required and optional fields
+- **Decision:**
+  - **Marking:** required fields aren't marked. `optional` shows "(optional)" after the label, as Input, Select, Autocomplete, CheckboxGroup and RadioGroup already do.
+  - **No error at rest:** a required field shows no error just for being required: not on page load, not on first focus, and not when someone tabs past it empty.
+  - **After a failed submit:** the field shows `validation="error"` with a description that says what to do ("Enter your email address", "Select a project type"), never "This field is required". The error clears as soon as the value is valid.
+  - **Fields outside a form** (search, filters) are neither required nor marked.
+  - **Figma:** a new "Required and optional" section on the Input page (rules, three examples and code), and a pointer to it in all five descriptions.
+- **Why:**
+  - Most fields in a form are required, so marking the exception is quieter and clearer than asterisks (as GOV.UK does).
+  - Showing errors before people have finished punishes them early. Clearing errors straight away rewards them as soon as they fix the problem.
+- **For Claude Code:**
+  - Give all five components both `isRequired` and `optional`. `isRequired` adds `aria-required` and validates on submit through React Aria's form validation (`validationBehavior="native"`, inside a React Aria `Form`). `optional` only adds the label.
+  - Warn in development when both are set.
+  - Show the error through the existing `validation` and `description` styling, and clear it when the value becomes valid.
+  - Add a "Form" story: a short form (name, email, phone optional, a Select and a RadioGroup) with a submit Button, so the empty-field errors and their messages can be tested by keyboard and screen reader. Focus moves to the first field with an error.

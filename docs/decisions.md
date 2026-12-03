@@ -525,3 +525,21 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Autocomplete** follows CLAUDE.md: React Aria's `Autocomplete` with a `SearchField` and a Menu in a non-modal popover. The text is the value (`value`, `defaultValue`, `onChange`; `onSelect` gets the picked `id`). The search icon and Clear are on by default (`iconBefore={null}`, `clearable={false}`); it keeps Input's StatusIcon in error and has no chevron. Typing opens the suggestions, filtered by "contains", with the matching part of each label semibold (`MenuHighlightContext`); focusing alone opens nothing. Esc closes the suggestions first and only a second Esc clears the text.
 - **Known gaps:** the list has no maximum height token, so a long list is limited by the space React Aria finds, and the popover has no safe-area handling on phones. Select's `opened` Figma state has no focus ring, but a keyboard-opened list still shows the ring. Typing in the multi-select field is not supported.
 - **Tests:** field geometry, colours and states in Light and Dark, the chevron, icons, placeholder, value, error, disabled and loading, the list's size, position and look, filtering, picking, empty and loading messages, Clear, Tags, Backspace and the multi list for Select; and the default icon, Clear, StatusIcon, suggestions, highlight, Esc, picking and keeping your own text for Autocomplete.
+
+## 056 · NavBar showDivider, a 32px Divider and a working ThemeButton
+- **Decision:**
+  - **`showDivider`:** NavBar has a new boolean property (default true) that shows or hides the vertical Divider between the utilities and the main Button, from lg.
+  - **Divider size:** the Divider is now 32px tall (`size-lg`, `h-8`), not 24px.
+  - **Utilities:** in Figma, the LanguageButton and ThemeButton sit in a Utilities group, `space-2` apart.
+  - **ThemeButton:** it switches between Light and Dark.
+    - It shows `moon` in Light, labelled "Switch to dark theme", and `sun` in Dark, labelled "Switch to light theme".
+    - It sets `data-theme` on `<html>`.
+    - On a first visit the theme follows `prefers-color-scheme`; after a press the choice is remembered in `localStorage`.
+  - **Docs:** NavBar's description and Properties table (new `showDivider` row, ThemeButton in the Button row) say so.
+- **Why:**
+  - The Divider now matches the height of the buttons' content. It's optional so the bar can read lighter, or do without it when there's no main Button.
+  - The theme IconButton in the stories had no action, so pressing it did nothing.
+- **For Claude Code:**
+  - Add `showDivider` to NavBar (default true) and make the Divider `h-8`.
+  - Add a small, exported theme helper (for example `useTheme`, or a `ThemeButton` built on IconButton) that reads and sets `data-theme` on `<html>`, follows `prefers-color-scheme` until the visitor chooses, stores the choice, and swaps the icon (Moon or Sun) and the label (both labels as props, for translation).
+  - In Storybook, wire the NavBar stories' ThemeButton to the toolbar theme (Storybook's theme global, through `useGlobals`), so pressing it switches Light and Dark and the toolbar stays in step.

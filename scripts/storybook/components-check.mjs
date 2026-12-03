@@ -344,9 +344,9 @@ const counter = (id, args = '') => openStory(browser, origin, `${id}&args=${args
   );
   t.check(
     'Button loading: content hidden',
-    (await css(lb.locator('> span').first(), ['opacity'])).opacity === '0',
+    (await css(lb.locator(':scope > span').first(), ['opacity'])).opacity === '0',
     '0',
-    await css(lb.locator('> span').first(), ['opacity']),
+    await css(lb.locator(':scope > span').first(), ['opacity']),
   );
   const spin = lb.locator('svg');
   t.check(
@@ -886,7 +886,7 @@ for (const theme of ['light', 'dark']) {
   t.check(
     'IconButton loading: aria-busy, icon hidden, spinner hidden from screen readers and turning',
     (await lb.getAttribute('aria-busy')) === 'true' &&
-      (await css(lb.locator('> span').first(), ['opacity'])).opacity === '0' &&
+      (await css(lb.locator(':scope > span').first(), ['opacity'])).opacity === '0' &&
       (await lb.locator('svg').nth(1).getAttribute('aria-hidden')) === 'true' &&
       (await css(lb.locator('svg').nth(1), ['animation-name']))['animation-name'] === 'spin',
     true,
@@ -3360,6 +3360,847 @@ for (const theme of ['light', 'dark']) {
   );
   await hid.context.close();
   await pg.context.close();
+}
+
+// ─── Checkbox and CheckboxGroup, against the Figma Checkbox set (2190:781) and CheckboxGroup (2191:362) ──
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-checkbox--states', theme);
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const row = (text, n = 0) =>
+    page
+      .locator('label')
+      .filter({ hasText: new RegExp(`^${text}$`) })
+      .nth(n);
+  const boxOf = (r) => r.locator(':scope > span').nth(1).locator(':scope > span');
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+  const mark = (loc) =>
+    loc.locator('svg').evaluateAll((els) =>
+      els.map((e) => ({
+        w: parseFloat(getComputedStyle(e).width),
+        color: getComputedStyle(e).color,
+        hidden: e.getAttribute('aria-hidden'),
+      })),
+    );
+  const radiusXs = await resolve('border-radius', 'var(--radius-xs)');
+
+  const off = boxOf(row('Off'));
+  const offc = await css(off, ['width', 'height', 'background-color', 'border-top-left-radius']);
+  const offe = await edge(off);
+  t.check(
+    `Checkbox md (${theme}): a 20px box, radius-xs, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    offc.width === '20px' &&
+      offc.height === '20px' &&
+      offc['border-top-left-radius'] === radiusXs &&
+      offc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      offe['border-top-width'] === '1px' &&
+      offe['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md unselected',
+    [offc, offe],
+  );
+  const rc = await css(row('Off'), ['column-gap', 'height']);
+  const lt = await css(row('Off').locator('span').last(), ['font-size', 'line-height', 'color']);
+  t.check(
+    `Checkbox md (${theme}): 8px gap, 24px row, label 16/24 in Text/Neutral/Default`,
+    rc['column-gap'] === '8px' &&
+      rc.height === '24px' &&
+      lt['font-size'] === '16px' &&
+      lt['line-height'] === '24px' &&
+      lt.color === (await fg('Text/Neutral/Default')),
+    'md row',
+    [rc, lt],
+  );
+
+  const on = boxOf(row('On'));
+  const onc = await css(on, ['background-color']);
+  const one = await edge(on);
+  const onm = await mark(on);
+  t.check(
+    `Checkbox (${theme}): checked is Background/Neutral/Strong with a 20px Icon/Neutral/Inverse check and no border`,
+    onc['background-color'] === (await bg('Background/Neutral/Strong')) &&
+      one['border-top-color'] === 'rgba(0, 0, 0, 0)' &&
+      onm.length === 1 &&
+      onm[0].w === 20 &&
+      onm[0].hidden === 'true' &&
+      onm[0].color === (await resolve('color', 'var(--color-icon-neutral-inverse)')),
+    'filled',
+    [onc, one, onm],
+  );
+  const hon = boxOf(row('On', 1));
+  const honc = await css(hon, ['background-color']);
+  const honm = await mark(hon);
+  t.check(
+    `Checkbox highlight (${theme}): checked is Background/Highlight/Default with an Icon/Neutral/On Solid mark`,
+    honc['background-color'] === (await bg('Background/Highlight/Default')) &&
+      honm[0].color === (await resolve('color', 'var(--color-icon-neutral-on-solid)')),
+    'highlight filled',
+    [honc, honm],
+  );
+  const mixed = row('Disabled mixed');
+  t.check(
+    `Checkbox (${theme}): indeterminate shows a minus and the input is indeterminate`,
+    (await mixed.locator('input').evaluate((i) => i.indeterminate)) === true &&
+      (await mixed.locator('svg').count()) === 1,
+    'indeterminate',
+    await mixed.locator('svg').count(),
+  );
+
+  const eroff = boxOf(row('Error off'));
+  const eroffe = await edge(eroff);
+  const eron = boxOf(row('Error on'));
+  const eronc = await css(eron, ['background-color']);
+  const eronm = await mark(eron);
+  t.check(
+    `Checkbox error (${theme}): empty is Border/Danger/Default, checked is Background/Danger/Default with an On Solid mark`,
+    eroffe['border-top-color'] === (await bd('Border/Danger/Default')) &&
+      eronc['background-color'] === (await bg('Background/Danger/Default')) &&
+      eronm[0].color === (await resolve('color', 'var(--color-icon-neutral-on-solid)')) &&
+      (await row('Error off').locator('input').getAttribute('aria-invalid')) === 'true',
+    'error',
+    [eroffe, eronc, eronm],
+  );
+
+  const doff = boxOf(row('Disabled off'));
+  const doffc = await css(doff, ['background-color']);
+  const doffe = await edge(doff);
+  const don = boxOf(row('Disabled on'));
+  const donc = await css(don, ['background-color']);
+  const donm = await mark(don);
+  const dl = await css(row('Disabled off').locator('span').last(), ['color']);
+  t.check(
+    `Checkbox disabled (${theme}): disabled box, border, mark and label tokens`,
+    doffc['background-color'] === (await bg('Background/Neutral/Disabled')) &&
+      doffe['border-top-color'] === (await bd('Border/Neutral/Disabled')) &&
+      donc['background-color'] === (await bg('Background/Neutral/Disabled')) &&
+      donm[0].color === (await resolve('color', 'var(--color-icon-neutral-disabled)')) &&
+      dl.color === (await fg('Text/Neutral/Disabled')) &&
+      (await row('Disabled off').locator('input').isDisabled()),
+    'disabled',
+    [doffc, doffe, donc, donm, dl],
+  );
+
+  await row('Off').hover();
+  const hoff = await css(off, ['background-color']);
+  const hoffe = await edge(off);
+  t.check(
+    `Checkbox (${theme}): hover on an empty box is Background/Neutral/Base Hover and Border/Neutral/Strong Hover`,
+    hoff['background-color'] === (await bg('Background/Neutral/Base Hover')) &&
+      hoffe['border-top-color'] === (await bd('Border/Neutral/Strong Hover')),
+    'hover',
+    [hoff, hoffe],
+  );
+  await row('On').hover();
+  t.check(
+    `Checkbox (${theme}): hover on a checked box is Background/Neutral/Strong Hover`,
+    (await css(on, ['background-color']))['background-color'] ===
+      (await bg('Background/Neutral/Strong Hover')),
+    'hover filled',
+    await css(on, ['background-color']),
+  );
+  await row('On', 1).hover();
+  t.check(
+    `Checkbox highlight (${theme}): hover on a checked box is Background/Highlight/Hover`,
+    (await css(hon, ['background-color']))['background-color'] ===
+      (await bg('Background/Highlight/Hover')),
+    'hover highlight',
+    await css(hon, ['background-color']),
+  );
+  await row('Error on').hover();
+  t.check(
+    `Checkbox error (${theme}): hover on a checked box is Background/Danger/Hover`,
+    (await css(eron, ['background-color']))['background-color'] ===
+      (await bg('Background/Danger/Hover')),
+    'hover danger',
+    await css(eron, ['background-color']),
+  );
+  await row('Disabled on').hover({ force: true });
+  t.check(
+    `Checkbox disabled (${theme}): hover changes nothing`,
+    (await css(don, ['background-color']))['background-color'] ===
+      (await bg('Background/Neutral/Disabled')),
+    'no hover',
+    await css(don, ['background-color']),
+  );
+  await page.mouse.move(0, 0);
+
+  await row('Off').locator('input').focus();
+  const fo = await css(off, ['outline-style', 'outline-width', 'outline-offset', 'outline-color']);
+  t.check(
+    `Checkbox (${theme}): the focus ring of an empty box sits on its edge`,
+    fo['outline-style'] === 'solid' &&
+      fo['outline-width'] === '1px' &&
+      fo['outline-offset'] === '-1px' &&
+      fo['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')),
+    'edge ring',
+    fo,
+  );
+  const fl = await css(row('Off'), ['outline-style']);
+  t.check(
+    `Checkbox (${theme}): the ring wraps the box, not the label`,
+    fl['outline-style'] === 'none',
+    'row has no ring',
+    fl,
+  );
+  await row('On').locator('input').focus();
+  const fon = await css(on, ['outline-width', 'outline-offset']);
+  await row('Error off').locator('input').focus();
+  const fer = await css(eroff, ['outline-width', 'outline-offset']);
+  t.check(
+    `Checkbox (${theme}): the ring of a filled box or one in error is 2px outside`,
+    fon['outline-width'] === '1px' &&
+      fon['outline-offset'] === '2px' &&
+      fer['outline-width'] === '1px' &&
+      fer['outline-offset'] === '2px',
+    '2px outside',
+    [fon, fer],
+  );
+  await page.locator('input:focus').evaluate((e) => e.blur());
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(browser, origin, 'components-checkbox--sizes', 'light');
+  const sm = page.locator('label').filter({ hasText: /^Size sm/ });
+  const smb = sm.locator(':scope > span').nth(1).locator(':scope > span');
+  const smc = await css(smb, ['width', 'height']);
+  const smr = await css(sm.locator(':scope > span').nth(1), ['height']);
+  const sml = await css(sm.locator(':scope > span').nth(2).locator(':scope > span').first(), [
+    'font-size',
+    'line-height',
+  ]);
+  const sms = await sm.locator('svg').evaluate((e) => parseFloat(getComputedStyle(e).width));
+  t.check(
+    'Checkbox sm: a 16px box with a 16px check in a 20px row, label 14/20',
+    smc.width === '16px' &&
+      smc.height === '16px' &&
+      smr.height === '20px' &&
+      sml['font-size'] === '14px' &&
+      sml['line-height'] === '20px' &&
+      sms === 16,
+    'sm',
+    [smc, smr, sml, sms],
+  );
+  await context.close();
+
+  const d = await openStory(browser, origin, 'components-checkbox--playground', 'light');
+  const desc = d.page.getByText('Auxiliary text');
+  const dc = await css(desc, ['font-size', 'line-height', 'color']);
+  const input = d.page.getByRole('checkbox', { name: 'Label' });
+  t.check(
+    'Checkbox md: the description is 14/20 in Text/Neutral/Subtle and linked with aria-describedby',
+    dc['font-size'] === '14px' &&
+      dc['line-height'] === '20px' &&
+      dc.color === (await resolver(d.page)('color', 'var(--color-text-neutral-subtle)')) &&
+      ((await input.getAttribute('aria-describedby')) ?? '').length > 0,
+    'description',
+    dc,
+  );
+  await d.page.getByText('Label', { exact: true }).click();
+  t.check('Checkbox: clicking the label checks it', await input.isChecked(), true, false);
+  await input.focus();
+  await d.page.keyboard.press('Space');
+  t.check('Checkbox: Space unchecks it', !(await input.isChecked()), true, await input.isChecked());
+  await d.page.keyboard.press('Space');
+  t.check('Checkbox: Space checks it again', await input.isChecked(), true, false);
+  await d.context.close();
+
+  const h = await openStory(browser, origin, 'components-checkbox--hidden-label', 'light');
+  const hc = h.page.getByRole('checkbox', { name: 'Accept the terms' });
+  t.check(
+    'Checkbox hidden label: the label is the accessible name and nothing is shown beside the box',
+    (await hc.count()) === 1 && (await h.page.getByText('Accept the terms').count()) === 0,
+    'aria-label only',
+    await h.page.getByText('Accept the terms').count(),
+  );
+  await h.context.close();
+}
+
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-checkbox--group', theme);
+  const resolve = resolver(page);
+  const group = page.getByRole('group', { name: 'Notifications' });
+  t.check(
+    `CheckboxGroup (${theme}): a group named by its label, with three checkboxes and the default one checked`,
+    (await group.count()) === 1 &&
+      (await group.getByRole('checkbox').count()) === 3 &&
+      (await group.getByRole('checkbox', { name: 'Email' }).isChecked()),
+    'group',
+    await group.count(),
+  );
+  const lab = await css(page.getByText('Notifications', { exact: true }), [
+    'font-size',
+    'font-weight',
+    'color',
+  ]);
+  const gd = await css(page.getByText('Choose how we reach you.'), [
+    'font-size',
+    'line-height',
+    'color',
+  ]);
+  t.check(
+    `CheckboxGroup (${theme}): the label is 14/20 semibold, the description 12/16 in Text/Neutral/Subtle`,
+    lab['font-size'] === '14px' &&
+      lab['font-weight'] === '600' &&
+      gd['font-size'] === '12px' &&
+      gd['line-height'] === '16px' &&
+      gd.color === (await resolve('color', 'var(--color-text-neutral-subtle)')),
+    'group text',
+    [lab, gd],
+  );
+  const gaps = await group.evaluate((el) => {
+    const items = el.querySelector('label').parentElement;
+    return {
+      root: getComputedStyle(el).rowGap,
+      items: getComputedStyle(items).rowGap,
+    };
+  });
+  t.check(
+    `CheckboxGroup md (${theme}): 8px between label, items and description, 12px between items`,
+    gaps.root === '8px' && gaps.items === '12px',
+    '8 / 12',
+    gaps,
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-checkbox--group-horizontal',
+    'light',
+  );
+  const g = page.getByRole('group', { name: /Toppings/ });
+  const gaps = await g.evaluate((el) => {
+    const items = el.querySelector('label').parentElement;
+    const s = getComputedStyle(items);
+    return { dir: s.flexDirection, col: s.columnGap, wrap: s.flexWrap };
+  });
+  const tops = await g
+    .getByRole('checkbox')
+    .evaluateAll((els) =>
+      els.map((e) => Math.round(e.closest('label').getBoundingClientRect().top)),
+    );
+  t.check(
+    'CheckboxGroup horizontal md: items in a row, 24px apart, and “(optional)” after the label',
+    gaps.dir === 'row' &&
+      gaps.col === '24px' &&
+      new Set(tops).size === 1 &&
+      (await page.getByText('(optional)').count()) === 1,
+    'row 24px',
+    [gaps, tops],
+  );
+  await context.close();
+
+  const e = await openStory(browser, origin, 'components-checkbox--group-error', 'light');
+  const msg = e.page.getByText('Choose at least one.');
+  t.check(
+    'CheckboxGroup error: the description is Text/Danger/Default and every box is in error',
+    (await css(msg, ['color'])).color ===
+      (await resolver(e.page)('color', 'var(--color-text-danger-default)')) &&
+      (await e.page
+        .getByRole('checkbox')
+        .evaluateAll((els) => els.every((c) => c.getAttribute('aria-invalid') === 'true'))),
+    'error group',
+    (await css(msg, ['color'])).color,
+  );
+  await e.context.close();
+
+  const s = await openStory(browser, origin, 'components-checkbox--group-sizes', 'light');
+  const sg = s.page.getByRole('group', { name: 'Size sm' });
+  const sgItems = await sg.evaluate(
+    (el) => getComputedStyle(el.querySelector('label').parentElement).rowGap,
+  );
+  const smBox = await sg
+    .getByRole('checkbox')
+    .first()
+    .evaluate((i) => getComputedStyle(i.closest('label').children[1].children[0]).width);
+  const hl = await sg
+    .getByRole('checkbox', { name: 'Two' })
+    .evaluate((i) => getComputedStyle(i.closest('label').children[1].children[0]).backgroundColor);
+  t.check(
+    'CheckboxGroup sm and highlight: the group passes size and variant down (8px items gap, 16px boxes, highlight fill)',
+    sgItems === '8px' &&
+      smBox === '16px' &&
+      hl === (await resolver(s.page)('background-color', 'var(--color-bg-highlight-default)')),
+    'passed down',
+    [sgItems, smBox, hl],
+  );
+  await s.context.close();
+}
+
+// ─── Radio and RadioGroup, against the Figma Radio set (2197:399) and RadioGroup (2197:608) ──────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-radio--variants', theme);
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const grp = (name) => page.getByRole('radiogroup', { name, exact: true });
+  const row = (g, text) => g.locator('label').filter({ hasText: new RegExp(`^${text}`) });
+  const circleOf = (r) => r.locator(':scope > span').nth(1).locator(':scope > span');
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+  const mark = (loc) =>
+    loc.locator('svg').evaluateAll((els) =>
+      els.map((e) => ({
+        w: parseFloat(getComputedStyle(e).width),
+        color: getComputedStyle(e).color,
+        hidden: e.getAttribute('aria-hidden'),
+      })),
+    );
+  const iconToken = (n) => resolve('color', `var(--color-icon-neutral-${n})`);
+
+  const dg = grp('default');
+  const off = circleOf(row(dg, 'One'));
+  const offc = await css(off, ['width', 'height', 'background-color', 'border-top-left-radius']);
+  const offe = await edge(off);
+  t.check(
+    `Radio md (${theme}): a 20px circle, radius-full, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    offc.width === '20px' &&
+      offc.height === '20px' &&
+      offc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-full)')) &&
+      offc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      offe['border-top-width'] === '1px' &&
+      offe['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md unselected',
+    [offc, offe],
+  );
+  const on = circleOf(row(dg, 'Two'));
+  const onc = await css(on, ['background-color']);
+  const onm = await mark(on);
+  t.check(
+    `Radio (${theme}): chosen is Background/Neutral/Strong with an 8px Icon/Neutral/Inverse dot`,
+    onc['background-color'] === (await bg('Background/Neutral/Strong')) &&
+      onm.length === 1 &&
+      onm[0].w === 8 &&
+      onm[0].hidden === 'true' &&
+      onm[0].color === (await iconToken('inverse')),
+    'filled',
+    [onc, onm],
+  );
+  const hon = circleOf(row(grp('highlight'), 'Two'));
+  const honc = await css(hon, ['background-color']);
+  const honm = await mark(hon);
+  t.check(
+    `Radio highlight (${theme}): chosen is Background/Highlight/Default with an On Solid dot`,
+    honc['background-color'] === (await bg('Background/Highlight/Default')) &&
+      honm[0].color === (await iconToken('on-solid')),
+    'highlight',
+    [honc, honm],
+  );
+  const rc = await css(row(dg, 'Two'), ['column-gap', 'height']);
+  const lt = await css(row(dg, 'Two').locator('span').last(), [
+    'font-size',
+    'line-height',
+    'color',
+  ]);
+  t.check(
+    `Radio md (${theme}): 8px gap, 24px row, label 16/24 in Text/Neutral/Default`,
+    rc['column-gap'] === '8px' &&
+      rc.height === '24px' &&
+      lt['font-size'] === '16px' &&
+      lt['line-height'] === '24px' &&
+      lt.color === (await fg('Text/Neutral/Default')),
+    'md row',
+    [rc, lt],
+  );
+  await row(dg, 'One').hover();
+  const hoff = await css(off, ['background-color']);
+  const hoffe = await edge(off);
+  await row(dg, 'Two').hover();
+  const hon2 = await css(on, ['background-color']);
+  await row(grp('highlight'), 'Two').hover();
+  const hhon = await css(hon, ['background-color']);
+  t.check(
+    `Radio (${theme}): hover is Base Hover with Strong Hover border, Strong Hover when chosen, Highlight Hover on highlight`,
+    hoff['background-color'] === (await bg('Background/Neutral/Base Hover')) &&
+      hoffe['border-top-color'] === (await bd('Border/Neutral/Strong Hover')) &&
+      hon2['background-color'] === (await bg('Background/Neutral/Strong Hover')) &&
+      hhon['background-color'] === (await bg('Background/Highlight/Hover')),
+    'hover',
+    [hoff, hoffe, hon2, hhon],
+  );
+  await page.mouse.move(0, 0);
+  await row(dg, 'One').locator('input').focus();
+  const fo = await css(off, ['outline-style', 'outline-width', 'outline-offset', 'outline-color']);
+  t.check(
+    `Radio (${theme}): the focus ring of an empty circle sits on its edge`,
+    fo['outline-style'] === 'solid' &&
+      fo['outline-width'] === '1px' &&
+      fo['outline-offset'] === '-1px' &&
+      fo['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')),
+    'edge ring',
+    fo,
+  );
+  await row(dg, 'Two').locator('input').focus();
+  const fon = await css(on, ['outline-width', 'outline-offset']);
+  t.check(
+    `Radio (${theme}): the ring of a chosen circle is 2px outside`,
+    fon['outline-width'] === '1px' && fon['outline-offset'] === '2px',
+    '2px outside',
+    fon,
+  );
+  await page.locator('input:focus').evaluate((e) => e.blur());
+  await context.close();
+
+  const st = await openStory(browser, origin, 'components-radio--states', theme);
+  const sres = resolver(st.page);
+  const sg = (name) => st.page.getByRole('radiogroup', { name, exact: true });
+  const eg = sg('Error');
+  const eoff = circleOf(row(eg, 'One'));
+  const eon = circleOf(row(eg, 'Two'));
+  const eoffe = await edge(eoff);
+  const eonc = await css(eon, ['background-color']);
+  const eonm = await mark(eon);
+  t.check(
+    `Radio error (${theme}): empty is Border/Danger/Default, chosen is Background/Danger/Default with an On Solid dot, the group is aria-invalid`,
+    eoffe['border-top-color'] ===
+      (await sres('border-top-color', `var(${tokenVar('Border/Danger/Default')})`)) &&
+      eonc['background-color'] ===
+        (await sres('background-color', `var(${tokenVar('Background/Danger/Default')})`)) &&
+      eonm[0].color === (await sres('color', 'var(--color-icon-neutral-on-solid)')) &&
+      (await eg.getAttribute('aria-invalid')) === 'true',
+    'error',
+    [eoffe, eonc, eonm],
+  );
+  const eff = row(eg, 'One');
+  await eff.locator('input').focus();
+  const efr = await css(eoff, ['outline-width', 'outline-offset']);
+  t.check(
+    `Radio error (${theme}): the ring is 2px outside`,
+    efr['outline-width'] === '1px' && efr['outline-offset'] === '2px',
+    '2px outside',
+    efr,
+  );
+  await st.page.locator('input:focus').evaluate((e) => e.blur());
+  const dis = sg('Disabled');
+  const doff = circleOf(row(dis, 'One'));
+  const don = circleOf(row(dis, 'Two'));
+  const doffc = await css(doff, ['background-color']);
+  const doffe = await edge(doff);
+  const donc = await css(don, ['background-color']);
+  const donm = await mark(don);
+  const dl = await css(row(dis, 'One').locator('span').last(), ['color']);
+  t.check(
+    `Radio disabled (${theme}): disabled circle, border, dot and label tokens`,
+    doffc['background-color'] ===
+      (await sres('background-color', `var(${tokenVar('Background/Neutral/Disabled')})`)) &&
+      doffe['border-top-color'] ===
+        (await sres('border-top-color', `var(${tokenVar('Border/Neutral/Disabled')})`)) &&
+      donc['background-color'] ===
+        (await sres('background-color', `var(${tokenVar('Background/Neutral/Disabled')})`)) &&
+      donm[0].color === (await sres('color', 'var(--color-icon-neutral-disabled)')) &&
+      dl.color === (await sres('color', `var(${tokenVar('Text/Neutral/Disabled')})`)) &&
+      (await row(dis, 'One').locator('input').isDisabled()),
+    'disabled',
+    [doffc, doffe, donc, donm, dl],
+  );
+  const one = sg('One disabled');
+  t.check(
+    `Radio (${theme}): one disabled Radio is skipped while the rest work`,
+    (await row(one, 'Three').locator('input').isDisabled()) &&
+      !(await row(one, 'One').locator('input').isDisabled()),
+    'one disabled',
+    null,
+  );
+  const gd = await css(st.page.getByText('Choose one.'), ['font-size', 'line-height', 'color']);
+  t.check(
+    `RadioGroup error (${theme}): the description is 12/16 in Text/Danger/Default`,
+    gd['font-size'] === '12px' &&
+      gd['line-height'] === '16px' &&
+      gd.color === (await sres('color', `var(${tokenVar('Text/Danger/Default')})`)),
+    'danger description',
+    gd,
+  );
+  await st.context.close();
+}
+
+{
+  const { page, context } = await openStory(browser, origin, 'components-radio--sizes', 'light');
+  const g = page.getByRole('radiogroup', { name: 'Size sm', exact: true });
+  const r = g.locator('label').filter({ hasText: /^Two/ });
+  const circle = r.locator(':scope > span').nth(1).locator(':scope > span');
+  const cc = await css(circle, ['width', 'height']);
+  const cell = await css(r.locator(':scope > span').nth(1), ['height']);
+  const lt = await css(r.locator(':scope > span').nth(2).locator(':scope > span').first(), [
+    'font-size',
+    'line-height',
+  ]);
+  const dot = await r.locator('svg').evaluate((e) => parseFloat(getComputedStyle(e).width));
+  const gaps = await g.evaluate(
+    (el) => getComputedStyle(el.querySelector('label').parentElement).rowGap,
+  );
+  t.check(
+    'Radio sm: a 16px circle with an 8px dot in a 20px row, label 14/20, 8px between items',
+    cc.width === '16px' &&
+      cell.height === '20px' &&
+      lt['font-size'] === '14px' &&
+      lt['line-height'] === '20px' &&
+      dot === 8 &&
+      gaps === '8px',
+    'sm',
+    [cc, cell, lt, dot, gaps],
+  );
+  const md = page.getByRole('radiogroup', { name: 'Size md', exact: true });
+  const mg = await md.evaluate(
+    (el) => getComputedStyle(el.querySelector('label').parentElement).rowGap,
+  );
+  t.check('RadioGroup md: 12px between stacked items', mg === '12px', '12px', mg);
+  await context.close();
+
+  const h = await openStory(browser, origin, 'components-radio--horizontal', 'light');
+  const hg = h.page.getByRole('radiogroup');
+  const gp = await hg.evaluate((el) => {
+    const s = getComputedStyle(el.querySelector('label').parentElement);
+    return { dir: s.flexDirection, col: s.columnGap };
+  });
+  t.check(
+    'RadioGroup horizontal md: items in a row 24px apart, with “(optional)” after the label',
+    gp.dir === 'row' && gp.col === '24px' && (await h.page.getByText('(optional)').count()) === 1,
+    'row 24px',
+    gp,
+  );
+  await h.context.close();
+
+  const p = await openStory(browser, origin, 'components-radio--playground', 'light');
+  const grp = p.page.getByRole('radiogroup', { name: 'Label', exact: true });
+  const two = grp.getByRole('radio', { name: /^Two/ });
+  const three = grp.getByRole('radio', { name: /^Three/ });
+  t.check(
+    'RadioGroup: a named radiogroup, one chosen, described by its description',
+    (await grp.count()) === 1 &&
+      (await two.isChecked()) &&
+      ((await grp.getAttribute('aria-describedby')) ?? '').length > 0,
+    'group',
+    await grp.count(),
+  );
+  await two.focus();
+  await p.page.keyboard.press('ArrowDown');
+  t.check(
+    'RadioGroup: ArrowDown moves to the next Radio and chooses it',
+    await three.isChecked(),
+    true,
+    false,
+  );
+  await p.page.keyboard.press('ArrowUp');
+  await p.page.keyboard.press('ArrowUp');
+  t.check(
+    'RadioGroup: ArrowUp goes back, and one Radio is always chosen',
+    (await grp.getByRole('radio', { name: /^One/ }).isChecked()) &&
+      (await grp.locator('input:checked').count()) === 1,
+    'one chosen',
+    await grp.locator('input:checked').count(),
+  );
+  await grp.getByText('Three', { exact: true }).click();
+  t.check('Radio: clicking the label chooses it', await three.isChecked(), true, false);
+  await p.context.close();
+}
+
+// ─── Switch, against the Figma Switch set (2200:277) ─────────────────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-switch--states', theme);
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const row = (text, n = 0) =>
+    page
+      .locator('label')
+      .filter({ hasText: new RegExp(`^${text}$`) })
+      .nth(n);
+  const trackOf = (r) => r.locator(':scope > span').nth(1).locator(':scope > span');
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+  const knob = (r) =>
+    r.locator('svg').evaluate((e) => {
+      const tr = e.closest('label').children[1].children[0].getBoundingClientRect();
+      const k = e.getBoundingClientRect();
+      return {
+        w: k.width,
+        left: Math.round((k.left - tr.left) * 10) / 10,
+        right: Math.round((tr.right - k.right) * 10) / 10,
+        color: getComputedStyle(e).color,
+        hidden: e.getAttribute('aria-hidden'),
+      };
+    });
+  const iconToken = (n) => resolve('color', `var(--color-icon-neutral-${n})`);
+  await page.waitForTimeout(250);
+
+  const off = trackOf(row('Off'));
+  const offc = await css(off, ['width', 'height', 'background-color', 'border-top-left-radius']);
+  const offe = await edge(off);
+  const offk = await knob(row('Off'));
+  t.check(
+    `Switch md (${theme}): a 36 × 20px track, radius-full, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    offc.width === '36px' &&
+      offc.height === '20px' &&
+      offc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-full)')) &&
+      offc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      offe['border-top-width'] === '1px' &&
+      offe['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md off',
+    [offc, offe],
+  );
+  t.check(
+    `Switch md (${theme}): off, a 16px Icon/Neutral/Subtle knob 2px from the start`,
+    offk.w === 16 &&
+      offk.left === 2 &&
+      offk.color === (await iconToken('subtle')) &&
+      offk.hidden === 'true',
+    'knob off',
+    offk,
+  );
+  const on = trackOf(row('On'));
+  const onc = await css(on, ['background-color']);
+  const onk = await knob(row('On'));
+  t.check(
+    `Switch md (${theme}): on is Background/Neutral/Strong with an Icon/Neutral/Inverse knob 2px from the end`,
+    onc['background-color'] === (await bg('Background/Neutral/Strong')) &&
+      onk.right === 2 &&
+      onk.color === (await iconToken('inverse')),
+    'on',
+    [onc, onk],
+  );
+  const hon = trackOf(row('On', 1));
+  const honk = await knob(row('On', 1));
+  t.check(
+    `Switch highlight (${theme}): on is Background/Highlight/Default with an On Solid knob`,
+    (await css(hon, ['background-color']))['background-color'] ===
+      (await bg('Background/Highlight/Default')) && honk.color === (await iconToken('on-solid')),
+    'highlight',
+    honk,
+  );
+  const lt = await css(row('Off').locator('span').last(), ['font-size', 'line-height', 'color']);
+  const rc = await css(row('Off'), ['column-gap', 'height']);
+  t.check(
+    `Switch md (${theme}): 8px gap, 24px row, label 16/24 in Text/Neutral/Default`,
+    rc['column-gap'] === '8px' &&
+      rc.height === '24px' &&
+      lt['font-size'] === '16px' &&
+      lt['line-height'] === '24px' &&
+      lt.color === (await fg('Text/Neutral/Default')),
+    'md row',
+    [rc, lt],
+  );
+  const doff = trackOf(row('Disabled off'));
+  const don = trackOf(row('Disabled on'));
+  const doffk = await knob(row('Disabled off'));
+  const donk = await knob(row('Disabled on'));
+  const dl = await css(row('Disabled off').locator('span').last(), ['color']);
+  t.check(
+    `Switch disabled (${theme}): disabled track, border, knob and label tokens`,
+    (await css(doff, ['background-color']))['background-color'] ===
+      (await bg('Background/Neutral/Disabled')) &&
+      (await edge(doff))['border-top-color'] === (await bd('Border/Neutral/Disabled')) &&
+      (await css(don, ['background-color']))['background-color'] ===
+        (await bg('Background/Neutral/Disabled')) &&
+      doffk.color === (await iconToken('disabled')) &&
+      donk.color === (await iconToken('disabled')) &&
+      dl.color === (await fg('Text/Neutral/Disabled')) &&
+      (await row('Disabled off').getByRole('switch').isDisabled()),
+    'disabled',
+    [doffk, donk, dl],
+  );
+  await row('Off').hover();
+  const hoff = await css(off, ['background-color']);
+  const hoffe = await edge(off);
+  await row('On').hover();
+  const hon2 = await css(on, ['background-color']);
+  await row('On', 1).hover();
+  const hhon = await css(hon, ['background-color']);
+  t.check(
+    `Switch (${theme}): hover is Base Hover with Strong Hover border, Strong Hover when on, Highlight Hover on highlight`,
+    hoff['background-color'] === (await bg('Background/Neutral/Base Hover')) &&
+      hoffe['border-top-color'] === (await bd('Border/Neutral/Strong Hover')) &&
+      hon2['background-color'] === (await bg('Background/Neutral/Strong Hover')) &&
+      hhon['background-color'] === (await bg('Background/Highlight/Hover')),
+    'hover',
+    [hoff, hoffe, hon2, hhon],
+  );
+  await page.mouse.move(0, 0);
+  await row('Off').getByRole('switch').focus();
+  const fo = await css(off, ['outline-style', 'outline-width', 'outline-offset', 'outline-color']);
+  t.check(
+    `Switch (${theme}): the focus ring of an off track sits on its edge`,
+    fo['outline-style'] === 'solid' &&
+      fo['outline-width'] === '1px' &&
+      fo['outline-offset'] === '-1px' &&
+      fo['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')),
+    'edge ring',
+    fo,
+  );
+  await row('On').getByRole('switch').focus();
+  const fon = await css(on, ['outline-width', 'outline-offset']);
+  t.check(
+    `Switch (${theme}): the ring of an on track is 2px outside`,
+    fon['outline-width'] === '1px' && fon['outline-offset'] === '2px',
+    '2px outside',
+    fon,
+  );
+  await page.locator('input:focus').evaluate((e) => e.blur());
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(browser, origin, 'components-switch--sizes', 'light');
+  const sm = page.locator('label').filter({ hasText: /^Size sm/ });
+  const track = sm.locator(':scope > span').nth(1).locator(':scope > span');
+  const tc = await css(track, ['width', 'height']);
+  const cell = await css(sm.locator(':scope > span').nth(1), ['height']);
+  const lt = await css(sm.locator(':scope > span').nth(2).locator(':scope > span').first(), [
+    'font-size',
+    'line-height',
+  ]);
+  await page.waitForTimeout(250);
+  const k = await sm.locator('svg').evaluate((e) => {
+    const tr = e.closest('label').children[1].children[0].getBoundingClientRect();
+    const r = e.getBoundingClientRect();
+    return { w: r.width, right: Math.round((tr.right - r.right) * 10) / 10 };
+  });
+  t.check(
+    'Switch sm: a 28 × 16px track with a 12px knob 2px from the end in a 20px row, label 14/20',
+    tc.width === '28px' &&
+      tc.height === '16px' &&
+      cell.height === '20px' &&
+      lt['font-size'] === '14px' &&
+      lt['line-height'] === '20px' &&
+      k.w === 12 &&
+      k.right === 2,
+    'sm',
+    [tc, cell, lt, k],
+  );
+  await context.close();
+
+  const p = await openStory(browser, origin, 'components-switch--playground', 'light');
+  const sw = p.page.getByRole('switch', { name: 'Label' });
+  t.check(
+    'Switch: role switch, off, described by its description',
+    (await sw.count()) === 1 &&
+      !(await sw.isChecked()) &&
+      ((await sw.getAttribute('aria-describedby')) ?? '').length > 0,
+    'switch',
+    await sw.count(),
+  );
+  await p.page.getByText('Label', { exact: true }).click();
+  t.check('Switch: clicking the label turns it on', await sw.isChecked(), true, false);
+  await sw.focus();
+  await p.page.keyboard.press('Space');
+  t.check('Switch: Space turns it off', !(await sw.isChecked()), true, await sw.isChecked());
+  await p.context.close();
+
+  const h = await openStory(browser, origin, 'components-switch--hidden-label', 'light');
+  t.check(
+    'Switch hidden label: the label is the accessible name and nothing is shown beside the track',
+    (await h.page.getByRole('switch', { name: 'Dark mode' }).count()) === 1 &&
+      (await h.page.getByText('Dark mode').count()) === 0,
+    'aria-label only',
+    await h.page.getByText('Dark mode').count(),
+  );
+  await h.context.close();
 }
 
 // ─── Slide-up motion: BottomSheet and NavBarMenu slide up in and down out (not on reduced motion) ──

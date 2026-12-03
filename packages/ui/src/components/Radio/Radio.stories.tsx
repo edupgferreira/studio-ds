@@ -1,0 +1,149 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { hideProps } from '../../utils/docsProps';
+import { Radio } from './Radio';
+import { RadioGroup, type RadioGroupProps } from './RadioGroup';
+
+const sizes = ['sm', 'md'] as const;
+const variants = ['default', 'highlight'] as const;
+
+// Radio is only meaningful inside a RadioGroup, so the stories document the group and its items.
+const meta = {
+  title: 'Components/Radio',
+  component: RadioGroup,
+  subcomponents: { Radio },
+  tags: ['autodocs'],
+  args: {
+    variant: 'default',
+    size: 'md',
+    validation: 'none',
+    orientation: 'vertical',
+    label: 'Label',
+    description: 'Auxiliary text',
+    optional: false,
+    isDisabled: false,
+    defaultValue: 'b',
+    children: null,
+  },
+  argTypes: {
+    ...hideProps(
+      'id',
+      'name',
+      'value',
+      'isRequired',
+      'isReadOnly',
+      'aria-label',
+      'aria-describedby',
+    ),
+    variant: { control: 'inline-radio', options: variants },
+    size: { control: 'inline-radio', options: sizes },
+    validation: { control: 'inline-radio', options: ['none', 'error'] },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    label: { control: 'text' },
+    description: { control: 'text' },
+    optional: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+    defaultValue: { control: false },
+    onChange: { control: false },
+    children: { control: false },
+  },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: [
+          'A set of choices of which exactly one is picked. `RadioGroup` holds the label, the description and the size, variant and validation of its `Radio`s.',
+          '',
+          '**Look.** `md` is a 20px circle with a 16px label (`body/md`); `sm` is a 16px circle with a 14px label. The circle has `radius-full` and a 1px `Border/Neutral/Strong` line on `Background/Neutral/Base`. The chosen one is filled with `Background/Neutral/Strong` and an 8px `Icon/Neutral/Inverse` dot; `variant="highlight"` uses `Background/Highlight/Default` and an `Icon/Neutral/On Solid` dot.',
+          '',
+          '**Group.** The label is 14/20 semibold, with “(optional)” if `optional`. Items are 12px apart when stacked (8px for `sm`) and 24px apart side by side (16px for `sm`). The description is 12/16, in red with `validation="error"`.',
+          '',
+          '**States.** Hover, pressed and focus come from React Aria. The focus ring wraps the circle, on its edge when empty, 2px outside when chosen or in error. `isDisabled` works on the group or on one `Radio`. The whole row is clickable.',
+          '',
+          '**Accessibility.** React Aria’s `RadioGroup`: one Tab stop, arrow keys move and choose, and the label and description are linked to the group. With `hideLabel` on a `Radio` the label stays as its `aria-label`.',
+        ].join('\n'),
+      },
+    },
+  },
+} satisfies Meta<typeof RadioGroup>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const items = (disabled?: boolean) => [
+  <Radio key="a" value="a" label="One" description="Auxiliary text" />,
+  <Radio key="b" value="b" label="Two" />,
+  <Radio key="c" value="c" label="Three" isDisabled={disabled} />,
+];
+
+export const Playground: Story = {
+  render: (args) => <RadioGroup {...args}>{items()}</RadioGroup>,
+};
+
+export const Variants: Story = {
+  render: (raw) => {
+    const args = raw as RadioGroupProps;
+    return (
+      <div className="flex flex-wrap gap-12">
+        {variants.map((variant) => (
+          <RadioGroup
+            {...args}
+            key={variant}
+            variant={variant}
+            label={variant}
+            description={undefined}
+          >
+            {items()}
+          </RadioGroup>
+        ))}
+      </div>
+    );
+  },
+};
+
+export const Sizes: Story = {
+  render: (raw) => {
+    const args = raw as RadioGroupProps;
+    return (
+      <div className="flex flex-wrap gap-12">
+        {sizes.map((size) => (
+          <RadioGroup {...args} key={size} size={size} label={`Size ${size}`}>
+            {items()}
+          </RadioGroup>
+        ))}
+      </div>
+    );
+  },
+};
+
+export const States: Story = {
+  render: (raw) => {
+    const args = raw as RadioGroupProps;
+    return (
+      <div className="flex flex-wrap gap-12">
+        <RadioGroup {...args} label="Error" validation="error" description="Choose one.">
+          {items()}
+        </RadioGroup>
+        <RadioGroup
+          {...args}
+          label="Error, none chosen"
+          validation="error"
+          defaultValue={undefined}
+          description={undefined}
+        >
+          {items()}
+        </RadioGroup>
+        <RadioGroup {...args} label="Disabled" isDisabled description={undefined}>
+          {items()}
+        </RadioGroup>
+        <RadioGroup {...args} label="One disabled" description={undefined}>
+          {items(true)}
+        </RadioGroup>
+      </div>
+    );
+  },
+};
+
+export const Horizontal: Story = {
+  args: { orientation: 'horizontal', optional: true },
+  render: (args) => <RadioGroup {...args}>{items()}</RadioGroup>,
+};

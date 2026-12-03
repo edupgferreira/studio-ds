@@ -544,3 +544,12 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Add `showDivider` to NavBar (default true) and make the Divider `h-8`.
   - Add a small, exported theme helper (for example `useTheme`, or a `ThemeButton` built on IconButton) that reads and sets `data-theme` on `<html>`, follows `prefers-color-scheme` until the visitor chooses, stores the choice, and swaps the icon (Moon or Sun) and the label (both labels as props, for translation).
   - In Storybook, wire the NavBar stories' ThemeButton to the toolbar theme (Storybook's theme global, through `useGlobals`), so pressing it switches Light and Dark and the toolbar stays in step.
+
+## 057 · Tooltip text uses Text/Neutral/Inverse
+- **Decision:** the Tooltip label uses `Text/Neutral/Inverse`, not `Text/Neutral/On Solid`.
+- **Why:** the Tooltip's background is `Background/Neutral/Strong`, which is dark in Light and near-white (Neutral Light 25) in Dark.
+  - `On Solid` stays light in both modes, because it's meant for coloured fills. On the Tooltip it gave near-white text on a near-white bubble in Dark.
+  - `Inverse` flips with the background, as on the primary Button.
+  - An audit of every component found no other text or icon using `On Solid` on `Background/Neutral/Strong`.
+- **Docs:** the Tooltip description, and the `On Solid` descriptions in Foundations ("never on Background/Neutral/Strong") now say so.
+- **For Claude Code:** change the Tooltip label to `text-neutral-inverse`. Add a check that compares the Tooltip's text against its background in both modes (at least 4.5:1), and search for any other `-on-solid` text or icon on `bg-neutral-strong`.

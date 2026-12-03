@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Mail, Phone, Search } from 'lucide-react';
+import { Form as AriaForm } from 'react-aria-components';
 import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
+import { Button } from '../Button';
+import { MenuItem } from '../MenuItem';
+import { Radio, RadioGroup } from '../Radio';
+import { Select } from '../Select';
 import { Input, type InputProps } from './Input';
 
 const meta = {
@@ -43,6 +48,8 @@ const meta = {
     placeholder: { control: 'text' },
     description: { control: 'text' },
     optional: { control: 'boolean' },
+    isRequired: { control: 'boolean' },
+    errorMessage: { control: 'text' },
     // Figma's iconBefore is a boolean with an icon swap. Here it is a select of the icons that suit the types.
     iconBefore: fieldIconControl,
     // Code only (Figma has no type variant). A select, so the options are the six real types.
@@ -78,6 +85,8 @@ const meta = {
           '**Type.** `type` is code only (Figma has no type variant): `text`, `email`, `tel`, `url`, `password` or `search`. It sets the phone keyboard, autofill and the browser’s own checks, not the look, so pair it with `autoComplete`. A search box is an Input with `iconBefore` and `clearable`.',
           '',
           '**Password.** `revealable` (for `type="password"`) adds an IconButton (sm, tertiary, circle) at the end of the field: `eye` while the password is hidden and `eye-off` while it shows. It is a `<button type="button">` whose `aria-label` switches between `showPasswordLabel` (“Show password”) and `hidePasswordLabel` (“Hide password”), so both can be translated. It switches the input between `type="password"` and `type="text"`, keeps focus on the button and is disabled with the field. Pair it with `autoComplete="current-password"` (sign in) or `"new-password"` (sign up).',
+          '',
+          '**Required and optional (decision 058).** Required fields aren’t marked: they look like any other field, and `optional` adds “(optional)” after the label of the exception. `isRequired` adds `aria-required` and validates on submit through React Aria’s form validation (`validationBehavior="native"`, inside a React Aria `Form`). A required field never shows an error just for being required: not on load, not on first focus, not when someone tabs past it empty. After a failed submit it shows `validation="error"`, with `errorMessage` in place of the description (“Enter your email address”, never “This field is required”), and the error clears as soon as the value is valid. Focus moves to the first field with an error. Fields outside a form (search, filters) are neither required nor marked. Setting `isRequired` and `optional` together is wrong and warns in development. The same props work on Select, Autocomplete, CheckboxGroup and RadioGroup; see the Form story.',
           '',
           '**Accessibility.** Built on React Aria’s `TextField` (a native `<input>` with a `<label>`). `hideLabel` hides the label visually and keeps it for screen readers. The description is linked with `aria-describedby`, and the StatusIcon and icon are `aria-hidden`.',
         ].join('\n'),
@@ -251,4 +260,72 @@ export const TypeTel: Story = {
       />
     </div>
   ),
+};
+
+// The Required and optional rules in a short form (decision 058): submit it empty and every
+// required field shows its message; the first one takes focus. Try it with the keyboard and a screen
+// reader. Phone is optional, so it is never an error.
+function ContactForm() {
+  const [sent, setSent] = useState(false);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+  return (
+    <AriaForm
+      validationBehavior="native"
+      onSubmit={submit}
+      onReset={() => setSent(false)}
+      className="flex max-w-sm flex-col gap-6"
+    >
+      <Input
+        label="Name"
+        name="name"
+        isRequired
+        errorMessage="Enter your name"
+        autoComplete="name"
+      />
+      <Input
+        label="Email"
+        name="email"
+        type="email"
+        isRequired
+        errorMessage="Enter your email address"
+        autoComplete="email"
+        placeholder="name@example.com"
+      />
+      <Input label="Phone" name="phone" type="tel" optional autoComplete="tel" />
+      <Select
+        label="Project type"
+        name="projectType"
+        placeholder="Select a project type"
+        isRequired
+        errorMessage="Select a project type"
+      >
+        <MenuItem id="web" label="Website" />
+        <MenuItem id="app" label="Mobile app" />
+        <MenuItem id="brand" label="Brand and identity" />
+      </Select>
+      <RadioGroup
+        label="How should we reply?"
+        name="reply"
+        isRequired
+        errorMessage="Choose how we should reply"
+      >
+        <Radio value="email" label="By email" />
+        <Radio value="phone" label="By phone" />
+      </RadioGroup>
+      <div className="flex items-center gap-4">
+        <Button type="submit" label="Send" />
+        <Button type="reset" variant="tertiary" label="Reset" />
+        {sent && (
+          <span className="body-sm-regular text-success-default">Thanks, message sent.</span>
+        )}
+      </div>
+    </AriaForm>
+  );
+}
+
+export const Form: Story = {
+  render: () => <ContactForm />,
 };

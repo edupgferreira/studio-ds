@@ -2235,6 +2235,38 @@ for (const theme of ['light', 'dark']) {
   );
 }
 
+// ─── Tags inside other components are removable ──────────────────────────────────────────────────
+// A Tag a component renders for the user's choices (the Tags of a multi-select Select) must be
+// removable: its TagGroup gets `onRemove`, which is what shows the ✕. (TagBadge, the non-interactive
+// look in a MenuItem, is a different thing.)
+{
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const walk = (dir) =>
+    readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory()
+        ? walk(p)
+        : /\.tsx$/.test(f) && !/stories/.test(f) && !p.includes('/Tag/')
+          ? [p]
+          : [];
+    });
+  const bad = [];
+  let using = 0;
+  for (const file of walk(join(root, 'packages/ui/src/components'))) {
+    const src = readFileSync(file, 'utf8');
+    if (!/<Tag\b/.test(src)) continue;
+    using++;
+    if (!/<TagGroup[^>]*onRemove=/s.test(src)) bad.push(file.replace(root, ''));
+  }
+  t.check(
+    'Every component that renders Tags gives its TagGroup onRemove (Tags are removable), at least Select does',
+    bad.length === 0 && using >= 1,
+    'none without onRemove',
+    { bad, using },
+  );
+}
+
 // ─── Tooltip, against the Figma Tooltip (node 2276:1643) ────────────────────────────────────
 for (const theme of ['light', 'dark']) {
   const { page, context } = await openStory(
@@ -3162,6 +3194,311 @@ for (const theme of ['light', 'dark']) {
     await lang.page.getByRole('menuitemradio').count(),
   );
   await lang.context.close();
+}
+
+// ─── Required and optional (decision 058): Input, Select, Autocomplete, CheckboxGroup, RadioGroup ──
+{
+  const { page, context, problems } = await openStory(
+    browser,
+    origin,
+    'components-input--form',
+    'light',
+    { width: 500, height: 1100 },
+  );
+  const msgs = () => page.locator('form span[data-invalid]').allInnerTexts();
+  const invalidCount = () => page.locator('form [aria-invalid="true"]').count();
+  const name = page.getByLabel('Name', { exact: true });
+  const email = page.getByLabel('Email', { exact: true });
+  const phone = page.getByRole('textbox', { name: 'Phone (optional)' });
+  t.check(
+    'Form: at rest nothing is marked required, only Phone says “(optional)”, and nothing is in error',
+    (await page.getByText('(optional)').count()) === 1 &&
+      (await page.locator('form').innerText()).indexOf('*') === -1 &&
+      (await invalidCount()) === 0 &&
+      (await msgs()).filter(Boolean).length === 0,
+    'no marks, no errors',
+    [await page.getByText('(optional)').count(), await invalidCount(), await msgs()],
+  );
+  t.check(
+    'Form: required fields are required for the browser and the screen reader; Phone is not',
+    (await name.evaluate((e) => e.required)) &&
+      (await email.evaluate((e) => e.required)) &&
+      !(await phone.evaluate((e) => e.required)),
+    'name and email required',
+    null,
+  );
+  await name.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  t.check(
+    'Form: no error on first focus or when tabbing past empty required fields',
+    (await invalidCount()) === 0 && (await msgs()).length === 0,
+    'none',
+    [await invalidCount(), await msgs()],
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(300);
+  t.check(
+    'Form: a failed submit shows each required field’s message in place of the description, none for Phone',
+    JSON.stringify((await msgs()).filter(Boolean)) ===
+      JSON.stringify([
+        'Enter your name',
+        'Enter your email address',
+        'Select a project type',
+        'Choose how we should reply',
+      ]),
+    'four messages',
+    await msgs(),
+  );
+  t.check(
+    'Form: no message says “required”',
+    !(await msgs()).some((m) => /required/i.test(m)),
+    'none',
+    await msgs(),
+  );
+  t.check(
+    'Form: after a failed submit focus moves to the first field with an error (Name)',
+    await name.evaluate((e) => e === document.activeElement),
+    'Name focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  t.check(
+    'Form: the field is aria-invalid and the message is its description',
+    (await name.getAttribute('aria-invalid')) === 'true' &&
+      (await name.evaluate((e) =>
+        e
+          .getAttribute('aria-describedby')
+          .split(' ')
+          .map((id) => document.getElementById(id)?.textContent)
+          .includes('Enter your name'),
+      )),
+    'aria-invalid and described by the message',
+    await name.getAttribute('aria-describedby'),
+  );
+  const red = await page
+    .locator('form span[data-invalid]', { hasText: 'Enter your name' })
+    .evaluate((e) => getComputedStyle(e).color);
+  const dangerRed = await resolver(page)('color', `var(${tokenVar('Text/Danger/Default')})`);
+  t.check('Form: the message is red (Text/Danger/Default)', red === dangerRed, dangerRed, red);
+  t.check(
+    'Form: Phone, which is optional, is never in error',
+    (await phone.getAttribute('aria-invalid')) !== 'true',
+    'valid',
+    await phone.getAttribute('aria-invalid'),
+  );
+  await name.fill('Ada');
+  t.check(
+    'Form: typing a valid value clears that field’s error straight away',
+    !(await msgs()).includes('Enter your name') &&
+      (await name.getAttribute('aria-invalid')) !== 'true',
+    'cleared',
+    await msgs(),
+  );
+  await email.fill('a');
+  t.check(
+    'Form: an invalid value (not an address) keeps the error',
+    (await msgs()).includes('Enter your email address'),
+    'still there',
+    await msgs(),
+  );
+  await email.fill('ada@example.com');
+  t.check(
+    'Form: it clears as soon as the address is valid',
+    !(await msgs()).includes('Enter your email address'),
+    'cleared',
+    await msgs(),
+  );
+  await page.getByRole('combobox', { name: 'Project type' }).click();
+  await page.getByRole('option', { name: 'Website' }).click();
+  await page.waitForTimeout(100);
+  t.check(
+    'Form: choosing an option clears the Select’s error',
+    !(await msgs()).includes('Select a project type'),
+    'cleared',
+    await msgs(),
+  );
+  await page.getByText('By email').click();
+  await page.waitForTimeout(150);
+  t.check(
+    'Form: choosing a Radio clears the RadioGroup’s error',
+    (await msgs()).filter(Boolean).length === 0 && (await invalidCount()) === 0,
+    'all cleared',
+    [await msgs(), await invalidCount()],
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(200);
+  t.check(
+    'Form: a valid form submits',
+    (await page.getByText('Thanks, message sent.').count()) === 1,
+    'sent',
+    null,
+  );
+  // Empty one field and submit: focus goes to that field.
+  await email.fill('');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(200);
+  t.check(
+    'Form: with only Email empty, a submit focuses Email',
+    (await email.evaluate((e) => e === document.activeElement)) &&
+      (await msgs()).filter(Boolean).join('|') === 'Enter your email address',
+    'Email focused',
+    [await msgs(), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 60))],
+  );
+  t.check('Form: no console errors', problems.length === 0, [], problems);
+  await context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-select--required',
+    'light',
+    {
+      width: 500,
+      height: 700,
+    },
+  );
+  const msgs = () => page.locator('form span[data-invalid]').allInnerTexts();
+  t.check(
+    'Select required: nothing is marked or in error at rest, and tabbing past is fine',
+    (await msgs()).length === 0 && (await page.getByText('(optional)').count()) === 0,
+    'none',
+    await msgs(),
+  );
+  await page.getByRole('combobox', { name: 'Country' }).focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  t.check(
+    'Select required: no error after tabbing past',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(300);
+  t.check(
+    'Select required: single and multi show their messages after a failed submit',
+    JSON.stringify(await msgs()) ===
+      JSON.stringify(['Select a country', 'Select at least one country']),
+    'two messages',
+    await msgs(),
+  );
+  t.check(
+    'Select required: focus moves to the first field with an error (the single Select)',
+    await page
+      .getByRole('combobox', { name: 'Country' })
+      .evaluate((e) => e === document.activeElement),
+    'combobox focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  await page.getByRole('option', { name: 'Spain' }).click();
+  await page.waitForTimeout(100);
+  t.check(
+    'Select required: picking an option clears the single Select’s error',
+    JSON.stringify(await msgs()) === JSON.stringify(['Select at least one country']),
+    'one left',
+    await msgs(),
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(300);
+  t.check(
+    'Select required: the next submit focuses the multi Select',
+    await page
+      .locator('button[aria-haspopup="listbox"]')
+      .last()
+      .evaluate((e) => e === document.activeElement),
+    'multi trigger focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  await page.locator('button[aria-haspopup="listbox"]').last().click();
+  await page.getByRole('listbox').getByRole('option', { name: 'France' }).click();
+  await page.waitForTimeout(100);
+  t.check(
+    'Select required: choosing an option clears the multi Select’s error',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--required',
+    'light',
+    { width: 500, height: 400 },
+  );
+  const msgs = () => page.locator('form span[data-invalid]').allInnerTexts();
+  const input = page.getByLabel('Topic', { exact: true });
+  await input.focus();
+  await page.keyboard.press('Tab');
+  t.check(
+    'Autocomplete required: no error after tabbing past empty',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(300);
+  t.check(
+    'Autocomplete required: a failed submit shows the message and focuses the field',
+    JSON.stringify(await msgs()) === JSON.stringify(['Enter a topic']) &&
+      (await input.evaluate((e) => e === document.activeElement)) &&
+      (await input.getAttribute('aria-invalid')) === 'true',
+    'message and focus',
+    await msgs(),
+  );
+  await input.fill('des');
+  t.check(
+    'Autocomplete required: typing clears the error',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-checkbox--group-required',
+    'light',
+    { width: 500, height: 400 },
+  );
+  const msgs = () => page.locator('form span[data-invalid]').allInnerTexts();
+  await page.getByRole('checkbox', { name: 'Email' }).focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  t.check(
+    'CheckboxGroup required: no error after tabbing past with none chosen',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await page.getByRole('button', { name: 'Send' }).click();
+  await page.waitForTimeout(300);
+  t.check(
+    'CheckboxGroup required: a failed submit shows the message and focuses the first Checkbox',
+    JSON.stringify((await msgs()).filter(Boolean)) ===
+      JSON.stringify(['Choose at least one way to reach you']) &&
+      (await page
+        .getByRole('checkbox', { name: 'Email' })
+        .evaluate((e) => e === document.activeElement)),
+    'message and focus',
+    [await msgs(), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 60))],
+  );
+  await page.getByText('Text message').click();
+  await page.waitForTimeout(100);
+  t.check(
+    'CheckboxGroup required: choosing one clears the error',
+    (await msgs()).length === 0,
+    'none',
+    await msgs(),
+  );
+  await context.close();
 }
 
 // ─── NavBar showDivider and the ThemeButton (decision 056) ────────────────────────────────────
@@ -5225,21 +5562,43 @@ for (const theme of ['light', 'dark']) {
 
 for (const theme of ['light', 'dark']) {
   const { page, context } = await openStory(browser, origin, 'components-select--multiple', theme);
-  const triggers = page.locator('button[aria-haspopup="listbox"]');
-  const countries = triggers.first();
-  const box = countries.locator('..');
+  const countries = page.locator('button[aria-haspopup="listbox"]').first();
+  const box = countries.locator('xpath=ancestor::div[@role="presentation"][1]');
   const boxH = (await box.boundingBox()).height;
-  const many = triggers.nth(1);
-  const tags = many.locator('span', { hasText: /^(Portugal|Spain|France|Italy|Germany)$/ });
-  const tc = await css(tags.first(), ['height', 'background-color', 'font-size', 'font-weight']);
+  const many = page.getByRole('grid', { name: 'With choices' });
+  const rows = many.getByRole('row');
+  const tc = await css(rows.first(), [
+    'height',
+    'background-color',
+    'font-size',
+    'font-weight',
+    'border-top-left-radius',
+  ]);
+  const resolve = resolver(page);
   t.check(
     `Select multi (${theme}): each choice is a 24px neutral Tag, five of them here, and an empty field is still 40px`,
-    (await tags.count()) === 5 &&
+    (await rows.count()) === 5 &&
       tc.height === '24px' &&
       tc['font-size'] === '12px' &&
+      tc['font-weight'] === '700' &&
+      tc['background-color'] ===
+        (await resolve('background-color', `var(${tokenVar('Background/Neutral/Subtle')})`)) &&
       Math.round(boxH) === 40,
     'tags',
-    [tc, boxH, await tags.count()],
+    [tc, boxH, await rows.count()],
+  );
+  // The rule: every Tag inside a Select is removable (shows its ✕ and can be removed).
+  t.check(
+    `Select multi (${theme}): every Tag shows a remove button (the ✕, 16px), named after its option`,
+    (await many.getByRole('button').count()) === 5 &&
+      (await many.getByRole('button', { name: /^Remove/ }).count()) === 5 &&
+      (await many
+        .getByRole('button')
+        .first()
+        .locator('svg')
+        .evaluate((e) => parseFloat(getComputedStyle(e).width))) === 16,
+    '5 remove buttons',
+    await many.getByRole('button').allInnerTexts(),
   );
   t.check(
     `Select multi (${theme}): the trigger is a button that opens a listbox, with the placeholder`,
@@ -5252,31 +5611,92 @@ for (const theme of ['light', 'dark']) {
   const list = page.getByRole('listbox');
   await list.waitFor();
   t.check(
-    `Select multi (${theme}): the list allows several choices`,
-    (await list.getAttribute('aria-multiselectable')) === 'true',
-    'multiselectable',
-    await list.getAttribute('aria-multiselectable'),
+    `Select multi (${theme}): the list allows several choices, as wide as the field`,
+    (await list.getAttribute('aria-multiselectable')) === 'true' &&
+      Math.abs(
+        (await list.locator('xpath=..').boundingBox()).width - (await box.boundingBox()).width,
+      ) < 1.5,
+    'multiselectable, field width',
+    [
+      await list.getAttribute('aria-multiselectable'),
+      await list.locator('xpath=..').boundingBox(),
+      await box.boundingBox(),
+    ],
   );
   await list.getByRole('option', { name: 'Spain' }).click();
   await list.getByRole('option', { name: 'France' }).click();
+  const mine = page.getByRole('grid', { name: 'Countries' });
   t.check(
-    `Select multi (${theme}): choosing options adds Tags and keeps the list open`,
-    (await countries.innerText()).includes('Spain') &&
-      (await countries.innerText()).includes('France') &&
+    `Select multi (${theme}): choosing options adds removable Tags and keeps the list open`,
+    (await mine.getByRole('row').allInnerTexts()).join('|') === 'Spain|France' &&
+      (await mine.getByRole('button', { name: /^Remove/ }).count()) === 2 &&
       (await list.count()) === 1,
-    'two tags',
-    await countries.innerText(),
+    'two removable tags',
+    await mine.getByRole('row').allInnerTexts(),
   );
   await page.keyboard.press('Escape');
+  await mine.getByRole('button', { name: 'Remove Spain' }).click();
+  t.check(
+    `Select multi (${theme}): the ✕ of a Tag removes that option, wherever it is`,
+    (await mine.getByRole('row').allInnerTexts()).join('|') === 'France',
+    'France left',
+    await mine.getByRole('row').allInnerTexts(),
+  );
   await countries.focus();
   await page.keyboard.press('Backspace');
   t.check(
-    `Select multi (${theme}): Backspace removes the last Tag`,
-    !(await countries.innerText()).includes('France') &&
-      (await countries.innerText()).includes('Spain'),
-    'France removed',
+    `Select multi (${theme}): Backspace on the field removes the last Tag`,
+    (await page.getByRole('grid', { name: 'Countries' }).count()) === 0,
+    'no tags',
     await countries.innerText(),
   );
+  await countries.click();
+  await page.getByRole('listbox').getByRole('option', { name: 'Italy' }).click();
+  await page.getByRole('listbox').getByRole('option', { name: 'Germany' }).click();
+  await page.keyboard.press('Escape');
+  await countries.focus();
+  await page.keyboard.press('Tab');
+  t.check(
+    `Select multi (${theme}): Tab goes from the field to the Tags, then Delete removes the focused one`,
+    await mine
+      .getByRole('row')
+      .first()
+      .evaluate((e) => e.contains(document.activeElement)),
+    'first tag focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  await page.keyboard.press('Delete');
+  t.check(
+    `Select multi (${theme}): Delete on a Tag removes it and focus stays on a Tag`,
+    (await mine.getByRole('row').allInnerTexts()).join('|') === 'Germany' &&
+      (await mine
+        .getByRole('row')
+        .first()
+        .evaluate((e) => e.contains(document.activeElement))),
+    'Germany left, focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  await page.keyboard.press('Delete');
+  await page.waitForTimeout(100);
+  t.check(
+    `Select multi (${theme}): removing the last Tag returns focus to the field`,
+    (await page.getByRole('grid', { name: 'Countries' }).count()) === 0 &&
+      (await countries.evaluate((e) => e === document.activeElement)),
+    'trigger focused',
+    await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)),
+  );
+  await countries.click();
+  await page.getByRole('listbox').getByRole('option', { name: 'Spain' }).click();
+  await page.keyboard.press('Escape');
+  const space = await box.boundingBox();
+  await page.mouse.click(space.x + space.width / 2, space.y + space.height / 2);
+  t.check(
+    `Select multi (${theme}): a click on the empty space beside the Tags opens the list`,
+    (await page.getByRole('listbox').count()) === 1,
+    'open',
+    await page.getByRole('listbox').count(),
+  );
+  await page.keyboard.press('Escape');
   const clear = box.getByRole('button', { name: 'Clear' });
   await clear.click();
   t.check(

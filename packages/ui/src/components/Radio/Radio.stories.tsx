@@ -59,6 +59,7 @@ const meta = {
           '',
           '**States.** Hover, pressed and focus come from React Aria. The focus ring wraps the circle, on its edge when empty, 2px outside when chosen or in error. `isDisabled` works on the group or on one `Radio`. The whole row is clickable.',
           '',
+          '**Required and optional (decision 058).** `isRequired` adds `aria-required` and validates on submit through React Aria’s form validation, inside a React Aria `Form`; required groups aren’t marked, and `optional` adds “(optional)” after the label (never both: it warns in development). No error shows on load, on first focus or when someone tabs past it empty. After a failed submit it shows `validation="error"` with `errorMessage` in place of the description (“Choose how we should reply”, never “This field is required”), focus moves to the first field with an error, and the error clears as soon as the value is valid. See the Required story and the Form story of Input.',
           '**Accessibility.** React Aria’s `RadioGroup`: one Tab stop, arrow keys move and choose, and the label and description are linked to the group. With `hideLabel` on a `Radio` the label stays as its `aria-label`.',
         ].join('\n'),
       },

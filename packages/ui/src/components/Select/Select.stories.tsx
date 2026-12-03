@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MapPin } from 'lucide-react';
+import { Form } from 'react-aria-components';
+import { Button } from '../Button';
 import { hideProps, iconBeforeControl, iconArg } from '../../utils/docsProps';
 import { MenuItem } from '../MenuItem';
 import { Select, type SelectProps } from './Select';
@@ -48,6 +50,8 @@ const meta = {
     placeholder: { control: 'text' },
     description: { control: 'text' },
     optional: { control: 'boolean' },
+    isRequired: { control: 'boolean' },
+    errorMessage: { control: 'text' },
     // Figma's iconBefore is a boolean with an icon swap. Here it is off, or a map pin.
     iconBefore: iconBeforeControl,
     clearable: { control: 'boolean' },
@@ -70,12 +74,13 @@ const meta = {
           '',
           '**Single.** The field is a text box: typing filters the list, the arrow keys move through it, Enter picks, Esc closes then clears, and an empty result shows “No results”. This is React Aria’s `ComboBox`, so the role is `combobox`.',
           '',
-          '**Multiple.** `isMulti` shows each choice as a neutral Tag, and the field grows as they wrap. The field is a single button (React Aria’s `Select` with several choices), so the Tags are display only: remove one by choosing it again in the list, or press Backspace to remove the last. It does not filter as you type.',
+          '**Multiple.** `isMulti` shows each choice as a neutral Tag, and the field grows as they wrap. Every Tag in a Select is removable: it shows its ✕, and pressing it removes that option (a TagGroup, so Tab moves from the field to the Tags, the arrow keys move between them, and Delete or Backspace removes the focused one). Backspace on the field removes the last Tag, and removing the last one returns focus to the field. A click on the empty space beside the Tags opens the list. It does not filter as you type.',
           '',
           '**Value.** Pass `value` and `onChange` (controlled) or `defaultValue`; they use the item `id` (`isMulti`: an array of ids).',
           '',
           '**States.** `validation="error"` shows a red border and a red message, with no alert icon, so the end of the field stays clear for the chevron and Tags. `isLoading` shows a Spinner before the chevron, sets `aria-busy`, and shows “Loading…” while the list is empty. `isDisabled` uses the disabled tokens.',
           '',
+          '**Required and optional (decision 058).** `isRequired` adds `aria-required` and validates on submit through React Aria’s form validation, inside a React Aria `Form`; required fields aren’t marked, and `optional` adds “(optional)” after the label (never both: it warns in development). No error shows on load, on first focus or when someone tabs past it empty. After a failed submit it shows `validation="error"` with `errorMessage` in place of the description (“Select a project type”, never “This field is required”), focus moves to the first field with an error, and the error clears as soon as the value is valid. See the Required story and the Form story of Input.',
           '**Accessibility.** `aria-expanded`, `aria-controls` and `aria-activedescendant` come from React Aria; an error sets `aria-invalid` and the description is linked with `aria-describedby`. A multi-select’s trigger is a button that opens a listbox.',
         ].join('\n'),
       },
@@ -194,5 +199,38 @@ export const LoadingList: Story = {
     <S label="Country" placeholder="Select a country" isLoading>
       {[]}
     </S>
+  ),
+};
+
+// Required (decision 058): submit empty and both fields show their message. Nothing is marked.
+export const Required: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <Form
+      validationBehavior="native"
+      onSubmit={(e) => e.preventDefault()}
+      className="flex max-w-sm flex-col gap-6"
+    >
+      <S
+        label="Country"
+        name="country"
+        placeholder="Select a country"
+        isRequired
+        errorMessage="Select a country"
+      >
+        {options}
+      </S>
+      <S
+        isMulti
+        label="Countries visited"
+        name="visited"
+        placeholder="Select the countries"
+        isRequired
+        errorMessage="Select at least one country"
+      >
+        {options}
+      </S>
+      <Button type="submit" label="Send" />
+    </Form>
   ),
 };

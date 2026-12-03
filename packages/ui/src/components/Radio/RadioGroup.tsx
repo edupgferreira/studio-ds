@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import {
   Label,
   RadioGroup as AriaRadioGroup,
-  Text,
   type RadioGroupProps as AriaRadioGroupProps,
 } from 'react-aria-components';
 import {
@@ -14,6 +13,7 @@ import {
   type ChoiceSize,
   type ChoiceVariant,
 } from '../Choice/choice';
+import { FieldMessage, useFieldRules } from '../Input/validation';
 
 export interface RadioGroupProps extends Pick<
   AriaRadioGroupProps,
@@ -37,7 +37,9 @@ export interface RadioGroupProps extends Pick<
   orientation?: 'vertical' | 'horizontal';
   /** The group's label. Figma's `✏️ label`. */
   label: string;
-  /** Adds “(optional)” after the label. */
+  /** What to do when the group is in error, shown in red in place of the description: “Select a project type”. */
+  errorMessage?: string;
+  /** Adds “(optional)” after the label. Never together with `isRequired`. */
   optional?: boolean;
   /** Auxiliary text under the items. In error it is the message, in red. */
   description?: string;
@@ -54,31 +56,37 @@ export function RadioGroup({
   label,
   optional = false,
   description,
+  errorMessage,
   children,
   ...props
 }: RadioGroupProps) {
-  const invalid = validation === 'error';
+  const forcedInvalid = validation === 'error';
+  useFieldRules('RadioGroup', { isRequired: props.isRequired, optional, errorMessage });
   return (
     <ChoiceGroupContext.Provider value={{ size, variant }}>
       <AriaRadioGroup
         {...props}
-        isInvalid={invalid}
+        validationBehavior="native"
+        isInvalid={forcedInvalid || undefined}
         orientation={orientation}
         className={choiceGroup}
       >
-        <Label className={choiceGroupLabel}>
-          <span className="body-sm-semibold text-neutral-default">{label}</span>
-          {optional && <span className="body-sm-regular text-neutral-subtlest">(optional)</span>}
-        </Label>
-        <div className={choiceItems[orientation][size]}>{children}</div>
-        {description && (
-          <Text
-            slot="description"
-            data-invalid={invalid || undefined}
-            className={choiceGroupDescription}
-          >
-            {description}
-          </Text>
+        {({ isInvalid }) => (
+          <>
+            <Label className={choiceGroupLabel}>
+              <span className="body-sm-semibold text-neutral-default">{label}</span>
+              {optional && (
+                <span className="body-sm-regular text-neutral-subtlest">(optional)</span>
+              )}
+            </Label>
+            <div className={choiceItems[orientation][size]}>{children}</div>
+            <FieldMessage
+              description={description}
+              errorMessage={errorMessage}
+              invalid={!!isInvalid}
+              className={choiceGroupDescription}
+            />
+          </>
         )}
       </AriaRadioGroup>
     </ChoiceGroupContext.Provider>

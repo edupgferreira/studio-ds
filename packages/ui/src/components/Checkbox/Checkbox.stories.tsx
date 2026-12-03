@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { hideProps } from '../../utils/docsProps';
+import { Form } from 'react-aria-components';
+import { Button } from '../Button';
 import { Checkbox, type CheckboxProps } from './Checkbox';
 import { CheckboxGroup } from './CheckboxGroup';
 
@@ -59,6 +61,7 @@ const meta = {
           '',
           '**States.** Hover, pressed and focus come from React Aria. The focus ring wraps the box, not the label: on its edge when empty, 2px outside when filled or in error. `isDisabled` uses the disabled tokens for the box, mark and text. The whole row is clickable.',
           '',
+          '**Required and optional (decision 058).** `isRequired` adds `aria-required` and validates on submit through React Aria’s form validation, inside a React Aria `Form`; required groups aren’t marked, and `optional` adds “(optional)” after the label (never both: it warns in development). No error shows on load, on first focus or when someone tabs past it empty. After a failed submit it shows `validation="error"` with `errorMessage` in place of the description (“Choose at least one way to reach you”, never “This field is required”), focus moves to the first field with an error, and the error clears as soon as the value is valid. See the Required story and the Form story of Input.',
           '**Accessibility.** Built on React Aria’s `Checkbox`: Space toggles it, and the label and description are linked to it. With `hideLabel` the label stays as the `aria-label`. `isIndeterminate` is visual and sets `aria-checked="mixed"`; the next click checks it.',
         ].join('\n'),
       },
@@ -230,5 +233,28 @@ export const GroupSizes: Story = {
         </CheckboxGroup>
       ))}
     </div>
+  ),
+};
+
+// Required (decision 058): submit with none chosen and the group shows its message. Nothing is marked.
+export const GroupRequired: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <Form
+      validationBehavior="native"
+      onSubmit={(e) => e.preventDefault()}
+      className="flex max-w-sm flex-col gap-6"
+    >
+      <CheckboxGroup
+        label="Notifications"
+        name="notifications"
+        isRequired
+        errorMessage="Choose at least one way to reach you"
+      >
+        <Checkbox value="email" label="Email" />
+        <Checkbox value="sms" label="Text message" />
+      </CheckboxGroup>
+      <Button type="submit" label="Send" />
+    </Form>
   ),
 };

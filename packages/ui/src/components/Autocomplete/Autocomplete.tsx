@@ -16,7 +16,6 @@ import {
   Menu as AriaMenu,
   Popover,
   SearchField,
-  Text,
   useFilter,
   type Key,
 } from 'react-aria-components';
@@ -37,6 +36,7 @@ import { MenuHighlightContext, MenuKindContext, MenuSizeContext } from '../Menu/
 import { menuPanel, menuRadii } from '../Menu/Menu';
 import { MenuMessage } from '../MenuMessage/MenuMessage';
 import { Spinner } from '../Spinner';
+import { FieldMessage, useClearWhenValid, useFieldRules } from '../Input/validation';
 
 export interface AutocompleteProps {
   /** md is 40px and lg is 48px. The text is 16px on phones and 14px from md (lg is always 16px). */
@@ -50,7 +50,9 @@ export interface AutocompleteProps {
   placeholder?: string;
   /** Auxiliary text under the field. In error it is the message, in red. */
   description?: string;
-  /** Adds “(optional)” after the label. */
+  /** What to do when the field is in error, shown in red in place of the description: “Enter a search”. */
+  errorMessage?: string;
+  /** Adds “(optional)” after the label. Never together with `isRequired`. */
   optional?: boolean;
   /** An icon component. On by default, as the search icon; pass `null` to leave it out. */
   iconBefore?: IconComponent | null;
@@ -59,6 +61,8 @@ export interface AutocompleteProps {
   /** Shows a Spinner while suggestions load, sets `aria-busy`, and shows “Loading…” if there are none yet. */
   isLoading?: boolean;
   isDisabled?: boolean;
+  /** Adds `aria-required` and validates on submit (React Aria form validation, inside a `Form`). Nothing is marked. */
+  isRequired?: boolean;
   name?: string;
   /** The text, for a controlled Autocomplete. The text itself is the value. */
   value?: string;
@@ -94,11 +98,13 @@ export function Autocomplete({
   hideLabel = false,
   placeholder,
   description,
+  errorMessage,
   optional = false,
   iconBefore = Search,
   clearable = true,
   isLoading = false,
   isDisabled,
+  isRequired,
   value,
   defaultValue = '',
   onChange,
@@ -106,13 +112,16 @@ export function Autocomplete({
   children,
   ...props
 }: AutocompleteProps) {
-  const invalid = validation === 'error';
+  const forcedInvalid = validation === 'error';
+  useFieldRules('Autocomplete', { isRequired, optional, errorMessage });
   const IconBefore = iconBefore;
   const [inner, setInner] = useState(defaultValue);
   const text = value ?? inner;
   const [isOpen, setOpen] = useState(false);
   const fieldRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useClearWhenValid(inputRef);
   useBusy(rootRef, isLoading);
   const { contains } = useFilter({ sensitivity: 'base' });
 
@@ -142,56 +151,59 @@ export function Autocomplete({
         {...props}
         ref={rootRef}
         isDisabled={isDisabled}
-        isInvalid={invalid}
+        isRequired={isRequired}
+        validationBehavior="native"
+        isInvalid={forcedInvalid || undefined}
         onClear={() => setOpen(false)}
         className="group flex w-full flex-col gap-2"
       >
-        {({ isEmpty }) => (
-          <>
-            <Label className={cx('flex items-baseline gap-1', hideLabel && 'sr-only')}>
-              <span className={cx('text-neutral-default', fieldLabel[size])}>{label}</span>
-              {optional && (
-                <span className={cx('text-neutral-subtlest', fieldNecessity[size])}>
-                  (optional)
-                </span>
-              )}
-            </Label>
-            <div onKeyDownCapture={closeOnEscape} className="flex flex-col gap-1">
-              <Group
-                ref={fieldRef}
-                role="presentation"
-                isDisabled={isDisabled}
-                isInvalid={invalid}
-                className={cx(fieldBox, fieldBoxSizes[size])}
-              >
-                {IconBefore && (
-                  <IconBefore
-                    aria-hidden
-                    className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
-                  />
+        {({ isEmpty, isInvalid }) => {
+          const invalid = !!isInvalid;
+          return (
+            <>
+              <Label className={cx('flex items-baseline gap-1', hideLabel && 'sr-only')}>
+                <span className={cx('text-neutral-default', fieldLabel[size])}>{label}</span>
+                {optional && (
+                  <span className={cx('text-neutral-subtlest', fieldNecessity[size])}>
+                    (optional)
+                  </span>
                 )}
-                <AriaInput
-                  placeholder={placeholder}
-                  className={cx(fieldInput, fieldTextSizes[size])}
-                />
-                {isLoading && <Spinner size="md" />}
-                {invalid && (
-                  <CircleAlert aria-hidden className="size-5 shrink-0 icon-danger-default" />
-                )}
-                {clearable && !isEmpty && <CloseButton label="Clear" size="sm" />}
-              </Group>
-              {description && (
-                <Text
-                  slot="description"
-                  data-invalid={invalid || undefined}
-                  className={fieldDescription}
+              </Label>
+              <div onKeyDownCapture={closeOnEscape} className="flex flex-col gap-1">
+                <Group
+                  ref={fieldRef}
+                  role="presentation"
+                  isDisabled={isDisabled}
+                  isInvalid={invalid}
+                  className={cx(fieldBox, fieldBoxSizes[size])}
                 >
-                  {description}
-                </Text>
-              )}
-            </div>
-          </>
-        )}
+                  {IconBefore && (
+                    <IconBefore
+                      aria-hidden
+                      className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
+                    />
+                  )}
+                  <AriaInput
+                    ref={inputRef}
+                    placeholder={placeholder}
+                    className={cx(fieldInput, fieldTextSizes[size])}
+                  />
+                  {isLoading && <Spinner size="md" />}
+                  {invalid && (
+                    <CircleAlert aria-hidden className="size-5 shrink-0 icon-danger-default" />
+                  )}
+                  {clearable && !isEmpty && <CloseButton label="Clear" size="sm" />}
+                </Group>
+                <FieldMessage
+                  description={description}
+                  errorMessage={errorMessage}
+                  invalid={invalid}
+                  className={fieldDescription}
+                />
+              </div>
+            </>
+          );
+        }}
       </SearchField>
       <Popover
         triggerRef={fieldRef}

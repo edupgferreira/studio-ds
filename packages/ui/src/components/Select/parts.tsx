@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, type RefObject } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { ListBox, Popover } from 'react-aria-components';
 import { cx } from '../../utils/cx';
@@ -12,14 +12,21 @@ import { MenuMessage } from '../MenuMessage/MenuMessage';
 export function OptionsList({
   size,
   isLoading,
+  triggerRef,
   children,
 }: {
   size: MenuSize;
   isLoading: boolean;
+  /** Where the list anchors, and how wide it is. By default the field's trigger button. */
+  triggerRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
   return (
-    <Popover offset={4} className="z-popover flex popover-trigger-width flex-col">
+    <Popover
+      triggerRef={triggerRef}
+      offset={4}
+      className="z-popover flex popover-trigger-width flex-col"
+    >
       <MenuSizeContext.Provider value={size}>
         <MenuKindContext.Provider value="listbox">
           <ListBox

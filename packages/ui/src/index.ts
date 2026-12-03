@@ -57,3 +57,5 @@ export { Autocomplete } from './components/Autocomplete';
 export type { AutocompleteProps } from './components/Autocomplete';
 export { ThemeButton, useTheme, themeStorageKey } from './components/ThemeButton';
 export type { ThemeButtonProps, Theme } from './components/ThemeButton';
+// React Aria's Form: native validation, and focus moves to the first field with an error.
+export { Form } from 'react-aria-components';

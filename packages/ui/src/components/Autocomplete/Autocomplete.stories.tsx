@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Form } from 'react-aria-components';
+import { Button } from '../Button';
 import { MenuItem } from '../MenuItem';
 import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
 import { Autocomplete } from './Autocomplete';
@@ -43,6 +45,8 @@ const meta = {
     placeholder: { control: 'text' },
     description: { control: 'text' },
     optional: { control: 'boolean' },
+    isRequired: { control: 'boolean' },
+    errorMessage: { control: 'text' },
     // On by default, with the search icon. Off removes it.
     iconBefore: {
       ...fieldIconControl,
@@ -72,6 +76,7 @@ const meta = {
           '',
           '**States.** `validation="error"` shows a red border, a red `StatusIcon` and a red message, and the focus ring moves 2px outside. `isLoading` shows a Spinner before the Clear button, sets `aria-busy`, and shows “Loading…” while there are no suggestions. `isDisabled` uses the disabled tokens.',
           '',
+          '**Required and optional (decision 058).** `isRequired` adds `aria-required` and validates on submit through React Aria’s form validation, inside a React Aria `Form`; required fields aren’t marked, and `optional` adds “(optional)” after the label (never both: it warns in development). No error shows on load, on first focus or when someone tabs past it empty. After a failed submit it shows `validation="error"` with `errorMessage` in place of the description (“Enter a topic”, never “This field is required”), focus moves to the first field with an error, and the error clears as soon as the value is valid. See the Required story and the Form story of Input.',
           '**Accessibility.** React Aria’s `Autocomplete` with a `SearchField`: the arrow keys move a virtual focus through the Menu while real focus stays in the text field. The description is linked with `aria-describedby`.',
         ].join('\n'),
       },
@@ -136,4 +141,28 @@ export const HiddenLabel: Story = {
 export const Loading: Story = {
   tags: ['!autodocs'],
   args: { isLoading: true, children: [] },
+};
+
+// Required (decision 058): submit empty and the field shows its message. Nothing is marked.
+export const Required: Story = {
+  tags: ['!autodocs'],
+  render: (args) => (
+    <Form
+      validationBehavior="native"
+      onSubmit={(e) => e.preventDefault()}
+      className="flex max-w-sm flex-col gap-6"
+    >
+      <Autocomplete
+        {...args}
+        name="topic"
+        label="Topic"
+        description={undefined}
+        isRequired
+        errorMessage="Enter a topic"
+      >
+        {suggestions}
+      </Autocomplete>
+      <Button type="submit" label="Send" />
+    </Form>
+  ),
 };

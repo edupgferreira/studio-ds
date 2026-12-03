@@ -1,7 +1,6 @@
 import {
   CheckboxGroup as AriaCheckboxGroup,
   Label,
-  Text,
   type CheckboxGroupProps as AriaCheckboxGroupProps,
 } from 'react-aria-components';
 import type { ReactNode } from 'react';
@@ -15,6 +14,7 @@ import {
   type ChoiceSize,
   type ChoiceVariant,
 } from '../Choice/choice';
+import { FieldMessage, useFieldRules } from '../Input/validation';
 
 export interface CheckboxGroupProps extends Pick<
   AriaCheckboxGroupProps,
@@ -38,7 +38,9 @@ export interface CheckboxGroupProps extends Pick<
   orientation?: 'vertical' | 'horizontal';
   /** The group's label. Figma's `✏️ label`. */
   label: string;
-  /** Adds “(optional)” after the label. */
+  /** What to do when the group is in error, shown in red in place of the description: “Select a project type”. */
+  errorMessage?: string;
+  /** Adds “(optional)” after the label. Never together with `isRequired`. */
   optional?: boolean;
   /** Auxiliary text under the items. In error it is the message, in red. */
   description?: string;
@@ -55,26 +57,36 @@ export function CheckboxGroup({
   label,
   optional = false,
   description,
+  errorMessage,
   children,
   ...props
 }: CheckboxGroupProps) {
-  const invalid = validation === 'error';
+  const forcedInvalid = validation === 'error';
+  useFieldRules('CheckboxGroup', { isRequired: props.isRequired, optional, errorMessage });
   return (
     <ChoiceGroupContext.Provider value={{ size, variant }}>
-      <AriaCheckboxGroup {...props} isInvalid={invalid} className={choiceGroup}>
-        <Label className={choiceGroupLabel}>
-          <span className="body-sm-semibold text-neutral-default">{label}</span>
-          {optional && <span className="body-sm-regular text-neutral-subtlest">(optional)</span>}
-        </Label>
-        <div className={cx(choiceItems[orientation][size])}>{children}</div>
-        {description && (
-          <Text
-            slot="description"
-            data-invalid={invalid || undefined}
-            className={choiceGroupDescription}
-          >
-            {description}
-          </Text>
+      <AriaCheckboxGroup
+        {...props}
+        validationBehavior="native"
+        isInvalid={forcedInvalid || undefined}
+        className={choiceGroup}
+      >
+        {({ isInvalid }) => (
+          <>
+            <Label className={choiceGroupLabel}>
+              <span className="body-sm-semibold text-neutral-default">{label}</span>
+              {optional && (
+                <span className="body-sm-regular text-neutral-subtlest">(optional)</span>
+              )}
+            </Label>
+            <div className={cx(choiceItems[orientation][size])}>{children}</div>
+            <FieldMessage
+              description={description}
+              errorMessage={errorMessage}
+              invalid={!!isInvalid}
+              className={choiceGroupDescription}
+            />
+          </>
         )}
       </AriaCheckboxGroup>
     </ChoiceGroupContext.Provider>

@@ -1,4 +1,4 @@
-import { useContext, useRef, type ReactNode } from 'react';
+import { useContext, useRef, type ReactNode, type RefObject } from 'react';
 import {
   Button as AriaButton,
   ButtonContext,
@@ -10,7 +10,6 @@ import {
   Select as AriaSelect,
   SelectStateContext,
   SelectValue,
-  Text,
   type Key,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
@@ -28,7 +27,8 @@ import {
   type FieldSize,
 } from '../Input/field';
 import { Spinner } from '../Spinner';
-import { TagBadge } from '../Tag/Tag';
+import { FieldMessage, useClearWhenValid, useFieldRules } from '../Input/validation';
+import { Tag, TagGroup } from '../Tag';
 import { Chevron, OptionsList } from './parts';
 
 interface SelectBaseProps {
@@ -43,7 +43,12 @@ interface SelectBaseProps {
   placeholder?: string;
   /** Auxiliary text under the field. In error it is the message, in red. Figma's `showDescription` is whether you pass it. */
   description?: string;
-  /** Adds “(optional)” after the label. */
+  /**
+   * What to do when the field is in error, shown in red in place of the description: “Select a
+   * project type”. Never “This field is required”.
+   */
+  errorMessage?: string;
+  /** Adds “(optional)” after the label. Never together with `isRequired`. */
   optional?: boolean;
   /** An icon component, for example a lucide-react icon. It is decorative. */
   iconBefore?: IconComponent;
@@ -52,6 +57,7 @@ interface SelectBaseProps {
   /** Shows a Spinner before the chevron, sets `aria-busy`, and shows “Loading…” if the list is empty. */
   isLoading?: boolean;
   isDisabled?: boolean;
+  /** Adds `aria-required` and validates on submit (React Aria form validation, inside a `Form`). Nothing is marked. */
   isRequired?: boolean;
   name?: string;
   id?: string;
@@ -71,7 +77,7 @@ export interface SingleSelectProps extends SelectBaseProps {
 }
 
 export interface MultiSelectProps extends SelectBaseProps {
-  /** Several choices, each shown as a neutral Tag. Backspace removes the last one. */
+  /** Several choices, each shown as a removable neutral Tag (✕, or Backspace on the field for the last one). */
   isMulti: true;
   /** The `id`s of the chosen items, for a controlled Select. */
   value?: Key[];
@@ -111,15 +117,6 @@ function Heading({
   );
 }
 
-function Description({ text, invalid }: { text?: string; invalid: boolean }) {
-  if (!text) return null;
-  return (
-    <Text slot="description" data-invalid={invalid || undefined} className={fieldDescription}>
-      {text}
-    </Text>
-  );
-}
-
 const rootClass = 'group flex w-full flex-col gap-2';
 
 // Clear and the Spinner sit with the chevron. The CloseButton is not the field's own button, so it
@@ -149,10 +146,20 @@ function SingleClear() {
 }
 
 // Opens the list on a click even when the field already has focus (React Aria opens it on focus).
-function SingleInput({ placeholder, size }: { placeholder?: string; size: FieldSize }) {
+function SingleInput({
+  placeholder,
+  size,
+  inputRef,
+}: {
+  placeholder?: string;
+  size: FieldSize;
+  inputRef: RefObject<HTMLInputElement | null>;
+}) {
   const state = useContext(ComboBoxStateContext);
+  useClearWhenValid(inputRef);
   return (
     <AriaInput
+      ref={inputRef}
       placeholder={placeholder}
       onClick={() => {
         if (state && !state.isOpen) state.open(undefined, 'manual');
@@ -169,6 +176,7 @@ function SingleSelect({
   hideLabel = false,
   placeholder,
   description,
+  errorMessage,
   optional = false,
   iconBefore: IconBefore,
   clearable = false,
@@ -182,8 +190,10 @@ function SingleSelect({
   ...props
 }: SingleSelectProps) {
   void _isMulti;
-  const invalid = validation === 'error';
+  const forcedInvalid = validation === 'error';
+  useFieldRules('Select', { isRequired: props.isRequired, optional, errorMessage });
   const ref = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   useBusy(ref, isLoading);
   return (
     <ComboBox
@@ -191,45 +201,102 @@ function SingleSelect({
       ref={ref}
       menuTrigger="focus"
       allowsEmptyCollection
+      validationBehavior="native"
       isDisabled={isDisabled}
-      isInvalid={invalid}
+      isInvalid={forcedInvalid || undefined}
       selectedKey={value}
       defaultSelectedKey={defaultValue}
-      onSelectionChange={(key) => onChange?.(key)}
+      onSelectionChange={(key) => {
+        onChange?.(key);
+        // Picking an option sets the text without typing: re-check the field once it is set.
+        setTimeout(
+          () => inputRef.current?.dispatchEvent(new Event('change', { bubbles: true })),
+          0,
+        );
+      }}
       className={rootClass}
     >
-      <Heading label={label} optional={optional} hideLabel={hideLabel} size={size} />
-      <div className="flex flex-col gap-1">
-        <Group
-          role="presentation"
-          isDisabled={isDisabled}
-          isInvalid={invalid}
-          className={cx(fieldBox, fieldBoxSizes[size])}
-        >
-          {IconBefore && (
-            <IconBefore
-              aria-hidden
-              className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
-            />
-          )}
-          <SingleInput placeholder={placeholder} size={size} />
-          {isLoading && <Spinner size="md" />}
-          {clearable && !isDisabled && <SingleClear />}
-          <AriaButton className="flex shrink-0 cursor-pointer items-center outline-none data-disabled:cursor-not-allowed">
-            <Chevron />
-          </AriaButton>
-        </Group>
-        <Description text={description} invalid={invalid} />
-      </div>
-      <OptionsList size={size} isLoading={isLoading}>
-        {children}
-      </OptionsList>
+      {({ isInvalid }) => {
+        const invalid = !!isInvalid;
+        return (
+          <>
+            <Heading label={label} optional={optional} hideLabel={hideLabel} size={size} />
+            <div className="flex flex-col gap-1">
+              <Group
+                role="presentation"
+                isDisabled={isDisabled}
+                isInvalid={invalid}
+                className={cx(fieldBox, fieldBoxSizes[size])}
+              >
+                {IconBefore && (
+                  <IconBefore
+                    aria-hidden
+                    className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
+                  />
+                )}
+                <SingleInput placeholder={placeholder} size={size} inputRef={inputRef} />
+                {isLoading && <Spinner size="md" />}
+                {clearable && !isDisabled && <SingleClear />}
+                <AriaButton className="flex shrink-0 cursor-pointer items-center outline-none data-disabled:cursor-not-allowed">
+                  <Chevron />
+                </AriaButton>
+              </Group>
+              <FieldMessage
+                description={description}
+                errorMessage={errorMessage}
+                invalid={invalid}
+                className={fieldDescription}
+              />
+            </div>
+            <OptionsList size={size} isLoading={isLoading}>
+              {children}
+            </OptionsList>
+          </>
+        );
+      }}
     </ComboBox>
   );
 }
 
-// The Tags of a multi-select field, or its placeholder. The Tags are display only: the field is a
-// single button, so they can't be buttons themselves. Backspace removes the last one.
+// The chosen options of a multi-select field, as Tags that can be removed: every Tag shows its ✕
+// (Tag's `removable` look, from the TagGroup's `onRemove`). They sit above the trigger's cover, so
+// they take their own clicks, and a click on the empty space between them opens the list.
+function MultiTags({
+  label,
+  triggerRef,
+}: {
+  label: string;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+}) {
+  const state = useContext(SelectStateContext);
+  const items = state?.selectedItems ?? [];
+  if (!state || items.length === 0) return null;
+  return (
+    <div
+      className="relative min-w-0"
+      onClick={(e) => {
+        if (!(e.target as HTMLElement).closest('[role="row"]')) state.toggle();
+      }}
+    >
+      <TagGroup
+        aria-label={label}
+        onRemove={(keys) => {
+          const rest = items.map((item) => item.key).filter((key) => !keys.has(key));
+          state.setValue(rest);
+          // With none left there is no Tag to move focus to: it goes back to the field.
+          if (rest.length === 0) setTimeout(() => triggerRef.current?.focus(), 0);
+        }}
+      >
+        {items.map((item) => (
+          <Tag key={String(item.key)} id={item.key} variant="neutral" label={item.textValue} />
+        ))}
+      </TagGroup>
+    </div>
+  );
+}
+
+// The value the trigger button announces and shows: the placeholder while nothing is chosen, and
+// for screen readers the chosen options (the Tags show them to everyone else).
 function MultiValue({ placeholder, size }: { placeholder?: string; size: FieldSize }) {
   const state = useContext(SelectStateContext);
   const items = state?.selectedItems ?? [];
@@ -239,9 +306,7 @@ function MultiValue({ placeholder, size }: { placeholder?: string; size: FieldSi
         items.length === 0 ? (
           <span className={cx('text-neutral-subtlest', fieldTextSizes[size])}>{placeholder}</span>
         ) : (
-          items.map((item) => (
-            <TagBadge key={String(item.key)} variant="neutral" label={item.textValue} />
-          ))
+          <span className="sr-only">{items.map((item) => item.textValue).join(', ')}</span>
         )
       }
     </SelectValue>
@@ -261,6 +326,7 @@ function MultiSelect({
   hideLabel = false,
   placeholder,
   description,
+  errorMessage,
   optional = false,
   iconBefore: IconBefore,
   clearable = false,
@@ -274,62 +340,92 @@ function MultiSelect({
   ...props
 }: MultiSelectProps) {
   void _isMulti;
-  const invalid = validation === 'error';
+  const forcedInvalid = validation === 'error';
+  useFieldRules('Select', { isRequired: props.isRequired, optional, errorMessage });
   const ref = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   useBusy(ref, isLoading);
   return (
     <AriaSelect
       {...props}
       ref={ref}
       selectionMode="multiple"
+      validationBehavior="native"
       isDisabled={isDisabled}
-      isInvalid={invalid}
+      isInvalid={forcedInvalid || undefined}
       value={value}
       defaultValue={defaultValue}
       onChange={(keys) => onChange?.(keys)}
       className={rootClass}
     >
-      <Heading label={label} optional={optional} hideLabel={hideLabel} size={size} />
-      <div className="flex flex-col gap-1">
-        <Group
-          role="presentation"
-          isDisabled={isDisabled}
-          isInvalid={invalid}
-          className={cx(fieldBox, multiBoxSizes[size])}
-        >
-          {IconBefore && (
-            <IconBefore
-              aria-hidden
-              className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
-            />
-          )}
-          <MultiTrigger placeholder={placeholder} size={size} />
-          {isLoading && <Spinner size="md" />}
-          {clearable && !isDisabled && <MultiClear />}
-          <Chevron />
-        </Group>
-        <Description text={description} invalid={invalid} />
-      </div>
-      <OptionsList size={size} isLoading={isLoading}>
-        {children}
-      </OptionsList>
+      {({ isInvalid }) => {
+        const invalid = !!isInvalid;
+        return (
+          <>
+            <Heading label={label} optional={optional} hideLabel={hideLabel} size={size} />
+            <div className="flex flex-col gap-1">
+              <Group
+                ref={fieldRef}
+                role="presentation"
+                isDisabled={isDisabled}
+                isInvalid={invalid}
+                className={cx(fieldBox, multiBoxSizes[size])}
+              >
+                {IconBefore && (
+                  <IconBefore
+                    aria-hidden
+                    className="size-5 shrink-0 icon-neutral-subtle group-data-disabled:icon-neutral-disabled"
+                  />
+                )}
+                <div className="flex min-w-0 grow flex-wrap items-center gap-2">
+                  <MultiTrigger ref={triggerRef} placeholder={placeholder} size={size} />
+                  <MultiTags label={label} triggerRef={triggerRef} />
+                </div>
+                {isLoading && <Spinner size="md" />}
+                {clearable && !isDisabled && <MultiClear />}
+                <Chevron />
+              </Group>
+              <FieldMessage
+                description={description}
+                errorMessage={errorMessage}
+                invalid={invalid}
+                className={fieldDescription}
+              />
+            </div>
+            <OptionsList size={size} isLoading={isLoading} triggerRef={fieldRef}>
+              {children}
+            </OptionsList>
+          </>
+        );
+      }}
     </AriaSelect>
   );
 }
 
-// The trigger covers the whole field (its ::after), so a click anywhere opens the list. The
-// CloseButton is positioned above that cover. Backspace and Delete remove the last Tag.
-function MultiTrigger({ placeholder, size }: { placeholder?: string; size: FieldSize }) {
+// The trigger covers the whole field (its ::after), so a click anywhere opens the list; the Tags and
+// the CloseButton sit above that cover. It comes first in the DOM (and last on screen, after the
+// Tags) so the cover is under them. Backspace and Delete remove the last Tag.
+function MultiTrigger({
+  placeholder,
+  size,
+  ref,
+}: {
+  placeholder?: string;
+  size: FieldSize;
+  ref: RefObject<HTMLButtonElement | null>;
+}) {
   const state = useContext(SelectStateContext);
   return (
     <AriaButton
+      ref={ref}
       onKeyDown={(e) => {
         if (!state || state.isOpen) return;
         if (e.key !== 'Backspace' && e.key !== 'Delete') return;
         const keys = state.selectedItems.map((item) => item.key);
         if (keys.length > 0) state.setValue(keys.slice(0, -1));
       }}
-      className="flex min-w-0 grow cursor-pointer items-center outline-none after:absolute after:inset-0 data-disabled:cursor-not-allowed"
+      className="order-last flex min-w-6 grow basis-6 cursor-pointer items-center outline-none after:absolute after:inset-0 data-disabled:cursor-not-allowed"
     >
       <MultiValue placeholder={placeholder} size={size} />
     </AriaButton>

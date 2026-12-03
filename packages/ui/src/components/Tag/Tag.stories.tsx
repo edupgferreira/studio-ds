@@ -53,7 +53,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component: [
-          'A compact label for a value, category or status. In a Select with `isMulti`, each selected item is a removable neutral Tag.',
+          'A compact label for a value, category or status. In a Select with `isMulti`, each selected item is a neutral Tag that is always removable (the ✕ removes that option).',
           '',
           '**Look.** 24px tall (`size-md`), `radius-xs`, a 12px bold label (`body/xs/xs-bold`) and 16px icons. `default` is outlined; the other eight variants are filled: `neutral`, `new`, `highlight`, `highlight-subtle`, `warning`, `danger`, `success` and `beta`. `iconBefore` adds an icon before the label.',
           '',

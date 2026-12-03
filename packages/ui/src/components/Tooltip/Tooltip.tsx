@@ -15,7 +15,7 @@ export interface TooltipProps extends Pick<AriaTooltipProps, 'placement'> {
 // centred, at most container-xs wide and two lines. No arrow. It is above everything (z-tooltip)
 // and fades at duration-fast: in with ease-enter, out with ease-exit.
 const bubble =
-  'max-w-xs rounded-sm bg-neutral-strong px-2 py-1 text-center line-clamp-2 body-xs-regular text-neutral-on-solid';
+  'max-w-xs rounded-sm bg-neutral-strong px-2 py-1 text-center line-clamp-2 body-xs-regular text-neutral-inverse';
 
 const motion =
   'transition-opacity duration-fast data-entering:opacity-0 data-entering:ease-enter ' +

@@ -2190,6 +2190,36 @@ for (const theme of ['light', 'dark']) {
   await sub.context.close();
 }
 
+// ─── Decision 057: no On Solid text or icon on Background/Neutral/Strong ─────────────────────
+// On Solid stays light in both modes and Neutral/Strong is near-white in Dark. Any class string
+// that sets bg-neutral-strong (or its hover) and an on-solid colour together is wrong.
+{
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const walk = (dir) =>
+    readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory()
+        ? walk(p)
+        : /\.(tsx?|css)$/.test(f) && !/stories|test/.test(f)
+          ? [p]
+          : [];
+    });
+  const bad = [];
+  for (const file of walk(join(root, 'packages/ui/src/components'))) {
+    const src = readFileSync(file, 'utf8');
+    for (const lit of src.match(/(['"`])(?:(?!\1)[^\\\n]|\\.)*\1/g) ?? [])
+      if (/(^|[\s'"`:])bg-neutral-strong(-hover)?(?=[\s'"`])/.test(lit) && /-on-solid/.test(lit))
+        bad.push(`${file.replace(root, '')}: ${lit.slice(0, 80)}`);
+  }
+  t.check(
+    'No on-solid text or icon on bg-neutral-strong (decision 057)',
+    bad.length === 0,
+    'none',
+    bad,
+  );
+}
+
 // ─── Tooltip, against the Figma Tooltip (node 2276:1643) ────────────────────────────────────
 for (const theme of ['light', 'dark']) {
   const { page, context } = await openStory(
@@ -2212,7 +2242,7 @@ for (const theme of ['light', 'dark']) {
     'text-align',
   ]);
   t.check(
-    `Tooltip (${theme}): Neutral/Strong fill, radius-sm, 8px by 4px padding, 12/16 regular, On Solid, centred`,
+    `Tooltip (${theme}): Neutral/Strong fill, radius-sm, 8px by 4px padding, 12/16 regular, Inverse, centred`,
     b['background-color'] ===
       (await resolve('background-color', `var(${tokenVar('Background/Neutral/Strong')})`)) &&
       b['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-sm)')) &&
@@ -2221,10 +2251,34 @@ for (const theme of ['light', 'dark']) {
       b['font-size'] === '12px' &&
       b['line-height'] === '16px' &&
       b['font-weight'] === '400' &&
-      b.color === (await resolve('color', `var(${tokenVar('Text/Neutral/On Solid')})`)) &&
+      b.color === (await resolve('color', `var(${tokenVar('Text/Neutral/Inverse')})`)) &&
       b['text-align'] === 'center',
     'tooltip',
     b,
+  );
+  // The text against its own background: at least 4.5:1 in both modes (decision 057).
+  const ratio = await page.evaluate(
+    ({ fg, bg }) => {
+      const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const lum = (col) => {
+        c.clearRect(0, 0, 1, 1);
+        c.fillStyle = '#000';
+        c.fillStyle = col;
+        c.fillRect(0, 0, 1, 1);
+        const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
+        const f = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    },
+    { fg: b.color, bg: b['background-color'] },
+  );
+  t.check(
+    `Tooltip (${theme}): the text against its background is at least 4.5:1`,
+    ratio >= 4.5,
+    '>= 4.5',
+    Math.round(ratio * 100) / 100,
   );
   await context.close();
 }

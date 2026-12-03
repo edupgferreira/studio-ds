@@ -4324,7 +4324,7 @@
             "TEXT_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "White in Light, near-white (Neutral Light 25) in Dark. On every coloured default fill except Warning (use Text/Warning/On Solid), and on the Highlight and Accent Strong fills.",
+          "description": "White in Light, near-white (Neutral Light 25) in Dark. On every coloured default fill except Warning (use Text/Warning/On Solid), and on the Highlight and Accent Strong fills. Never on Background/Neutral/Strong, which turns near-white in Dark: use Text/Neutral/Inverse there (Button primary, Tooltip).",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Neutral/Light/0"
@@ -5387,7 +5387,7 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "White in Light, near-white (Neutral Light 25) in Dark, matching Text/Neutral/On Solid. Icons on every coloured default fill except Warning (use Icon/Warning/On Solid), and on the Highlight and Accent Strong fills. Inside a control, the control text token does the same.",
+          "description": "White in Light, near-white (Neutral Light 25) in Dark, matching Text/Neutral/On Solid. Icons on every coloured default fill except Warning (use Icon/Warning/On Solid), and on the Highlight and Accent Strong fills. Inside a control, the control text token does the same. Never on Background/Neutral/Strong: use Icon/Neutral/Inverse there.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Neutral/Light/0"

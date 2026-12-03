@@ -11,7 +11,7 @@ export interface TooltipProps extends Pick<AriaTooltipProps, 'placement'> {
   label: string;
 }
 
-// Background/Neutral/Strong, radius-sm, 4px by 8px padding, 12/16 regular in Text/Neutral/On Solid,
+// Background/Neutral/Strong, radius-sm, 4px by 8px padding, 12/16 regular in Text/Neutral/Inverse,
 // centred, at most container-xs wide and two lines. No arrow. It is above everything (z-tooltip)
 // and fades at duration-fast: in with ease-enter, out with ease-exit.
 const bubble =

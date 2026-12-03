@@ -6,6 +6,21 @@
 import path from 'node:path';
 import { start, openStory, axeViolations, reporter, root } from './harness.mjs';
 
+// Chromium doesn't report styles for its internal clear (x) button on a search input, so the checks
+// look for the rule that hides it in the loaded styles. (A screenshot of the focused field showed
+// the blue browser button gone with the rule and present without it.)
+const hidesNativeClear = (page) =>
+  page.evaluate(() => {
+    const walk = (rules) =>
+      [...rules].some((r) =>
+        r.cssRules && !r.selectorText
+          ? walk(r.cssRules)
+          : r.selectorText?.includes('::-webkit-search-cancel-button') &&
+            r.style.display === 'none',
+      );
+    return [...document.styleSheets].some((sh) => walk(sh.cssRules));
+  });
+
 const { origin, stories, browser, close } = await start();
 const t = reporter('components');
 const tokenVar = (figma) => {
@@ -418,9 +433,9 @@ const counter = (id, args = '') => openStory(browser, origin, `${id}&args=${args
   );
   t.check(
     'Button icons: after 16',
-    JSON.stringify(await sizes('Next')) === '[16]',
+    JSON.stringify(await sizes('Options')) === '[16]',
     [16],
-    await sizes('Next'),
+    await sizes('Options'),
   );
   t.check(
     'Button icons: sm before 16',
@@ -1484,8 +1499,8 @@ for (const theme of ['light', 'dark']) {
   const both = await icon('components-button--playground', 'iconBefore:plus;iconAfter:!true');
   t.check(
     'Button controls: iconBefore and iconAfter draw an icon each',
-    both.join() === 'lucide-plus,lucide-arrow-right',
-    'plus, arrow-right',
+    both.join() === 'lucide-plus,lucide-chevron-down',
+    'plus, chevron-down',
     both,
   );
   const none = await icon('components-button--playground', '');
@@ -3698,6 +3713,29 @@ for (const theme of ['light', 'dark']) {
       t.check(`Input iconBefore ${name}: draws one icon`, n === 1, 1, n);
       await sv.context.close();
     }
+    // The browser's own clear (x) button on a search input is hidden: the field draws its own.
+    const sc = await openStory(browser, origin, 'components-input--type-search', 'light');
+    t.check(
+      'Input search: the browser’s own clear button is hidden and our CloseButton is the only one',
+      (await hidesNativeClear(sc.page)) &&
+        (await sc.page.getByRole('button', { name: 'Clear' }).count()) === 1,
+      'hidden, one Clear',
+      await hidesNativeClear(sc.page),
+    );
+    await sc.context.close();
+    const sp = await openStory(
+      browser,
+      origin,
+      'components-input--playground&args=type:search',
+      'light',
+    );
+    t.check(
+      'Input type=search without clearable: no browser clear button either',
+      await hidesNativeClear(sp.page),
+      'hidden',
+      await hidesNativeClear(sp.page),
+    );
+    await sp.context.close();
     const em = await openStory(browser, origin, 'components-input--type-email', 'light');
     t.check(
       'Input type email: type=email and autocomplete=email',
@@ -5394,6 +5432,25 @@ for (const theme of ['light', 'dark']) {
       tx['line-height'] === '24px',
     'lg',
     [box, tx],
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--playground',
+    'light',
+  );
+  const input = page.getByLabel('Search case studies', { exact: true });
+  await input.fill('des');
+  const x = await hidesNativeClear(page);
+  t.check(
+    'Autocomplete: the browser’s own clear button is hidden, so our CloseButton is the only one',
+    x && (await page.getByRole('button', { name: 'Clear' }).count()) === 1,
+    'hidden, one Clear',
+    x,
   );
   await context.close();
 }

@@ -28,7 +28,7 @@ const meta: Meta<TooltipProps> = {
         component: [
           'A short label that appears on hover or keyboard focus to name or explain a control. Not for essential or interactive content: touch users never see it.',
           '',
-          '**Look.** `Background/Neutral/Strong`, `radius-sm`, 4px by 8px padding (`space-1` by `space-2`), `body/xs/xs-regular` in `Text/Neutral/On Solid`, centred. At most `container-xs` (240px) wide: a longer label wraps to two lines, then truncates. No arrow. It sits 8px (`space-2`) from the trigger.',
+          '**Look.** `Background/Neutral/Strong`, `radius-sm`, 4px by 8px padding (`space-1` by `space-2`), `body/xs/xs-regular` in `Text/Neutral/Inverse` (the Tooltip’s fill is near-white in Dark, so the text flips with it; `On Solid` would not), centred. At most `container-xs` (240px) wide: a longer label wraps to two lines, then truncates. No arrow. It sits 8px (`space-2`) from the trigger.',
           '',
           '**Motion.** It shows after `delay-tooltip` (700ms) on hover, then fades in at `duration-fast` with `ease-enter` and out with `ease-exit`. It shows straight away on keyboard focus, and the next tooltip shows at once while one is open. Esc closes it.',
           '',

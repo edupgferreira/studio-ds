@@ -37,6 +37,14 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Search inputs: the browser's own clear (x) button is hidden, because the field draws its own
+     CloseButton (Input and Autocomplete). */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    appearance: none;
+    display: none;
+  }
+
   h1,
   h2,
   h3,

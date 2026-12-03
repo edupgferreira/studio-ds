@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ChevronDown, Plus } from 'lucide-react';
 import { Button } from './Button';
 import { buttonNoise, hideProps, iconBeforeControl, iconArg } from '../../utils/docsProps';
 
@@ -20,7 +20,7 @@ const meta = {
     // Figma has these as on/off switches. In code they take an icon component, so the switch maps
     // to a lucide-react icon.
     iconBefore: iconBeforeControl,
-    iconAfter: { control: 'boolean', mapping: { true: ArrowRight, false: undefined } },
+    iconAfter: { control: 'boolean', mapping: { true: ChevronDown, false: undefined } },
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     onPress: { action: 'pressed' },
@@ -74,8 +74,8 @@ export const WithIcons: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       <Button {...args} iconBefore={Plus} label="Add" />
-      <Button {...args} iconAfter={ArrowRight} label="Next" />
-      <Button {...args} iconBefore={Plus} iconAfter={ArrowRight} label="Both" />
+      <Button {...args} iconAfter={ChevronDown} label="Options" />
+      <Button {...args} iconBefore={Plus} iconAfter={ChevronDown} label="Both" />
       <Button {...args} size="sm" iconBefore={Plus} label="Small" />
       <Button {...args} size="lg" iconBefore={Plus} label="Large" />
     </div>

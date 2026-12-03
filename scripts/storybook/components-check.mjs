@@ -2629,5 +2629,214 @@ for (const theme of ['light', 'dark']) {
   await sheetOpen.context.close();
 }
 
+// ─── NavBar, against the Figma NavBar set (node 2253:130) ───────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const lg = await openStory(browser, origin, 'components-navbar--scrolled', theme, {
+    width: 1440,
+    height: 400,
+  });
+  const resolve = resolver(lg.page);
+  const col = (f, prop = 'background-color') => resolve(prop, `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  const header = lg.page.locator('header');
+  const h = await css(header, [
+    'height',
+    'position',
+    'top',
+    'z-index',
+    'background-color',
+    'backdrop-filter',
+  ]);
+  t.check(
+    `NavBar lg (${theme}): 64px, sticky, z-sticky (100), Surface/Blur Strong with blur`,
+    h.height === '64px' &&
+      h.position === 'sticky' &&
+      h['z-index'] === '100' &&
+      h['background-color'] ===
+        (await resolve('background-color', 'var(--color-surface-blur-strong)')) &&
+      h['backdrop-filter'] !== 'none',
+    '64 sticky',
+    h,
+  );
+  const line = await css(header, ['border-bottom-width', 'border-bottom-color'], '::after');
+  t.check(
+    `NavBar lg (${theme}): scrolled adds a 1px Border/Neutral/Subtle bottom line`,
+    line['border-bottom-width'] === '1px' &&
+      line['border-bottom-color'] === (await col('Border/Neutral/Subtle', 'border-bottom-color')),
+    'line',
+    line,
+  );
+  const nav = lg.page.getByRole('navigation', { name: 'Main' });
+  const n = await css(nav, ['max-width', 'padding-left', 'column-gap']);
+  const nb = await nav.boundingBox();
+  t.check(
+    `NavBar lg (${theme}): container-page wide, centred, 32px sides, 32px gap`,
+    n['max-width'] === (await resolve('max-width', 'var(--container-page)')) &&
+      n['padding-left'] === (await sp(8)) &&
+      n['column-gap'] === (await sp(8)) &&
+      nb.width === 1280 &&
+      nb.x === 80,
+    '1280 centred',
+    [n, nb],
+  );
+  const home = lg.page.getByRole('link', { name: 'Home' });
+  const lb = await home.boundingBox();
+  t.check(
+    `NavBar lg (${theme}): the logo is a 32px link named Home`,
+    lb.width === 32 && lb.height === 32,
+    32,
+    lb,
+  );
+  t.check(
+    `NavBar lg (${theme}): the logo lines up with the page margin (32px inside the container)`,
+    lb.x === nb.x + 32,
+    nb.x + 32,
+    lb.x,
+  );
+  const items = nav.getByRole('link', { name: /^(Work|About|Experiments|Design system)$/ });
+  const gaps = await items.evaluateAll((els) =>
+    els
+      .slice(1)
+      .map((e, i) => e.getBoundingClientRect().left - els[i].getBoundingClientRect().right),
+  );
+  t.check(
+    `NavBar lg (${theme}): links 8px apart (space-2)`,
+    gaps.length === 3 && gaps.every((g) => Math.abs(g - 8) < 0.5),
+    8,
+    gaps,
+  );
+  t.check(
+    `NavBar lg (${theme}): the current link has aria-current=page`,
+    (await nav.getByRole('link', { name: 'Work' }).getAttribute('aria-current')) === 'page',
+    'page',
+    await nav.getByRole('link', { name: 'Work' }).getAttribute('aria-current'),
+  );
+  const act = await lg.page.getByRole('button', { name: 'Contact me' }).evaluate((e) => {
+    const row = e.parentElement;
+    return { gap: getComputedStyle(row).columnGap, right: row.getBoundingClientRect().right };
+  });
+  t.check(
+    `NavBar lg (${theme}): the actions are 12px apart (space-3), at the right`,
+    act.gap === (await sp(3)),
+    '12px',
+    act,
+  );
+  t.check(
+    `NavBar lg (${theme}): compact actions hidden, links and actions shown`,
+    (await lg.page.getByRole('button', { name: 'Menu' }).count()) === 0 &&
+      (await lg.page.getByRole('button', { name: 'Contact me' }).count()) === 1,
+    'lg layout',
+    await lg.page.getByRole('button', { name: 'Menu' }).count(),
+  );
+  await lg.context.close();
+
+  const base = await openStory(browser, origin, 'components-navbar--playground', theme, {
+    width: 390,
+    height: 400,
+  });
+  const bh = await css(base.page.locator('header'), ['height']);
+  t.check(`NavBar base (${theme}): 56px tall`, bh.height === '56px', '56px', bh);
+  const bres = resolver(base.page);
+  const bn = await css(base.page.getByRole('navigation', { name: 'Main' }), ['padding-left']);
+  t.check(
+    `NavBar base (${theme}): 16px page margin on a phone`,
+    bn['padding-left'] === (await bres('padding-left', 'calc(var(--spacing) * 4)')),
+    '16px',
+    bn,
+  );
+  t.check(
+    `NavBar base (${theme}): links and actions hidden, theme and menu IconButtons shown`,
+    (await base.page.getByRole('link', { name: 'Work' }).count()) === 0 &&
+      (await base.page.getByRole('button', { name: 'Contact me' }).count()) === 0 &&
+      (await base.page.getByRole('button', { name: 'Menu' }).count()) === 1 &&
+      (await base.page.getByRole('button', { name: 'Switch to dark theme' }).count()) === 1,
+    'base layout',
+    await base.page.getByRole('link', { name: 'Work' }).count(),
+  );
+  const mb = await base.page.getByRole('button', { name: 'Menu' }).boundingBox();
+  t.check(
+    `NavBar base (${theme}): IconButtons are 40px circles`,
+    mb.width === 40 && mb.height === 40,
+    40,
+    mb,
+  );
+  await base.context.close();
+}
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-navbar--playground',
+    'light',
+    { width: 1440, height: 400 },
+  );
+  const l0 = await css(page.locator('header'), ['border-bottom-width'], '::after');
+  t.check(
+    'NavBar: no bottom line at the top of the page',
+    l0['border-bottom-width'] === '0px',
+    '0px',
+    l0,
+  );
+  await page.evaluate(() => {
+    document.body.style.minHeight = '3000px';
+    window.scrollTo(0, 200);
+  });
+  await page.waitForTimeout(200);
+  const l1 = await css(page.locator('header'), ['border-bottom-width'], '::after');
+  t.check(
+    'NavBar: the line appears once the page has scrolled',
+    l1['border-bottom-width'] === '1px',
+    '1px',
+    l1,
+  );
+  const top = await page.locator('header').evaluate((e) => e.getBoundingClientRect().top);
+  t.check('NavBar: it stays at the top while scrolling', top === 0, 0, top);
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  const first = await skip.evaluate((e) => e === document.activeElement);
+  const sb = await skip.boundingBox();
+  t.check(
+    'NavBar: “Skip to content” is the first thing Tab reaches, and shows on focus',
+    first && sb.width > 1 && sb.height > 1,
+    'visible on focus',
+    [first, sb],
+  );
+  await page.keyboard.press('Tab');
+  t.check(
+    'NavBar: Tab goes on to the Home link',
+    await page.getByRole('link', { name: 'Home' }).evaluate((e) => e === document.activeElement),
+    true,
+    false,
+  );
+  await context.close();
+  const sheet = await openStory(browser, origin, 'components-navbar--playground', 'light', {
+    width: 390,
+    height: 700,
+  });
+  await sheet.page.getByRole('button', { name: 'Menu' }).click();
+  const dlg = sheet.page.getByRole('dialog', { name: 'Menu' });
+  await dlg.waitFor();
+  t.check(
+    'NavBar base: the menu button opens a BottomSheet with the links',
+    (await dlg.getByRole('menuitem').count()) === 4,
+    4,
+    await dlg.getByRole('menuitem').count(),
+  );
+  await sheet.context.close();
+  const lang = await openStory(browser, origin, 'components-navbar--playground', 'light', {
+    width: 1440,
+    height: 500,
+  });
+  await lang.page.getByRole('button', { name: 'EN' }).click();
+  await lang.page.getByRole('menu', { name: 'Language' }).waitFor();
+  t.check(
+    'NavBar lg: the language Button opens a Menu of languages in their own names',
+    (await lang.page.getByRole('menuitemradio', { name: 'Português' }).count()) === 1,
+    1,
+    await lang.page.getByRole('menuitemradio').count(),
+  );
+  await lang.context.close();
+}
+
 await close();
 t.finish();

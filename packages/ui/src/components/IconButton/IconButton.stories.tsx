@@ -41,7 +41,7 @@ const meta = {
           '',
           '**Sizes and shape.** `sm` is 32px (desktop only), `md` is 40px with a 48px touch target, `lg` is 48px. `shape="circle"` makes it fully round.',
           '',
-          '**Selected** toggles `subtle`, `secondary` and `tertiary` only, and sets `aria-pressed`. Pass `isSelected` and `onChange` (controlled) or `defaultSelected`. A selected button takes the strong fill, so its focus ring sits 2px outside.',
+          '**Selected** toggles `subtle`, `secondary` and `tertiary` only, and sets `aria-pressed`. Pass `isSelected` and `onChange` (controlled) or `defaultSelected`; the other variants ignore them. A selected button takes the strong fill, so its focus ring sits 2px outside.',
           '',
           '**States.** Hover and pressed share one look; keyboard focus shows the focus ring. `isDisabled` uses the disabled tokens. `isLoading` keeps the size, hides the icon and shows a Spinner (`Icon/Highlight/Default` on unselected subtle, secondary and tertiary; the icon colour on strong fills and when selected). It sets `aria-busy` and ignores presses.',
           '',
@@ -55,7 +55,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+// secondary can be selected, so every control, isSelected included, changes what is drawn.
+export const Playground: Story = { args: { variant: 'secondary' } };
 
 export const Variants: Story = {
   render: (raw) => {

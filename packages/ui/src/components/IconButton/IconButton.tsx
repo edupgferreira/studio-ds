@@ -131,7 +131,11 @@ export function IconButton(props: IconButtonProps) {
   useBusy(ref, isLoading);
   const [inner, setInner] = useState(defaultSelected ?? false);
 
-  const isToggle = controlled !== undefined || defaultSelected !== undefined || onChange;
+  // primary, danger and highlight can't be selected: the selection props are ignored for them, so a
+  // Storybook control that sets isSelected on one of them changes nothing.
+  const canSelect = !STRONG.has(variant);
+  const isToggle =
+    canSelect && (controlled !== undefined || defaultSelected !== undefined || onChange);
   const selected = !!isToggle && (controlled ?? inner);
   const className = cx(
     base,

@@ -93,6 +93,12 @@ Every component's Figma **description** is its spec: props, tokens, states, acce
 6. **Components**, in this order (decision 031), each with its docs page, all states and tests: Divider, Spinner, Button → IconButton, CloseButton → Logo, NavBarItem → Tag → MenuItem, MenuSectionHeader, MenuMessage, Menu → BottomSheet, Dialog, Tooltip, NavBarMenu, NavBar → Input, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SegmentedControlItem, SegmentedControl, Select, Autocomplete (then MenuItem's `checkbox` and `radio` modes).
 7. **`apps/portfolio` (later, after its Figma design exists):** a static Vite + React app that imports `@studio/ui`. Its base path is `/`. The deploy workflow picks it up automatically once `apps/portfolio/index.html` exists.
 
+## Checks: quick while working, full before a push
+- **While working:** run `pnpm check:quick`. It looks at what changed and runs only what that can affect: lint, format, token tests and the type check, then the browser checks of just the changed components (and their dependants, and their docs pages). A change to something shared (styles, tokens, utils, the harness, dependencies) says so and asks for the full run. For one component by hand: `node scripts/storybook/components-check.mjs --only=Button,Menu` (after `pnpm build:ui`).
+- **Commit in small steps, push in batches.** Commit locally as you go, but don't push each commit. Ask the owner when to push, or to wait for their revisions first.
+- **Before a push to main:** run `pnpm check:full` once, over the whole batch. Everything must pass. The same run happens in GitHub Actions ("Checks") on every push and pull request.
+- **Don't change files while a full run is going**, and don't run other heavy jobs next to it: the run tests the built Storybook, so an edit makes it test the wrong thing and costs a restart.
+
 ## Quality bar
 - Compare every component with Figma side by side: spacing, radius, colour, type and every state.
 - Keyboard and screen-reader behaviour comes from React Aria. Test Tab, arrow keys, Enter, Esc and Backspace (Select tags).

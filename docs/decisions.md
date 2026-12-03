@@ -678,3 +678,23 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - New in the library (3 December 2026): `list` and `layout-grid` (Data group) and `monitor` (Devices and time). They're built like the others: 24px, outlined 2px stroke, `Icon/Neutral/Default`, and added to the Icon wrapper's swap list.
 - **Why:** checked against the Lucide repository (17 November 2026). Adding `trash-2` or `circle-alert` would have put the same drawing in the library twice.
 - **For Claude Code:** swap `Trash2` → `Trash` (stories) and `CircleAlert` → `CircleExclamationPoint` (components, stories, docs and checks). If the installed lucide-react doesn't export those names yet, update it within the current major and say so.
+
+## 070 · The Introduction page is built from the repo
+- **Decision:**
+  1. `Introduction.mdx` only renders `IntroductionPage.tsx`, so the page is typed, linted and tested like code. Docs only, not exported from `@studio/ui`.
+  2. The hero numbers are worked out at build time: tokens from the exported variables (Primitive + Semantic + Layout), components from the component story files. Themes (2) and breakpoints (3) are fixed by the system.
+  3. Links that look like Buttons are React Aria `Link`s (a real `<a>`) wearing Button's own classes from `buttonLook`. No new Button variant or public size was added.
+  4. The lede is one `heading-lg-semibold` paragraph in `Text/Neutral/Subtle`, in a `max-w-md` (560px) container so it breaks lines by layout. Cards that aren't links (How it's made, Built to be reused) have no hover fill, so they don't look clickable. The e-mail address under the final box is a `link-sm-semibold` link, like every inline link.
+  5. The vertical Dividers between the stats show from md; on phones the stats just wrap.
+  6. `components:check` tests the page: stats equal the repo, one card per component story each leading to a docs page, external links (new tab, `noopener noreferrer`, hidden "(opens in a new tab)"), relative internal links with `target="_top"`, Tab order with the FocusRing, and no sideways scroll at 390 and 768px.
+- **Why:** a first page full of numbers and claims must not drift from the code.
+- **Figma:** nothing to change.
+
+## 071 · Quick checks while working, the full run before a push
+- **Decision:**
+  1. `pnpm check:quick` runs only what the changed files can affect (see CLAUDE.md, "Checks"). `components:check` takes `--only=Name,…` and runs the generic story checks and the sections of just those components.
+  2. `pnpm check:full` is the whole gate: `pnpm check`, the type check, the Storybook build, `storybook:check`, `components:check` and `tokens:browser`. It runs before a push to main and in GitHub Actions (`checks.yml`) on every push and pull request.
+  3. Commits are small and local; pushes are batched, and the owner decides when.
+  4. `components:check` runs its page loops a few pages at a time (up to 4), runs axe once per story instead of twice, and waits for fonts and a quiet network instead of fixed pauses on docs and Introduction pages. The pauses that remain wait for real animations (menus, sheets), which are the point of those checks.
+- **Why:** the full suite had grown to about 11 minutes (144 stories, 25 docs pages, all run one at a time, repeated for every push). Most pushes only touch one component.
+- **Figma:** nothing to change.

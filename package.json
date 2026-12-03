@@ -19,7 +19,9 @@
     "tokens:browser": "node scripts/tokens/browser-check.mjs && node scripts/tokens/browser-styles.mjs",
     "lint:css": "stylelint \"packages/*/src/**/*.css\" \"apps/*/src/**/*.css\"",
     "storybook:check": "node scripts/storybook/foundations-check.mjs",
-    "components:check": "node scripts/storybook/components-check.mjs"
+    "components:check": "node scripts/storybook/components-check.mjs",
+    "check:quick": "node scripts/check-quick.mjs",
+    "check:full": "pnpm check && pnpm --filter @studio/ui typecheck && pnpm build:ui && pnpm storybook:check && pnpm components:check && pnpm tokens:browser"
   },
   "packageManager": "pnpm@10.34.9",
   "engines": {

@@ -1,0 +1,46 @@
+# The full check, in a real browser: `pnpm check:full` (lint, format, token tests, type check,
+# Storybook build, Foundations and component checks, tokens in the browser).
+#
+# Runs on every push to main and on pull requests, so the slow run happens here and not before each
+# local commit. While working, use `pnpm check:quick` (see CLAUDE.md, "Checks").
+
+name: Checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The browser checks use Playwright from the environment (see scripts/storybook/harness.mjs).
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --global playwright@1.63.0
+          playwright install --with-deps chromium
+          echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
+
+      - name: Full check
+        run: pnpm check:full

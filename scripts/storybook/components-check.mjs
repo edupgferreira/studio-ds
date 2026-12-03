@@ -70,6 +70,25 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+// ─── Phone width: no story scrolls sideways at 390px (1px of rounding allowed) ──────────────────
+for (const s of componentStories) {
+  const { page, context, problems } = await openStory(browser, origin, s.id, 'light', {
+    width: 390,
+    height: 800,
+  });
+  const o = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  t.check(
+    `${s.id} (390px): no sideways scroll and no console errors`,
+    o.sw <= o.cw + 1 && problems.length === 0,
+    'fits',
+    [o, problems],
+  );
+  await context.close();
+}
+
 // ─── Button, against the Figma Button page ─────────────────────────────────────────────────
 const SIZES = {
   sm: {
@@ -1462,7 +1481,7 @@ for (const theme of ['light', 'dark']) {
         const enc = typeof val === 'boolean' ? `!${val}` : String(val).replace(/ /g, '+');
         const p = await openStory(browser, origin, `${id}&args=${prop}:${enc}`, 'light');
         const html = await p.page.locator('#storybook-root').innerHTML();
-        // The icon pick starts on Heart: choosing Heart again draws the same thing.
+        // The icon pick starts on Moon: choosing Moon again draws the same thing.
         const same = html === html0;
         t.check(
           `${title} controls: ${prop}=${val} changes the story`,
@@ -1488,20 +1507,20 @@ for (const theme of ['light', 'dark']) {
     await p.context.close();
     return out;
   };
-  for (const n of ['Heart', 'Bookmark', 'Bell', 'Plus', 'Search', 'Settings']) {
+  for (const n of ['moon', 'sun', 'menu', 'x', 'search', 'share-2', 'ellipsis', 'settings']) {
     const got = await icon('components-iconbutton--playground', `icon:${n}`);
     t.check(
-      `IconButton controls: icon=${n} draws ${n.toLowerCase()}`,
-      got.length === 1 && got[0] === `lucide-${n.toLowerCase()}`,
-      `lucide-${n.toLowerCase()}`,
+      `IconButton controls: icon=${n} draws ${n}`,
+      got.length === 1 && got[0] === `lucide-${n}`,
+      `lucide-${n}`,
       got,
     );
   }
-  const both = await icon('components-button--playground', 'iconBefore:plus;iconAfter:!true');
+  const both = await icon('components-button--playground', 'iconBefore:plus;iconAfter:arrow-right');
   t.check(
     'Button controls: iconBefore and iconAfter draw an icon each',
-    both.join() === 'lucide-plus,lucide-chevron-down',
-    'plus, chevron-down',
+    both.join() === 'lucide-plus,lucide-arrow-right',
+    'plus, arrow-right',
     both,
   );
   const none = await icon('components-button--playground', '');
@@ -3990,6 +4009,63 @@ for (const theme of ['light', 'dark']) {
     await ip.close();
   }
 
+  // Icon controls: each component offers a short list of icons that suit it (all in the Figma
+  // Icons & Media library, by the same name), with `none` first where the icon is optional.
+  {
+    const lists = [
+      [
+        'components-select--playground',
+        'iconBefore',
+        ['none', 'search', 'globe', 'map-pin', 'user', 'calendar', 'tag'],
+      ],
+      [
+        'components-autocomplete--playground',
+        'iconBefore',
+        ['none', 'search', 'map-pin', 'user', 'file-text'],
+      ],
+      [
+        'components-input--playground',
+        'iconBefore',
+        ['none', 'search', 'mail', 'phone', 'link', 'lock', 'user', 'calendar'],
+      ],
+      [
+        'components-button--playground',
+        'iconBefore',
+        ['none', 'plus', 'download', 'send', 'arrow-right', 'external-link', 'pencil'],
+      ],
+      [
+        'components-button--playground',
+        'iconAfter',
+        ['none', 'plus', 'download', 'send', 'arrow-right', 'external-link', 'pencil'],
+      ],
+      [
+        'components-iconbutton--playground',
+        'icon',
+        ['moon', 'sun', 'menu', 'x', 'search', 'share-2', 'ellipsis', 'settings'],
+      ],
+      [
+        'components-menuitem--playground',
+        'iconBefore',
+        ['none', 'pencil', 'copy', 'share-2', 'download', 'globe', 'settings'],
+      ],
+      ['components-tag--playground', 'iconBefore', ['none', 'check', 'star', 'clock']],
+    ];
+    for (const [id, prop, expected] of lists) {
+      const ic = await openStory(browser, origin, id, 'light');
+      const got = await ic.page.evaluate(
+        (p) => window.__STORYBOOK_PREVIEW__.currentRender.story.argTypes[p]?.options ?? null,
+        prop,
+      );
+      t.check(
+        `${id} ${prop}: the icon list is ${expected.join(', ')}`,
+        JSON.stringify(got) === JSON.stringify(expected),
+        expected,
+        got,
+      );
+      await ic.context.close();
+    }
+  }
+
   // revealable: the show/hide button at the end of a password field (Figma Types section)
   {
     const rv = await openStory(browser, origin, 'components-input--type-password', 'light');
@@ -4141,16 +4217,16 @@ for (const theme of ['light', 'dark']) {
       };
     });
     t.check(
-      'Input iconBefore: a select of none, search, mail, phone, link, lock and user (none by default)',
+      'Input iconBefore: a select of none, search, mail, phone, link, lock, user and calendar (none by default)',
       icOpts.control === 'select' &&
         icOpts.def === 'none' &&
         JSON.stringify(icOpts.options) ===
-          JSON.stringify(['none', 'search', 'mail', 'phone', 'link', 'lock', 'user']),
+          JSON.stringify(['none', 'search', 'mail', 'phone', 'link', 'lock', 'user', 'calendar']),
       'select',
       icOpts,
     );
     await ic.context.close();
-    for (const name of ['search', 'mail', 'phone', 'link', 'lock', 'user']) {
+    for (const name of ['search', 'mail', 'phone', 'link', 'lock', 'user', 'calendar']) {
       const sv = await openStory(
         browser,
         origin,
@@ -5755,6 +5831,41 @@ for (const theme of ['light', 'dark']) {
     'two removable tags',
     await mine.getByRole('row').allInnerTexts(),
   );
+  {
+    // Decision 063: a multi-select option is a checkbox item: a leading 16px box, checked for the
+    // chosen ones, no selected fill and a regular label. The box is decorative.
+    const spain = list.getByRole('option', { name: 'Spain' });
+    const italy = list.getByRole('option', { name: 'Italy' });
+    const sBox = spain.locator('span[aria-hidden="true"]').first();
+    const iBox = italy.locator('span[aria-hidden="true"]').first();
+    const sc = await css(spain, ['background-color']);
+    const sw = await css(spain.locator('span.grow > span').first(), ['font-weight']);
+    const sb = await css(sBox, ['width', 'height', 'background-color']);
+    const ib = await css(iBox, ['width', 'background-color']);
+    const sbb = await sBox.boundingBox();
+    const sl = await spain.locator('span.grow').boundingBox();
+    const sa = await spain.boundingBox();
+    t.check(
+      `Select multi options (${theme}): a leading 16px checkbox, filled when chosen, no row fill, regular label, aria-selected`,
+      sb.width === '16px' &&
+        sb.height === '16px' &&
+        sb['background-color'] ===
+          (await resolve('background-color', `var(${tokenVar('Background/Neutral/Strong')})`)) &&
+        ib['background-color'] ===
+          (await resolve('background-color', `var(${tokenVar('Background/Neutral/Base')})`)) &&
+        sc['background-color'] === 'rgba(0, 0, 0, 0)' &&
+        sw['font-weight'] === '400' &&
+        Math.abs(sbb.x - sa.x - 12) < 1 &&
+        Math.abs(sl.x - (sbb.x + sbb.width) - 8) < 1 &&
+        (await spain.getAttribute('aria-selected')) === 'true' &&
+        (await italy.getAttribute('aria-selected')) === 'false' &&
+        (await sBox.locator('svg').count()) === 1 &&
+        (await iBox.locator('svg').count()) === 0 &&
+        (await spain.locator('input').count()) === 0,
+      'checkbox item',
+      [sc, sw, sb, ib, sbb, sl],
+    );
+  }
   await page.keyboard.press('Escape');
   await mine.getByRole('button', { name: 'Remove Spain' }).click();
   t.check(

@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Star } from 'lucide-react';
-import { iconBeforeControl, iconArg } from '../../utils/docsProps';
+import { iconArg, tagIconControl } from '../../utils/docsProps';
 import { Tag, TagGroup, type TagProps } from './Tag';
 
 const variants = [
@@ -42,7 +42,7 @@ const meta: Meta<Args> = {
         'Shows the ✕. In code this is the TagGroup’s `onRemove`: set it and every Tag in the group can be removed.',
     },
     // Figma has this as an on/off switch plus an icon swap. In code it takes an icon component.
-    iconBefore: iconBeforeControl,
+    iconBefore: tagIconControl,
     href: { control: 'text', description: 'Makes the Tag a link. It then reacts to hover.' },
     id: { table: { disable: true } },
     target: { table: { disable: true } },

@@ -1,16 +1,32 @@
 import {
+  ArrowRight,
+  Calendar,
+  Check,
+  Clock,
+  Copy,
   Download,
+  Ellipsis,
+  ExternalLink,
+  FileText,
+  Globe,
   Link,
   Lock,
-  Mail,
   MapPin,
+  Mail,
+  Menu,
+  Moon,
   Pencil,
   Phone,
   Plus,
   Search,
   Send,
+  Settings,
+  Share2,
   Star,
+  Sun,
+  Tag,
   User,
+  X,
 } from 'lucide-react';
 
 // For the stories: leaves props out of the docs props table and the Controls panel. They still work.
@@ -58,16 +74,17 @@ export const buttonNoise = [
   'isPending',
 ] as const;
 
-// For the stories: an icon property (`iconBefore`) as a select. Icons are decorative, so the
-// control swaps one in or out: `none` is the default. The mapping turns the option into the icon
-// component. `iconAfter`, which tends to be set on purpose, stays a boolean.
-const iconControl = (icons: Record<string, unknown>) => ({
+// For the stories: an icon property as a select. Each component gets a short list of icons that
+// suit what it is used for, all from lucide-react and (by the same name) in the Figma Icons & Media
+// library. Icons are decorative, so the control swaps one in or out: `none` is first where the icon
+// is optional. The mapping turns the option's name into the icon component. `iconAfter` on a
+// NavBarItem stays a boolean (it is always the chevron-down).
+const iconControl = (icons: Record<string, unknown>, optional = true) => ({
   control: 'select' as const,
-  options: ['none', ...Object.keys(icons)],
-  mapping: { none: undefined, ...icons },
+  options: optional ? ['none', ...Object.keys(icons)] : Object.keys(icons),
+  mapping: { ...(optional ? { none: undefined } : {}), ...icons },
 });
 
-// The icons that suit a text field, by input type: search, email, tel, url, password and a name.
 export const fieldIconControl = iconControl({
   search: Search,
   mail: Mail,
@@ -75,18 +92,64 @@ export const fieldIconControl = iconControl({
   link: Link,
   lock: Lock,
   user: User,
+  calendar: Calendar,
 });
 
-// A few general icons for buttons, menu items, tags and selects.
-export const iconBeforeControl = iconControl({
+export const selectIconControl = iconControl({
+  search: Search,
+  globe: Globe,
+  'map-pin': MapPin,
+  user: User,
+  calendar: Calendar,
+  tag: Tag,
+});
+
+// Autocomplete's icon is the search icon by default; `none` removes it (null, not undefined).
+const autocompleteIcons = iconControl({
+  search: Search,
+  'map-pin': MapPin,
+  user: User,
+  'file-text': FileText,
+});
+export const autocompleteIconControl = {
+  ...autocompleteIcons,
+  mapping: { ...autocompleteIcons.mapping, none: null },
+};
+
+export const buttonIconControl = iconControl({
   plus: Plus,
-  pencil: Pencil,
-  star: Star,
   download: Download,
   send: Send,
-  'map-pin': MapPin,
+  'arrow-right': ArrowRight,
+  'external-link': ExternalLink,
+  pencil: Pencil,
 });
 
-// The arg that goes with an icon select: the option's name (`'none'`, `'plus'`, …). Args are typed
+export const iconButtonIconControl = iconControl(
+  {
+    moon: Moon,
+    sun: Sun,
+    menu: Menu,
+    x: X,
+    search: Search,
+    'share-2': Share2,
+    ellipsis: Ellipsis,
+    settings: Settings,
+  },
+  false,
+);
+
+export const menuItemIconControl = iconControl({
+  pencil: Pencil,
+  copy: Copy,
+  'share-2': Share2,
+  download: Download,
+  globe: Globe,
+  settings: Settings,
+});
+
+export const tagIconControl = iconControl({ check: Check, star: Star, clock: Clock });
+
+// The arg that goes with an icon select: the option's name (`'none'`, `'search'`, …). Args are typed
 // as the component's props, so the name needs this cast; the control's mapping turns it into the icon.
 export const iconArg = (name: string): never => name as never;

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Bell, Bookmark, Heart, Plus, Search, Settings } from 'lucide-react';
+import { Bookmark } from 'lucide-react';
 import { IconButton, type IconButtonPressProps } from './IconButton';
-import { buttonNoise, hideProps } from '../../utils/docsProps';
+import { buttonNoise, hideProps, iconArg, iconButtonIconControl } from '../../utils/docsProps';
 
 const variants = ['primary', 'subtle', 'secondary', 'tertiary', 'danger', 'highlight'] as const;
 const toggles = ['subtle', 'secondary', 'tertiary'] as const;
@@ -12,19 +12,15 @@ const meta = {
   title: 'Components/IconButton',
   component: IconButton,
   tags: ['autodocs'],
-  args: { icon: Heart, label: 'Like', variant: 'primary', size: 'md', shape: 'default' },
+  args: { icon: iconArg('moon'), label: 'Like', variant: 'primary', size: 'md', shape: 'default' },
   argTypes: {
     ...hideProps(...buttonNoise),
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
     shape: { control: 'inline-radio', options: ['default', 'circle'] },
     label: { control: 'text' },
-    // The icon is an instance swap in Figma. Here it is a pick from a few lucide-react icons.
-    icon: {
-      control: 'select',
-      options: ['Heart', 'Bookmark', 'Bell', 'Plus', 'Search', 'Settings'],
-      mapping: { Heart, Bookmark, Bell, Plus, Search, Settings },
-    },
+    // The icon is an instance swap in Figma. Here it is a pick from a short list of lucide-react icons.
+    icon: iconButtonIconControl,
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isSelected: { control: 'boolean' },

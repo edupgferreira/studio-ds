@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy, Pencil, Star, Trash2 } from 'lucide-react';
-import { iconBeforeControl, iconArg } from '../../utils/docsProps';
+import { iconArg, menuItemIconControl } from '../../utils/docsProps';
 import { MenuPanel } from '../Menu/Menu';
 import { MenuItem, MenuSection, type MenuItemProps } from './MenuItem';
 import { MenuSectionHeader } from '../MenuSectionHeader';
@@ -47,7 +47,7 @@ const meta: Meta<Args> = {
     shortcut: { control: 'text', description: 'For example ⌘E. Empty hides it.' },
     tag: { control: 'text', description: 'The text of a Tag at the end. Empty hides it.' },
     // Figma has an on/off switch. In code it takes an icon component.
-    iconBefore: iconBeforeControl,
+    iconBefore: menuItemIconControl,
     showCheck: {
       control: 'boolean',
       if: { arg: 'selection', eq: 'check' },
@@ -73,7 +73,7 @@ const meta: Meta<Args> = {
           '',
           '**States.** Hover is also the keyboard-active item: `Background/Neutral/Base Hover`. `isDisabled` uses `Text/Neutral/Disabled`; a disabled selected item drops the fill but keeps the semibold label, so the choice still shows. `variant="danger"` (`Text/Danger/Default`, hover `Background/Danger/Subtlest`) is for destructive actions and only goes with an item that has no selection. Keep danger labels explicit (“Delete project”).',
           '',
-          '**Selection.** With a single choice (`selectionMode="single"` on the Menu) the selected item has `Background/Highlight/Subtle`, and a semibold label, and keeps that fill on hover. There is no check and no space for one. `showCheck` (off by default) adds the trailing check on the selected item, and the others keep its space so the labels line up. `aria-selected` is the same either way. The `checkbox` and `radio` modes come later, with the Checkbox and Radio.',
+          '**Selection.** With a single choice (`selectionMode="single"` on the Menu) the selected item has `Background/Highlight/Subtle`, and a semibold label, and keeps that fill on hover. There is no check and no space for one. `showCheck` (off by default) adds the trailing check on the selected item, and the others keep its space so the labels line up. `aria-selected` is the same either way. With several choices (`selectionMode="multiple"` on the Menu, or a Select with `isMulti`) the item is in `checkbox` mode: a leading Checkbox (16px, or 20px in `lg`) that is filled for chosen items, with no selected fill and a regular label. The Checkbox is decorative (`aria-hidden`); `aria-selected` or `aria-checked` carries the state. The `radio` mode comes later, with the Radio.',
           '',
           '**Parts.** `iconBefore` (an icon component), `description` (a few words, especially in sm), then at the end in this order: `tag`, `shortcut`, a chevron when the item opens a submenu (wrap the item and a Menu in React Aria’s `SubmenuTrigger`).',
           '',

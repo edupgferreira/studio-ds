@@ -10,6 +10,7 @@ import {
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
 import { MenuHighlightContext, MenuKindContext, useMenuSize, type MenuSize } from '../Menu/context';
+import { choiceBoxBase, choiceFilled, choiceFilledDisabled } from '../Choice/choice';
 import { TagBadge } from '../Tag/Tag';
 
 export interface MenuItemProps extends Pick<
@@ -108,8 +109,10 @@ export function MenuItem({
   const kind = useContext(MenuKindContext);
   const match = useContext(MenuHighlightContext);
   const Item = (kind === 'listbox' ? ListBoxItem : AriaMenuItem) as typeof AriaMenuItem;
-  const isChecked = (selectionMode: string) =>
-    selectionMode === 'single' || (kind === 'listbox' && selectionMode === 'multiple');
+  // One choice (`selection=check`): a fill and a semibold label. Several (`selection=checkbox`, a
+  // Select with isMulti or a Menu with selectionMode multiple): a leading Checkbox, no fill.
+  const isChecked = (selectionMode: string) => selectionMode === 'single';
+  const isCheckbox = (selectionMode: string) => selectionMode === 'multiple';
   const s = sizes[size ?? menuSize];
   return (
     <Item
@@ -135,6 +138,34 @@ export function MenuItem({
         const hasCheck = isMarked && showCheck;
         return (
           <>
+            {isCheckbox(selectionMode) && (
+              // Decorative: aria-selected (or aria-checked) on the item carries the state.
+              <span
+                aria-hidden
+                data-filled={isSelected || undefined}
+                data-disabled={isDisabled || undefined}
+                className={cx(
+                  choiceBoxBase,
+                  (size ?? menuSize) === 'lg'
+                    ? 'size-5 rounded-xs before:rounded-xs'
+                    : 'size-4 rounded-xs before:rounded-xs',
+                  choiceFilled.default,
+                  choiceFilledDisabled,
+                )}
+              >
+                {isSelected && (
+                  <Check
+                    aria-hidden
+                    strokeWidth={2}
+                    className={cx(
+                      'relative',
+                      (size ?? menuSize) === 'lg' ? 'size-5' : 'size-4',
+                      isDisabled ? 'icon-neutral-disabled' : 'icon-neutral-inverse',
+                    )}
+                  />
+                )}
+              </span>
+            )}
             {IconBefore && (
               <IconBefore
                 aria-hidden

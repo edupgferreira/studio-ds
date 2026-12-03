@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDown, Plus } from 'lucide-react';
 import { Button } from './Button';
-import { buttonNoise, hideProps, iconBeforeControl, iconArg } from '../../utils/docsProps';
+import { buttonIconControl, buttonNoise, hideProps, iconArg } from '../../utils/docsProps';
 
 const variants = ['primary', 'subtle', 'secondary', 'tertiary', 'danger', 'highlight'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
@@ -11,16 +11,22 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
-  args: { label: 'Label', variant: 'primary', size: 'md', iconBefore: iconArg('none') },
+  args: {
+    label: 'Label',
+    variant: 'primary',
+    size: 'md',
+    iconBefore: iconArg('none'),
+    iconAfter: iconArg('none'),
+  },
   argTypes: {
     ...hideProps(...buttonNoise),
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
     label: { control: 'text' },
-    // Figma has these as on/off switches. In code they take an icon component, so the switch maps
-    // to a lucide-react icon.
-    iconBefore: iconBeforeControl,
-    iconAfter: { control: 'boolean', mapping: { true: ChevronDown, false: undefined } },
+    // Figma has these as on/off switches. In code they take an icon component, so the control
+    // picks a lucide-react icon (none by default).
+    iconBefore: buttonIconControl,
+    iconAfter: buttonIconControl,
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     onPress: { action: 'pressed' },

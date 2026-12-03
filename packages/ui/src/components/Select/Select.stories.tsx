@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MapPin } from 'lucide-react';
 import { Form } from 'react-aria-components';
 import { Button } from '../Button';
-import { hideProps, iconBeforeControl, iconArg } from '../../utils/docsProps';
+import { hideProps, iconArg, selectIconControl } from '../../utils/docsProps';
 import { MenuItem } from '../MenuItem';
 import { Select, type SelectProps } from './Select';
 
@@ -52,8 +52,8 @@ const meta = {
     optional: { control: 'boolean' },
     isRequired: { control: 'boolean' },
     errorMessage: { control: 'text' },
-    // Figma's iconBefore is a boolean with an icon swap. Here it is off, or a map pin.
-    iconBefore: iconBeforeControl,
+    // Figma's iconBefore is a boolean with an icon swap. Here it picks one of a few icons, or none.
+    iconBefore: selectIconControl,
     clearable: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
@@ -74,7 +74,7 @@ const meta = {
           '',
           '**Single.** The field is a text box: typing filters the list, the arrow keys move through it, Enter picks, Esc closes then clears, and an empty result shows “No results”. This is React Aria’s `ComboBox`, so the role is `combobox`.',
           '',
-          '**Multiple.** `isMulti` shows each choice as a neutral Tag, and the field grows as they wrap. Every Tag in a Select is removable: it shows its ✕, and pressing it removes that option (a TagGroup, so Tab moves from the field to the Tags, the arrow keys move between them, and Delete or Backspace removes the focused one). Backspace on the field removes the last Tag, and removing the last one returns focus to the field. A click on the empty space beside the Tags opens the list. It does not filter as you type.',
+          '**Multiple.** `isMulti` shows each choice as a neutral Tag, and the field grows as they wrap. Every Tag in a Select is removable: it shows its ✕, and pressing it removes that option (a TagGroup, so Tab moves from the field to the Tags, the arrow keys move between them, and Delete or Backspace removes the focused one). In the list each option has a leading Checkbox (`selection=checkbox` on the MenuItem) that shows whether it is chosen, with no selected fill and a regular label; the Checkbox is decorative, because `aria-selected` on the option carries the state. The list stays open while people pick. Backspace on the field removes the last Tag, and removing the last one returns focus to the field. A click on the empty space beside the Tags opens the list. It does not filter as you type.',
           '',
           '**Value.** Pass `value` and `onChange` (controlled) or `defaultValue`; they use the item `id` (`isMulti`: an array of ids).',
           '',
@@ -167,6 +167,31 @@ export const Multiple: Story = {
         />
       </div>
     );
+  },
+};
+
+export const MultipleOpened: Story = {
+  name: 'Multiple, opened',
+  args: { isMulti: true },
+  render: (raw) => {
+    const args = raw as SelectProps;
+    return (
+      <div className="min-h-80">
+        <S
+          {...args}
+          isMulti
+          label="Countries"
+          defaultValue={['pt', 'fr']}
+          description={undefined}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector<HTMLButtonElement>(
+      'button[aria-haspopup="listbox"]',
+    );
+    trigger?.click();
   },
 };
 

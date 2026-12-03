@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Form } from 'react-aria-components';
 import { Button } from '../Button';
 import { MenuItem } from '../MenuItem';
-import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
+import { autocompleteIconControl, hideProps, iconArg } from '../../utils/docsProps';
 import { Autocomplete } from './Autocomplete';
 
 const sizes = ['md', 'lg'] as const;
@@ -48,10 +48,7 @@ const meta = {
     isRequired: { control: 'boolean' },
     errorMessage: { control: 'text' },
     // On by default, with the search icon. Off removes it.
-    iconBefore: {
-      ...fieldIconControl,
-      mapping: { ...fieldIconControl.mapping, none: null },
-    },
+    iconBefore: autocompleteIconControl,
     clearable: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isDisabled: { control: 'boolean' },

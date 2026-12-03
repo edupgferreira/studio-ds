@@ -26,7 +26,8 @@ const base =
   'relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none ' +
   'data-disabled:cursor-not-allowed data-pending:cursor-progress';
 
-// Hover and pressed share one look. Strong fills show the focus ring 2px outside.
+// The secondary border is drawn inside by ::after (::before is the touch target), so it takes no
+// space, as in Figma (decision 067). Hover and pressed share one look. Strong fills show the focus ring 2px outside.
 const variants = {
   primary:
     'bg-neutral-strong text-neutral-inverse data-hovered:bg-neutral-strong-hover ' +
@@ -37,10 +38,10 @@ const variants = {
     'data-pressed:bg-neutral-subtle-hover data-disabled:bg-neutral-disabled ' +
     'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
   secondary:
-    'border border-neutral-default bg-neutral-base text-neutral-default ' +
-    'data-hovered:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
-    'data-pressed:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
-    'data-disabled:border-neutral-disabled data-disabled:bg-neutral-base ' +
+    'after:pointer-events-none after:absolute after:inset-0 after:border after:border-neutral-default bg-neutral-base text-neutral-default ' +
+    'data-hovered:after:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
+    'data-pressed:after:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
+    'data-disabled:after:border-neutral-disabled data-disabled:bg-neutral-base ' +
     'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
   tertiary:
     'text-neutral-default data-hovered:bg-neutral-base-hover ' +
@@ -57,11 +58,11 @@ const variants = {
 } as const;
 
 const sizes = {
-  sm: 'h-8 rounded-sm px-3 body-sm-semibold',
-  md: 'touch-target h-10 rounded-md px-4 body-sm-semibold',
-  lg: 'h-12 rounded-lg px-5 body-md-semibold',
+  sm: 'h-8 rounded-sm after:rounded-sm px-3 body-sm-semibold',
+  md: 'touch-target h-10 rounded-md after:rounded-md px-4 body-sm-semibold',
+  lg: 'h-12 rounded-lg after:rounded-lg px-5 body-md-semibold',
   // md with px-2: only for the NavBar's LanguageButton (decision 045). Not a public size.
-  mdTight: 'touch-target h-10 rounded-md px-2 body-sm-semibold',
+  mdTight: 'touch-target h-10 rounded-md after:rounded-md px-2 body-sm-semibold',
 } as const;
 
 // The gap between the icons and the label.

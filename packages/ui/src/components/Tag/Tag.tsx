@@ -47,7 +47,9 @@ export interface TagGroupProps extends Pick<
 // tags show it 2px outside.
 const looks = {
   default: {
-    rest: 'border border-neutral-default bg-neutral-base text-neutral-default',
+    rest:
+      'relative bg-neutral-base text-neutral-default before:pointer-events-none before:absolute before:inset-0 ' +
+      'before:rounded-xs before:border before:border-neutral-default',
     active: 'hover:bg-neutral-base-hover data-focus-visible:bg-neutral-base-hover',
     ring: 'data-focus-visible:focus-ring-edge',
     icon: 'icon-neutral-default',

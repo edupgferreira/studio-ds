@@ -203,12 +203,11 @@ for (const theme of ['light', 'dark']) {
         s['border-top-left-radius'],
       );
       const border = variant === 'secondary' ? 1 : 0;
+      const edge = await css(b, ['border-top-width', 'border-top-color'], '::after');
       t.check(
         `${name}: side padding`,
-        parseFloat(s['padding-left']) + border ===
-          parseFloat(await resolve('width', `calc(var(--spacing) * ${z.pad})`)) ||
-          parseFloat(s['padding-left']) ===
-            parseFloat(await resolve('width', `calc(var(--spacing) * ${z.pad})`)),
+        parseFloat(s['padding-left']) ===
+          parseFloat(await resolve('width', `calc(var(--spacing) * ${z.pad})`)),
         z.pad,
         s['padding-left'],
       );
@@ -225,14 +224,30 @@ for (const theme of ['light', 'dark']) {
         s.color,
       );
       t.check(
-        `${name}: border`,
+        `${name}: border, drawn inside by ::after (the element has none, so it takes no space)`,
         border
-          ? s['border-left-color'] === (await colour(spec.default.border, 'border-left-color')) &&
-              s['border-left-width'] === '1px'
+          ? edge['border-top-color'] === (await colour(spec.default.border, 'border-top-color')) &&
+              edge['border-top-width'] === '1px' &&
+              s['border-left-width'] === '0px'
           : s['border-left-width'] === '0px',
         spec.default.border ?? 'none',
-        [s['border-left-width'], s['border-left-color']],
+        [s['border-left-width'], edge],
       );
+      {
+        // The border takes no space: the button is its padding plus its content wide, as primary is.
+        const content = await b.evaluate((el) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return r.getBoundingClientRect().width;
+        });
+        const wd = (await b.boundingBox()).width;
+        t.check(
+          `${name}: width is 2 × padding plus its content`,
+          Math.abs(wd - 2 * parseFloat(s['padding-left']) - content) < 0.6,
+          'padding + content',
+          [wd, s['padding-left'], content],
+        );
+      }
       t.check(
         `${name}: type`,
         s['font-size'] === `${z.font}px` &&
@@ -263,10 +278,10 @@ for (const theme of ['light', 'dark']) {
     if (spec.hover.border)
       t.check(
         `Button ${variant} hover border (${theme})`,
-        (await css(b, ['border-left-color']))['border-left-color'] ===
-          (await colour(spec.hover.border, 'border-left-color')),
+        (await css(b, ['border-top-color'], '::after'))['border-top-color'] ===
+          (await colour(spec.hover.border, 'border-top-color')),
         spec.hover.border,
-        await css(b, ['border-left-color']),
+        await css(b, ['border-top-color'], '::after'),
       );
     await page.mouse.down();
     t.check(
@@ -317,6 +332,7 @@ for (const theme of ['light', 'dark']) {
   for (const [variant, spec] of Object.entries(VARIANTS)) {
     const b = page.getByRole('button', { name: variant, exact: true });
     const s = await css(b, ['background-color', 'color', 'border-left-color', 'cursor']);
+    const dEdge = await css(b, ['border-top-color'], '::after');
     t.check(
       `Button ${variant} disabled: fill`,
       s['background-color'] ===
@@ -335,10 +351,10 @@ for (const theme of ['light', 'dark']) {
     if (spec.disabled.border)
       t.check(
         `Button ${variant} disabled: border`,
-        s['border-left-color'] ===
-          (await resolve('border-left-color', `var(${tokenVar(spec.disabled.border)})`)),
+        dEdge['border-top-color'] ===
+          (await resolve('border-top-color', `var(${tokenVar(spec.disabled.border)})`)),
         spec.disabled.border,
-        s['border-left-color'],
+        dEdge,
       );
     t.check(`Button ${variant} disabled: not focusable`, await b.isDisabled(), true, false);
   }
@@ -678,14 +694,16 @@ for (const theme of ['light', 'dark']) {
         spec.default.icon,
         s.color,
       );
+      const iedge = await css(b, ['border-top-width', 'border-top-color'], '::after');
       t.check(
-        `${name}: border`,
+        `${name}: border, drawn inside by ::after (the element has none, so the size stays ${z.box}px)`,
         spec.default.border
-          ? s['border-left-color'] === (await colour(spec.default.border, 'border-left-color')) &&
-              s['border-left-width'] === '1px'
+          ? iedge['border-top-color'] === (await colour(spec.default.border, 'border-top-color')) &&
+              iedge['border-top-width'] === '1px' &&
+              s['border-left-width'] === '0px'
           : s['border-left-width'] === '0px',
         spec.default.border ?? 'none',
-        [s['border-left-width'], s['border-left-color']],
+        [s['border-left-width'], iedge],
       );
       const svg = await b.locator('svg').evaluate((e) => parseFloat(getComputedStyle(e).width));
       t.check(`${name}: icon size`, svg === z.icon, z.icon, svg);
@@ -708,10 +726,10 @@ for (const theme of ['light', 'dark']) {
     if (spec.hover.border)
       t.check(
         `IconButton ${variant} hover border (${theme})`,
-        (await css(b, ['border-left-color']))['border-left-color'] ===
-          (await colour(spec.hover.border, 'border-left-color')),
+        (await css(b, ['border-top-color'], '::after'))['border-top-color'] ===
+          (await colour(spec.hover.border, 'border-top-color')),
         spec.hover.border,
-        await css(b, ['border-left-color']),
+        await css(b, ['border-top-color'], '::after'),
       );
     await page.mouse.down();
     t.check(
@@ -833,6 +851,7 @@ for (const theme of ['light', 'dark']) {
   for (const [variant, spec] of Object.entries(IB_VARIANTS)) {
     const b = dis.page.getByRole('button', { name: variant, exact: true });
     const s = await css(b, ['background-color', 'color', 'border-left-color']);
+    const dEdge = await css(b, ['border-top-color'], '::after');
     t.check(
       `IconButton ${variant} disabled: fill and icon`,
       s['background-color'] ===
@@ -845,10 +864,10 @@ for (const theme of ['light', 'dark']) {
     if (spec.disabled.border)
       t.check(
         `IconButton ${variant} disabled: border`,
-        s['border-left-color'] ===
-          (await rd('border-left-color', `var(${tokenVar(spec.disabled.border)})`)),
+        dEdge['border-top-color'] ===
+          (await rd('border-top-color', `var(${tokenVar(spec.disabled.border)})`)),
         spec.disabled.border,
-        s,
+        dEdge,
       );
     t.check(`IconButton ${variant} disabled: not focusable`, await b.isDisabled(), true, false);
   }
@@ -1640,14 +1659,16 @@ for (const theme of ['light', 'dark']) {
       [fill, text],
       s,
     );
+    const tedge = await css(tag, ['border-top-width', 'border-top-color'], '::before');
     t.check(
-      `${name}: ${variant === 'default' ? '1px Border/Neutral/Default' : 'no border'}`,
-      variant === 'default'
-        ? s['border-left-width'] === '1px' &&
-            s['border-left-color'] === (await col('Border/Neutral/Default', 'border-left-color'))
-        : s['border-left-width'] === '0px',
+      `${name}: ${variant === 'default' ? '1px Border/Neutral/Default, drawn inside by ::before' : 'no border'}`,
+      s['border-left-width'] === '0px' &&
+        (variant === 'default'
+          ? tedge['border-top-width'] === '1px' &&
+            tedge['border-top-color'] === (await col('Border/Neutral/Default', 'border-top-color'))
+          : tedge['border-top-width'] === '0px'),
       variant,
-      [s['border-left-width'], s['border-left-color']],
+      [s['border-left-width'], tedge],
     );
     const rm = tag.getByRole('button', { name: `Remove ${variant}`, exact: true });
     const xs = await rm.locator('svg').evaluate((e) => ({
@@ -1733,12 +1754,24 @@ for (const theme of ['light', 'dark']) {
   );
   const w = await tag.evaluate((e) => e.getBoundingClientRect().width);
   t.check(
-    'Tag not removable: label with 4px padding both sides',
+    'Tag not removable: label with 4px padding both sides (the border adds no width)',
     Math.abs(w - (await tag.locator('span').evaluate((e) => e.getBoundingClientRect().width)) - 8) <
       0.5,
     'label + 8',
     w,
   );
+  {
+    // The outlined default Tag has a 1px border, drawn inside: it adds no width (it was 2px wider).
+    const dtag = page.getByRole('row', { name: 'default', exact: true });
+    const dw = await dtag.evaluate((e) => e.getBoundingClientRect().width);
+    const dl = await dtag.locator('span').evaluate((e) => e.getBoundingClientRect().width);
+    t.check(
+      'Tag default (outlined): label + 8px, the border adds no width',
+      Math.abs(dw - dl - 8) < 0.5,
+      'label + 8',
+      [dw, dl],
+    );
+  }
   await context.close();
 }
 {

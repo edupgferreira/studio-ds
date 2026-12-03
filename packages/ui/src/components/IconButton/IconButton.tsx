@@ -64,7 +64,8 @@ const base =
   'relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none ' +
   'data-disabled:cursor-not-allowed data-pending:cursor-progress';
 
-// Hover and pressed share one look. Strong fills show the focus ring 2px outside.
+// The secondary border is drawn inside by ::after (::before is the touch target), so it takes no
+// space (decision 067). Hover and pressed share one look. Strong fills show the focus ring 2px outside.
 const variants = {
   primary:
     'bg-neutral-strong icon-neutral-inverse data-hovered:bg-neutral-strong-hover ' +
@@ -75,10 +76,10 @@ const variants = {
     'data-pressed:bg-neutral-subtle-hover data-disabled:bg-neutral-disabled ' +
     'data-disabled:icon-neutral-disabled data-focus-visible:focus-ring-edge',
   secondary:
-    'border border-neutral-default bg-neutral-base icon-neutral-default ' +
-    'data-hovered:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
-    'data-pressed:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
-    'data-disabled:border-neutral-disabled data-disabled:bg-neutral-base ' +
+    'after:pointer-events-none after:absolute after:inset-0 after:border after:border-neutral-default bg-neutral-base icon-neutral-default ' +
+    'data-hovered:after:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
+    'data-pressed:after:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
+    'data-disabled:after:border-neutral-disabled data-disabled:bg-neutral-base ' +
     'data-disabled:icon-neutral-disabled data-focus-visible:focus-ring-edge',
   tertiary:
     'icon-neutral-default data-hovered:bg-neutral-base-hover ' +
@@ -108,8 +109,16 @@ const sizes = {
 } as const;
 
 const radii = {
-  default: { sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg' },
-  circle: { sm: 'rounded-full', md: 'rounded-full', lg: 'rounded-full' },
+  default: {
+    sm: 'rounded-sm after:rounded-sm',
+    md: 'rounded-md after:rounded-md',
+    lg: 'rounded-lg after:rounded-lg',
+  },
+  circle: {
+    sm: 'rounded-full after:rounded-full',
+    md: 'rounded-full after:rounded-full',
+    lg: 'rounded-full after:rounded-full',
+  },
 } as const;
 
 // The Spinner follows the icon colour on strong fills and when selected, and is the highlight

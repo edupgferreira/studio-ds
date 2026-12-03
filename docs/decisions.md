@@ -693,7 +693,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 ## 071 · Quick checks while working, the full run before a push
 - **Decision:**
   1. `pnpm check:quick` runs only what the changed files can affect (see CLAUDE.md, "Checks"). `components:check` takes `--only=Name,…` and runs the generic story checks and the sections of just those components.
-  2. `pnpm check:full` is the whole gate: `pnpm check`, the type check, the Storybook build, `storybook:check`, `components:check` and `tokens:browser`. It runs before a push to main and in GitHub Actions (`checks.yml`) on every push and pull request.
+  2. `pnpm check:full` is the whole gate: `pnpm check`, the type check, the Storybook build, `storybook:check`, `components:check` and `tokens:browser`. It runs once before a push to main. A GitHub Actions copy of it was tried and removed as redundant: the owner and Claude Code already run it before every push, and it didn't gate the Pages deploy.
   3. Commits are small and local; pushes are batched, and the owner decides when.
   4. `components:check` runs its page loops a few pages at a time (up to 4), runs axe once per story instead of twice, and waits for fonts and a quiet network instead of fixed pauses on docs and Introduction pages. The pauses that remain wait for real animations (menus, sheets), which are the point of those checks.
 - **Why:** the full suite had grown to about 11 minutes (144 stories, 25 docs pages, all run one at a time, repeated for every push). Most pushes only touch one component.

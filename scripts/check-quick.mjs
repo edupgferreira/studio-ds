@@ -8,7 +8,7 @@
 //   a Foundations page  storybook:check
 //   something global  (styles, tokens, utils, the harness, dependencies): it says so and stops short
 //                     of the browser; run `pnpm check:full`.
-// The full run (`pnpm check:full`) is the gate before a push to main, and it runs in GitHub Actions.
+// The full run (`pnpm check:full`) is the gate before a push to main.
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const git = (...args) =>

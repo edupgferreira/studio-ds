@@ -1,12 +1,14 @@
+import { useContext } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import {
+  ListBoxItem,
   MenuItem as AriaMenuItem,
   MenuSection,
   type MenuItemProps as AriaMenuItemProps,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
-import { useMenuSize, type MenuSize } from '../Menu/context';
+import { MenuHighlightContext, MenuKindContext, useMenuSize, type MenuSize } from '../Menu/context';
 import { TagBadge } from '../Tag/Tag';
 
 export interface MenuItemProps extends Pick<
@@ -67,6 +69,20 @@ const looks = {
   disabled: 'text-neutral-disabled',
 } as const;
 
+// The label with the first match of the typed text (Autocomplete) in semibold.
+function Highlighted({ label, match }: { label: string; match: string }) {
+  const at = match ? label.toLowerCase().indexOf(match.toLowerCase()) : -1;
+  if (at < 0) return <>{label}</>;
+  const end = at + match.length;
+  return (
+    <>
+      {label.slice(0, at)}
+      <span className="font-semibold">{label.slice(at, end)}</span>
+      {label.slice(end)}
+    </>
+  );
+}
+
 export function MenuItem({
   label,
   size,
@@ -80,9 +96,15 @@ export function MenuItem({
   ...props
 }: MenuItemProps) {
   const menuSize = useMenuSize();
+  // In a Select's or Autocomplete's list the item is a ListBoxItem, with the same look.
+  const kind = useContext(MenuKindContext);
+  const match = useContext(MenuHighlightContext);
+  const Item = (kind === 'listbox' ? ListBoxItem : AriaMenuItem) as typeof AriaMenuItem;
+  const isChecked = (selectionMode: string) =>
+    selectionMode === 'single' || (kind === 'listbox' && selectionMode === 'multiple');
   const s = sizes[size ?? menuSize];
   return (
-    <AriaMenuItem
+    <Item
       {...props}
       // React Aria doesn't render hreflang on a link item, so it is handed on as data. The NavBar's
       // menu sets the attribute from it.
@@ -94,14 +116,14 @@ export function MenuItem({
           s.box,
           isDisabled
             ? looks.disabled
-            : selectionMode === 'single' && isSelected
+            : isChecked(selectionMode) && isSelected
               ? looks.selected
               : looks[variant],
         )
       }
     >
       {({ isSelected, isDisabled, selectionMode, hasSubmenu }) => {
-        const hasCheck = selectionMode === 'single';
+        const hasCheck = isChecked(selectionMode);
         return (
           <>
             {IconBefore && (
@@ -119,7 +141,9 @@ export function MenuItem({
               />
             )}
             <span className="flex min-w-0 grow flex-col">
-              <span className={cx(hasCheck && isSelected && s.semibold)}>{label}</span>
+              <span className={cx(hasCheck && isSelected && s.semibold)}>
+                <Highlighted label={label} match={match} />
+              </span>
               {description && (
                 <span
                   className={cx(
@@ -168,7 +192,7 @@ export function MenuItem({
           </>
         );
       }}
-    </AriaMenuItem>
+    </Item>
   );
 }
 

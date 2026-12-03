@@ -1,0 +1,6 @@
+/* The list of a Select or Autocomplete is as wide as its field. React Aria sets --trigger-width
+   on the popover to the trigger's measured width, so no size is written here. */
+
+@utility popover-trigger-width {
+  width: var(--trigger-width);
+}

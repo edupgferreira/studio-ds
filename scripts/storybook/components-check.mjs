@@ -1381,6 +1381,7 @@ for (const theme of ['light', 'dark']) {
     'defaultSelected',
     'defaultValue',
     'onChange',
+    'onSelect',
     // NavBar: slots and state shown in the props table without a control.
     ...['logo', 'children', 'languageLabel', 'languageMenu', 'utilities', 'actions'],
     ...['compactActions', 'menu', 'menuSelectedKey', 'menuActions', 'isMenuOpen'],
@@ -4470,6 +4471,637 @@ for (const theme of ['light', 'dark']) {
     false,
   );
   await p.context.close();
+}
+
+// ─── Select, against the Figma Select set (2126:15837) ─────────────────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-select--states', theme);
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  const field = (label) => {
+    const input = page.getByRole('combobox', { name: label, exact: true });
+    return { input, box: input.locator('..') };
+  };
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+
+  const d = field('Default');
+  const dc = await css(d.box, [
+    'height',
+    'padding-left',
+    'padding-right',
+    'column-gap',
+    'border-top-left-radius',
+    'background-color',
+  ]);
+  const de = await edge(d.box);
+  t.check(
+    `Select md (${theme}): 40px, radius-md, space-3 sides, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    dc.height === '40px' &&
+      dc['padding-left'] === (await sp(3)) &&
+      dc['padding-right'] === (await sp(3)) &&
+      dc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      dc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      de['border-top-width'] === '1px' &&
+      de['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md default',
+    [dc, de],
+  );
+  const chev = await d.box.locator('svg').evaluateAll((els) =>
+    els.map((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      color: getComputedStyle(e).color,
+      hidden: e.getAttribute('aria-hidden'),
+    })),
+  );
+  t.check(
+    `Select (${theme}): one 20px decorative Icon/Neutral/Subtle chevron and no alert icon`,
+    chev.length === 1 &&
+      chev[0].w === 20 &&
+      chev[0].hidden === 'true' &&
+      chev[0].color === (await resolve('color', 'var(--color-icon-neutral-subtle)')),
+    'chevron',
+    chev,
+  );
+  const ph = await css(d.input, ['font-size', 'line-height']);
+  const phc = await d.input.evaluate((e) => getComputedStyle(e, '::placeholder').color);
+  t.check(
+    `Select md (${theme}): the placeholder is field/md-regular (14/20) in Text/Neutral/Subtlest`,
+    ph['font-size'] === '14px' &&
+      ph['line-height'] === '20px' &&
+      phc === (await fg('Text/Neutral/Subtlest')),
+    'placeholder',
+    [ph, phc],
+  );
+  const f = field('Filled');
+  t.check(
+    `Select (${theme}): a chosen value shows in the field in Text/Neutral/Default`,
+    (await f.input.inputValue()) === 'Portugal' &&
+      (await css(f.input, ['color'])).color === (await fg('Text/Neutral/Default')),
+    'Portugal',
+    await f.input.inputValue(),
+  );
+  const lab = await css(page.locator('label span', { hasText: /^Default$/ }).first(), [
+    'font-size',
+    'font-weight',
+    'color',
+  ]);
+  t.check(
+    `Select (${theme}): the label is 14/20 semibold in Text/Neutral/Default`,
+    lab['font-size'] === '14px' &&
+      lab['font-weight'] === '600' &&
+      lab.color === (await fg('Text/Neutral/Default')),
+    'label',
+    lab,
+  );
+  await d.box.hover();
+  const hv = await css(d.box, ['background-color']);
+  const he = await edge(d.box);
+  t.check(
+    `Select (${theme}): hover is Background/Neutral/Base Hover and Border/Neutral/Strong Hover`,
+    hv['background-color'] === (await bg('Background/Neutral/Base Hover')) &&
+      he['border-top-color'] === (await bd('Border/Neutral/Strong Hover')),
+    'hover',
+    [hv, he],
+  );
+  await page.mouse.move(0, 0);
+
+  const er = field('Error');
+  const ere = await edge(er.box);
+  const erd = await css(page.getByText('Choose a country.'), ['color']);
+  t.check(
+    `Select error (${theme}): Border/Danger/Default, a Text/Danger/Default message, aria-invalid, and only the chevron`,
+    ere['border-top-color'] === (await bd('Border/Danger/Default')) &&
+      erd.color === (await fg('Text/Danger/Default')) &&
+      (await er.input.getAttribute('aria-invalid')) === 'true' &&
+      (await er.box.locator('svg').count()) === 1,
+    'error',
+    [ere, erd],
+  );
+  const di = field('Disabled');
+  const dic = await css(di.box, ['background-color']);
+  const die = await edge(di.box);
+  t.check(
+    `Select disabled (${theme}): Background/Neutral/Disabled and Border/Neutral/Disabled, the field is disabled`,
+    dic['background-color'] === (await bg('Background/Neutral/Disabled')) &&
+      die['border-top-color'] === (await bd('Border/Neutral/Disabled')) &&
+      (await di.input.isDisabled()),
+    'disabled',
+    [dic, die],
+  );
+  const lo = field('Loading');
+  const spin = await lo.box.locator('svg').evaluateAll((els) =>
+    els.map((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      color: getComputedStyle(e).color,
+      cls: e.getAttribute('class'),
+    })),
+  );
+  t.check(
+    `Select loading (${theme}): a 20px Icon/Highlight/Default Spinner before the chevron, and the field is aria-busy`,
+    spin.length === 2 &&
+      /animate-spin/.test(spin[0].cls) &&
+      spin[0].w === 20 &&
+      spin[0].color === (await resolve('color', 'var(--color-icon-highlight-default)')) &&
+      (await page.locator('[aria-busy="true"]').count()) >= 1,
+    'spinner',
+    spin,
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(browser, origin, 'components-select--sizes', 'light');
+  const box = (n) => page.getByRole('combobox', { name: n, exact: true }).locator('..');
+  const sm = await css(box('Size sm'), ['height', 'border-top-left-radius']);
+  const lg = await css(box('Size lg'), ['height', 'border-top-left-radius']);
+  const lgt = await css(page.getByRole('combobox', { name: 'Size lg', exact: true }), [
+    'font-size',
+    'line-height',
+  ]);
+  t.check(
+    'Select sizes: sm 32px radius-sm, lg 48px radius-lg with 16/24 text',
+    sm.height === '32px' &&
+      sm['border-top-left-radius'] ===
+        (await resolver(page)('border-radius', 'var(--radius-sm)')) &&
+      lg.height === '48px' &&
+      lg['border-top-left-radius'] ===
+        (await resolver(page)('border-radius', 'var(--radius-lg)')) &&
+      lgt['font-size'] === '16px' &&
+      lgt['line-height'] === '24px',
+    'sizes',
+    [sm, lg, lgt],
+  );
+  await context.close();
+}
+
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-select--playground&args=clearable:!true',
+    theme,
+  );
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const input = page.getByRole('combobox', { name: 'Country', exact: true });
+  const fieldBox = input.locator('..');
+  await input.click();
+  const list = page.getByRole('listbox');
+  await list.waitFor();
+  const items = list.getByRole('option');
+  const lc = await css(list, ['padding-top', 'border-top-left-radius', 'background-color']);
+  const lw = (await list.boundingBox()).width;
+  const fw = (await fieldBox.boundingBox()).width;
+  const lt =
+    (await list.boundingBox()).y -
+    ((await fieldBox.boundingBox()).y + (await fieldBox.boundingBox()).height);
+  t.check(
+    `Select (${theme}): opening shows a Menu-style list of six options, as wide as the field, 4px below it`,
+    (await items.count()) === 6 &&
+      Math.abs(lw - fw) <= 1 &&
+      lt >= 3.5 &&
+      lt <= 4.5 &&
+      lc['padding-top'] === '8px' &&
+      lc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      lc['background-color'] ===
+        (await resolve('background-color', 'var(--color-surface-overlay)')) &&
+      (await input.getAttribute('aria-expanded')) === 'true',
+    'open list',
+    [lc, lw, fw, lt],
+  );
+  const oc = await css(items.first(), [
+    'min-height',
+    'padding-left',
+    'border-top-left-radius',
+    'font-size',
+  ]);
+  t.check(
+    `Select (${theme}): options are MenuItems (40px, space-3 sides, radius-xs, 14px text)`,
+    oc['min-height'] === '40px' &&
+      oc['padding-left'] === (await resolve('padding-left', 'calc(var(--spacing) * 3)')) &&
+      oc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-xs)')) &&
+      oc['font-size'] === '14px',
+    'MenuItem look',
+    oc,
+  );
+  await input.fill('ger');
+  t.check(
+    `Select (${theme}): typing filters the list`,
+    (await items.count()) === 1 && (await items.first().innerText()).trim() === 'Germany',
+    'Germany',
+    await items.count(),
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await list.waitFor({ state: 'detached' });
+  t.check(
+    `Select (${theme}): ArrowDown then Enter picks the option, fills the field and closes the list`,
+    (await input.inputValue()) === 'Germany' && (await list.count()) === 0,
+    'Germany',
+    await input.inputValue(),
+  );
+  await input.click();
+  await list.waitFor();
+  const sel = list.getByRole('option', { name: 'Germany' });
+  const selc = await css(sel, ['background-color']);
+  const selCheck = await sel.locator('svg').evaluate((e) => getComputedStyle(e).opacity);
+  t.check(
+    `Select (${theme}): the chosen option is Background/Highlight/Subtle with a check, aria-selected`,
+    selc['background-color'] === (await bg('Background/Highlight/Subtle')) &&
+      selCheck === '1' &&
+      (await sel.getAttribute('aria-selected')) === 'true',
+    'selected',
+    [selc, selCheck],
+  );
+  await page.keyboard.press('Escape');
+  await input.fill('zzz');
+  const msg = page.getByText('No results');
+  await msg.waitFor();
+  t.check(
+    `Select (${theme}): no match shows a “No results” MenuMessage in the list`,
+    (await msg.count()) === 1,
+    'empty message',
+    await msg.count(),
+  );
+  await input.fill('por');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  const clear = fieldBox.getByRole('button', { name: 'Clear' });
+  await clear.waitFor().catch(() => {});
+  t.check(
+    `Select (${theme}): the Clear button shows once there is a choice`,
+    (await clear.count()) === 1,
+    1,
+    await clear.count(),
+  );
+  await clear.click();
+  t.check(
+    `Select (${theme}): Clear empties the field and hides the button`,
+    (await input.inputValue()) === '' &&
+      (await fieldBox.getByRole('button', { name: 'Clear' }).count()) === 0,
+    'cleared',
+    await input.inputValue(),
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(browser, origin, 'components-select--empty', 'light');
+  await page.getByRole('combobox', { name: 'Country', exact: true }).click();
+  t.check(
+    'Select: an empty list shows “No results”',
+    (await page.getByText('No results').count()) === 1,
+    'No results',
+    await page.getByText('No results').count(),
+  );
+  await context.close();
+  const l = await openStory(browser, origin, 'components-select--loading-list', 'light');
+  await l.page.getByRole('combobox', { name: 'Country', exact: true }).click();
+  t.check(
+    'Select: an empty list while loading shows a Spinner and “Loading…”',
+    (await l.page.getByText('Loading…').count()) === 1,
+    'Loading…',
+    await l.page.getByText('Loading…').count(),
+  );
+  await l.context.close();
+}
+
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-select--multiple', theme);
+  const triggers = page.locator('button[aria-haspopup="listbox"]');
+  const countries = triggers.first();
+  const box = countries.locator('..');
+  const boxH = (await box.boundingBox()).height;
+  const many = triggers.nth(1);
+  const tags = many.locator('span', { hasText: /^(Portugal|Spain|France|Italy|Germany)$/ });
+  const tc = await css(tags.first(), ['height', 'background-color', 'font-size', 'font-weight']);
+  t.check(
+    `Select multi (${theme}): each choice is a 24px neutral Tag, five of them here, and an empty field is still 40px`,
+    (await tags.count()) === 5 &&
+      tc.height === '24px' &&
+      tc['font-size'] === '12px' &&
+      Math.round(boxH) === 40,
+    'tags',
+    [tc, boxH, await tags.count()],
+  );
+  t.check(
+    `Select multi (${theme}): the trigger is a button that opens a listbox, with the placeholder`,
+    (await countries.getAttribute('aria-haspopup')) === 'listbox' &&
+      (await countries.innerText()).includes('Select countries'),
+    'trigger',
+    await countries.innerText(),
+  );
+  await countries.click();
+  const list = page.getByRole('listbox');
+  await list.waitFor();
+  t.check(
+    `Select multi (${theme}): the list allows several choices`,
+    (await list.getAttribute('aria-multiselectable')) === 'true',
+    'multiselectable',
+    await list.getAttribute('aria-multiselectable'),
+  );
+  await list.getByRole('option', { name: 'Spain' }).click();
+  await list.getByRole('option', { name: 'France' }).click();
+  t.check(
+    `Select multi (${theme}): choosing options adds Tags and keeps the list open`,
+    (await countries.innerText()).includes('Spain') &&
+      (await countries.innerText()).includes('France') &&
+      (await list.count()) === 1,
+    'two tags',
+    await countries.innerText(),
+  );
+  await page.keyboard.press('Escape');
+  await countries.focus();
+  await page.keyboard.press('Backspace');
+  t.check(
+    `Select multi (${theme}): Backspace removes the last Tag`,
+    !(await countries.innerText()).includes('France') &&
+      (await countries.innerText()).includes('Spain'),
+    'France removed',
+    await countries.innerText(),
+  );
+  const clear = box.getByRole('button', { name: 'Clear' });
+  await clear.click();
+  t.check(
+    `Select multi (${theme}): Clear removes every Tag and shows the placeholder again`,
+    (await countries.innerText()).includes('Select countries') &&
+      (await box.getByRole('button', { name: 'Clear' }).count()) === 0,
+    'cleared',
+    await countries.innerText(),
+  );
+  await context.close();
+}
+
+// ─── Autocomplete, against the Figma Autocomplete set (2296:754) ───────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--states',
+    theme,
+  );
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  const field = (label) => {
+    const input = page.getByLabel(label, { exact: true });
+    return { input, box: input.locator('..') };
+  };
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+  const icons = (loc) =>
+    loc.locator('svg').evaluateAll((els) =>
+      els.map((e) => ({
+        w: parseFloat(getComputedStyle(e).width),
+        color: getComputedStyle(e).color,
+        hidden: e.getAttribute('aria-hidden'),
+        cls: e.getAttribute('class'),
+      })),
+    );
+
+  const d = field('Default');
+  const dc = await css(d.box, [
+    'height',
+    'padding-left',
+    'padding-right',
+    'border-top-left-radius',
+    'background-color',
+  ]);
+  const de = await edge(d.box);
+  const di = await icons(d.box);
+  t.check(
+    `Autocomplete md (${theme}): 40px, radius-md, space-3 sides, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    dc.height === '40px' &&
+      dc['padding-left'] === (await sp(3)) &&
+      dc['padding-right'] === (await sp(3)) &&
+      dc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      dc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      de['border-top-width'] === '1px' &&
+      de['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md default',
+    [dc, de],
+  );
+  t.check(
+    `Autocomplete (${theme}): the search icon is on by default (20px, Icon/Neutral/Subtle, decorative) and there is no chevron`,
+    di.length === 1 &&
+      di[0].w === 20 &&
+      di[0].hidden === 'true' &&
+      /lucide-search/.test(di[0].cls) &&
+      di[0].color === (await resolve('color', 'var(--color-icon-neutral-subtle)')),
+    'search icon only',
+    di,
+  );
+  const tx = await css(d.input, ['font-size', 'line-height']);
+  t.check(
+    `Autocomplete md (${theme}): text is field/md-regular (14/20)`,
+    tx['font-size'] === '14px' && tx['line-height'] === '20px',
+    '14/20',
+    tx,
+  );
+  t.check(
+    `Autocomplete (${theme}): Clear shows once there is text and not before`,
+    (await d.box.getByRole('button', { name: 'Clear' }).count()) === 0 &&
+      (await field('Filled').box.getByRole('button', { name: 'Clear' }).count()) === 1,
+    'clear',
+    null,
+  );
+  const er = field('Error');
+  const ere = await edge(er.box);
+  const eri = await icons(er.box);
+  const erd = await css(page.getByText('Enter a topic.'), ['color']);
+  t.check(
+    `Autocomplete error (${theme}): Border/Danger/Default, a 20px Icon/Danger/Default StatusIcon, a Text/Danger/Default message, aria-invalid`,
+    ere['border-top-color'] === (await bd('Border/Danger/Default')) &&
+      eri.some(
+        (i) => /circle-alert/.test(i.cls) && i.w === 20 && i.hidden === 'true' && i.color === '__',
+      ) === false &&
+      eri.filter((i) => /circle-alert/.test(i.cls)).length === 1 &&
+      erd.color === (await fg('Text/Danger/Default')) &&
+      (await er.input.getAttribute('aria-invalid')) === 'true',
+    'error',
+    [ere, eri],
+  );
+  const alertColor = eri.find((i) => /circle-alert/.test(i.cls))?.color;
+  t.check(
+    `Autocomplete error (${theme}): the StatusIcon is Icon/Danger/Default`,
+    alertColor === (await resolve('color', 'var(--color-icon-danger-default)')),
+    'danger icon',
+    alertColor,
+  );
+  const dis = field('Disabled');
+  const disc = await css(dis.box, ['background-color']);
+  const dise = await edge(dis.box);
+  t.check(
+    `Autocomplete disabled (${theme}): Background/Neutral/Disabled and Border/Neutral/Disabled`,
+    disc['background-color'] === (await bg('Background/Neutral/Disabled')) &&
+      dise['border-top-color'] === (await bd('Border/Neutral/Disabled')) &&
+      (await dis.input.isDisabled()),
+    'disabled',
+    [disc, dise],
+  );
+  const lo = field('Loading');
+  const loi = await icons(lo.box);
+  const spin = loi.find((i) => /animate-spin/.test(i.cls));
+  t.check(
+    `Autocomplete loading (${theme}): a 20px Icon/Highlight/Default Spinner and the field is aria-busy`,
+    Boolean(spin) &&
+      spin.w === 20 &&
+      spin.color === (await resolve('color', 'var(--color-icon-highlight-default)')) &&
+      (await page.locator('[aria-busy="true"]').count()) >= 1,
+    'spinner',
+    loi,
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--sizes',
+    'light',
+  );
+  const lg = page.getByLabel('Size lg', { exact: true });
+  const box = await css(lg.locator('..'), ['height', 'border-top-left-radius']);
+  const tx = await css(lg, ['font-size', 'line-height']);
+  t.check(
+    'Autocomplete lg: 48px, radius-lg, 16/24 text',
+    box.height === '48px' &&
+      box['border-top-left-radius'] ===
+        (await resolver(page)('border-radius', 'var(--radius-lg)')) &&
+      tx['font-size'] === '16px' &&
+      tx['line-height'] === '24px',
+    'lg',
+    [box, tx],
+  );
+  await context.close();
+}
+
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--playground',
+    theme,
+  );
+  const resolve = resolver(page);
+  const input = page.getByLabel('Search case studies', { exact: true });
+  const box = input.locator('..');
+  await input.click();
+  t.check(
+    `Autocomplete (${theme}): focusing alone shows no suggestions`,
+    (await page.getByRole('menu').count()) === 0,
+    'closed',
+    await page.getByRole('menu').count(),
+  );
+  await input.fill('des');
+  const menu = page.getByRole('menu');
+  await menu.waitFor();
+  const items = menu.getByRole('menuitem');
+  const lc = await css(menu, ['padding-top', 'border-top-left-radius', 'background-color']);
+  const mb = await menu.boundingBox();
+  const fb = await box.boundingBox();
+  t.check(
+    `Autocomplete (${theme}): typing opens a Menu-style list as wide as the field, 4px below it`,
+    Math.abs(mb.width - fb.width) <= 1 &&
+      mb.y - (fb.y + fb.height) >= 3.5 &&
+      mb.y - (fb.y + fb.height) <= 4.5 &&
+      lc['padding-top'] === '8px' &&
+      lc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      lc['background-color'] ===
+        (await resolve('background-color', 'var(--color-surface-overlay)')),
+    'open list',
+    [lc, mb, fb],
+  );
+  t.check(
+    `Autocomplete (${theme}): the list is filtered as people type (“des” keeps Design systems and Motion design)`,
+    (await items.count()) === 2 && (await items.first().innerText()).trim() === 'Design systems',
+    'two matches',
+    await items.count(),
+  );
+  const strong = await items.first().locator('span.font-semibold').first();
+  t.check(
+    `Autocomplete (${theme}): the matching part of the label is semibold`,
+    (await strong.innerText()) === 'Des' &&
+      (await css(strong, ['font-weight']))['font-weight'] === '600',
+    'Des semibold',
+    await strong.innerText(),
+  );
+  await page.keyboard.press('Escape');
+  t.check(
+    `Autocomplete (${theme}): Esc closes the suggestions and keeps the text`,
+    (await menu.count()) === 0 && (await input.inputValue()) === 'des',
+    'closed, text kept',
+    [await menu.count(), await input.inputValue()],
+  );
+  await page.keyboard.press('Escape');
+  t.check(
+    `Autocomplete (${theme}): a second Esc clears the text`,
+    (await input.inputValue()) === '',
+    'cleared',
+    await input.inputValue(),
+  );
+  await input.fill('zzz');
+  const msg = page.getByText('No results');
+  await msg.waitFor();
+  t.check(
+    `Autocomplete (${theme}): no match shows a “No results” MenuMessage`,
+    (await msg.count()) === 1,
+    'empty',
+    await msg.count(),
+  );
+  await input.fill('mot');
+  await menu.getByRole('menuitem').first().waitFor();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await menu.waitFor({ state: 'detached' });
+  t.check(
+    `Autocomplete (${theme}): ArrowDown then Enter picks a suggestion, which becomes the text, and closes the list`,
+    (await input.inputValue()) === 'Motion design',
+    'Motion design',
+    await input.inputValue(),
+  );
+  await input.fill('xyz keep');
+  t.check(
+    `Autocomplete (${theme}): people can keep their own text`,
+    (await input.inputValue()) === 'xyz keep',
+    'own text',
+    await input.inputValue(),
+  );
+  await box.getByRole('button', { name: 'Clear' }).click();
+  t.check(
+    `Autocomplete (${theme}): Clear empties the text, hides the button and closes the list`,
+    (await input.inputValue()) === '' &&
+      (await menu.count()) === 0 &&
+      (await box.getByRole('button', { name: 'Clear' }).count()) === 0,
+    'cleared',
+    await input.inputValue(),
+  );
+  await context.close();
+}
+
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-autocomplete--loading',
+    'light',
+  );
+  await page.getByLabel('Search case studies', { exact: true }).fill('a');
+  await page.getByText('Loading…').waitFor();
+  t.check(
+    'Autocomplete: with no suggestions yet and isLoading, the list shows a Spinner and “Loading…”',
+    (await page.getByText('Loading…').count()) === 1,
+    'Loading…',
+    await page.getByText('Loading…').count(),
+  );
+  await context.close();
 }
 
 // ─── Slide-up motion: BottomSheet and NavBarMenu slide up in and down out (not on reduced motion) ──

@@ -27,11 +27,11 @@ export interface MenuProps extends Pick<
 // Surface/Overlay, a 1px Border/Neutral/Subtle line drawn inside by ::before (so the 8px padding
 // is measured from the outer edge, as in Figma), 8px padding and the medium shadow. The radius
 // follows the size, on the box and on its line.
-const panel =
+export const menuPanel =
   'relative flex flex-col bg-overlay p-2 shadow-md outline-none ' +
   'before:pointer-events-none before:absolute before:inset-0 before:border before:border-neutral-subtle';
 
-const radii = {
+export const menuRadii = {
   sm: 'rounded-sm before:rounded-sm',
   md: 'rounded-md before:rounded-md',
   lg: 'rounded-lg before:rounded-lg',
@@ -49,7 +49,7 @@ export function MenuPanel({ size = 'md', isLoading = false, children, ...props }
   useBusy(ref, isLoading);
   return (
     <MenuSizeContext.Provider value={size}>
-      <AriaMenu ref={ref} {...props} className={cx(panel, radii[size])}>
+      <AriaMenu ref={ref} {...props} className={cx(menuPanel, menuRadii[size])}>
         {children}
       </AriaMenu>
     </MenuSizeContext.Provider>

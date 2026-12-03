@@ -12,6 +12,7 @@
 | `motion.css` | Reduced motion: every duration collapses to `duration-fast`. |
 | `focus.css` | The FocusRing utilities. The 2px gap is `border-width-2`, and the radius + 2px of an outside ring comes from the browser, so no raw value is needed. |
 | `touch-target.css` | The `touch-target` utility. |
+| `popover.css` | The `popover-trigger-width` utility: a Select or Autocomplete list as wide as its field. |
 
 Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The one exception Figma allows (the Spinner's one turn per second in `theme.css`) is marked in place with a reason.
 

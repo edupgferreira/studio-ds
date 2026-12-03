@@ -463,3 +463,12 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Figma still says no slide:** the NavBarMenu description in Figma says “no slide”, and the BottomSheet description does not mention a slide. They should be updated to match; this code is ahead of Figma until then. CLAUDE.md is updated.
 - **Docs audit:** every docs page is now checked in Light and Dark for 16/24 body text, the theme switcher, axe and a description on every row of the props table. The fixes: the body text rule had slipped back to 20px; the Introduction, which has no story, never received `[data-theme]` (a `ThemedDocsContainer` now follows the theme switcher on every docs page); story buttons were inheriting the colour meant for Storybook's own preview toolbar; and the props table's values, True and False labels, “MDN” links and “Show more” had too little contrast in Dark. The NavBar's props are in its table now (without controls), and the short or missing prop descriptions were written.
 
+
+## 050 · Figma matches the slide-up motion (decision 049)
+- **Decision:** Figma now describes the motion the code has.
+  - **NavBarMenu and BottomSheet:** they slide up from below the screen as they fade in (`duration-moderate`, `ease-enter`) and slide back down as they fade out (`duration-fast`, `ease-exit`). Reduced motion keeps only the fade.
+  - **Dialog and ModalOverlay:** they fade at `duration-moderate` both ways, with no movement.
+  - **NavBarMenu's description** now gives NavBar's code props (`menu`, `menuSelectedKey`, `menuActions`, `isMenuOpen`, `defaultMenuOpen`, `onMenuOpenChange`, `openMenuLabel` and `closeMenuLabel`). It also says that pressing outside doesn't close the menu.
+  - **NavBar's Properties table** now maps `scrolled` to `isScrolled` and `menuOpen` to `isMenuOpen`.
+  - **Foundations Motion page:** the duration table, the component map (Dialog and BottomSheet rows, a new NavBarMenu row), the reduced motion note, ease-enter, and the duration variable descriptions all follow the code. `duration-slow` is now for Carousel and page transitions, and `duration-slower` for expressive moments only.
+- **Still open:** the Motion rules say closing is one step faster than opening, but the Dialog and its scrim close at `duration-moderate`, the same as they open. Either the Dialog fades out at `duration-fast`, like the sheet, or the rule allows it. The owner decides; until then Figma documents what the code does.

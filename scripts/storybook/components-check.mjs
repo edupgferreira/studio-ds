@@ -2302,5 +2302,332 @@ for (const theme of ['light', 'dark']) {
   await context.close();
 }
 
+// ─── Dialog and BottomSheet, against the Figma Dialog (2207:1116) and BottomSheet (2208:1145) ──
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-dialog--sizes', theme);
+  const resolve = resolver(page);
+  const col = (f, prop = 'background-color') => resolve(prop, `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  for (const [size, w] of [
+    ['sm', 400],
+    ['md', 560],
+    ['lg', 720],
+  ]) {
+    const dlg = page.getByRole('dialog', { name: `Size ${size}` });
+    const d = await css(dlg, [
+      'width',
+      'padding-left',
+      'padding-top',
+      'row-gap',
+      'border-top-left-radius',
+      'background-color',
+      'box-shadow',
+    ]);
+    const line = await css(dlg, ['border-top-width', 'border-top-color'], '::before');
+    t.check(
+      `Dialog ${size} (${theme}): ${w}px, 24px padding and gap, radius-lg, Surface/Overlay, shadow`,
+      parseFloat(d.width) === w &&
+        d['padding-left'] === (await sp(6)) &&
+        d['padding-top'] === (await sp(6)) &&
+        d['row-gap'] === (await sp(6)) &&
+        d['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-lg)')) &&
+        d['background-color'] ===
+          (await resolve('background-color', 'var(--color-surface-overlay)')) &&
+        d['box-shadow'] !== 'none',
+      w,
+      d,
+    );
+    t.check(
+      `Dialog ${size} (${theme}): 1px Border/Neutral/Subtle line`,
+      line['border-top-width'] === '1px' &&
+        line['border-top-color'] === (await col('Border/Neutral/Subtle', 'border-top-color')),
+      'line',
+      line,
+    );
+    const title = await css(dlg.getByRole('heading'), [
+      'font-size',
+      'line-height',
+      'font-weight',
+      'color',
+    ]);
+    t.check(
+      `Dialog ${size} (${theme}): title 20/28 semibold in Text/Neutral/Default`,
+      title['font-size'] === '20px' &&
+        title['line-height'] === '28px' &&
+        title['font-weight'] === '600' &&
+        title.color === (await col('Text/Neutral/Default', 'color')),
+      'title',
+      title,
+    );
+    const cb = await dlg.getByRole('button', { name: 'Close' }).boundingBox();
+    t.check(
+      `Dialog ${size} (${theme}): a 32px CloseButton at the top right`,
+      cb.width === 32 && cb.height === 32,
+      32,
+      cb,
+    );
+    const body = await css(dlg.getByText('Explain what happens'), ['font-size', 'color']);
+    t.check(
+      `Dialog ${size} (${theme}): description 16px in Text/Neutral/Subtle`,
+      body['font-size'] === '16px' && body.color === (await col('Text/Neutral/Subtle', 'color')),
+      'description',
+      body,
+    );
+    const act = await dlg.getByRole('button', { name: 'Save' }).evaluate((e) => {
+      const row = e.parentElement;
+      const cs = getComputedStyle(row);
+      return {
+        jc: cs.justifyContent,
+        gap: cs.columnGap,
+        right: row.getBoundingClientRect().right - e.getBoundingClientRect().right,
+      };
+    });
+    t.check(
+      `Dialog ${size} (${theme}): actions right-aligned with a 12px gap`,
+      ['flex-end', 'flow-end', 'end'].includes(act.jc) &&
+        act.gap === (await sp(3)) &&
+        act.right < 1,
+      'right',
+      act,
+    );
+  }
+  await context.close();
+
+  const sh = await openStory(browser, origin, 'components-bottomsheet--variants', theme);
+  const sres = resolver(sh.page);
+  const scol = (f, prop = 'background-color') => sres(prop, `var(${tokenVar(f)})`);
+  const ssp = (n) => sres('padding-left', `calc(var(--spacing) * ${n})`);
+  const sheet = sh.page.getByRole('dialog', { name: 'Delete this project?' });
+  const sd = await css(sheet, [
+    'padding-left',
+    'padding-bottom',
+    'row-gap',
+    'border-top-left-radius',
+    'border-bottom-left-radius',
+    'background-color',
+    'box-shadow',
+  ]);
+  t.check(
+    `BottomSheet (${theme}): 16px sides, 32px bottom, 12px gap, radius-xl on top only, shadow`,
+    sd['padding-left'] === (await ssp(4)) &&
+      sd['padding-bottom'] === (await ssp(8)) &&
+      sd['row-gap'] === (await ssp(3)) &&
+      sd['border-top-left-radius'] === (await sres('border-radius', 'var(--radius-xl)')) &&
+      sd['border-bottom-left-radius'] === '0px' &&
+      sd['background-color'] === (await sres('background-color', 'var(--color-surface-overlay)')) &&
+      sd['box-shadow'] !== 'none',
+    'sheet',
+    sd,
+  );
+  const area = await sheet.locator('div[aria-hidden=true]').first().boundingBox();
+  const hd = await sheet.locator('div[aria-hidden=true] > div').first().boundingBox();
+  const hc = await css(
+    sheet.locator('div[aria-hidden=true] > div').first(),
+    ['border-top-color'],
+    '::before',
+  );
+  t.check(
+    `BottomSheet (${theme}): handle area 16px, handle 40 by 4 in Border/Neutral/Default`,
+    area.height === 16 &&
+      hd.width === 40 &&
+      hd.height === 4 &&
+      hc['border-top-color'] === (await scol('Border/Neutral/Default', 'border-top-color')),
+    '16, 40x4',
+    [area, hd, hc],
+  );
+  const bb = await sheet.getByRole('button', { name: 'Save' }).boundingBox();
+  const cc = await sheet.getByRole('button', { name: 'Cancel' }).boundingBox();
+  const sb = await sheet.boundingBox();
+  t.check(
+    `BottomSheet (${theme}): actions stacked full width, the main action first, lg (48px)`,
+    bb.y < cc.y && bb.height === 48 && Math.abs(bb.width - (sb.width - 32)) < 2,
+    'stacked',
+    [bb, cc],
+  );
+  const menuSheet = sh.page.getByRole('dialog', { name: 'Project' });
+  const row = await menuSheet.getByRole('menuitem', { name: 'Edit' }).boundingBox();
+  t.check(
+    `BottomSheet menu (${theme}): MenuItem rows are lg (48px)`,
+    row.height === 48,
+    48,
+    row.height,
+  );
+  await sh.context.close();
+}
+{
+  // Handle off keeps its space
+  const on = await openStory(browser, origin, 'components-bottomsheet--playground', 'light');
+  const off = await openStory(
+    browser,
+    origin,
+    'components-bottomsheet--playground&args=showHandle:!false',
+    'light',
+  );
+  const head = (p) => p.page.getByRole('heading').boundingBox();
+  const a = await head(on);
+  const b = await head(off);
+  t.check(
+    'BottomSheet: the space above the header stays when showHandle is off',
+    a.y === b.y,
+    a.y,
+    b.y,
+  );
+  const op = await off.page
+    .locator('div[aria-hidden=true] > div')
+    .first()
+    .evaluate((e) => getComputedStyle(e).opacity);
+  t.check(
+    'BottomSheet: the handle is hidden (opacity 0) when showHandle is off',
+    op === '0',
+    '0',
+    op,
+  );
+  await on.context.close();
+  await off.context.close();
+}
+{
+  // The real thing: opened from a button
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-dialog--from-a-button',
+    'light',
+  );
+  const trigger = page.getByRole('button', { name: 'Open dialog' });
+  await trigger.click();
+  const dlg = page.getByRole('dialog', { name: 'Dialog title' });
+  await dlg.waitFor();
+  const bb = await dlg.boundingBox();
+  const vp = page.viewportSize();
+  t.check(
+    'Dialog opened: centred on the screen',
+    Math.abs(bb.x + bb.width / 2 - vp.width / 2) < 2 &&
+      Math.abs(bb.y + bb.height / 2 - vp.height / 2) < 2,
+    'centred',
+    [bb, vp],
+  );
+  const scrim = await page.evaluate(() => {
+    const d = document.querySelector('[role=dialog]');
+    let e = d;
+    while (e && e !== document.body) {
+      const cs = getComputedStyle(e);
+      if (cs.position === 'fixed')
+        return { bg: cs.backgroundColor, z: cs.zIndex, w: e.getBoundingClientRect().width };
+      e = e.parentElement;
+    }
+    return null;
+  });
+  const sres = resolver(page);
+  t.check(
+    'Dialog opened: a Surface/Scrim layer over the whole screen at z-overlay (200)',
+    scrim &&
+      scrim.bg === (await sres('background-color', 'var(--color-surface-scrim)')) &&
+      Number(scrim.z) >= 200 &&
+      scrim.w === vp.width,
+    'scrim',
+    scrim,
+  );
+  const inert = await page.evaluate(() =>
+    document.getElementById('storybook-root')?.hasAttribute('inert'),
+  );
+  t.check('Dialog opened: the page behind is inert', inert === true, true, inert);
+
+  const labelled = await dlg.evaluate((e) => ({
+    lb: document.getElementById(e.getAttribute('aria-labelledby'))?.textContent,
+    db: document.getElementById(e.getAttribute('aria-describedby'))?.textContent?.slice(0, 20),
+  }));
+  t.check(
+    'Dialog opened: labelled by the title and described by the body',
+    labelled.lb === 'Dialog title' && labelled.db === 'Explain what happens',
+    labelled,
+    labelled,
+  );
+  const inside = [];
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Tab');
+    inside.push(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]')));
+  }
+  t.check('Dialog opened: focus is trapped inside', inside.every(Boolean), 'inside', inside);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  t.check(
+    'Dialog: Esc closes it and focus returns to the trigger',
+    (await page.getByRole('dialog').count()) === 0 &&
+      (await trigger.evaluate((e) => e === document.activeElement)),
+    'closed, focus back',
+    await page.evaluate(() => document.activeElement?.textContent),
+  );
+  await trigger.click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.waitForTimeout(400);
+  t.check(
+    'Dialog: the CloseButton closes it',
+    (await page.getByRole('dialog').count()) === 0,
+    0,
+    await page.getByRole('dialog').count(),
+  );
+  await trigger.click();
+  await page.getByRole('dialog').waitFor();
+  await page.mouse.click(5, 5);
+  await page.waitForTimeout(400);
+  t.check(
+    'Dialog: tapping the scrim closes it',
+    (await page.getByRole('dialog').count()) === 0,
+    0,
+    await page.getByRole('dialog').count(),
+  );
+  await context.close();
+
+  const alert = await openStory(browser, origin, 'components-dialog--destructive', 'light');
+  await alert.page.getByRole('button', { name: 'Delete project' }).click();
+  await alert.page.getByRole('alertdialog').waitFor();
+  await alert.page.mouse.click(5, 5);
+  await alert.page.waitForTimeout(400);
+  t.check(
+    'Dialog alertdialog: role=alertdialog, and tapping the scrim does not close it',
+    (await alert.page.getByRole('alertdialog').count()) === 1,
+    1,
+    await alert.page.getByRole('alertdialog').count(),
+  );
+  await alert.context.close();
+
+  // Phone: the Dialog opens as a BottomSheet, pinned to the bottom
+  const phone = await openStory(browser, origin, 'components-dialog--from-a-button', 'light', {
+    width: 390,
+    height: 844,
+  });
+  await phone.page.getByRole('button', { name: 'Open dialog' }).click();
+  const ps = phone.page.getByRole('dialog', { name: 'Dialog title' });
+  await ps.waitFor();
+  const pb = await ps.boundingBox();
+  t.check(
+    'Dialog on a phone: opens as a BottomSheet, full width, at the bottom of the screen',
+    pb.width === 390 && Math.abs(pb.y + pb.height - 844) < 2,
+    'sheet',
+    pb,
+  );
+  await phone.context.close();
+
+  const sheetOpen = await openStory(
+    browser,
+    origin,
+    'components-bottomsheet--from-a-button&args=variant:menu',
+    'light',
+    { width: 390, height: 844 },
+  );
+  await sheetOpen.page.getByRole('button', { name: 'Open sheet' }).click();
+  await sheetOpen.page.getByRole('menuitem', { name: 'Edit' }).waitFor();
+  await sheetOpen.page.getByRole('menuitem', { name: 'Edit' }).click();
+  await sheetOpen.page.waitForTimeout(400);
+  t.check(
+    'BottomSheet menu: choosing an item closes the sheet',
+    (await sheetOpen.page.getByRole('dialog').count()) === 0,
+    0,
+    await sheetOpen.page.getByRole('dialog').count(),
+  );
+  await sheetOpen.context.close();
+}
+
 await close();
 t.finish();

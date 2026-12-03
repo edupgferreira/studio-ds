@@ -32,3 +32,7 @@ export { MenuMessage } from './components/MenuMessage';
 export type { MenuMessageProps } from './components/MenuMessage';
 export { Tooltip, TooltipTrigger } from './components/Tooltip';
 export type { TooltipProps } from './components/Tooltip';
+export { Dialog, DialogTrigger } from './components/Dialog';
+export type { DialogProps } from './components/Dialog';
+export { BottomSheet } from './components/BottomSheet';
+export type { BottomSheetProps } from './components/BottomSheet';

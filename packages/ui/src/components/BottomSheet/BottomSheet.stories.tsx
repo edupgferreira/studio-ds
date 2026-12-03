@@ -1,0 +1,131 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Copy, Pencil, Trash2 } from 'lucide-react';
+import { DialogTrigger } from 'react-aria-components';
+import { Button } from '../Button';
+import { MenuItem } from '../MenuItem';
+import { BottomSheet, BottomSheetPanel, type BottomSheetProps } from './BottomSheet';
+
+const meta: Meta<BottomSheetProps> = {
+  title: 'Components/BottomSheet',
+  component: BottomSheet,
+  tags: ['autodocs'],
+  args: {
+    variant: 'dialog',
+    title: 'Sheet title',
+    showHandle: true,
+    showHeader: true,
+    hideClose: false,
+    role: 'dialog',
+  },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['menu', 'dialog'] },
+    title: { control: 'text' },
+    showHandle: { control: 'boolean' },
+    showHeader: { control: 'boolean' },
+    hideClose: {
+      control: 'boolean',
+      description: 'Figma’s `showClose`, turned round. Keep the CloseButton or a Cancel button.',
+    },
+    role: { control: 'inline-radio', options: ['dialog', 'alertdialog'] },
+    onAction: { action: 'action' },
+    actions: { table: { disable: true } },
+    children: { table: { disable: true } },
+    isOpen: { table: { disable: true } },
+    defaultOpen: { table: { disable: true } },
+    onOpenChange: { table: { disable: true } },
+    isDismissable: { table: { disable: true } },
+  },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: [
+          'Slides up from the bottom of the screen for a menu of actions, or as the phone version of a Dialog. Modal: it sits in a ModalOverlay, which dims the page (`Surface/Scrim`) and makes it inert.',
+          '',
+          '**Look.** Full width, `Surface/Overlay`, `radius-xl` on the top corners only, the large shadow. Padding `space-4` on the sides and `space-8` at the bottom, `space-3` gap. The handle area is 16px tall and always there, so the space above the header stays the same when `showHandle` is off. The handle is 40 by 4, fully round, `Border/Neutral/Default`. The header has a `heading/lg-semibold` title and a CloseButton (md).',
+          '',
+          '**Variants.** `menu` holds MenuItem rows (lg, 48px), any number, destructive ones in the danger variant; choosing one runs `onAction` and closes the sheet. `dialog` holds a description (`body/md/md-regular`, gap `space-4`) plus any form, card or list, and `actions`: full-width lg Buttons, stacked, the main action first (list them in the Dialog’s order; the sheet reverses them).',
+          '',
+          '**Code.** `<DialogTrigger><Button … /><BottomSheet title actions={…}>{children}</BottomSheet></DialogTrigger>`, built on React Aria’s `ModalOverlay`, `Modal` and `Dialog` pinned to the bottom. `role="dialog"` (or `alertdialog`) with `aria-modal`, labelled by the title (an `aria-label` when `showHeader` is off). The handle is decorative: swiping down is only a shortcut, so keep the CloseButton or a Cancel button, plus Esc and tapping the scrim. Focus is trapped and returns to the trigger.',
+          '',
+          '**Not done yet.** The device safe area is not added to the bottom padding, and there is no token for the 90%-of-the-screen maximum height, so the sheet only stops at the screen’s edge and then scrolls. It fades in rather than sliding up.',
+        ].join('\n'),
+      },
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<BottomSheetProps>;
+
+const items = (
+  <>
+    <MenuItem id="edit" label="Edit" iconBefore={Pencil} />
+    <MenuItem id="copy" label="Duplicate" iconBefore={Copy} />
+    <MenuItem id="delete" label="Delete project" iconBefore={Trash2} variant="danger" />
+  </>
+);
+const body = <p>Explain what happens next in one or two short sentences.</p>;
+const buttons = (
+  <>
+    <Button label="Cancel" variant="tertiary" size="lg" />
+    <Button label="Save" size="lg" />
+  </>
+);
+
+// The sheet drawn on the page at phone width, so the controls show. Real sheets open from a trigger.
+export const Playground: Story = {
+  render: ({ variant, title, showHandle, showHeader, hideClose, role, onAction }) => (
+    <div className="w-full max-w-sm">
+      <BottomSheetPanel
+        variant={variant}
+        title={title}
+        showHandle={showHandle}
+        showHeader={showHeader}
+        hideClose={hideClose}
+        role={role}
+        onAction={onAction}
+        actions={variant === 'dialog' ? buttons : undefined}
+      >
+        {variant === 'menu' ? items : body}
+      </BottomSheetPanel>
+    </div>
+  ),
+};
+
+export const FromAButton: Story = {
+  name: 'From a button',
+  render: ({ variant, title, showHandle, showHeader, hideClose }) => (
+    <DialogTrigger>
+      <Button label="Open sheet" variant="secondary" />
+      <BottomSheet
+        variant={variant}
+        title={title}
+        showHandle={showHandle}
+        showHeader={showHeader}
+        hideClose={hideClose}
+        actions={variant === 'dialog' ? buttons : undefined}
+      >
+        {variant === 'menu' ? items : body}
+      </BottomSheet>
+    </DialogTrigger>
+  ),
+};
+
+export const Variants: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <div className="flex flex-wrap items-end gap-6">
+      <div className="w-full max-w-sm">
+        <BottomSheetPanel variant="menu" title="Project">
+          {items}
+        </BottomSheetPanel>
+      </div>
+      <div className="w-full max-w-sm">
+        <BottomSheetPanel variant="dialog" title="Delete this project?" actions={buttons}>
+          {body}
+        </BottomSheetPanel>
+      </div>
+    </div>
+  ),
+};

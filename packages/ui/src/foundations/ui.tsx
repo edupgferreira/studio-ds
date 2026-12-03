@@ -1,6 +1,7 @@
 import './foundations.css';
 import './doc.generated.css';
 import type { ReactNode } from 'react';
+import { Logo } from '../components/Logo';
 
 // The pieces the Foundations pages share. Docs only: not exported from @studio/ui.
 
@@ -19,11 +20,14 @@ export function Page({
     <div className="bg-base text-neutral-default min-h-screen">
       <div className="max-w-page mx-auto flex flex-col gap-12 px-4 py-8 md:px-8">
         <header className="flex flex-col gap-4">
-          <p className="body-sm-regular text-neutral-subtle">Studio Foundations</p>
+          <p className="flex items-center gap-2 body-sm-regular text-neutral-subtle">
+            <Logo size="md" />
+            Studio Foundations
+          </p>
           <h1 className="display-md-semibold">
             <span className="text-neutral-subtle">{group}</span> / {title}
           </h1>
-          <p className="body-md-regular text-neutral-subtle max-w-md">{intro}</p>
+          <p className="body-md-regular text-neutral-subtle max-w-page">{intro}</p>
         </header>
         {children}
       </div>
@@ -45,7 +49,7 @@ export function Section({
       <div className="flex flex-col gap-2">
         <h2 className="heading-xl-semibold">{title}</h2>
         {subtitle ? (
-          <p className="body-md-regular text-neutral-subtle max-w-md">{subtitle}</p>
+          <p className="body-md-regular text-neutral-subtle max-w-page">{subtitle}</p>
         ) : null}
       </div>
       {children}

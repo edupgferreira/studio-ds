@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NavBarItem } from './NavBarItem';
+import { buttonNoise, hideProps } from '../../utils/docsProps';
 
 const meta = {
   title: 'Components/NavBarItem',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Projects', href: '#projects', size: 'sm', iconAfter: false },
   argTypes: {
+    ...hideProps(...buttonNoise, 'type'),
     label: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     isSelected: { control: 'boolean' },

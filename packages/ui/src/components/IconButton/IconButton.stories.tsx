@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, Bookmark, Heart, Plus, Search, Settings } from 'lucide-react';
 import { IconButton, type IconButtonPressProps } from './IconButton';
+import { buttonNoise, hideProps } from '../../utils/docsProps';
 
 const variants = ['primary', 'subtle', 'secondary', 'tertiary', 'danger', 'highlight'] as const;
 const toggles = ['subtle', 'secondary', 'tertiary'] as const;
@@ -13,6 +14,7 @@ const meta = {
   tags: ['autodocs'],
   args: { icon: Heart, label: 'Like', variant: 'primary', size: 'md', shape: 'default' },
   argTypes: {
+    ...hideProps(...buttonNoise),
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
     shape: { control: 'inline-radio', options: ['default', 'circle'] },

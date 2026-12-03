@@ -38,3 +38,5 @@ export { BottomSheet } from './components/BottomSheet';
 export type { BottomSheetProps } from './components/BottomSheet';
 export { NavBar } from './components/NavBar';
 export type { NavBarProps } from './components/NavBar';
+export { Input } from './components/Input';
+export type { InputProps } from './components/Input';

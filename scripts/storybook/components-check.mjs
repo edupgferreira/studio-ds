@@ -1379,6 +1379,7 @@ for (const theme of ['light', 'dark']) {
   // Props with no control on purpose: uncontrolled starting state and change callbacks.
   const NO_CONTROL = new Set([
     'defaultSelected',
+    'defaultValue',
     'onChange',
     // NavBar: slots and state shown in the props table without a control.
     ...['logo', 'children', 'languageLabel', 'languageMenu', 'utilities', 'actions'],
@@ -3065,6 +3066,300 @@ for (const theme of ['light', 'dark']) {
     await lang.page.getByRole('menuitemradio').count(),
   );
   await lang.context.close();
+}
+
+// ─── Input, against the Figma Input set (node 2066:3124) ──────────────────────────────────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(browser, origin, 'components-input--states', theme);
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+  const field = (label) => {
+    const input = page.getByLabel(label, { exact: true });
+    return { input, box: input.locator('..') };
+  };
+  const props = [
+    'height',
+    'padding-left',
+    'padding-right',
+    'column-gap',
+    'border-top-left-radius',
+    'background-color',
+  ];
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+
+  const d = field('Default');
+  const dc = await css(d.box, props);
+  const de = await edge(d.box);
+  t.check(
+    `Input md (${theme}): 40px, radius-md, space-3 sides, space-2 gap, 1px Border/Neutral/Strong on Background/Neutral/Base`,
+    dc.height === '40px' &&
+      dc['padding-left'] === (await sp(3)) &&
+      dc['padding-right'] === (await sp(3)) &&
+      dc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      dc['background-color'] === (await bg('Background/Neutral/Base')) &&
+      de['border-top-width'] === '1px' &&
+      de['border-top-color'] === (await bd('Border/Neutral/Strong')),
+    'Figma md default',
+    [dc, de],
+  );
+  const dt = await css(d.input, ['font-size', 'line-height', 'font-weight', 'color']);
+  t.check(
+    `Input md (${theme}): text is field/md-regular (14/20 from md)`,
+    dt['font-size'] === '14px' && dt['line-height'] === '20px' && dt['font-weight'] === '400',
+    '14/20 400',
+    dt,
+  );
+  const lbl = await css(page.locator('label span', { hasText: /^Default$/ }).first(), [
+    'font-size',
+    'line-height',
+    'font-weight',
+    'color',
+  ]);
+  t.check(
+    `Input (${theme}): the label is 14/20 semibold in Text/Neutral/Default`,
+    lbl['font-size'] === '14px' &&
+      lbl['font-weight'] === '600' &&
+      lbl.color === (await fg('Text/Neutral/Default')),
+    'sm-semibold',
+    lbl,
+  );
+  const desc = page.getByText('Auxiliary text').first();
+  const dd = await css(desc, ['font-size', 'line-height', 'color']);
+  t.check(
+    `Input (${theme}): the description is 12/16 in Text/Neutral/Subtlest and linked with aria-describedby`,
+    dd['font-size'] === '12px' &&
+      dd['line-height'] === '16px' &&
+      dd.color === (await fg('Text/Neutral/Subtlest')) &&
+      (await d.input.getAttribute('aria-describedby')) === (await desc.getAttribute('id')),
+    'xs-regular',
+    dd,
+  );
+  const ph = await d.input.evaluate((e) => getComputedStyle(e, '::placeholder').color);
+  t.check(
+    `Input (${theme}): the placeholder is Text/Neutral/Subtlest`,
+    ph === (await fg('Text/Neutral/Subtlest')),
+    'Subtlest',
+    ph,
+  );
+
+  // hover and focus
+  await d.box.hover();
+  const hv = await css(d.box, ['background-color']);
+  const he = await edge(d.box);
+  t.check(
+    `Input (${theme}): hover is Background/Neutral/Base Hover and Border/Neutral/Strong Hover`,
+    hv['background-color'] === (await bg('Background/Neutral/Base Hover')) &&
+      he['border-top-color'] === (await bd('Border/Neutral/Strong Hover')),
+    'hover',
+    [hv, he],
+  );
+  await page.mouse.move(0, 0);
+  await d.input.focus();
+  const fo = await css(d.box, [
+    'outline-style',
+    'outline-width',
+    'outline-offset',
+    'outline-color',
+  ]);
+  const fe = await edge(d.box);
+  t.check(
+    `Input (${theme}): focus keeps the Strong Hover border and shows the edge focus ring`,
+    fe['border-top-color'] === (await bd('Border/Neutral/Strong Hover')) &&
+      fo['outline-style'] === 'solid' &&
+      fo['outline-width'] === '1px' &&
+      fo['outline-offset'] === '-1px' &&
+      fo['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')),
+    'edge ring',
+    [fo, fe],
+  );
+  await d.input.blur();
+
+  // filled, read-only, disabled
+  const ro = field('Read-only');
+  const roc = await css(ro.box, ['background-color']);
+  const roe = await edge(ro.box);
+  const rot = await css(ro.input, ['color']);
+  t.check(
+    `Input (${theme}): read-only is Background/Neutral/Subtle with Border/Neutral/Subtle and Text/Neutral/Subtle, and stays focusable`,
+    roc['background-color'] === (await bg('Background/Neutral/Subtle')) &&
+      roe['border-top-color'] === (await bd('Border/Neutral/Subtle')) &&
+      rot.color === (await fg('Text/Neutral/Subtle')) &&
+      (await ro.input.getAttribute('readonly')) !== null &&
+      !(await ro.input.isDisabled()),
+    'read-only',
+    [roc, roe, rot],
+  );
+  const di = field('Disabled');
+  const dic = await css(di.box, ['background-color']);
+  const die = await edge(di.box);
+  const dit = await di.input.evaluate((e) => ({
+    color: getComputedStyle(e).color,
+    ph: getComputedStyle(e, '::placeholder').color,
+  }));
+  t.check(
+    `Input (${theme}): disabled is Background/Neutral/Disabled, Border/Neutral/Disabled and Text/Neutral/Disabled`,
+    dic['background-color'] === (await bg('Background/Neutral/Disabled')) &&
+      die['border-top-color'] === (await bd('Border/Neutral/Disabled')) &&
+      dit.color === (await fg('Text/Neutral/Disabled')) &&
+      dit.ph === (await fg('Text/Neutral/Disabled')) &&
+      (await di.input.isDisabled()),
+    'disabled',
+    [dic, die, dit],
+  );
+  // error
+  const er = field('Error');
+  const ere = await edge(er.box);
+  const erd = page.getByText('This field has a problem').first();
+  const status = await er.box.locator('svg').evaluateAll((els) =>
+    els.map((e) => ({
+      w: parseFloat(getComputedStyle(e).width),
+      color: getComputedStyle(e).color,
+      hidden: e.getAttribute('aria-hidden'),
+    })),
+  );
+  t.check(
+    `Input (${theme}): error is Border/Danger/Default, a 20px Icon/Danger/Default StatusIcon (aria-hidden) and a Text/Danger/Default message`,
+    ere['border-top-color'] === (await bd('Border/Danger/Default')) &&
+      status.length === 1 &&
+      status[0].w === 20 &&
+      status[0].hidden === 'true' &&
+      status[0].color === (await resolve('color', 'var(--color-icon-danger-default)')) &&
+      (await css(erd, ['color'])).color === (await fg('Text/Danger/Default')) &&
+      (await er.input.getAttribute('aria-invalid')) === 'true',
+    'error',
+    [ere, status],
+  );
+  await er.input.focus();
+  const erf = await css(er.box, ['outline-width', 'outline-offset']);
+  t.check(
+    `Input (${theme}): the focus ring in error is 2px outside`,
+    erf['outline-width'] === '1px' && erf['outline-offset'] === '2px',
+    '2px outside',
+    erf,
+  );
+  await er.input.blur();
+  await er.box.hover();
+  const erh = await edge(er.box);
+  t.check(
+    `Input (${theme}): error hover is Border/Danger/Hover`,
+    erh['border-top-color'] === (await bd('Border/Danger/Hover')),
+    'Danger Hover',
+    erh,
+  );
+  await page.mouse.move(0, 0);
+  // clearable in a disabled field uses the disabled state
+  const dfc = field('Disabled filled');
+  const clearBtn = dfc.box.getByRole('button', { name: 'Clear' });
+  t.check(
+    `Input (${theme}): a disabled filled field shows a disabled Clear button`,
+    (await clearBtn.count()) === 1 && (await clearBtn.isDisabled()),
+    'disabled',
+    await clearBtn.count(),
+  );
+  await context.close();
+
+  const lgp = await openStory(browser, origin, 'components-input--sizes', theme);
+  const lgBox = lgp.page.getByLabel('lg', { exact: true }).locator('..');
+  const lc = await css(lgBox, ['height', 'border-top-left-radius', 'padding-left']);
+  const lt = await css(lgp.page.getByLabel('lg', { exact: true }), ['font-size', 'line-height']);
+  const lr = resolver(lgp.page);
+  t.check(
+    `Input lg (${theme}): 48px, radius-lg, 16/24 text`,
+    lc.height === '48px' &&
+      lc['border-top-left-radius'] === (await lr('border-radius', 'var(--radius-lg)')) &&
+      lt['font-size'] === '16px' &&
+      lt['line-height'] === '24px',
+    'lg',
+    [lc, lt],
+  );
+  await lgp.context.close();
+}
+{
+  // phones: the md text is 16px so iOS never zooms
+  const ph = await openStory(browser, origin, 'components-input--sizes', 'light', {
+    width: 390,
+    height: 800,
+  });
+  const f = await css(ph.page.getByLabel('md', { exact: true }), ['font-size', 'line-height']);
+  t.check(
+    'Input md on a phone: 16/24 text, so iOS Safari does not zoom',
+    f['font-size'] === '16px' && f['line-height'] === '24px',
+    '16/24',
+    f,
+  );
+  await ph.context.close();
+
+  // behaviour: typing, the clear button, Esc, and the label
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-input--clearable',
+    'light',
+  );
+  const input = page.getByLabel('Clearable', { exact: true });
+  const clear = page.getByRole('button', { name: 'Clear' });
+  t.check(
+    'Input clearable: the Clear button shows while there is a value',
+    (await clear.count()) === 1,
+    1,
+    await clear.count(),
+  );
+  const cbox = await clear.boundingBox();
+  t.check(
+    'Input clearable: the Clear button is the CloseButton sm (24px)',
+    cbox.width === 24 && cbox.height === 24,
+    24,
+    cbox,
+  );
+  await clear.click();
+  t.check(
+    'Input clearable: pressing Clear empties the field, hides the button and returns focus to the field',
+    (await input.inputValue()) === '' &&
+      (await clear.count()) === 0 &&
+      (await input.evaluate((e) => e === document.activeElement)),
+    'cleared and focused',
+    [await input.inputValue(), await clear.count()],
+  );
+  await input.fill('Hello');
+  t.check(
+    'Input clearable: typing shows the Clear button again',
+    (await clear.count()) === 1,
+    1,
+    await clear.count(),
+  );
+  await page.keyboard.press('Escape');
+  t.check(
+    'Input clearable: Esc clears the field',
+    (await input.inputValue()) === '',
+    '',
+    await input.inputValue(),
+  );
+  await context.close();
+
+  const pg = await openStory(browser, origin, 'components-input--playground', 'light');
+  const pin = pg.page.getByLabel('Label', { exact: true });
+  await pin.fill('Typed text');
+  t.check(
+    'Input Playground: you can type in it',
+    (await pin.inputValue()) === 'Typed text',
+    'Typed text',
+    await pin.inputValue(),
+  );
+  const hid = await openStory(browser, origin, 'components-input--hidden-label', 'light');
+  const hl = hid.page.getByLabel('Search the site');
+  const hb = await hid.page.locator('label').first().boundingBox();
+  t.check(
+    'Input hidden label: the label is for screen readers only but still names the field',
+    (await hl.count()) === 1 && hb.width <= 1 && hb.height <= 1,
+    'sr-only',
+    hb,
+  );
+  await hid.context.close();
+  await pg.context.close();
 }
 
 // ─── Slide-up motion: BottomSheet and NavBarMenu slide up in and down out (not on reduced motion) ──

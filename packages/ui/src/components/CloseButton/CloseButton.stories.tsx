@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CloseButton } from './CloseButton';
+import { buttonNoise, hideProps } from '../../utils/docsProps';
 
 const meta = {
   title: 'Components/CloseButton',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Close', size: 'md' },
   argTypes: {
+    ...hideProps(...buttonNoise, 'type'),
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     label: { control: 'text' },
     isDisabled: { control: 'boolean' },

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRight, Plus } from 'lucide-react';
 import { Button } from './Button';
+import { buttonNoise, hideProps } from '../../utils/docsProps';
 
 const variants = ['primary', 'subtle', 'secondary', 'tertiary', 'danger', 'highlight'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
@@ -12,6 +13,7 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Label', variant: 'primary', size: 'md' },
   argTypes: {
+    ...hideProps(...buttonNoise),
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
     label: { control: 'text' },

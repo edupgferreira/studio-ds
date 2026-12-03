@@ -496,3 +496,23 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Look:** track `Background/Neutral/Subtlest`, `space-1` padding; sm 32px `radius-sm`, md 40px `radius-md`. Items sm 24px `radius-xs` `body/xs/xs-semibold` 16px icon, md 32px `radius-sm` `body/sm/sm-semibold` 20px icon. Selected: `Surface/Overlay`, 1px `Border/Neutral/Subtle` drawn inside by `::before`, `shadow-xs`. Selected and disabled: `Background/Neutral/Disabled`, no border or shadow. The focus ring is on the item's edge.
 - **Icon colours** are not set in Figma (the icon is an instance swap), so they follow the text: `Icon/Neutral/Subtle`, `Icon/Neutral/Default` when hovered or selected, `Icon/Neutral/Disabled` when disabled.
 - **Tests:** track and item geometry, colours, shadow and border per state in Light and Dark, icons, icon-only squares, hover, focus ring, disabled, click, arrow keys, Space and Enter.
+
+## 054 · Input types and a show/hide button for passwords
+- **Decision:**
+  - **`type` stays code only:** text, email, tel, url, password or search. It changes behaviour, not the look: the phone keyboard, autofill and the browser's own checks. Figma documents it in Input's description, in a code-only Properties row and in a new **Types** section (with the `autoComplete` to pair, what to set up in Figma, examples and code).
+  - **New Input property `revealable` (boolean, off by default):** a RevealButton at the end of the field.
+    - It's an IconButton sm, tertiary, circle, `selected=false`.
+    - It shows `eye` while the password is hidden and `eye-off` while it's shown.
+    - It uses IconButton's disabled state in disabled fields.
+    - The field stays 40px (md) or 48px (lg).
+  - **Search** stays an Input with `iconBefore` (search) and `clearable`, built on React Aria's SearchField.
+- **Why:**
+  - Email, tel and url Inputs look the same as text, so variants would only copy the design.
+  - Password is the one type that needs something more: a show/hide control, so people can check what they typed.
+  - IconButton sm is the smallest existing icon button. A toggle that relabels itself is clearer than `aria-pressed` on a password field.
+- **For Claude Code:**
+  - In the Input stories, give `type` a select control with the six options (default `text`), so the props table shows a dropdown instead of a JSON editor.
+  - Add `revealable`: a `<button type="button">` (IconButton sm tertiary circle) whose aria-label switches between "Show password" and "Hide password" (both props, for translation). It switches the input between `type="password"` and `type="text"`, keeps focus on the button, and is disabled with the field.
+  - Pass `autoComplete` through.
+  - Add stories for each type, matching the Figma Types section: search, password hidden and shown, and email with `iconBefore` (Mail).
+  - Check the other components for props shown as JSON editors.

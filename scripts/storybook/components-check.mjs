@@ -6433,6 +6433,7 @@ if (run('Autocomplete')) {
       await strong.innerText(),
     );
     await page.keyboard.press('Escape');
+    await menu.waitFor({ state: 'detached' });
     t.check(
       `Autocomplete (${theme}): Esc closes the suggestions and keeps the text`,
       (await menu.count()) === 0 && (await input.inputValue()) === 'des',
@@ -6440,11 +6441,37 @@ if (run('Autocomplete')) {
       [await menu.count(), await input.inputValue()],
     );
     await page.keyboard.press('Escape');
+    await page.waitForFunction((el) => el.value === '', await input.elementHandle(), {
+      timeout: 2000,
+    });
     t.check(
       `Autocomplete (${theme}): a second Esc clears the text`,
       (await input.inputValue()) === '',
       'cleared',
       await input.inputValue(),
+    );
+    // A fast second Esc (before any timer can run, as on a slow machine or with a held key) must
+    // still clear: the first Esc's guard ends with its keyup, not with a timer.
+    await input.fill('des');
+    await menu.waitFor();
+    const quick = await input.evaluate(async (el) => {
+      const press = () => {
+        for (const type of ['keydown', 'keyup'])
+          el.dispatchEvent(
+            new KeyboardEvent(type, { key: 'Escape', bubbles: true, cancelable: true }),
+          );
+      };
+      press();
+      await Promise.resolve();
+      press();
+      await new Promise((r) => setTimeout(r, 150));
+      return el.value;
+    });
+    t.check(
+      `Autocomplete (${theme}): a second Esc right after the first still clears the text`,
+      quick === '',
+      'cleared',
+      quick,
     );
     await input.fill('zzz');
     const msg = page.getByText('No results');

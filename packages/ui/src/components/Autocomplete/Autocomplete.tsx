@@ -125,7 +125,8 @@ export function Autocomplete({
   useBusy(rootRef, isLoading);
   const { contains } = useFilter({ sensitivity: 'base' });
 
-  // Set while Esc is closing the suggestions, so the SearchField's own Esc (clear) is ignored.
+  // Set while Esc is closing the suggestions, so the SearchField's own Esc (clear) is ignored. It is
+  // cleared when that Esc comes back up, so a second press always clears the text, however fast.
   const closingOnEscape = useRef(false);
 
   const change = (next: string) => {
@@ -140,9 +141,13 @@ export function Autocomplete({
     if (e.key === 'Escape' && isOpen) {
       e.stopPropagation();
       closingOnEscape.current = true;
+      // Fallback only: a timer can run after the next key press, because the browser handles input first.
       setTimeout(() => (closingOnEscape.current = false), 0);
       setOpen(false);
     }
+  };
+  const doneClosing = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closingOnEscape.current = false;
   };
 
   return (
@@ -169,7 +174,11 @@ export function Autocomplete({
                   </span>
                 )}
               </Label>
-              <div onKeyDownCapture={closeOnEscape} className="flex flex-col gap-1">
+              <div
+                onKeyDownCapture={closeOnEscape}
+                onKeyUpCapture={doneClosing}
+                className="flex flex-col gap-1"
+              >
                 <Group
                   ref={fieldRef}
                   role="presentation"

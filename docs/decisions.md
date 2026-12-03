@@ -698,3 +698,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   4. `components:check` runs its page loops a few pages at a time (up to 4), runs axe once per story instead of twice, and waits for fonts and a quiet network instead of fixed pauses on docs and Introduction pages. The pauses that remain wait for real animations (menus, sheets), which are the point of those checks.
 - **Why:** the full suite had grown to about 11 minutes (144 stories, 25 docs pages, all run one at a time, repeated for every push). Most pushes only touch one component.
 - **Figma:** nothing to change.
+
+## 072 · Autocomplete: a fast second Esc still clears the text
+- **Decision:** the guard that stops the first Esc from also clearing the text now ends when the Esc key comes back up (`keyup`), with the old `setTimeout(0)` kept only as a fallback.
+- **Why:** the first run of the GitHub Checks workflow failed "a second Esc clears the text" in both themes. With the timer as the only reset, a second Esc that arrives before the timer fires (the browser handles input first, so on a slow machine or a held key it can) was swallowed as another "close". A probe showed the old code leaving the text in place and the new code clearing it. A person pressing Esc twice was never likely to hit it, but the behaviour is now exact.
+- **Checks:** `components:check` waits for the field to update instead of reading it straight after the key press, and has a new check for the fast second Esc.
+- **Figma:** nothing to change.

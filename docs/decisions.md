@@ -405,3 +405,14 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Not done:** the sheet's device safe-area padding; the 90% maximum height (no token: the sheet only stops at the screen edge and scrolls); slide or scale motion (they only fade).
 - **Docs pages** now start with the small Logo and “Studio Components”, like the Foundations pages' “Studio Foundations”, through one docs template (`DocsTemplate`) set in `preview.ts`.
 - **Tests:** sizes, padding, radius, shadow, title, CloseButton, actions, handle, stacking, centring, scrim, inert page, focus trap, Esc, scrim tap, alertdialog and the phone switch, in Light and Dark where it applies.
+
+## 044 · NavBarItem padding one step smaller, chevron follows the label
+- **Decision:**
+  - NavBarItem side padding drops one step: sm `space-2` (8px, was `space-3`) and md `space-3` (12px, was `space-4`).
+  - The `iconAfter` chevron uses `Icon/Neutral/Subtle`, or `Icon/Neutral/Default` when selected, matching the label.
+  - The `space-2` gap between items in the NavBar stays.
+  - The full bar now needs 790px (was 822px).
+- **Why:**
+  - The tighter fill sits closer to the label.
+  - With the gap equal to the padding, every fill edge sits 8px from its label and 8px from the next fill, and labels sit `space-6` (24px) apart. A 4px gap would bring neighbouring fills close enough to read as one segmented control.
+- **For Claude Code:** NavBarItem sm is `px-2`, md is `px-3`; the chevron is `icon-neutral-subtle`, or `icon-neutral-default` when selected.

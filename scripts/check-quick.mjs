@@ -1,7 +1,7 @@
 // The quick check for work in progress: `pnpm check:quick`.
 //
-// It looks at what changed (against origin/main, plus uncommitted and new files) and runs only what
-// that can affect:
+// It looks at what changed since the last commit (uncommitted and new files; or since another
+// base with `--base=origin/main`) and runs only what that can affect:
 //   always            pnpm check (lint, format, token tests) and the type check
 //   a component       the generic story checks and that component's own checks, in a real browser
 //   the Introduction  its page checks
@@ -13,8 +13,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 
 const git = (...args) =>
   execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
+const base = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? 'HEAD';
 const changed = new Set([
-  ...git('diff', '--name-only', 'origin/main'),
+  ...git('diff', '--name-only', base),
   ...git('ls-files', '--others', '--exclude-standard'),
 ]);
 

@@ -270,9 +270,9 @@ export function IntroductionPage() {
           </p>
         </div>
         <h1 className="display-md-semibold text-neutral-default">Studio Design System</h1>
-        <p className="heading-lg-semibold text-neutral-subtle max-w-md">
-          The design system behind my portfolio. I designed every token and component in Figma, and
-          Claude Code built them in React, following Figma value for value.
+        <p className="heading-lg-semibold text-neutral-subtlest max-w-md">
+          The design system behind my portfolio. Every token and component crafted in Figma, then
+          built in React with Claude Code, value for value.
         </p>
         <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>By Eduardo Ferreira, Product Designer</span>

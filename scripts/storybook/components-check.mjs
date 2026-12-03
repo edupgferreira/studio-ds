@@ -1481,7 +1481,7 @@ for (const theme of ['light', 'dark']) {
       got,
     );
   }
-  const both = await icon('components-button--playground', 'iconBefore:!true;iconAfter:!true');
+  const both = await icon('components-button--playground', 'iconBefore:plus;iconAfter:!true');
   t.check(
     'Button controls: iconBefore and iconAfter draw an icon each',
     both.join() === 'lucide-plus,lucide-arrow-right',
@@ -3467,6 +3467,46 @@ for (const theme of ['light', 'dark']) {
       null,
     );
     await se.context.close();
+    const tel = await openStory(browser, origin, 'components-input--type-tel', 'light');
+    t.check(
+      'Input type tel: type=tel, autocomplete=tel and an icon',
+      (await tel.page.locator('input').getAttribute('type')) === 'tel' &&
+        (await tel.page.locator('input').getAttribute('autocomplete')) === 'tel' &&
+        (await tel.page.locator('#storybook-root svg').count()) === 1,
+      'tel',
+      null,
+    );
+    await tel.context.close();
+    const ic = await openStory(browser, origin, 'components-input--playground', 'light');
+    const icOpts = await ic.page.evaluate(() => {
+      const a = window.__STORYBOOK_PREVIEW__.currentRender.story.argTypes.iconBefore;
+      return {
+        control: a.control.type,
+        options: a.options,
+        def: window.__STORYBOOK_PREVIEW__.currentRender.story.initialArgs.iconBefore,
+      };
+    });
+    t.check(
+      'Input iconBefore: a select of none, search, mail, phone, link, lock and user (none by default)',
+      icOpts.control === 'select' &&
+        icOpts.def === 'none' &&
+        JSON.stringify(icOpts.options) ===
+          JSON.stringify(['none', 'search', 'mail', 'phone', 'link', 'lock', 'user']),
+      'select',
+      icOpts,
+    );
+    await ic.context.close();
+    for (const name of ['search', 'mail', 'phone', 'link', 'lock', 'user']) {
+      const sv = await openStory(
+        browser,
+        origin,
+        `components-input--playground&args=iconBefore:${name}`,
+        'light',
+      );
+      const n = await sv.page.locator('#storybook-root svg.lucide').count();
+      t.check(`Input iconBefore ${name}: draws one icon`, n === 1, 1, n);
+      await sv.context.close();
+    }
     const em = await openStory(browser, origin, 'components-input--type-email', 'light');
     t.check(
       'Input type email: type=email and autocomplete=email',

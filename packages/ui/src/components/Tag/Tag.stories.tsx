@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Star } from 'lucide-react';
+import { iconBeforeControl, iconArg } from '../../utils/docsProps';
 import { Tag, TagGroup, type TagProps } from './Tag';
 
 const variants = [
@@ -25,7 +26,13 @@ const meta: Meta<Args> = {
   title: 'Components/Tag',
   component: Tag as ComponentType<Args>,
   tags: ['autodocs'],
-  args: { id: 'tag', label: 'Label', variant: 'default', removable: true },
+  args: {
+    id: 'tag',
+    label: 'Label',
+    variant: 'default',
+    removable: true,
+    iconBefore: iconArg('none'),
+  },
   argTypes: {
     variant: { control: 'select', options: variants },
     label: { control: 'text' },
@@ -35,7 +42,7 @@ const meta: Meta<Args> = {
         'Shows the ✕. In code this is the TagGroup’s `onRemove`: set it and every Tag in the group can be removed.',
     },
     // Figma has this as an on/off switch plus an icon swap. In code it takes an icon component.
-    iconBefore: { control: 'boolean', mapping: { true: Star, false: undefined } },
+    iconBefore: iconBeforeControl,
     href: { control: 'text', description: 'Makes the Tag a link. It then reacts to hover.' },
     id: { table: { disable: true } },
     target: { table: { disable: true } },

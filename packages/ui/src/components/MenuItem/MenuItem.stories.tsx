@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy, Pencil, Star, Trash2 } from 'lucide-react';
+import { iconBeforeControl, iconArg } from '../../utils/docsProps';
 import { MenuPanel } from '../Menu/Menu';
 import { MenuItem, MenuSection, type MenuItemProps } from './MenuItem';
 import { MenuSectionHeader } from '../MenuSectionHeader';
@@ -18,6 +19,7 @@ const meta: Meta<Args> = {
   args: {
     id: 'item',
     label: 'Label',
+    iconBefore: iconArg('none'),
     size: 'md',
     variant: 'default',
     selection: 'none',
@@ -44,7 +46,7 @@ const meta: Meta<Args> = {
     shortcut: { control: 'text', description: 'For example ⌘E. Empty hides it.' },
     tag: { control: 'text', description: 'The text of a Tag at the end. Empty hides it.' },
     // Figma has an on/off switch. In code it takes an icon component.
-    iconBefore: { control: 'boolean', mapping: { true: Star, false: undefined } },
+    iconBefore: iconBeforeControl,
     isDisabled: { control: 'boolean' },
     onAction: { action: 'action' },
     id: { table: { disable: true } },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Mail, Search } from 'lucide-react';
-import { hideProps } from '../../utils/docsProps';
+import { Mail, Phone, Search } from 'lucide-react';
+import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
 import { Input, type InputProps } from './Input';
 
 const meta = {
@@ -17,6 +17,7 @@ const meta = {
     optional: false,
     hideLabel: false,
     type: 'text',
+    iconBefore: iconArg('none'),
     revealable: false,
     clearable: false,
     isDisabled: false,
@@ -42,8 +43,8 @@ const meta = {
     placeholder: { control: 'text' },
     description: { control: 'text' },
     optional: { control: 'boolean' },
-    // Figma's iconBefore is a boolean with an icon swap. Here it is off, or the search icon.
-    iconBefore: { control: 'boolean', mapping: { true: Search, false: undefined } },
+    // Figma's iconBefore is a boolean with an icon swap. Here it is a select of the icons that suit the types.
+    iconBefore: fieldIconControl,
     // Code only (Figma has no type variant). A select, so the options are the six real types.
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'search'] },
     revealable: { control: 'boolean' },
@@ -229,6 +230,23 @@ export const TypeEmail: Story = {
         iconBefore={Mail}
         autoComplete="email"
         placeholder="name@example.com"
+        description={undefined}
+      />
+    </div>
+  ),
+};
+
+export const TypeTel: Story = {
+  name: 'Type: tel',
+  render: (args) => (
+    <div className="max-w-xs">
+      <Input
+        {...args}
+        label="Phone"
+        type="tel"
+        iconBefore={Phone}
+        autoComplete="tel"
+        placeholder="+44 7700 900123"
         description={undefined}
       />
     </div>

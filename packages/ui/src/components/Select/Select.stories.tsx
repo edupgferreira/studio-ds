@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MapPin } from 'lucide-react';
-import { hideProps } from '../../utils/docsProps';
+import { hideProps, iconBeforeControl, iconArg } from '../../utils/docsProps';
 import { MenuItem } from '../MenuItem';
 import { Select, type SelectProps } from './Select';
 
@@ -32,6 +32,7 @@ const meta = {
     description: 'Auxiliary text',
     optional: false,
     hideLabel: false,
+    iconBefore: iconArg('none'),
     clearable: false,
     isLoading: false,
     isDisabled: false,
@@ -48,7 +49,7 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     // Figma's iconBefore is a boolean with an icon swap. Here it is off, or a map pin.
-    iconBefore: { control: 'boolean', mapping: { true: MapPin, false: undefined } },
+    iconBefore: iconBeforeControl,
     clearable: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isDisabled: { control: 'boolean' },

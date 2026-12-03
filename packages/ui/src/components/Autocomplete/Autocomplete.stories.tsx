@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuItem } from '../MenuItem';
-import { hideProps } from '../../utils/docsProps';
+import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
 import { Autocomplete } from './Autocomplete';
 
 const sizes = ['md', 'lg'] as const;
@@ -28,6 +28,7 @@ const meta = {
     description: 'Auxiliary text',
     optional: false,
     hideLabel: false,
+    iconBefore: iconArg('search'),
     clearable: true,
     isLoading: false,
     isDisabled: false,
@@ -43,7 +44,10 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     // On by default, with the search icon. Off removes it.
-    iconBefore: { control: 'boolean', mapping: { true: undefined, false: null } },
+    iconBefore: {
+      ...fieldIconControl,
+      mapping: { ...fieldIconControl.mapping, none: null },
+    },
     clearable: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
@@ -122,7 +126,7 @@ export const States: Story = {
 };
 
 export const WithoutIcon: Story = {
-  args: { iconBefore: null, clearable: false },
+  args: { iconBefore: iconArg('none'), clearable: false },
 };
 
 export const HiddenLabel: Story = {

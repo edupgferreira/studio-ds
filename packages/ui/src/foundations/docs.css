@@ -192,7 +192,7 @@
   border-color: var(--color-border-neutral-subtle);
 }
 
-.sbdocs .sbdocs-preview > div:first-child button {
+.sbdocs .sbdocs-preview > div:first-child button:not(.sb-unstyled *) {
   color: var(--color-icon-neutral-subtle);
 }
 
@@ -209,6 +209,12 @@
 .sbdocs .docblock-argstable code,
 .sbdocs .docblock-argstable span[class*='css-'] {
   font-family: var(--font-mono);
+  color: var(--color-text-neutral-subtle);
+}
+
+/* The True and False labels of a boolean control. */
+.sbdocs .docblock-argstable label span {
+  color: var(--color-text-neutral-default);
 }
 
 /* The controls inside the table (inputs, selects, radios) take the page text style. */
@@ -228,4 +234,18 @@
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-base);
   box-shadow: inset 0 0 0 var(--border-width-1) var(--color-border-neutral-default);
+}
+
+/* Links inside the props table (the “MDN” links of inherited props) and “Show more”: the same
+   look as the page's links, so they pass contrast in Dark and are not told apart by colour alone. */
+.sbdocs .docblock-argstable.docblock-argstable a,
+.sbdocs .docblock-argstable.docblock-argstable summary {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-info-default);
+  text-decoration-line: underline;
+}
+
+.sbdocs .docblock-argstable.docblock-argstable a:hover,
+.sbdocs .docblock-argstable.docblock-argstable summary:hover {
+  color: var(--color-text-info-hover);
 }

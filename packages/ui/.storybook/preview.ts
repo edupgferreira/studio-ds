@@ -3,6 +3,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import './storybook.generated.css';
 import { viewports } from './viewports.generated';
 import { DocsTemplate } from '../src/foundations/DocsTemplate';
+import { ThemedDocsContainer } from '../src/foundations/ThemedDocsContainer';
 
 const preview: Preview = {
   decorators: [
@@ -17,7 +18,7 @@ const preview: Preview = {
     layout: 'fullscreen',
     viewport: { options: viewports },
     a11y: { test: 'error' },
-    docs: { page: DocsTemplate },
+    docs: { page: DocsTemplate, container: ThemedDocsContainer },
   },
 };
 

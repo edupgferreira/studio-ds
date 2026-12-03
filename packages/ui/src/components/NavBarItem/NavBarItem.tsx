@@ -8,6 +8,7 @@ import {
 import { cx } from '../../utils/cx';
 
 interface NavBarItemBase {
+  /** The item's text. Figma's `✏️ label`. */
   label: string;
   /** sm (32px) is the NavBar's size. md (40px) is kept for larger bars. */
   size?: 'sm' | 'md';

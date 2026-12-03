@@ -51,7 +51,9 @@ export interface IconButtonPressProps extends IconButtonBase {
 /** A toggle (`aria-pressed`). Only subtle, secondary and tertiary can be selected. */
 export interface IconButtonToggleProps extends IconButtonBase {
   variant?: 'subtle' | 'secondary' | 'tertiary';
+  /** Controlled selection: the button is a toggle (`aria-pressed`) and takes the strong fill while selected. */
   isSelected?: boolean;
+  /** Uncontrolled selection: the starting state of a toggle. */
   defaultSelected?: boolean;
   onChange?: (isSelected: boolean) => void;
 }

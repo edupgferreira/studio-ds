@@ -20,6 +20,13 @@ const overlay =
   'fixed inset-0 z-overlay flex bg-scrim transition-opacity duration-moderate data-entering:opacity-0 ' +
   'data-entering:ease-enter data-exiting:opacity-0 data-exiting:ease-exit';
 
+// A BottomSheet also slides: up from below the screen in, back down out. The overlay still fades.
+// The movement is only for people without reduced motion; the fade stays either way.
+const slide =
+  'motion-safe:transition-transform motion-safe:duration-moderate motion-safe:ease-enter ' +
+  'motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full ' +
+  'motion-safe:data-exiting:duration-fast motion-safe:data-exiting:ease-exit';
+
 const placements = {
   center: 'items-center justify-center p-6',
   bottom: 'items-end justify-center p-0',
@@ -28,7 +35,9 @@ const placements = {
 export function Overlay({ placement, modalClassName, children, ...props }: OverlayProps) {
   return (
     <ModalOverlay {...props} className={cx(overlay, placements[placement])}>
-      <Modal className={cx('w-full outline-none', modalClassName)}>{children}</Modal>
+      <Modal className={cx('w-full outline-none', placement === 'bottom' && slide, modalClassName)}>
+        {children}
+      </Modal>
     </ModalOverlay>
   );
 }

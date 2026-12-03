@@ -3,7 +3,8 @@
 // and mouse work. Every story also gets an axe run (WCAG 2.1 A and AA) and a console check.
 //
 //   pnpm build:ui && pnpm components:check     needs Playwright (see harness.mjs)
-import { start, openStory, axeViolations, reporter } from './harness.mjs';
+import path from 'node:path';
+import { start, openStory, axeViolations, reporter, root } from './harness.mjs';
 
 const { origin, stories, browser, close } = await start();
 const t = reporter('components');
@@ -1376,7 +1377,14 @@ for (const theme of ['light', 'dark']) {
 // nothing (or that is switched off) is a bug in the story, so this walks every one of them.
 {
   // Props with no control on purpose: uncontrolled starting state and change callbacks.
-  const NO_CONTROL = new Set(['defaultSelected', 'onChange']);
+  const NO_CONTROL = new Set([
+    'defaultSelected',
+    'onChange',
+    // NavBar: slots and state shown in the props table without a control.
+    ...['logo', 'children', 'languageLabel', 'languageMenu', 'utilities', 'actions'],
+    ...['compactActions', 'menu', 'menuSelectedKey', 'menuActions', 'isMenuOpen'],
+    ...['defaultMenuOpen', 'onMenuOpenChange', 'skipLabel', 'skipHref', 'navLabel'],
+  ]);
   const firstOf = new Map();
   for (const s of componentStories) if (!firstOf.has(s.title)) firstOf.set(s.title, s.id);
   for (const [title, id] of firstOf) {
@@ -2602,6 +2610,7 @@ for (const theme of ['light', 'dark']) {
   await phone.page.getByRole('button', { name: 'Open dialog' }).click();
   const ps = phone.page.getByRole('dialog', { name: 'Dialog title' });
   await ps.waitFor();
+  await phone.page.waitForTimeout(400); // the sheet slides up first
   const pb = await ps.boundingBox();
   t.check(
     'Dialog on a phone: opens as a BottomSheet, full width, at the bottom of the screen',
@@ -3058,30 +3067,139 @@ for (const theme of ['light', 'dark']) {
   await lang.context.close();
 }
 
-// ─── Docs pages: body text is 16/24, never 20px (every Autodocs page and the Introduction) ───
+// ─── Slide-up motion: BottomSheet and NavBarMenu slide up in and down out (not on reduced motion) ──
+{
+  // Samples the dialog's top edge on every frame while `act` runs, and returns the samples.
+  const frames = async (page, act) => {
+    await page.evaluate(() => {
+      window.__tops = [];
+      window.__run = true;
+      const tick = () => {
+        const d = document.querySelector('[role="dialog"]');
+        window.__tops.push(d ? Math.round(d.getBoundingClientRect().top) : null);
+        if (window.__run) requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    await act();
+    await page.waitForTimeout(700);
+    return page.evaluate(() => {
+      window.__run = false;
+      return window.__tops;
+    });
+  };
+  const cases = [
+    ['BottomSheet', 'components-bottomsheet--from-a-button', 'Open sheet'],
+    ['NavBarMenu', 'components-navbar--playground', 'Open menu'],
+  ];
+  for (const [name, id, button] of cases) {
+    for (const reduced of [false, true]) {
+      const o = await openStory(browser, origin, id, 'light', { width: 390, height: 844 });
+      if (reduced) await o.page.emulateMedia({ reducedMotion: 'reduce' });
+      const trigger = o.page.getByRole('button', { name: button, exact: true });
+      const inn = (await frames(o.page, () => trigger.click())).filter((v) => v !== null);
+      const settled = inn.at(-1);
+      const slid = inn[0] - settled > 100 && inn.some((v) => v > settled && v < inn[0]);
+      const rises = inn.every((v, i) => i === 0 || v <= inn[i - 1]);
+      t.check(
+        reduced
+          ? `${name}: with reduced motion it does not slide in`
+          : `${name}: slides up into place (from below the screen, never backwards)`,
+        reduced ? inn.every((v) => v === settled) : slid && rises,
+        reduced ? 'no movement' : 'a slide up',
+        [inn[0], settled, inn.length],
+      );
+      await o.page.waitForTimeout(300);
+      const out = await frames(o.page, () => o.page.keyboard.press('Escape'));
+      const start = out[0];
+      const gone = out.indexOf(null);
+      const down = out.slice(0, gone < 0 ? out.length : gone);
+      t.check(
+        reduced
+          ? `${name}: with reduced motion it does not slide out`
+          : `${name}: slides back down when it closes`,
+        gone > 0 &&
+          (reduced
+            ? down.every((v) => v === start)
+            : down.at(-1) > start + 50 && down.every((v, i) => i === 0 || v >= down[i - 1])),
+        reduced ? 'no movement' : 'a slide down',
+        [start, down.at(-1), gone],
+      );
+      await o.context.close();
+    }
+  }
+}
+
+// ─── Docs pages (every Autodocs page and the Introduction), in Light and Dark ───────────────────
+// Body text is 16/24, the theme switcher works (the Introduction has no story, so it needs its own
+// follow), the page passes axe, and every row of a props table has a description.
 {
   const index = await (await fetch(`${origin}/index.json`)).json();
   const pages = Object.values(index.entries).filter((e) => e.type === 'docs');
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const wrong = [];
-  for (const d of pages) {
-    const page = await context.newPage();
-    await page.goto(`${origin}/iframe.html?viewMode=docs&id=${d.id}`);
-    await page.locator('.sbdocs-content').waitFor();
-    const sizes = await page.evaluate(() =>
-      [...document.querySelectorAll('.sbdocs-content p, .sbdocs-content li')]
-        .filter((e) => !e.closest('.sb-unstyled'))
-        .map((e) => getComputedStyle(e).fontSize + '/' + getComputedStyle(e).lineHeight),
-    );
-    if (sizes.some((z) => z !== '16px/24px')) wrong.push([d.id, [...new Set(sizes)]]);
-    await page.close();
+  const axePath = path.join(root, 'node_modules/axe-core/axe.min.js');
+  const wrong = { size: [], theme: [], axe: [], described: [] };
+  for (const theme of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    for (const d of pages) {
+      const page = await context.newPage();
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${d.id}&globals=theme:${theme}`);
+      await page.locator('.sbdocs-content').waitFor();
+      await page.waitForTimeout(600);
+      await page.addScriptTag({ path: axePath });
+      const r = await page.evaluate(async () => {
+        const ax = await window.axe.run(document.querySelector('.sbdocs-content'), {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        });
+        const wrapper = getComputedStyle(document.querySelector('.sbdocs-wrapper'));
+        const probe = document.createElement('div');
+        probe.style.backgroundColor = 'var(--color-surface-base)';
+        document.body.append(probe);
+        const surface = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return {
+          sizes: [...document.querySelectorAll('.sbdocs-content p, .sbdocs-content li')]
+            .filter((e) => !e.closest('.sb-unstyled'))
+            .map((e) => getComputedStyle(e).fontSize + '/' + getComputedStyle(e).lineHeight),
+          attr: document.documentElement.getAttribute('data-theme'),
+          bgOk: wrapper.backgroundColor === surface,
+          axe: ax.violations.map((v) => v.id + ' ×' + v.nodes.length),
+          undescribed: [...document.querySelectorAll('.docblock-argstable tbody tr')]
+            .filter((tr) => (tr.querySelectorAll('td')[1]?.textContent ?? '').trim().length < 3)
+            .map((tr) => tr.querySelector('td')?.textContent.trim().split(/\s/)[0]),
+        };
+      });
+      if (r.sizes.some((z) => z !== '16px/24px')) wrong.size.push(`${d.id} ${theme}`);
+      if (r.attr !== theme || !r.bgOk) wrong.theme.push(`${d.id} ${theme} ${r.attr}`);
+      if (r.axe.length) wrong.axe.push(`${d.id} ${theme}: ${r.axe.join(', ')}`);
+      if (theme === 'light' && r.undescribed.length)
+        wrong.described.push(`${d.id}: ${r.undescribed.join(', ')}`);
+      await page.close();
+    }
+    await context.close();
   }
-  await context.close();
   t.check(
     `Docs pages: paragraphs and lists are 16/24 on all ${pages.length} pages`,
-    wrong.length === 0,
+    wrong.size.length === 0,
     '16px/24px',
-    wrong,
+    wrong.size,
+  );
+  t.check(
+    'Docs pages: Light and Dark follow the theme switcher, the Introduction included',
+    wrong.theme.length === 0,
+    'data-theme and Surface/Base',
+    wrong.theme,
+  );
+  t.check(
+    'Docs pages: no axe violations in either theme',
+    wrong.axe.length === 0,
+    'none',
+    wrong.axe,
+  );
+  t.check(
+    'Docs pages: every row of a props table has a description',
+    wrong.described.length === 0,
+    'described',
+    wrong.described,
   );
 }
 

@@ -20,12 +20,17 @@ export interface NavBarMenuProps {
 }
 
 // Fills the screen below the 56px bar (top-14) on Surface/Base, in the overlay layer, with no
-// scrim. It fades in at duration-moderate (ease-enter) and out at duration-fast (ease-exit); there
-// is no slide, so reduced motion keeps the same fade.
+// scrim. It fades in at duration-moderate (ease-enter) and out at duration-fast (ease-exit), and
+// the menu slides up from below with it (decision 049). Reduced motion keeps only the fade.
 const overlay =
-  'fixed inset-x-0 top-14 bottom-0 z-overlay flex bg-base transition-opacity duration-moderate ' +
+  'fixed inset-x-0 top-14 bottom-0 z-overlay flex overflow-hidden bg-base transition-opacity duration-moderate ' +
   'data-entering:opacity-0 data-entering:ease-enter data-exiting:opacity-0 ' +
   'data-exiting:duration-fast data-exiting:ease-exit';
+
+const slide =
+  'motion-safe:transition-transform motion-safe:duration-moderate motion-safe:ease-enter ' +
+  'motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full ' +
+  'motion-safe:data-exiting:duration-fast motion-safe:data-exiting:ease-exit';
 
 // The Layout margin at the sides (space-4, space-8 from md), space-6 at the top and space-8 at the
 // bottom. It scrolls when the links are taller than the screen.
@@ -71,7 +76,7 @@ export function NavBarMenu({
       isDismissable={false}
       className={overlay}
     >
-      <Modal className="flex min-h-0 w-full outline-none">
+      <Modal className={`flex min-h-0 w-full outline-none ${slide}`}>
         <AriaDialog aria-label="Menu" className={dialog}>
           <nav aria-label="Main">
             <MenuSizeContext.Provider value="lg">

@@ -13,6 +13,7 @@ export interface MenuItemProps extends Pick<
   AriaMenuItemProps,
   'id' | 'onAction' | 'href' | 'hrefLang' | 'target' | 'rel' | 'isDisabled' | 'textValue'
 > {
+  /** The item's text. Figma's `✏️ label`. It is also the typeahead text unless `textValue` is set. */
   label: string;
   /** Takes the Menu's size when left out. Use the same size as the Menu. */
   size?: MenuSize;

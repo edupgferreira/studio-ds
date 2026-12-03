@@ -15,6 +15,7 @@ import type { IconComponent } from '../../utils/icon';
 export interface TagProps extends Pick<AriaTagProps, 'href' | 'target' | 'rel'> {
   /** Identifies the tag. It is what `onRemove` on the TagGroup receives. */
   id: Key;
+  /** The tag's text. Figma's `✏️ label`. */
   label: string;
   /** default is outlined; the others are filled. */
   variant?:

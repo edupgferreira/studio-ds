@@ -15,6 +15,7 @@ export interface BottomSheetProps extends Pick<
   title: string;
   /** The handle is decorative: swiping down is only a shortcut. */
   showHandle?: boolean;
+  /** Shows the header row (title and CloseButton). Off, the title still names the sheet for screen readers. */
   showHeader?: boolean;
   /** Hides the CloseButton. Figma's `showClose`, turned round. Keep another way to close it. */
   hideClose?: boolean;

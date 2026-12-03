@@ -13,6 +13,7 @@ export interface ButtonProps extends Omit<
   variant?: 'primary' | 'subtle' | 'secondary' | 'tertiary' | 'danger' | 'highlight';
   /** sm (32px) is for desktop only; md is 40px with a 48px touch target; lg is 48px. */
   size?: 'sm' | 'md' | 'lg';
+  /** The button's text. Figma's `✏️ label`. */
   label: string;
   /** An icon component, for example a lucide-react icon. */
   iconBefore?: IconComponent;

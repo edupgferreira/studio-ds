@@ -1,6 +1,7 @@
 import { Header } from 'react-aria-components';
 
 export interface MenuSectionHeaderProps {
+  /** The group's name. It also names the group for screen readers. */
   label: string;
 }
 

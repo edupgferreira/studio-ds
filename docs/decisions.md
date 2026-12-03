@@ -602,3 +602,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - With it off, render no check and reserve no space. With it on, render the check for the selected item and keep the space for the rest.
   - `aria-selected` and `aria-current` are unchanged.
   - Update the stories, with one showing `showCheck` on, and the geometry checks.
+
+## 061 · 4px between MenuItems in a Menu
+- **Decision:**
+  - MenuItems in a Menu sit 4px apart (`space-1`), set on the Menu's `children` slot in all three sizes. The padding stays 8px.
+  - Every Menu instance (Select, Autocomplete, the language Menu, the examples) follows it.
+  - The Menu set keeps its 24px bottom inset.
+  - The Menu and MenuItem descriptions, the Menu Properties note and the MenuItem doc block say so.
+- **Why:** with no gap, the hover fill of one item touched the selected fill of the next, and they read as one block.
+- **Not yet:** BottomSheet's menu variant still has no gap between its MenuItems. NavBarMenu already uses `space-2`.
+- **For Claude Code:** add `gap-1` (`space-1`) between items in Menu and in Select's and Autocomplete's lists. Section headers and Dividers sit in the same flow. Update the geometry checks (item positions, list heights).

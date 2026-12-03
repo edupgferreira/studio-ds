@@ -3,6 +3,7 @@
 // and mouse work. Every story also gets an axe run (WCAG 2.1 A and AA) and a console check.
 //
 //   pnpm build:ui && pnpm components:check     needs Playwright (see harness.mjs)
+import fs from 'node:fs';
 import path from 'node:path';
 import { start, openStory, axeViolations, reporter, root } from './harness.mjs';
 
@@ -3877,6 +3878,58 @@ for (const theme of ['light', 'dark']) {
       await ty.page.locator('input').first().getAttribute('type'),
     );
     await ty.context.close();
+  }
+
+  // Docs props tables: no "propertyName*" rows (an index signature in React Aria's types), and the
+  // Input's label props only show with revealable, grouped under Accessibility labels.
+  {
+    const ids = Object.values(
+      JSON.parse(
+        fs.readFileSync(path.join(root, 'packages/ui/storybook-static/index.json'), 'utf8'),
+      ).entries,
+    )
+      .filter((e) => e.type === 'docs' && e.id.startsWith('components-'))
+      .map((e) => e.id);
+    for (const id of ids) {
+      const page = await browser.newPage();
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}`);
+      await page
+        .waitForSelector('table.docblock-argstable tbody tr', { timeout: 15000 })
+        .catch(() => {});
+      const names = await page.evaluate(() =>
+        [...document.querySelectorAll('table.docblock-argstable tbody tr')].map(
+          (r) => r.querySelector('td')?.innerText.trim() ?? '',
+        ),
+      );
+      t.check(
+        `${id}: props table has no propertyName rows`,
+        !names.some((n) => /propertyName/i.test(n)),
+        'none',
+        names.filter((n) => /propertyName/i.test(n)),
+      );
+      await page.close();
+    }
+    const ip = await browser.newPage();
+    await ip.goto(`${origin}/iframe.html?viewMode=story&id=components-input--playground`);
+    await ip.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.currentRender?.story);
+    const at = await ip.evaluate(() => {
+      const a = window.__STORYBOOK_PREVIEW__.currentRender.story.argTypes;
+      return ['revealable', 'showPasswordLabel', 'hidePasswordLabel'].map((k) => [
+        k,
+        a[k]?.if,
+        a[k]?.table?.category,
+      ]);
+    });
+    t.check(
+      'Input docs: label props depend on revealable, in Accessibility labels',
+      at[1][1]?.arg === 'revealable' &&
+        at[2][1]?.arg === 'revealable' &&
+        at[1][2] === 'Accessibility labels' &&
+        at[2][2] === 'Accessibility labels',
+      'if revealable, category Accessibility labels',
+      at,
+    );
+    await ip.close();
   }
 
   // revealable: the show/hide button at the end of a password field (Figma Types section)

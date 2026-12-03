@@ -54,9 +54,17 @@ const meta = {
     iconBefore: fieldIconControl,
     // Code only (Figma has no type variant). A select, so the options are the six real types.
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'search'] },
-    revealable: { control: 'boolean' },
-    showPasswordLabel: { control: 'text' },
-    hidePasswordLabel: { control: 'text' },
+    revealable: { control: 'boolean', if: { arg: 'clearable', truthy: false } },
+    showPasswordLabel: {
+      control: 'text',
+      if: { arg: 'revealable' },
+      table: { category: 'Accessibility labels', defaultValue: { summary: 'Show password' } },
+    },
+    hidePasswordLabel: {
+      control: 'text',
+      if: { arg: 'revealable' },
+      table: { category: 'Accessibility labels', defaultValue: { summary: 'Hide password' } },
+    },
     autoComplete: { control: 'text' },
     clearable: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
@@ -189,6 +197,7 @@ export const TypeSearch: Story = {
 };
 
 export const TypePassword: Story = {
+  args: { revealable: true },
   name: 'Type: password',
   render: (args) => (
     <div className="max-w-xs">
@@ -207,6 +216,7 @@ export const TypePassword: Story = {
 };
 
 export const TypePasswordShown: Story = {
+  args: { revealable: true },
   name: 'Type: password, shown',
   render: (args) => (
     <div className="max-w-xs">

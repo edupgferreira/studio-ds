@@ -70,8 +70,8 @@ export interface InputProps extends Pick<
    */
   type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search';
   /**
-   * For `type="password"`: a show/hide IconButton (sm, tertiary, circle) at the end of the field,
-   * eye while the text is hidden and eye-off while it shows. Not used together with `clearable`.
+   * Shows the eye button that shows or hides the password (IconButton sm, tertiary, circle, at the
+   * end of the field). For `type="password"`. It doesn't show when `clearable` is on.
    */
   revealable?: boolean;
   /** The reveal button's `aria-label` while the password is hidden. Set it to translate it. */

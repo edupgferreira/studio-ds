@@ -629,3 +629,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - This is MenuItem's `checkbox` mode from the build order. In a Select with `isMulti`, render the options with `selection="checkbox"`: React Aria `ListBox` with `selectionMode="multiple"`, and each item showing a Checkbox (sm, or md in lg items) that reflects `isSelected`, with no fill and the regular text style.
   - The Checkbox is decorative (`aria-hidden`), because `aria-selected` on the option carries the state.
   - Keep the list open after each pick, keep Backspace removing the last Tag, and add a story and checks for it.
+
+## 064 · Slots never clip
+- **Decision:** every slot in Components has Clip content off, like doc frames and component sets. This covers ModalOverlay's `children` (both placements), Dialog's `children` (sm, md, lg), BottomSheet's `children` (dialog variant) and the instances on the Dialog and BottomSheet pages. Drafts are left as they are.
+- **Why:** a clipping slot hid the Dialog's and BottomSheet's shadow inside ModalOverlay, and would cut the FocusRing halo of a field placed at the edge of a Dialog body.
+- **Code:** nothing to change. Dialog has no `overflow`. BottomSheet scrolls with `overflow-y-auto` on the panel itself, which doesn't clip the panel's own shadow, and its `space-4` side padding is wider than the 6px outside FocusRing.

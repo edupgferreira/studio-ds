@@ -6116,15 +6116,19 @@ for (const theme of ['light', 'dark']) {
     `Autocomplete error (${theme}): Border/Danger/Default, a 20px Icon/Danger/Default StatusIcon, a Text/Danger/Default message, aria-invalid`,
     ere['border-top-color'] === (await bd('Border/Danger/Default')) &&
       eri.some(
-        (i) => /circle-alert/.test(i.cls) && i.w === 20 && i.hidden === 'true' && i.color === '__',
+        (i) =>
+          /circle-exclamation-point/.test(i.cls) &&
+          i.w === 20 &&
+          i.hidden === 'true' &&
+          i.color === '__',
       ) === false &&
-      eri.filter((i) => /circle-alert/.test(i.cls)).length === 1 &&
+      eri.filter((i) => /circle-exclamation-point/.test(i.cls)).length === 1 &&
       erd.color === (await fg('Text/Danger/Default')) &&
       (await er.input.getAttribute('aria-invalid')) === 'true',
     'error',
     [ere, eri],
   );
-  const alertColor = eri.find((i) => /circle-alert/.test(i.cls))?.color;
+  const alertColor = eri.find((i) => /circle-exclamation-point/.test(i.cls))?.color;
   t.check(
     `Autocomplete error (${theme}): the StatusIcon is Icon/Danger/Default`,
     alertColor === (await resolve('color', 'var(--color-icon-danger-default)')),

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Star, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Star, Trash } from 'lucide-react';
 import { iconArg, menuItemIconControl } from '../../utils/docsProps';
 import { MenuPanel } from '../Menu/Menu';
 import { MenuItem, MenuSection, type MenuItemProps } from './MenuItem';
@@ -128,7 +128,7 @@ export const Parts: Story = {
         <MenuItem id="copy" label="Duplicate" iconBefore={Copy} description="Makes a copy" />
         <MenuItem id="star" label="Star" iconBefore={Star} tag="New" />
         <MenuItem id="off" label="Disabled" isDisabled />
-        <MenuItem id="delete" label="Delete project" iconBefore={Trash2} variant="danger" />
+        <MenuItem id="delete" label="Delete project" iconBefore={Trash} variant="danger" />
       </MenuPanel>
     </div>
   ),

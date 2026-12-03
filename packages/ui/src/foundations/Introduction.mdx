@@ -12,22 +12,74 @@ import { Logo } from '../components/Logo';
 
 <div className="sb-unstyled flex max-w-page flex-col gap-6 pt-2">
   <p className="body-md-regular text-neutral-subtle">
-    The Eduardo Ferreira Studio design system (the logo reads “ef”) in code: React components built
-    from tokens generated out of Figma. Every value you see here comes from a token, so the pages
-    cannot disagree with the build.
+    React components built from tokens generated out of Figma. Every value you see here comes from a
+    token, so the pages cannot disagree with the build.
   </p>
 </div>
 
 <div className="sb-unstyled mt-6 flex max-w-page flex-col gap-1 rounded-md border border-highlight-default bg-highlight-subtlest p-4">
   <p className="heading-lg-bold text-neutral-default">The stack</p>
+  <ul className="body-md-regular text-neutral-subtle list-disc pl-6">
+    <li>
+      <span className="body-md-semibold text-neutral-default">React</span>
+    </li>
+    <li>
+      <span className="body-md-semibold text-neutral-default">React Aria Components</span> for
+      behaviour and accessibility
+    </li>
+    <li>
+      <span className="body-md-semibold text-neutral-default">Tailwind CSS v4</span> for styling
+    </li>
+    <li>
+      <span className="body-md-semibold text-neutral-default">Storybook</span> for these pages
+    </li>
+  </ul>
   <p className="body-md-regular text-neutral-subtle">
-    <span className="body-md-semibold text-neutral-default">React</span>,{' '}
-    <span className="body-md-semibold text-neutral-default">React Aria Components</span> for
-    behaviour and accessibility,{' '}
-    <span className="body-md-semibold text-neutral-default">Tailwind CSS v4</span> for styling,{' '}
-    <span className="body-md-semibold text-neutral-default">Storybook</span> for these pages and{' '}
-    <span className="body-md-semibold text-neutral-default">Figma</span> as the source of truth.
+    <span className="body-md-semibold text-neutral-default">Figma</span> is the source of truth.
   </p>
+</div>
+
+## Figma files
+
+<div className="sb-unstyled flex flex-col gap-4">
+  <p className="body-md-regular text-neutral-subtle max-w-page">
+    The three official Figma files are the source of truth. They open in a new tab.
+  </p>
+  <div className="doc-cards">
+    <a
+      href="https://www.figma.com/design/wnZw8bbbrDSmkwSTbDGtl9"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border border-neutral-subtle bg-base hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="body-md-bold text-neutral-default">Studio DS – Foundations</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Variables, text and effect styles, and the docs kit.
+      </span>
+    </a>
+    <a
+      href="https://www.figma.com/design/USzxlnwDtPdVNDUKOAE3YL"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border border-neutral-subtle bg-base hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="body-md-bold text-neutral-default">Studio DS – Icons & Media</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        The icon library and the illustrations.
+      </span>
+    </a>
+    <a
+      href="https://www.figma.com/design/GxqI3smoGzUIyWJlTQgHaH"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border border-neutral-subtle bg-base hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover flex flex-col gap-2 rounded-md p-4"
+    >
+      <span className="body-md-bold text-neutral-default">Studio DS – Components</span>
+      <span className="body-sm-regular text-neutral-subtle">
+        Every component, with its specification in the description.
+      </span>
+    </a>
+  </div>
 </div>
 
 ## Foundations

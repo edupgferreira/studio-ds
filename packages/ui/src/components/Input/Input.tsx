@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { CircleAlert, Eye, EyeOff } from 'lucide-react';
+import { CircleExclamationPoint, Eye, EyeOff } from 'lucide-react';
 import {
   Group,
   Input as AriaInput,
@@ -152,7 +152,10 @@ export function Input({
                   className={cx(fieldInput, fieldTextSizes[size])}
                 />
                 {invalid && (
-                  <CircleAlert aria-hidden className="size-5 shrink-0 icon-danger-default" />
+                  <CircleExclamationPoint
+                    aria-hidden
+                    className="size-5 shrink-0 icon-danger-default"
+                  />
                 )}
                 {clearable && !isEmpty && !isReadOnly && <CloseButton label="Clear" size="sm" />}
                 {reveal && (

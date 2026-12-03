@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { CircleAlert, Search } from 'lucide-react';
+import { CircleExclamationPoint, Search } from 'lucide-react';
 import {
   Autocomplete as AriaAutocomplete,
   Group,
@@ -190,7 +190,10 @@ export function Autocomplete({
                   />
                   {isLoading && <Spinner size="md" />}
                   {invalid && (
-                    <CircleAlert aria-hidden className="size-5 shrink-0 icon-danger-default" />
+                    <CircleExclamationPoint
+                      aria-hidden
+                      className="size-5 shrink-0 icon-danger-default"
+                    />
                   )}
                   {clearable && !isEmpty && <CloseButton label="Clear" size="sm" />}
                 </Group>

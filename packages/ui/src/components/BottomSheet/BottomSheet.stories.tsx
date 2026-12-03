@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Trash } from 'lucide-react';
 import { DialogTrigger } from 'react-aria-components';
 import { Button } from '../Button';
 import { MenuItem } from '../MenuItem';
@@ -66,7 +66,7 @@ const items = (
   <>
     <MenuItem id="edit" label="Edit" iconBefore={Pencil} />
     <MenuItem id="copy" label="Duplicate" iconBefore={Copy} />
-    <MenuItem id="delete" label="Delete project" iconBefore={Trash2} variant="danger" />
+    <MenuItem id="delete" label="Delete project" iconBefore={Trash} variant="danger" />
   </>
 );
 const body = <p>Explain what happens next in one or two short sentences.</p>;

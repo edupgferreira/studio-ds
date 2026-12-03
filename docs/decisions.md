@@ -416,3 +416,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The tighter fill sits closer to the label.
   - With the gap equal to the padding, every fill edge sits 8px from its label and 8px from the next fill, and labels sit `space-6` (24px) apart. A 4px gap would bring neighbouring fills close enough to read as one segmented control.
 - **For Claude Code:** NavBarItem sm is `px-2`, md is `px-3`; the chevron is `icon-neutral-subtle`, or `icon-neutral-default` when selected.
+
+## 045 · LanguageButton padding: a NavBar-only exception
+- **Decision:** in the lg NavBar, the LanguageButton (tertiary md Button: globe, "EN", chevron-down) has `space-2` (8px) side padding instead of the Button's `space-4`. Its height (40px), radius, gap, touch target and focus ring stay the Button's. Nothing else changes: Button keeps `px-4` everywhere else, and there is no new public Button size or variant. The full bar now needs 774px.
+- **Why:** every item in the bar now has the same 8px side padding as the NavBarItems, so the hover fills line up. It's a tertiary Button, so the padding only shows on hover and press.
+- **For Claude Code:** keep Button closed (no `className` prop). Implement the exception inside NavBar, for example a NavBar-internal `LanguageButton` built from React Aria's `Button` and Button's own style map with `px-2` in place of `px-4`, or an internal-only option that isn't exported or shown in Button's docs. Note the exception in the NavBar story docs.

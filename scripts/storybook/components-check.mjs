@@ -2759,6 +2759,38 @@ for (const theme of ['light', 'dark']) {
     'scrim',
     scrim,
   );
+  const overlayFilter = () =>
+    page.evaluate(() => {
+      let e = document.querySelector('[role=dialog]');
+      while (e && e !== document.body) {
+        const cs = getComputedStyle(e);
+        if (cs.position === 'fixed')
+          return { bf: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor };
+        e = e.parentElement;
+      }
+      return null;
+    });
+  const blurOn = await overlayFilter();
+  t.check(
+    'Dialog opened: the scrim blurs what is behind it (blur-scrim, blur(2px), decision 065)',
+    blurOn && blurOn.bf === 'blur(2px)',
+    'blur(2px)',
+    blurOn,
+  );
+  {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+    });
+    const blurOff = await overlayFilter();
+    t.check(
+      'Dialog opened, reduced transparency: the backdrop blur is off and the scrim keeps its dim',
+      blurOff && blurOff.bf === 'none' && blurOff.bg === scrim.bg,
+      'none, same dim',
+      blurOff,
+    );
+    await cdp.detach();
+  }
   const inert = await page.evaluate(() =>
     document.getElementById('storybook-root')?.hasAttribute('inert'),
   );
@@ -2983,6 +3015,33 @@ for (const theme of ['light', 'dark']) {
   });
   const bh = await css(base.page.locator('header'), ['height']);
   t.check(`NavBar base (${theme}): 56px tall`, bh.height === '56px', '56px', bh);
+  {
+    const bar = base.page.locator('header').first();
+    const barCss = await css(bar, ['background-color', 'backdrop-filter']);
+    t.check(
+      `NavBar base (${theme}): Blur Strong fill (92%) with blur-bar`,
+      barCss['background-color'] ===
+        (theme === 'light' ? 'rgba(255, 255, 255, 0.92)' : 'rgba(19, 18, 22, 0.92)') &&
+        barCss['backdrop-filter'] !== 'none',
+      theme,
+      barCss,
+    );
+    const cdp = await base.context.newCDPSession(base.page);
+    await cdp.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+    });
+    const rt = await css(bar, ['background-color', 'backdrop-filter']);
+    t.check(
+      `NavBar base (${theme}), reduced transparency: no blur and Surface/Base fill`,
+      rt['backdrop-filter'] === 'none' &&
+        rt['background-color'] ===
+          (await resolver(base.page)('background-color', 'var(--color-surface-base)')),
+      'Surface/Base',
+      rt,
+    );
+    await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+    await cdp.detach();
+  }
   const bres = resolver(base.page);
   const bn = await css(base.page.getByRole('navigation', { name: 'Main' }), ['padding-left']);
   t.check(

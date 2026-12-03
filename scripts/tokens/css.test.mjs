@@ -39,7 +39,8 @@ const block = (text, opener) => {
 
 const primitiveDecls = declarations(css['primitive.css']);
 const lightDecls = declarations(block(css['semantic.css'], ':root'));
-const darkDecls = declarations(block(css['semantic.css'], '[data-theme="dark"]'));
+// The opener starts with a newline: the file's header comment also names [data-theme="dark"].
+const darkDecls = declarations(block(css['semantic.css'], '\n[data-theme="dark"] {'));
 const layoutBase = declarations(block(css['layout.css'], ':root'));
 
 test.describe('generated files', () => {
@@ -74,7 +75,7 @@ test.describe('generated files', () => {
     for (const [name, text] of [
       ['primitive :root', block(css['primitive.css'], ':root')],
       ['semantic Light', block(css['semantic.css'], ':root')],
-      ['semantic Dark', block(css['semantic.css'], '[data-theme="dark"]')],
+      ['semantic Dark', block(css['semantic.css'], '\n[data-theme="dark"] {')],
       ['layout base', block(css['layout.css'], ':root')],
     ]) {
       const names = [...text.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]);
@@ -136,7 +137,7 @@ test.describe('references', () => {
       } else {
         assert.match(
           value,
-          /^var\(--color-(neutral-(light|dark)|green|amber|red|blue|violet|orchid|alpha-(black|white))-\d+\)$/,
+          /^var\(--color-(neutral-(light|dark)|green|amber|red|blue|violet|orchid|alpha-(black|white|neutral-dark))-\d+\)$/,
           name,
         );
       }
@@ -202,9 +203,26 @@ test.describe('units and values', () => {
 
   test('blur is the CSS radius: half of the Figma value', () => {
     assert.deepEqual(
-      ['sm', 'md', 'lg'].map((k) => v(`--blur-${k}`)),
-      ['8px', '12px', '20px'],
+      ['xs', 'sm', 'md', 'lg'].map((k) => v(`--blur-${k}`)),
+      ['2px', '8px', '12px', '20px'],
     );
+  });
+
+  test('decision 065: the new alpha steps and the frosted fills', () => {
+    assert.equal(primitiveDecls['--color-alpha-white-92'], '#ffffffeb');
+    assert.equal(primitiveDecls['--color-alpha-neutral-dark-64'], '#131216a3');
+    assert.equal(primitiveDecls['--color-alpha-neutral-dark-92'], '#131216eb');
+    // Neutral Dark 0 is the Dark page.
+    assert.equal(primitiveDecls['--color-neutral-dark-0'], '#131216');
+    assert.equal(lightDecls['--color-surface-blur-strong'], 'var(--color-alpha-white-92)');
+    assert.equal(darkDecls['--color-surface-blur-strong'], 'var(--color-alpha-neutral-dark-92)');
+    assert.equal(lightDecls['--color-surface-blur'], 'var(--color-alpha-white-64)');
+    assert.equal(darkDecls['--color-surface-blur'], 'var(--color-alpha-neutral-dark-64)');
+    // The scrim, Blur Subtle and Blur On Solid keep their values.
+    assert.equal(lightDecls['--color-surface-scrim'], 'var(--color-alpha-black-40)');
+    assert.equal(darkDecls['--color-surface-scrim'], 'var(--color-alpha-black-64)');
+    assert.equal(darkDecls['--color-surface-blur-subtle'], 'var(--color-alpha-black-32)');
+    assert.equal(darkDecls['--color-surface-blur-on-solid'], 'var(--color-alpha-white-8)');
   });
 
   test('motion has units and the documented curves', () => {
@@ -240,7 +258,7 @@ test.describe('units and values', () => {
 
   test('colours are lower-case hex, and every ramp is complete', () => {
     const colours = Object.entries(primitiveDecls).filter(([k]) => k.startsWith('--color-'));
-    assert.equal(colours.length, 128);
+    assert.equal(colours.length, 131);
     for (const [k, value] of colours) assert.match(value, /^#[0-9a-f]{6}([0-9a-f]{2})?$/, k);
   });
 });

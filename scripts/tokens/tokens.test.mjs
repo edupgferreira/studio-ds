@@ -45,13 +45,13 @@ test.describe('inventory', () => {
     assert.deepEqual(
       data.collections.map((c) => [c.name, c.modes, c.variables.length]),
       [
-        ['Primitive', ['Global'], 230],
+        ['Primitive', ['Global'], 234],
         ['Semantic', ['Light', 'Dark'], 111],
         ['Layout', ['base', 'md', 'lg'], 14],
       ],
     );
     assert.equal(textStyles.length, 32);
-    assert.equal(effectStyles.length, 16);
+    assert.equal(effectStyles.length, 18);
   });
 
   test('primitive groups have the expected sizes', () => {
@@ -82,8 +82,8 @@ test.describe('inventory', () => {
       'Border width': 3,
       Breakpoint: 4,
       Container: 5,
-      'Color/Alpha': 30,
-      Blur: 3,
+      'Color/Alpha': 33,
+      Blur: 4,
       Duration: 4,
       Easing: 4,
       Delay: 1,
@@ -351,14 +351,14 @@ test.describe('text styles', () => {
 });
 
 test.describe('effect styles', () => {
-  test('names are shadows/{light,dark}/{xs..xl} and blur/{light,dark}/{bar,raised,floating}', () => {
+  test('names are shadows/{light,dark}/{xs..xl} and blur/{light,dark}/{bar,raised,floating,scrim}', () => {
     const names = effectStyles.map((s) => s.name).sort();
     const expected = [
       ...['light', 'dark'].flatMap((m) =>
         ['xs', 'sm', 'md', 'lg', 'xl'].map((s) => `shadows/${m}/${s}`),
       ),
       ...['light', 'dark'].flatMap((m) =>
-        ['bar', 'raised', 'floating'].map((s) => `blur/${m}/${s}`),
+        ['bar', 'raised', 'floating', 'scrim'].map((s) => `blur/${m}/${s}`),
       ),
     ].sort();
     assert.deepEqual(names, expected);

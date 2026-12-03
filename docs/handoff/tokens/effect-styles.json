@@ -424,7 +424,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur and a Border/Neutral/Subtle bottom border. Tailwind: blur-bar (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar), and a Border/Neutral/Subtle bottom border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
   },
   {
     "name": "blur/light/raised",
@@ -473,7 +473,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": "Background blur 24 (Blur/blur-md) plus shadows/light/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/light/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/light/floating",
@@ -522,7 +522,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/4"
     },
-    "description": "Background blur 40 (Blur/blur-lg) plus shadows/light/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/light/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/dark/bar",
@@ -539,7 +539,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur and a Border/Neutral/Subtle bottom border. Tailwind: blur-bar (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar), and a Border/Neutral/Subtle bottom border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
   },
   {
     "name": "blur/dark/raised",
@@ -588,7 +588,7 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": "Background blur 24 (Blur/blur-md) plus shadows/dark/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 24 (Blur/blur-md) plus shadows/dark/sm. Raised cards, tiles and illustration panels. Pair with Surface/Blur and Border/Neutral/Blur. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-raised (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
   },
   {
     "name": "blur/dark/floating",
@@ -637,6 +637,40 @@
     "boundVariables": {
       "effects": "Color/Alpha/Black/24"
     },
-    "description": "Background blur 40 (Blur/blur-lg) plus shadows/dark/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg) plus shadows/dark/md. FABs, floating nav and popovers. Pair with Surface/Blur (or Surface/Blur Strong for dense text) and Border/Neutral/Blur. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-floating (a background blur at half the Figma radius, plus the same shadow; it switches with the theme)."
+  },
+  {
+    "name": "blur/light/scrim",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 4,
+        "boundVariables": {
+          "radius": "Blur/blur-xs"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Blur/blur-xs"
+    },
+    "description": "Background blur 4 (Blur/blur-xs), no shadow. The scrim behind a Dialog or BottomSheet: ModalOverlay, on top of Surface/Scrim. With reduced transparency the blur turns off and the dim stays. Tailwind: blur-scrim (a background blur at half the Figma radius; the same in both themes)."
+  },
+  {
+    "name": "blur/dark/scrim",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 4,
+        "boundVariables": {
+          "radius": "Blur/blur-xs"
+        }
+      }
+    ],
+    "boundVariables": {
+      "effects": "Blur/blur-xs"
+    },
+    "description": "Background blur 4 (Blur/blur-xs), no shadow. The scrim behind a Dialog or BottomSheet: ModalOverlay, on top of Surface/Scrim. With reduced transparency the blur turns off and the dim stays. Tailwind: blur-scrim (a background blur at half the Figma radius; the same in both themes)."
   }
 ]

@@ -44,6 +44,7 @@ const PRIMITIVE_GROUPS = [
   { match: /^Color\/Orchid\//, title: 'Colour: Orchid' },
   { match: /^Color\/Alpha\/Black\//, title: 'Colour: Alpha Black' },
   { match: /^Color\/Alpha\/White\//, title: 'Colour: Alpha White' },
+  { match: /^Color\/Alpha\/Neutral Dark\//, title: 'Colour: Alpha Neutral Dark' },
   {
     match: /^Spacing\/space-unit$/,
     title: 'Spacing base (--spacing × N gives every space and size)',

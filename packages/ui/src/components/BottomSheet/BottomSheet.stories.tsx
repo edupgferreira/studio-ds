@@ -40,13 +40,15 @@ const meta: Meta<BottomSheetProps> = {
     docs: {
       description: {
         component: [
-          'Slides up from the bottom of the screen for a menu of actions, or as the phone version of a Dialog. Modal: it sits in a ModalOverlay, which dims the page (`Surface/Scrim`) and makes it inert.',
+          'Slides up from the bottom of the screen for a menu of actions, or as the phone version of a Dialog. Modal: it sits in a ModalOverlay, which dims the page and blurs it slightly (`Surface/Scrim` with `blur-scrim`) and makes it inert.',
           '',
           '**Motion.** The sheet slides up from below the screen over a fading scrim: in at `duration-moderate` with `ease-enter`, out at `duration-fast` with `ease-exit`. With reduced motion only the fade stays (the movement is behind `motion-safe:`).',
           '',
           '**Look.** Full width, `Surface/Overlay`, `radius-xl` on the top corners only, the large shadow. Padding `space-4` on the sides and `space-8` at the bottom, `space-3` gap. The handle area is 16px tall and always there, so the space above the header stays the same when `showHandle` is off. The handle is 40 by 4, fully round, `Border/Neutral/Default`. The header has a `heading/lg-semibold` title and a CloseButton (md).',
           '',
           '**Variants.** `menu` holds MenuItem rows (lg, 48px), any number, destructive ones in the danger variant; choosing one runs `onAction` and closes the sheet. `dialog` holds a description (`body/md/md-regular`, gap `space-4`) plus any form, card or list, and `actions`: full-width lg Buttons, stacked, the main action first (list them in the Dialog’s order; the sheet reverses them).',
+          '',
+          '**Scrim.** The ModalOverlay is `Surface/Scrim` with the scrim blur (`blur-scrim`, a 2px backdrop blur: Figma’s `blur/light/scrim` at half its radius, the same in both themes), so the page dims and softens slightly. Only the opacity fades: the blur radius is never animated. Under `prefers-reduced-transparency: reduce` the blur turns off and the dim stays.',
           '',
           '**Code.** `<DialogTrigger><Button … /><BottomSheet title actions={…}>{children}</BottomSheet></DialogTrigger>`, built on React Aria’s `ModalOverlay`, `Modal` and `Dialog` pinned to the bottom. `role="dialog"` (or `alertdialog`) with `aria-modal`, labelled by the title (an `aria-label` when `showHeader` is off). The handle is decorative: swiping down is only a shortcut, so keep the CloseButton or a Cancel button, plus Esc and tapping the scrim. Focus is trapped and returns to the trigger.',
           '',

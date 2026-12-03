@@ -15,9 +15,11 @@ export interface OverlayProps extends Pick<
 
 // ModalOverlay (Figma's Surface/Scrim layer), styled once for Dialog and BottomSheet, and not
 // exported on its own. React Aria makes the page behind it inert while it is open. It fades at
-// duration-moderate (ease-enter in, ease-exit out).
+// duration-moderate (ease-enter in, ease-exit out). The dim is Surface/Scrim with the light scrim blur
+// (blur-scrim, 2px) on top. Only the opacity fades: the blur radius is never animated (decision 065).
+// With prefers-reduced-transparency the blur is off and the dim stays.
 const overlay =
-  'fixed inset-0 z-overlay flex bg-scrim transition-opacity duration-moderate data-entering:opacity-0 ' +
+  'fixed inset-0 z-overlay flex bg-scrim blur-scrim transition-opacity duration-moderate data-entering:opacity-0 ' +
   'data-entering:ease-enter data-exiting:opacity-0 data-exiting:ease-exit';
 
 // A BottomSheet also slides: up from below the screen in, back down out. The overlay still fades.

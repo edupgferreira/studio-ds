@@ -32,7 +32,7 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 | Type scale | `text-{xs…5xl}`, `leading-*`, `tracking-*`, `font-{light,regular,semibold,bold}`, `font-{sans,mono,display}` | `text-sm`, `font-semibold` |
 | Text styles | the Figma name without its group path | `body-md-regular`, `heading-2xl-bold`, `detail-sm-light`, `link-md-semibold`, `code-xs-regular`, `field-md-regular`, `display-lg-semibold` |
 | Shadows | `shadow-{xs…xl}` | `shadow-md` (switches with the theme) |
-| Blur styles | `blur-{bar,raised,floating}` | `blur-raised` (a background blur, plus a shadow) |
+| Blur styles | `blur-{bar,raised,floating,scrim}` | `blur-raised` (a background blur, plus a shadow); `blur-scrim` is a 2px backdrop blur for the ModalOverlay, with `bg-scrim` |
 | Motion | `duration-*`, `ease-*`, `delay-tooltip` | `duration-moderate ease-enter` |
 | Breakpoints | `sm:` `md:` `lg:` `xl:` | `md:p-8` (from 768px) |
 | Opacity | `opacity-0`, `opacity-100` (no others) | `opacity-0` hides content but keeps its space |
@@ -53,6 +53,8 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 
 - **Focus ring.** Add `focus-ring-edge`, or `focus-ring-outside` for strong fills and errors, behind the variant that says when to show it: `data-focus-visible:focus-ring-edge` (React Aria), `focus-visible:…`, or `group-data-[focus-visible]:…` for a box inside a labelled control. Use `aria-invalid:focus-ring-outside` or `data-[selected]:focus-ring-outside` to switch. The line is an outline and the halo a box-shadow, so it works with or without a border, and it merges with a `shadow-*` on the same element.
 - **Touch target.** `relative touch-target` on an md control brings its hit area to 48px without changing the layout.
+- **Reduced transparency.** Under `prefers-reduced-transparency: reduce` the generated theme turns every `blur-*` utility's backdrop filter off, and makes `--color-surface-blur` and `--color-surface-blur-strong` (so `bg-blur` and `bg-blur-strong`) `Surface/Base` in both themes. `bg-scrim` keeps its dim, and `bg-blur-subtle` and `bg-blur-on-solid` keep their fill. Components write nothing for it. Browsers without `backdrop-filter` just show the fill. Never animate a blur radius.
+- **Frosted fills.** `Surface/Blur Strong` is White 92% in Light and the Dark page grey (`Neutral/Dark/0`) at 92% in Dark (the NavBar); `Surface/Blur` is White 64% and the page grey at 64%. The page-grey steps are the primitives `--color-alpha-neutral-dark-64` and `-92` (decision 065).
 - **Reduced motion.** Never write a numeric duration or a custom curve. Movement (slide, rise, scale) goes behind `motion-safe:`. The Spinner (`animate-spin`) keeps turning.
 
 ## What the lint rules block

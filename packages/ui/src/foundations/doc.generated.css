@@ -386,6 +386,15 @@
 .doc-swatch-alpha-white-80 {
   background-color: var(--color-alpha-white-80);
 }
+.doc-swatch-alpha-white-92 {
+  background-color: var(--color-alpha-white-92);
+}
+.doc-swatch-alpha-neutral-dark-64 {
+  background-color: var(--color-alpha-neutral-dark-64);
+}
+.doc-swatch-alpha-neutral-dark-92 {
+  background-color: var(--color-alpha-neutral-dark-92);
+}
 .doc-swatch-surface-base {
   background-color: var(--color-surface-base);
 }

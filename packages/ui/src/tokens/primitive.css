@@ -192,6 +192,11 @@
   --color-alpha-white-64: #ffffffa3;
   --color-alpha-white-72: #ffffffb8;
   --color-alpha-white-80: #ffffffcc;
+  --color-alpha-white-92: #ffffffeb;
+
+  /* Colour: Alpha Neutral Dark */
+  --color-alpha-neutral-dark-64: #131216a3;
+  --color-alpha-neutral-dark-92: #131216eb;
 
   /* Spacing base (--spacing × N gives every space and size) */
   --spacing: 0.25rem;
@@ -225,6 +230,7 @@
   --container-page: 80rem;
 
   /* Blur (CSS blur() radius: half of the Figma value) */
+  --blur-xs: 2px;
   --blur-sm: 8px;
   --blur-md: 12px;
   --blur-lg: 20px;

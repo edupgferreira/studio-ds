@@ -216,7 +216,7 @@ test.describe('every token has its class', () => {
 
   test('every shadow and blur style is a utility, and Light and Dark share one class', async () => {
     const shadows = ['xs', 'sm', 'md', 'lg', 'xl'].map((s) => `shadow-${s}`);
-    const blurs = ['bar', 'raised', 'floating'].map((s) => `blur-${s}`);
+    const blurs = ['bar', 'raised', 'floating', 'scrim'].map((s) => `blur-${s}`);
     const css = await build([...shadows, ...blurs]);
     for (const s of shadows) {
       // Each sets --shadow-layer and merges it with the focus ring's halo.
@@ -237,7 +237,32 @@ test.describe('every token has its class', () => {
       rule(css, 'blur-floating'),
       /blur\(var\(--blur-lg\)\)[\s\S]*--shadow-layer: var\(--shadow-md\)/,
     );
-    assert.equal(effectNames.filter((n) => n.startsWith('blur/')).length, 6);
+    assert.equal(effectNames.filter((n) => n.startsWith('blur/')).length, 8);
+    // blur-scrim: half of Blur/blur-xs (4 in Figma), a blur only, no shadow.
+    assert.match(rule(css, 'blur-scrim'), /backdrop-filter: blur\(var\(--blur-xs\)\)/);
+    assert.match(rule(css, 'blur-scrim'), /-webkit-backdrop-filter: blur\(var\(--blur-xs\)\)/);
+    assert.doesNotMatch(rule(css, 'blur-scrim'), /shadow/);
+  });
+
+  test('decision 065: under prefers-reduced-transparency every blur is off and the frosted fills are Surface/Base', async () => {
+    const css = await build(['blur-bar', 'blur-raised', 'blur-floating', 'blur-scrim']);
+    for (const name of ['bar', 'raised', 'floating', 'scrim']) {
+      const r = rule(css, `blur-${name}`);
+      assert.match(
+        r,
+        /@media \(prefers-reduced-transparency: reduce\) \{[^}]*-webkit-backdrop-filter: none;[^}]*backdrop-filter: none;/,
+        name,
+      );
+    }
+    const query = css.match(
+      /@media \(prefers-reduced-transparency: reduce\) \{\s*:root,\s*\[data-theme="light"\],\s*\[data-theme="dark"\] \{([^}]*)\}/,
+    );
+    assert.ok(query, 'the reduced-transparency block for the colour tokens');
+    const decls = query[1];
+    assert.match(decls, /--color-surface-blur: var\(--color-surface-base\)/);
+    assert.match(decls, /--color-surface-blur-strong: var\(--color-surface-base\)/);
+    // The scrim, Blur Subtle and Blur On Solid stay as they are.
+    assert.doesNotMatch(decls, /scrim|blur-subtle|blur-on-solid/);
   });
 
   test('breakpoint variants sit at the Breakpoint tokens', async () => {

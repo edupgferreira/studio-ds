@@ -239,10 +239,11 @@ export function buildTheme(data, textStyles, effectStyles) {
     (size) => `@utility shadow-${size} {\n${mergedShadow(size)}\n}`,
   );
 
-  // Blur styles (bar, raised, floating): a background blur, plus the shadow of the same size.
+  // Blur styles (bar, raised, floating, scrim): a background blur, plus the shadow of the same size
+  // (none for bar and scrim). Under prefers-reduced-transparency every blur is switched off.
   // The same utility serves Light and Dark, because --shadow-* switches with the theme.
   const blurUtilities = [];
-  for (const name of ['bar', 'raised', 'floating']) {
+  for (const name of ['bar', 'raised', 'floating', 'scrim']) {
     const found = {};
     for (const mode of ['light', 'dark']) {
       const s = effectStyles.find((x) => x.name === `blur/${mode}/${name}`);
@@ -264,12 +265,13 @@ export function buildTheme(data, textStyles, effectStyles) {
     }
     const { radius, size } = found.light;
     blurUtilities.push(
-      `@utility blur-${name} {\n  -webkit-backdrop-filter: blur(${radius});\n  backdrop-filter: blur(${radius});${size ? `\n${mergedShadow(size)}` : ''}\n}`,
+      `@utility blur-${name} {\n  -webkit-backdrop-filter: blur(${radius});\n  backdrop-filter: blur(${radius});${size ? `\n${mergedShadow(size)}` : ''}\n  @media (prefers-reduced-transparency: reduce) {\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n}`,
     );
   }
   utilities.push(
     `/* Shadows: shadow-xs to shadow-xl. They switch between Light and Dark with the theme. */\n${shadowUtilities.join('\n')}`,
-    `/* Blur styles: a background blur, plus a shadow for raised and floating. Pair with the bg-blur*\n   colours and border-neutral-blur (see the effect style descriptions in Figma). */\n${blurUtilities.join('\n')}`,
+    `/* Blur styles: a background blur, plus a shadow for raised and floating. Pair with the bg-blur*\n   colours and border-neutral-blur (see the effect style descriptions in Figma). Under\n   prefers-reduced-transparency the blur is off. */\n${blurUtilities.join('\n')}`,
+    `/* Reduced transparency: the frosted fills Surface/Blur and Surface/Blur Strong become\n   Surface/Base, in both themes. The scrim keeps its dim, and Blur Subtle and Blur On Solid keep\n   their fill (decorative only). Browsers without backdrop-filter just show the fill. */\n@media (prefers-reduced-transparency: reduce) {\n  :root,\n  [data-theme="light"],\n  [data-theme="dark"] {\n    --color-surface-blur: var(--color-surface-base);\n    --color-surface-blur-strong: var(--color-surface-base);\n  }\n}`,
   );
 
   const themeCss =

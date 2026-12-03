@@ -30,13 +30,15 @@ const meta: Meta<DialogProps> = {
     docs: {
       description: {
         component: [
-          'Asks for attention or a decision on top of the page. Modal: it sits in a ModalOverlay, which dims the page (`Surface/Scrim`) and makes it inert until the Dialog closes.',
+          'Asks for attention or a decision on top of the page. Modal: it sits in a ModalOverlay, which dims the page and blurs it slightly (`Surface/Scrim` with `blur-scrim`) and makes it inert until the Dialog closes.',
           '',
           '**Look.** Width `container-sm` (400px), `container-md` (560px) or `container-lg` (720px). `Surface/Overlay` with a 1px `Border/Neutral/Subtle` line, `radius-lg`, the large shadow, and `space-6` padding and gap. The title is `heading/lg-semibold`; a CloseButton (md) sits top right; the title-to-body gap is `space-2`.',
           '',
           '**Body and actions.** `children` is the body (gap `space-4`): a description in `body/md/md-regular` and `Text/Neutral/Subtle` by default, plus any form, card or list. `actions` holds up to three Buttons, right-aligned with a `space-3` gap: tertiary, secondary, then the main action. For a destructive action, make the main Button `danger` and use `role="alertdialog"`.',
           '',
           '**Phones.** Below md (768px) the same content opens as a BottomSheet (dialog variant).',
+          '',
+          '**Scrim.** The ModalOverlay is `Surface/Scrim` with the scrim blur (`blur-scrim`, a 2px backdrop blur: Figma’s `blur/light/scrim` at half its radius, the same in both themes), so the page dims and softens slightly. Only the opacity fades: the blur radius is never animated. Under `prefers-reduced-transparency: reduce` the blur turns off and the dim stays.',
           '',
           '**Code.** `<DialogTrigger><Button … /><Dialog title actions={…}>{children}</Dialog></DialogTrigger>`, built on React Aria’s `ModalOverlay`, `Modal` and `Dialog`. `role="dialog"` (or `alertdialog`) with `aria-modal`, labelled by the title and described by the body. Focus moves in and is trapped; Esc and the CloseButton close it; focus returns to the trigger. Tapping the scrim closes it too, except for an alertdialog.',
           '',

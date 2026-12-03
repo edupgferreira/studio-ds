@@ -2590,7 +2590,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "Black at 64% | heavy scrim, shadow (dark) xl, blur (dark)",
+          "description": "Black at 64% | heavy scrim, shadow (dark) xl",
           "valuesByMode": {
             "Global": "#000000a3"
           }
@@ -2616,7 +2616,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "Black at 80% | heavy scrim, blur strong (dark)",
+          "description": "Black at 80% | heavy scrim",
           "valuesByMode": {
             "Global": "#000000cc"
           }
@@ -2811,7 +2811,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "White at 80% | heavy scrim, blur rim (light), blur strong (light)",
+          "description": "White at 80% | heavy scrim, blur rim (light)",
           "valuesByMode": {
             "Global": "#ffffffcc"
           }
@@ -3175,6 +3175,60 @@
           "valuesByMode": {
             "Global": 400
           }
+        },
+        {
+          "name": "Blur/blur-xs",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--blur-xs)"
+          },
+          "scopes": [
+            "EFFECT_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4 in Figma (about CSS blur(2px)). The scrim behind modals: blur/*/scrim.",
+          "valuesByMode": {
+            "Global": 4
+          }
+        },
+        {
+          "name": "Color/Alpha/White/92",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-white-92)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "White at 92% | blur strong (light)",
+          "valuesByMode": {
+            "Global": "#ffffffeb"
+          }
+        },
+        {
+          "name": "Color/Alpha/Neutral Dark/64",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-neutral-dark-64)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Neutral/Dark/0 (the Dark page, #131216) at 64% | blur (dark)",
+          "valuesByMode": {
+            "Global": "#131216a3"
+          }
+        },
+        {
+          "name": "Color/Alpha/Neutral Dark/92",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-neutral-dark-92)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Neutral/Dark/0 (the Dark page, #131216) at 92% | blur strong (dark)",
+          "valuesByMode": {
+            "Global": "#131216eb"
+          }
         }
       ]
     },
@@ -3280,7 +3334,7 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Dimming layer behind modals and sheets.",
+          "description": "Dimming layer behind modals and sheets (ModalOverlay), with the blur/*/scrim effect style on top. The dim does the job on its own: with reduced transparency (prefers-reduced-transparency) the blur turns off and the dim stays.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Alpha/Black/40"
@@ -3343,7 +3397,7 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Faint frosted fill for decorative layers over imagery. Too transparent for text; use surface/blur or surface/blur-strong under copy.",
+          "description": "Faint frosted fill for decorative layers over imagery. Too transparent for text; use surface/blur or surface/blur-strong under copy. With reduced transparency (prefers-reduced-transparency) the blur turns off and the fill stays (decorative only).",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Alpha/White/24"
@@ -3385,13 +3439,13 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Default frosted fill for headers, nav bars, cards and floating controls. White 64% in Light, Black 64% in Dark, so 14px text stays AA over any content once blurred. Pair with the blur/*/bar, raised or floating effect style, and border/neutral/blur or a border/neutral/subtle bottom border.",
+          "description": "Default frosted fill for headers, cards and floating controls. White 64% in Light; in Dark, the page grey (Neutral/Dark/0) at 64%, so it reads as frosted page, not a black band. Text/Neutral/Default stays AA over any content once blurred. Pair with the blur/*/bar, raised or floating effect style, and border/neutral/blur or a border/neutral/subtle bottom border. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Alpha/White/64"
             },
             "Dark": {
-              "alias": "Color/Alpha/Black/64"
+              "alias": "Color/Alpha/Neutral Dark/64"
             }
           }
         },
@@ -3406,13 +3460,13 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Denser frosted fill (80%) for text-heavy panels, menus and popovers. Pair with blur/*/floating and border/neutral/blur.",
+          "description": "Dense frosted fill (92%) for the NavBar and text-heavy panels, menus and popovers: large type scrolling behind it stays a faint tint. White 92% in Light; the page grey (Neutral/Dark/0) at 92% in Dark. Pair with blur/*/bar (NavBar) or blur/*/floating, and border/neutral/blur. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
           "valuesByMode": {
             "Light": {
-              "alias": "Color/Alpha/White/80"
+              "alias": "Color/Alpha/White/92"
             },
             "Dark": {
-              "alias": "Color/Alpha/Black/80"
+              "alias": "Color/Alpha/Neutral Dark/92"
             }
           }
         },
@@ -3427,7 +3481,7 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Frosted fill over dark or saturated surfaces such as banners and hero panels. White at 8% in both modes. Pair with border/neutral/blur-on-solid.",
+          "description": "Frosted fill over dark or saturated surfaces such as banners and hero panels. White at 8% in both modes. Pair with border/neutral/blur-on-solid. With reduced transparency (prefers-reduced-transparency) the blur turns off and the fill stays.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Alpha/White/8"

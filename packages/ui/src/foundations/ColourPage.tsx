@@ -133,7 +133,7 @@ function PrimitiveColours() {
 
       <Section
         title="Alpha"
-        subtitle="Black and white at set opacities, for scrims, shadows and blur surfaces. The checkerboard shows what shows through."
+        subtitle="Black, white and the Dark page grey at set opacities, for scrims, shadows and blur surfaces. The checkerboard shows what shows through."
       >
         <SubSection title="Black">
           <Ramp prefix="Color/Alpha/Black/" checker />
@@ -141,6 +141,15 @@ function PrimitiveColours() {
         <SubSection title="White, shown in dark mode">
           <ThemePanel theme="dark">
             <Ramp prefix="Color/Alpha/White/" checker />
+          </ThemePanel>
+        </SubSection>
+        <SubSection title="Neutral Dark, shown in dark mode">
+          <p className="body-sm-regular text-neutral-subtle">
+            The Dark page grey (Neutral/Dark/0) at 64% and 92%. In Dark, Surface/Blur and
+            Surface/Blur Strong use these, so a frosted bar reads as the page, not as a black band.
+          </p>
+          <ThemePanel theme="dark">
+            <Ramp prefix="Color/Alpha/Neutral Dark/" checker />
           </ThemePanel>
         </SubSection>
       </Section>

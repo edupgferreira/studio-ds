@@ -10,8 +10,13 @@ const SHADOW_CLASS = {
   lg: 'shadow-lg',
   xl: 'shadow-xl',
 } as const;
-const BLUR_CLASS = { bar: 'blur-bar', raised: 'blur-raised', floating: 'blur-floating' } as const;
-const BLURS = ['bar', 'raised', 'floating'] as const;
+const BLUR_CLASS = {
+  bar: 'blur-bar',
+  raised: 'blur-raised',
+  floating: 'blur-floating',
+  scrim: 'blur-scrim',
+} as const;
+const BLURS = ['bar', 'raised', 'floating', 'scrim'] as const;
 
 const rgba = (hex: string) => {
   const n = (i: number) => parseInt(hex.slice(i, i + 2), 16);
@@ -70,7 +75,7 @@ function Blurs({ mode }: { mode: 'light' | 'dark' }) {
             <div className="bg-highlight-default relative size-20 overflow-hidden rounded-md">
               <div className="bg-accent-default absolute top-2 right-2 size-8 rounded-full" />
               <div
-                className={`${BLUR_CLASS[name]} bg-blur border-neutral-blur absolute top-4 left-4 size-10 rounded-sm border-1`}
+                className={`${BLUR_CLASS[name]} ${name === 'scrim' ? 'bg-scrim' : 'bg-blur'} border-neutral-blur absolute top-4 left-4 size-10 rounded-sm border-1`}
               />
             </div>
             <Code>{BLUR_CLASS[name]}</Code>
@@ -112,7 +117,7 @@ export function EffectsPage() {
       </Section>
       <Section
         title="Blur"
-        subtitle="A frosted surface has three parts: a blur class, a surface colour (bg-blur, bg-blur-strong) and a border (border-neutral-blur). Figma shows the blur twice as large as the CSS value."
+        subtitle="A frosted surface has three parts: a blur class, a surface colour (bg-blur, bg-blur-strong) and a border (border-neutral-blur). Figma shows the blur twice as large as the CSS value. blur-scrim is the exception: it goes with bg-scrim, behind a Dialog or BottomSheet. Under prefers-reduced-transparency every blur turns off, bg-blur and bg-blur-strong become Surface/Base, and the scrim keeps its dim."
       >
         <SubSection title="Light mode">
           <ThemePanel theme="light">

@@ -77,6 +77,7 @@
   --container-page: 80rem;
 
   /* Blur (CSS blur() radius: half of the Figma value) */
+  --blur-xs: 2px;
   --blur-sm: 8px;
   --blur-md: 12px;
   --blur-lg: 20px;
@@ -540,20 +541,53 @@
 }
 
 /* Blur styles: a background blur, plus a shadow for raised and floating. Pair with the bg-blur*
-   colours and border-neutral-blur (see the effect style descriptions in Figma). */
+   colours and border-neutral-blur (see the effect style descriptions in Figma). Under
+   prefers-reduced-transparency the blur is off. */
 @utility blur-bar {
   -webkit-backdrop-filter: blur(var(--blur-lg));
   backdrop-filter: blur(var(--blur-lg));
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 @utility blur-raised {
   -webkit-backdrop-filter: blur(var(--blur-md));
   backdrop-filter: blur(var(--blur-md));
   --shadow-layer: var(--shadow-sm);
   box-shadow: var(--focus-halo, 0 0 transparent), var(--shadow-layer);
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 @utility blur-floating {
   -webkit-backdrop-filter: blur(var(--blur-lg));
   backdrop-filter: blur(var(--blur-lg));
   --shadow-layer: var(--shadow-md);
   box-shadow: var(--focus-halo, 0 0 transparent), var(--shadow-layer);
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@utility blur-scrim {
+  -webkit-backdrop-filter: blur(var(--blur-xs));
+  backdrop-filter: blur(var(--blur-xs));
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced transparency: the frosted fills Surface/Blur and Surface/Blur Strong become
+   Surface/Base, in both themes. The scrim keeps its dim, and Blur Subtle and Blur On Solid keep
+   their fill (decorative only). Browsers without backdrop-filter just show the fill. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --color-surface-blur: var(--color-surface-base);
+    --color-surface-blur-strong: var(--color-surface-base);
+  }
 }

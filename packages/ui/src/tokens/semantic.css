@@ -11,7 +11,7 @@
   --color-surface-scrim: var(--color-alpha-black-40);
   --color-surface-blur-subtle: var(--color-alpha-white-24);
   --color-surface-blur: var(--color-alpha-white-64);
-  --color-surface-blur-strong: var(--color-alpha-white-80);
+  --color-surface-blur-strong: var(--color-alpha-white-92);
   --color-surface-blur-on-solid: var(--color-alpha-white-8);
 
   /* Background / Neutral */
@@ -181,8 +181,8 @@
   --color-surface-overlay: var(--color-neutral-dark-50);
   --color-surface-scrim: var(--color-alpha-black-64);
   --color-surface-blur-subtle: var(--color-alpha-black-32);
-  --color-surface-blur: var(--color-alpha-black-64);
-  --color-surface-blur-strong: var(--color-alpha-black-80);
+  --color-surface-blur: var(--color-alpha-neutral-dark-64);
+  --color-surface-blur-strong: var(--color-alpha-neutral-dark-92);
   --color-surface-blur-on-solid: var(--color-alpha-white-8);
 
   /* Background / Neutral */

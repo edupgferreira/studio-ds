@@ -670,3 +670,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   4. `components:check` emulates the setting through a Chromium DevTools session (`Emulation.setEmulatedMedia`), because Playwright's `emulateMedia` doesn't support `reducedTransparency` here.
 - **Why:** one place to change, and every future frosted surface is covered. Browsers without `backdrop-filter` just show the fill, which stays readable on its own.
 - **Figma:** nothing to change.
+
+## 069 · Icon names follow current Lucide
+- **Decision:** the Icons library uses Lucide's current names. Code imports the matching lucide-react components and doesn't add duplicates under old names.
+  - `trash-2` is a deprecated alias of `trash` in Lucide (the current `trash` has the two inner lines). The library's `trash` is that drawing, so code uses `Trash` instead of `Trash2`.
+  - `circle-alert` is an alias of `circle-exclamation-point`. The library has `circle-exclamation-point`, so code uses `CircleExclamationPoint` instead of `CircleAlert` (Input, Autocomplete, Select StatusIcons).
+  - New in the library (3 December 2026): `list` and `layout-grid` (Data group) and `monitor` (Devices and time). They're built like the others: 24px, outlined 2px stroke, `Icon/Neutral/Default`, and added to the Icon wrapper's swap list.
+- **Why:** checked against the Lucide repository (17 November 2026). Adding `trash-2` or `circle-alert` would have put the same drawing in the library twice.
+- **For Claude Code:** swap `Trash2` → `Trash` (stories) and `CircleAlert` → `CircleExclamationPoint` (components, stories, docs and checks). If the installed lucide-react doesn't export those names yet, update it within the current major and say so.

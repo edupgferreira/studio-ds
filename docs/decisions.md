@@ -421,3 +421,23 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Decision:** in the lg NavBar, the LanguageButton (tertiary md Button: globe, "EN", chevron-down) has `space-2` (8px) side padding instead of the Button's `space-4`. Its height (40px), radius, gap, touch target and focus ring stay the Button's. Nothing else changes: Button keeps `px-4` everywhere else, and there is no new public Button size or variant. The full bar now needs 774px.
 - **Why:** every item in the bar now has the same 8px side padding as the NavBarItems, so the hover fills line up. It's a tertiary Button, so the padding only shows on hover and press.
 - **For Claude Code:** keep Button closed (no `className` prop). Implement the exception inside NavBar, for example a NavBar-internal `LanguageButton` built from React Aria's `Button` and Button's own style map with `px-2` in place of `px-4`, or an internal-only option that isn't exported or shown in Button's docs. Note the exception in the NavBar story docs.
+
+## 046 · NavBarMenu: a full-page menu instead of a BottomSheet
+- **Decision:**
+  - Below lg (phones and tablets), the NavBar's menu button opens **NavBarMenu**, a new NavBar subcomponent, instead of a BottomSheet.
+    - It fills the screen below the 56px bar on Surface/Base, with Layout `margin` side padding, `space-6` at the top and `space-8` at the bottom.
+    - It has a `children` slot (MenuItem lg links with the current page checked, a Divider and the language link, `space-2` apart) and an `actions` slot (a primary lg Button at full width, at the bottom).
+  - NavBar gains a design-only variant property, `menuOpen` (false | true), with one new variant, `breakpoint=base, scrolled=false, menuOpen=true`, where the menu icon becomes x.
+  - **Docs:** NavBar's description, Properties table (`menuOpen` row) and Usage now show the full-page menu, and NavBarMenu has its own block with the dashed outline. NavBar's reused subcomponents now include MenuItem.
+  - **Drafts:** the preview's "menu open" frame and its prototype use the official components.
+  - **BottomSheet:** stays a component for action menus and confirmations on phones.
+- **Why:**
+  - Portfolio sites commonly open the burger as a full-screen menu (Awwwards' "fullscreen menu" examples, Apple). For four links it reads calmer and more editorial than a sheet, and leaves room for larger type later.
+  - A bottom sheet is a partial, draggable panel over a scrim that keeps the page in view. A full-page menu has no handle, scrim or drag, so it's a different component, not a BottomSheet variant.
+  - A modal dialog suits a menu that covers the page: focus stays inside and the page behind is inert. The W3C disclosure pattern fits menus that only push content down.
+- **For Claude Code:**
+  - Build NavBarMenu with React Aria `Modal` + `Dialog` (aria-label "Menu") around `<nav aria-label="Main">`, in `z-overlay` with the bar shown above it and no scrim.
+  - The menu button toggles `aria-expanded`, switches its aria-label between "Open menu" and "Close menu", and shows x while open.
+  - Focus goes to the first link and stays inside. Esc, the close button and choosing a link close it, and focus returns to the menu button. The page behind is inert and doesn't scroll, and the menu closes at lg.
+  - Motion: fade in at `duration-moderate` `ease-enter`, out at `duration-fast` `ease-exit`. Reduced motion keeps the fade.
+  - Stories: closed, open on a phone (390), open on a tablet (768).

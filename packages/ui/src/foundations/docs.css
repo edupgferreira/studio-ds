@@ -84,8 +84,8 @@
 .sbdocs.sbdocs-content li:not(.sb-unstyled *) {
   max-width: var(--container-page);
   font-family: var(--font-sans);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-base);
+  line-height: var(--leading-md);
   letter-spacing: var(--tracking-relaxed);
   color: var(--color-text-neutral-subtle);
 }

@@ -3058,5 +3058,32 @@ for (const theme of ['light', 'dark']) {
   await lang.context.close();
 }
 
+// ─── Docs pages: body text is 16/24, never 20px (every Autodocs page and the Introduction) ───
+{
+  const index = await (await fetch(`${origin}/index.json`)).json();
+  const pages = Object.values(index.entries).filter((e) => e.type === 'docs');
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const wrong = [];
+  for (const d of pages) {
+    const page = await context.newPage();
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=${d.id}`);
+    await page.locator('.sbdocs-content').waitFor();
+    const sizes = await page.evaluate(() =>
+      [...document.querySelectorAll('.sbdocs-content p, .sbdocs-content li')]
+        .filter((e) => !e.closest('.sb-unstyled'))
+        .map((e) => getComputedStyle(e).fontSize + '/' + getComputedStyle(e).lineHeight),
+    );
+    if (sizes.some((z) => z !== '16px/24px')) wrong.push([d.id, [...new Set(sizes)]]);
+    await page.close();
+  }
+  await context.close();
+  t.check(
+    `Docs pages: paragraphs and lists are 16/24 on all ${pages.length} pages`,
+    wrong.length === 0,
+    '16px/24px',
+    wrong,
+  );
+}
+
 await close();
 t.finish();

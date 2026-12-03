@@ -55,3 +55,5 @@ export { Select } from './components/Select';
 export type { SelectProps } from './components/Select';
 export { Autocomplete } from './components/Autocomplete';
 export type { AutocompleteProps } from './components/Autocomplete';
+export { ThemeButton, useTheme, themeStorageKey } from './components/ThemeButton';
+export type { ThemeButtonProps, Theme } from './components/ThemeButton';

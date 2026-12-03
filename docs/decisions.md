@@ -544,6 +544,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Add `showDivider` to NavBar (default true) and make the Divider `h-8`.
   - Add a small, exported theme helper (for example `useTheme`, or a `ThemeButton` built on IconButton) that reads and sets `data-theme` on `<html>`, follows `prefers-color-scheme` until the visitor chooses, stores the choice, and swaps the icon (Moon or Sun) and the label (both labels as props, for translation).
   - In Storybook, wire the NavBar stories' ThemeButton to the toolbar theme (Storybook's theme global, through `useGlobals`), so pressing it switches Light and Dark and the toolbar stays in step.
+- **Built:** `showDivider` (default true) and an `h-8` Divider wrapper in NavBar. `ThemeButton` (an IconButton, tertiary circle, moon in Light and sun in Dark) and `useTheme()` are exported from `@studio/ui`. `useTheme` reads `<html data-theme>`, so every button stays in step; it applies the stored choice or `prefers-color-scheme` on mount, follows the system until the visitor chooses, and stores the choice under `theme`. Both labels are props. In Storybook a `ToolbarThemeProvider` decorator reads the `theme` global with `useGlobals` (Storybook's hooks only work in decorators, so it hands the value down in a context), and the stories pass `theme` and `onThemeChange` to the button.
 
 ## 057 · Tooltip text uses Text/Neutral/Inverse
 - **Decision:** the Tooltip label uses `Text/Neutral/Inverse`, not `Text/Neutral/On Solid`.
@@ -553,3 +554,4 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - An audit of every component found no other text or icon using `On Solid` on `Background/Neutral/Strong`.
 - **Docs:** the Tooltip description, and the `On Solid` descriptions in Foundations ("never on Background/Neutral/Strong") now say so.
 - **For Claude Code:** change the Tooltip label to `text-neutral-inverse`. Add a check that compares the Tooltip's text against its background in both modes (at least 4.5:1), and search for any other `-on-solid` text or icon on `bg-neutral-strong`.
+- **Built:** Tooltip uses `text-neutral-inverse`. `components:check` compares its text with its background in Light and Dark (at least 4.5:1) and scans the component sources for any class string that sets `bg-neutral-strong` with an `-on-solid` colour. It found none (Switch's knob and the Choice marks use On Solid on Highlight and Danger fills only). The token export is refreshed for the two On Solid descriptions.

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Globe, Moon } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { Button } from '../Button';
 import { Divider } from '../Divider';
-import { IconButton } from '../IconButton';
 import { Logo } from '../Logo';
 import { Menu } from '../Menu';
 import { MenuItem } from '../MenuItem';
 import { NavBarItem } from '../NavBarItem';
+import { ToolbarThemeButton, ToolbarThemeProvider } from '../../utils/ToolbarThemeButton';
 import { NavBar, type NavBarProps } from './NavBar';
 
 const links = ['Work', 'About', 'Experiments', 'Design system'];
@@ -16,12 +16,18 @@ const meta: Meta<NavBarProps> = {
   title: 'Components/NavBar',
   component: NavBar,
   tags: ['autodocs'],
-  args: { isScrolled: false, logoHref: '/', homeLabel: 'Home' },
+  decorators: [ToolbarThemeProvider],
+  args: { isScrolled: false, showDivider: true, logoHref: '/', homeLabel: 'Home' },
   argTypes: {
     isScrolled: {
       control: 'boolean',
       description:
         'Figma’s `scrolled`. By default it follows the scroll position; this forces the 1px bottom line.',
+    },
+    showDivider: {
+      control: 'boolean',
+      description:
+        'Shows the vertical Divider (32px tall) between the utilities and the main Button, from lg.',
     },
     logoHref: { control: 'text' },
     homeLabel: { control: 'text' },
@@ -51,7 +57,7 @@ const meta: Meta<NavBarProps> = {
         component: [
           'The site’s top bar: logo, main links and actions. It stays at the top of the page (sticky).',
           '',
-          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so hover and selected fills never touch) and the actions (gap `space-3`): the language Button that opens a Menu (`languageLabel`, `languageMenu`), a tertiary theme IconButton (`utilities`), a 24px vertical Divider the NavBar adds, and a primary Button (`actions`).',
+          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so hover and selected fills never touch) and the actions (gap `space-3`): the language Button that opens a Menu (`languageLabel`, `languageMenu`), a tertiary theme IconButton (`utilities`), a 32px vertical Divider the NavBar adds (`showDivider`, on by default) and a primary Button (`actions`).',
           '',
           '**LanguageButton exception.** The language Button is a tertiary md Button (globe, code, chevron-down) with 8px side padding (`px-2`) instead of Button’s `px-4`. This is a NavBar-only exception (decision 045): Button stays closed, with no extra size or variant. The NavBar renders its own internal LanguageButton, built from React Aria’s Button and Button’s style map; height (40px), radius, 48px touch target and focus ring are Button’s.',
           '',
@@ -61,7 +67,7 @@ const meta: Meta<NavBarProps> = {
           '',
           '**Look.** `Surface/Blur Strong` with the bar blur (`blur-bar`). `isScrolled` adds a 1px `Border/Neutral/Subtle` bottom line, drawn so it never moves anything; by default it follows the scroll position.',
           '',
-          '**Code.** `<header>` with `<nav aria-label="Main">`. The current link has `aria-current="page"`, and a “Skip to content” link comes first (it shows on focus). The logo is a link named “Home”. The language Button opens a Menu whose items link to the translated page (`lang` and `hreflang`), each labelled in its own language. The theme IconButton’s label states the action (“Switch to dark theme”). The bar switches in CSS at lg (`h-14 lg:h-16`; links and actions from lg, `compactActions` and the menu button below).',
+          '**Code.** `<header>` with `<nav aria-label="Main">`. The current link has `aria-current="page"`, and a “Skip to content” link comes first (it shows on focus). The logo is a link named “Home”. The language Button opens a Menu whose items link to the translated page (`lang` and `hreflang`), each labelled in its own language. The theme IconButton is `ThemeButton`: it sets `data-theme` on `<html>`, follows `prefers-color-scheme` until the visitor chooses, stores the choice and swaps its icon (moon in Light, sun in Dark) and its label (“Switch to dark theme” / “Switch to light theme”, both props). In these stories it is wired to the toolbar theme. The bar switches in CSS at lg (`h-14 lg:h-16`; links and actions from lg, `compactActions` and the menu button below).',
           '',
           '**Menu code.** React Aria `Modal` and `Dialog` (`aria-label="Menu"`) around `<nav aria-label="Main">`. The menu button has `aria-expanded` and switches its label between “Open menu” and “Close menu” (`openMenuLabel`, `closeMenuLabel`). Focus goes to the first link and stays inside; Esc, the menu button and choosing a link close it, and focus returns to the menu button. The page behind is inert and doesn’t scroll. The bar stays usable above it, so it is marked as a top layer for React Aria. The menu closes when the viewport reaches lg.',
         ].join('\n'),
@@ -87,13 +93,9 @@ function Example(args: NavBarProps) {
           <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
         </Menu>
       }
-      utilities={
-        <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />
-      }
+      utilities={<ToolbarThemeButton />}
       actions={<Button label="Contact me" />}
-      compactActions={
-        <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />
-      }
+      compactActions={<ToolbarThemeButton />}
       menuSelectedKey={current}
       menuActions={<Button label="Contact me" size="lg" />}
       menu={
@@ -143,6 +145,13 @@ export const MenuOpenTablet: Story = {
   tags: ['!autodocs'],
   globals: { viewport: { value: 'md', isRotated: false } },
   render: (args) => <Example {...args} defaultMenuOpen />,
+};
+
+// showDivider off: the vertical Divider between the utilities and the main Button is hidden.
+export const WithoutDivider: Story = {
+  tags: ['!autodocs'],
+  args: { showDivider: false },
+  render: (args) => <Example {...args} />,
 };
 
 export const Scrolled: Story = {

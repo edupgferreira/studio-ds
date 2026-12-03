@@ -2803,6 +2803,20 @@ for (const theme of ['light', 'dark']) {
     'lg layout',
     await lg.page.getByRole('button', { name: 'Menu' }).count(),
   );
+  const dv = await lg.page.locator('header div.h-8 > div[aria-hidden="true"]').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      const row = e.parentElement.parentElement;
+      const kids = [...row.children];
+      return { w: r.width, h: r.height, pos: kids.indexOf(e.parentElement), count: kids.length };
+    }),
+  );
+  t.check(
+    `NavBar lg (${theme}): one vertical Divider, 32px tall, between the utilities and the main Button`,
+    dv.length === 1 && dv[0].h === 32 && dv[0].w === 4 && dv[0].pos === 1 && dv[0].count === 3,
+    'one 4 x 32 divider in the middle',
+    dv,
+  );
   await lg.context.close();
 
   const base = await openStory(browser, origin, 'components-navbar--playground', theme, {
@@ -2824,7 +2838,11 @@ for (const theme of ['light', 'dark']) {
     (await base.page.getByRole('link', { name: 'Work' }).count()) === 0 &&
       (await base.page.getByRole('button', { name: 'Contact me' }).count()) === 0 &&
       (await base.page.getByRole('button', { name: 'Menu' }).count()) === 1 &&
-      (await base.page.getByRole('button', { name: 'Switch to dark theme' }).count()) === 1,
+      (await base.page
+        .getByRole('button', {
+          name: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+        })
+        .count()) === 1,
     'base layout',
     await base.page.getByRole('link', { name: 'Work' }).count(),
   );
@@ -3129,6 +3147,125 @@ for (const theme of ['light', 'dark']) {
     await lang.page.getByRole('menuitemradio').count(),
   );
   await lang.context.close();
+}
+
+// ─── NavBar showDivider and the ThemeButton (decision 056) ────────────────────────────────────
+{
+  const nodiv = await openStory(browser, origin, 'components-navbar--without-divider', 'light', {
+    width: 1440,
+    height: 400,
+  });
+  t.check(
+    'NavBar showDivider off: no Divider between the utilities and the main Button',
+    (await nodiv.page.locator('header div.h-8').count()) === 0 &&
+      (await nodiv.page.getByRole('button', { name: 'Contact me' }).count()) === 1,
+    0,
+    await nodiv.page.locator('header div.h-8').count(),
+  );
+  await nodiv.context.close();
+  const ctl = await openStory(
+    browser,
+    origin,
+    'components-navbar--playground&args=showDivider:!false',
+    'light',
+    { width: 1440, height: 400 },
+  );
+  t.check(
+    'NavBar showDivider control: turning it off removes the Divider',
+    (await ctl.page.locator('header div.h-8').count()) === 0,
+    0,
+    await ctl.page.locator('header div.h-8').count(),
+  );
+  await ctl.context.close();
+
+  const th = await openStory(browser, origin, 'components-navbar--playground', 'light', {
+    width: 1440,
+    height: 400,
+  });
+  const pg = th.page;
+  const theme = () => pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  const moon = pg.locator('button[aria-label="Switch to dark theme"]');
+  t.check(
+    'ThemeButton in Light: moon icon and “Switch to dark theme” (utilities and compact actions)',
+    (await moon.count()) === 2 && (await moon.first().locator('svg.lucide-moon').count()) === 1,
+    2,
+    await moon.count(),
+  );
+  await pg.getByRole('button', { name: 'Switch to dark theme' }).first().click();
+  await pg.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'dark');
+  t.check(
+    'ThemeButton: pressing it in Light sets data-theme=dark',
+    (await theme()) === 'dark',
+    'dark',
+    await theme(),
+  );
+  const sun = pg.locator('button[aria-label="Switch to light theme"]');
+  t.check(
+    'ThemeButton in Dark: sun icon and “Switch to light theme”, both buttons in step',
+    (await sun.count()) === 2 && (await sun.first().locator('svg.lucide-sun').count()) === 1,
+    2,
+    await sun.count(),
+  );
+  const darkBg = await pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await pg.getByRole('button', { name: 'Switch to light theme' }).first().click();
+  await pg.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light');
+  const lightBg = await pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  t.check(
+    'ThemeButton: pressing it in Dark goes back to Light, and the page colours follow',
+    (await theme()) === 'light' && darkBg !== lightBg,
+    'light',
+    [await theme(), darkBg, lightBg],
+  );
+  await th.context.close();
+
+  const dk = await openStory(browser, origin, 'components-navbar--playground', 'dark', {
+    width: 1440,
+    height: 400,
+  });
+  t.check(
+    'ThemeButton starts in step with the toolbar: Dark shows sun',
+    (await dk.page.locator('button[aria-label="Switch to light theme"]').count()) === 2,
+    2,
+    await dk.page.locator('button[aria-label="Switch to light theme"]').count(),
+  );
+  await dk.context.close();
+
+  const lab = await openStory(
+    browser,
+    origin,
+    'components-themebutton--playground&args=switchToDarkLabel:Modo+escuro',
+    'light',
+  );
+  t.check(
+    'ThemeButton: both labels are props',
+    (await lab.page.getByRole('button', { name: 'Modo escuro' }).count()) === 1,
+    1,
+    null,
+  );
+  await lab.context.close();
+
+  // Automatic mode: it sets data-theme itself and stores the choice. (Storybook's own theme
+  // decorator puts the toolbar theme back afterwards, so the attribute is watched as it changes.)
+  const au = await openStory(browser, origin, 'components-themebutton--automatic', 'light');
+  await au.page.evaluate(() => {
+    window.__seen = [];
+    new MutationObserver(() =>
+      window.__seen.push(document.documentElement.getAttribute('data-theme')),
+    ).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  });
+  await au.page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await au.page.waitForTimeout(300);
+  const after = await au.page.evaluate(() => ({
+    seen: window.__seen,
+    stored: localStorage.getItem('theme'),
+  }));
+  t.check(
+    'ThemeButton (automatic): a press sets data-theme=dark and stores the choice',
+    after.seen.includes('dark') && after.stored === 'dark',
+    'dark, stored',
+    after,
+  );
+  await au.context.close();
 }
 
 // ─── Input, against the Figma Input set (node 2066:3124) ──────────────────────────────────────

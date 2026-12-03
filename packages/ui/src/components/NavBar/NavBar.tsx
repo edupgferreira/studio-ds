@@ -28,6 +28,8 @@ export interface NavBarProps {
   utilities?: ReactNode;
   /** Shown from lg, after a vertical Divider: the main Button. */
   actions?: ReactNode;
+  /** Shows the vertical Divider between the utilities and the main Button, from lg. */
+  showDivider?: boolean;
   /** Shown below lg, before the menu button: for example the theme IconButton. */
   compactActions?: ReactNode;
   /**
@@ -100,6 +102,7 @@ export function NavBar({
   languageMenu,
   utilities,
   actions,
+  showDivider = true,
   compactActions,
   menu,
   menuSelectedKey,
@@ -160,8 +163,8 @@ export function NavBar({
                 {utilities}
               </div>
             )}
-            {(languageLabel || utilities) && actions && (
-              <div className="h-6">
+            {showDivider && (languageLabel || utilities) && actions && (
+              <div className="h-8">
                 <Divider orientation="vertical" decorative />
               </div>
             )}

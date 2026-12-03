@@ -651,3 +651,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   2. **The Spinner keeps turning under `prefers-reduced-motion`.** A turning loader is the only sign that something is loading, so it isn't decorative movement. CLAUDE.md now says so.
 - **Why:** both were left open in the readiness review (`docs/readiness.md`). The owner settled them on 3 December 2026.
 - **For Claude Code:** nothing to change in code. The Spinner docs already say it keeps turning.
+
+## 067 · Borders never take layout space
+- **Decision:** every bordered frame in Components (fields, Menu, Dialog, Tag, secondary Button and IconButton, SegmentedControlItem, Checkbox, Radio, Switch, the scrolled NavBar's bottom line) has its stroke inside with "Include strokes in layout" off. Padding is measured from the outer edge, in Figma and in code.
+- **Why:** Claude Code measured field text and icons 12px from the edge in code and 13px in Figma. Figma had the setting on everywhere, against the docs standard ("strokes drawn inside and not included in the layout") and decisions that already measure padding from the outer edge (Menu, the fields, SegmentedControl). It also took hug-height pieces off the 4px grid.
+- **Figma (done):** the setting is off in all 2,882 bordered frames inside main components (Drafts left as they are).
+  - Fields: content starts at `space-3` (12px), as in code.
+  - Menu: sm, md and lg are now 156, 188 and 220px tall. Dialog: md and lg 200, sm 224. Their sets keep 24px insets.
+  - Secondary Buttons and the Tag are 2px narrower.
+  - The docs standard now names the setting.
+- **For Claude Code:** `field.ts` stays as it is. The secondary Button, secondary IconButton and Tag still use a layout `border`: draw it inside with `::before` (inset 0, matching radius), as `field.ts` and Menu do, keeping the hover, pressed and disabled colours. Update `components:check`.

@@ -617,3 +617,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Decision:** a disabled, selected `selection=check` MenuItem keeps the semibold label (`field/md-semibold` for sm and md, `body/md/md-semibold` for lg) in the disabled colour, with no fill. This settles the open point in decision 060.
 - **Why:** with `showCheck` off by default, a disabled selected item would otherwise look the same as an unselected one. The weight marks the choice quietly, without bringing the check back.
 - **For Claude Code:** in MenuItem, a selected item uses the semibold text style whether or not it's disabled. Only the fill drops when it's disabled. Add a story and a check for it.
+
+## 063 · Multi-select Select uses checkbox MenuItems
+- **Decision:**
+  - A Select with `isMulti` lists its options as MenuItems with `selection=checkbox`: a leading Checkbox, checked for each chosen option, with no selected fill and a regular label. The checkbox carries the state.
+  - The Menu stays open while people pick, and each choice shows as a neutral Tag in the field.
+  - Single-choice Selects keep `selection=check`: fill and semibold label, with `showCheck` optional.
+  - **Figma:** the MenuItem checkbox variants already look like this. The Select description now says so, and the Select page has a new "isMulti, opened" example.
+- **Why:** checkboxes are the familiar signal for "pick several", and they show each option's state clearly. A fill and weight would suggest only one choice.
+- **For Claude Code:**
+  - This is MenuItem's `checkbox` mode from the build order. In a Select with `isMulti`, render the options with `selection="checkbox"`: React Aria `ListBox` with `selectionMode="multiple"`, and each item showing a Checkbox (sm, or md in lg items) that reflects `isSelected`, with no fill and the regular text style.
+  - The Checkbox is decorative (`aria-hidden`), because `aria-selected` on the option carries the state.
+  - Keep the list open after each pick, keep Backspace removing the last Tag, and add a story and checks for it.

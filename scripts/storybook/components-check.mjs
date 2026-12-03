@@ -2811,20 +2811,191 @@ for (const theme of ['light', 'dark']) {
     false,
   );
   await context.close();
-  const sheet = await openStory(browser, origin, 'components-navbar--playground', 'light', {
-    width: 390,
-    height: 700,
-  });
-  await sheet.page.getByRole('button', { name: 'Menu' }).click();
-  const dlg = sheet.page.getByRole('dialog', { name: 'Menu' });
-  await dlg.waitFor();
-  t.check(
-    'NavBar base: the menu button opens a BottomSheet with the links',
-    (await dlg.getByRole('menuitem').count()) === 4,
-    4,
-    await dlg.getByRole('menuitem').count(),
-  );
-  await sheet.context.close();
+  // NavBarMenu, against the Figma NavBarMenu (node 2370:455): phone and tablet.
+  for (const [label, width, margin] of [
+    ['phone', 390, 16],
+    ['tablet', 768, 32],
+  ]) {
+    const m = await openStory(browser, origin, 'components-navbar--playground', 'light', {
+      width,
+      height: 844,
+    });
+    const mp = m.page;
+    const mres = resolver(mp);
+    const px = (n) => mres('padding-left', `calc(var(--spacing) * ${n})`);
+    const openBtn = mp.getByRole('button', { name: 'Open menu', exact: true });
+    t.check(
+      `NavBarMenu ${label}: closed, the button says Open menu and aria-expanded is false`,
+      (await openBtn.getAttribute('aria-expanded')) === 'false' &&
+        (await mp.getByRole('dialog').count()) === 0,
+      'closed',
+      await openBtn.getAttribute('aria-expanded'),
+    );
+    await openBtn.click();
+    const dlg = mp.getByRole('dialog', { name: 'Menu' });
+    await dlg.waitFor();
+    await mp.waitForTimeout(400);
+    const closeBtn = mp.getByRole('button', { name: 'Close menu', exact: true });
+    t.check(
+      `NavBarMenu ${label}: open, the button says Close menu, shows x and aria-expanded is true`,
+      (await closeBtn.getAttribute('aria-expanded')) === 'true' &&
+        (await closeBtn.locator('svg.lucide-x').count()) === 1,
+      'open',
+      await closeBtn.getAttribute('aria-expanded'),
+    );
+    const ov = await mp.evaluate(() => {
+      const d = document.querySelector('[role="dialog"]');
+      const o = d.parentElement.parentElement;
+      const cs = getComputedStyle(o);
+      const r = o.getBoundingClientRect();
+      return {
+        top: r.top,
+        bottom: r.bottom,
+        left: r.left,
+        right: r.right,
+        bg: cs.backgroundColor,
+        z: cs.zIndex,
+        position: cs.position,
+        duration: cs.transitionDuration,
+        prop: cs.transitionProperty,
+        vh: innerHeight,
+        vw: innerWidth,
+      };
+    });
+    t.check(
+      `NavBarMenu ${label}: fixed below the 56px bar to the screen's edges, Surface/Base, z-overlay, no scrim`,
+      ov.position === 'fixed' &&
+        ov.top === 56 &&
+        ov.bottom === ov.vh &&
+        ov.left === 0 &&
+        ov.right === ov.vw &&
+        ov.bg === (await mres('background-color', 'var(--color-surface-base)')) &&
+        ov.z === '200',
+      'below the bar',
+      ov,
+    );
+    t.check(
+      `NavBarMenu ${label}: fades at duration-moderate`,
+      ov.prop === 'opacity' && ov.duration === '0.2s',
+      'opacity 0.2s',
+      [ov.prop, ov.duration],
+    );
+    const dc = await css(dlg, ['padding-left', 'padding-right', 'padding-top', 'padding-bottom']);
+    t.check(
+      `NavBarMenu ${label}: Layout margin at the sides (${margin}px), space-6 on top, space-8 below`,
+      dc['padding-left'] === (await px(margin / 4)) &&
+        dc['padding-right'] === (await px(margin / 4)) &&
+        dc['padding-top'] === (await px(6)) &&
+        dc['padding-bottom'] === (await px(8)),
+      { margin, top: 24, bottom: 32 },
+      dc,
+    );
+    const nav = dlg.getByRole('navigation', { name: 'Main' });
+    const items = nav.getByRole('menuitemradio');
+    const geo = await items.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { h: r.height, top: r.top, bottom: r.bottom, w: r.width };
+      }),
+    );
+    const sep = await nav.getByRole('separator').count();
+    t.check(
+      `NavBarMenu ${label}: five lg items (48px) and a Divider, with the Layout margin either side`,
+      geo.length === 5 && geo.every((g) => g.h === 48 && g.w === width - margin * 2) && sep === 1,
+      '5 × 48px',
+      [geo, sep],
+    );
+    const gapsBetween = geo.slice(1).map((g, i) => g.top - geo[i].bottom);
+    t.check(
+      `NavBarMenu ${label}: items are space-2 apart (the Divider is a 4px row between two gaps)`,
+      gapsBetween.filter((g) => g === 8).length === 3 &&
+        gapsBetween.filter((g) => g === 20).length === 1,
+      '8px (20px around the Divider)',
+      gapsBetween,
+    );
+    const firstFocused = await items.first().evaluate((e) => e === document.activeElement);
+    t.check(`NavBarMenu ${label}: focus goes to the first link`, firstFocused, true, firstFocused);
+    t.check(
+      `NavBarMenu ${label}: the current page is checked and has aria-current=page`,
+      (await items.first().getAttribute('aria-checked')) === 'true' &&
+        (await items.first().getAttribute('aria-current')) === 'page' &&
+        (await items.nth(1).getAttribute('aria-current')) === null,
+      'Work current',
+      [
+        await items.first().getAttribute('aria-current'),
+        await items.nth(1).getAttribute('aria-current'),
+      ],
+    );
+    t.check(
+      `NavBarMenu ${label}: the language link has lang and hreflang`,
+      (await nav.getByRole('menuitemradio', { name: 'Português' }).getAttribute('hreflang')) ===
+        'pt',
+      'pt',
+      await nav.getByRole('menuitemradio', { name: 'Português' }).getAttribute('hreflang'),
+    );
+    const act = await dlg.getByRole('button', { name: 'Contact me' }).boundingBox();
+    t.check(
+      `NavBarMenu ${label}: the main Button is lg (48px), full width and pinned to the bottom`,
+      act.height === 48 && act.width === width - margin * 2 && act.y + act.height === 844 - 32,
+      { h: 48, w: width - margin * 2, bottom: 812 },
+      act,
+    );
+    const topLayer = await mp.evaluate(() => {
+      const h = document.querySelector('header');
+      const b = document.querySelector('header [aria-expanded="true"]').getBoundingClientRect();
+      const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+      return {
+        inert: h.inert,
+        hidden: h.getAttribute('aria-hidden'),
+        hitsButton:
+          hit === document.querySelector('header [aria-expanded="true"]') ||
+          !!hit?.closest('[aria-expanded="true"]'),
+        scrollLocked: getComputedStyle(document.documentElement).overflow === 'hidden',
+        z: getComputedStyle(h).zIndex,
+      };
+    });
+    t.check(
+      `NavBarMenu ${label}: the bar stays above and usable, and the page does not scroll`,
+      !topLayer.inert &&
+        topLayer.hidden === null &&
+        topLayer.hitsButton &&
+        topLayer.scrollLocked &&
+        topLayer.z === '100',
+      'bar usable, no scroll',
+      topLayer,
+    );
+    let stayed = true;
+    for (let i = 0; i < 9; i++) {
+      await mp.keyboard.press('Tab');
+      stayed &&= await mp.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+    }
+    t.check(`NavBarMenu ${label}: Tab keeps focus inside the menu`, stayed, true, stayed);
+    await mp.keyboard.press('Escape');
+    await dlg.waitFor({ state: 'detached' });
+    t.check(
+      `NavBarMenu ${label}: Esc closes it and focus returns to the menu button`,
+      (await mp.evaluate(() => document.activeElement?.getAttribute('aria-label'))) ===
+        'Open menu' && (await openBtn.getAttribute('aria-expanded')) === 'false',
+      'Open menu',
+      await mp.evaluate(() => document.activeElement?.getAttribute('aria-label')),
+    );
+    await openBtn.click();
+    await dlg.waitFor();
+    await closeBtn.click();
+    await dlg.waitFor({ state: 'detached' });
+    t.check(`NavBarMenu ${label}: the close button closes it`, true, true, true);
+    await openBtn.click();
+    await dlg.waitFor();
+    await dlg.getByRole('menuitemradio', { name: 'About' }).click();
+    await dlg.waitFor({ state: 'detached' });
+    t.check(`NavBarMenu ${label}: choosing a link closes it`, true, true, true);
+    await openBtn.click();
+    await dlg.waitFor();
+    await mp.setViewportSize({ width: 1100, height: 844 });
+    await dlg.waitFor({ state: 'detached' });
+    t.check(`NavBarMenu ${label}: it closes when the viewport reaches lg`, true, true, true);
+    await m.context.close();
+  }
   const lang = await openStory(browser, origin, 'components-navbar--playground', 'light', {
     width: 1440,
     height: 500,

@@ -11,7 +11,7 @@ import { TagBadge } from '../Tag/Tag';
 
 export interface MenuItemProps extends Pick<
   AriaMenuItemProps,
-  'id' | 'onAction' | 'href' | 'target' | 'rel' | 'isDisabled' | 'textValue'
+  'id' | 'onAction' | 'href' | 'hrefLang' | 'target' | 'rel' | 'isDisabled' | 'textValue'
 > {
   label: string;
   /** Takes the Menu's size when left out. Use the same size as the Menu. */
@@ -75,6 +75,7 @@ export function MenuItem({
   tag,
   iconBefore: IconBefore,
   textValue,
+  hrefLang,
   ...props
 }: MenuItemProps) {
   const menuSize = useMenuSize();
@@ -82,6 +83,9 @@ export function MenuItem({
   return (
     <AriaMenuItem
       {...props}
+      // React Aria doesn't render hreflang on a link item, so it is handed on as data. The NavBar's
+      // menu sets the attribute from it.
+      data-hreflang={hrefLang}
       textValue={textValue ?? label}
       className={({ isSelected, isDisabled, selectionMode }) =>
         cx(

@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Menu as MenuIcon, Moon } from 'lucide-react';
-import { DialogTrigger } from 'react-aria-components';
-import { BottomSheet } from '../BottomSheet';
+import { Globe, Moon } from 'lucide-react';
 import { Button } from '../Button';
+import { Divider } from '../Divider';
 import { IconButton } from '../IconButton';
 import { Logo } from '../Logo';
 import { Menu } from '../Menu';
@@ -33,6 +32,14 @@ const meta: Meta<NavBarProps> = {
     utilities: { table: { disable: true } },
     actions: { table: { disable: true } },
     compactActions: { table: { disable: true } },
+    menu: { table: { disable: true } },
+    menuSelectedKey: { table: { disable: true } },
+    menuActions: { table: { disable: true } },
+    isMenuOpen: { table: { disable: true } },
+    defaultMenuOpen: { table: { disable: true } },
+    onMenuOpenChange: { table: { disable: true } },
+    openMenuLabel: { control: 'text' },
+    closeMenuLabel: { control: 'text' },
     skipLabel: { table: { disable: true } },
     skipHref: { table: { disable: true } },
     navLabel: { table: { disable: true } },
@@ -48,11 +55,15 @@ const meta: Meta<NavBarProps> = {
           '',
           '**LanguageButton exception.** The language Button is a tertiary md Button (globe, code, chevron-down) with 8px side padding (`px-2`) instead of Button’s `px-4`. This is a NavBar-only exception (decision 045): Button stays closed, with no extra size or variant. The NavBar renders its own internal LanguageButton, built from React Aria’s Button and Button’s style map; height (40px), radius, 48px touch target and focus ring are Button’s.',
           '',
-          '**Below lg:** 56px tall, with the Logo and `compactActions`: two tertiary IconButtons, the theme and the menu. The menu opens a BottomSheet with the links and the language switch.',
+          '**Below lg:** 56px tall, with the Logo and two tertiary IconButtons: the theme (`compactActions`) and the menu button, which shows when `menu` is given.',
+          '',
+          '**NavBarMenu.** The menu button opens NavBarMenu, a full-page menu below the bar (not a BottomSheet: it has no handle, scrim or drag, and it replaces the page instead of sitting over it). It is an internal subcomponent the NavBar renders: `menu` holds its MenuItems (lg, the current page checked through `menuSelectedKey`), then a Divider and the language link (`hrefLang`), `space-2` apart; `menuActions` holds the main action, a primary lg Button at full width, pinned to the bottom. It fills the screen below the 56px bar on Surface/Base, with the Layout margin at the sides, `space-6` at the top and `space-8` at the bottom, in the overlay layer (`z-overlay`) with the bar above it and no scrim. It fades in at `duration-moderate` (`ease-enter`) and out at `duration-fast` (`ease-exit`), with no slide, so reduced motion keeps the fade. The bar shows Figma’s `menuOpen` as x in place of the menu icon (`isMenuOpen`, or `defaultMenuOpen` to start open).',
           '',
           '**Look.** `Surface/Blur Strong` with the bar blur (`blur-bar`). `isScrolled` adds a 1px `Border/Neutral/Subtle` bottom line, drawn so it never moves anything; by default it follows the scroll position.',
           '',
-          '**Code.** `<header>` with `<nav aria-label="Main">`. The current link has `aria-current="page"`, and a “Skip to content” link comes first (it shows on focus). The logo is a link named “Home”. The language Button opens a Menu whose items link to the translated page (`lang` and `hreflang`), each labelled in its own language. The theme IconButton’s label states the action (“Switch to dark theme”). The bar switches in CSS at lg (`h-14 lg:h-16`; links and actions from lg, `compactActions` below).',
+          '**Code.** `<header>` with `<nav aria-label="Main">`. The current link has `aria-current="page"`, and a “Skip to content” link comes first (it shows on focus). The logo is a link named “Home”. The language Button opens a Menu whose items link to the translated page (`lang` and `hreflang`), each labelled in its own language. The theme IconButton’s label states the action (“Switch to dark theme”). The bar switches in CSS at lg (`h-14 lg:h-16`; links and actions from lg, `compactActions` and the menu button below).',
+          '',
+          '**Menu code.** React Aria `Modal` and `Dialog` (`aria-label="Menu"`) around `<nav aria-label="Main">`. The menu button has `aria-expanded` and switches its label between “Open menu” and “Close menu” (`openMenuLabel`, `closeMenuLabel`). Focus goes to the first link and stays inside; Esc, the menu button and choosing a link close it, and focus returns to the menu button. The page behind is inert and doesn’t scroll. The bar stays usable above it, so it is marked as a top layer for React Aria. The menu closes when the viewport reaches lg.',
         ].join('\n'),
       },
     },
@@ -81,16 +92,23 @@ function Example(args: NavBarProps) {
       }
       actions={<Button label="Contact me" />}
       compactActions={
+        <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />
+      }
+      menuSelectedKey={current}
+      menuActions={<Button label="Contact me" size="lg" />}
+      menu={
         <>
-          <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />
-          <DialogTrigger>
-            <IconButton icon={MenuIcon} label="Menu" variant="tertiary" shape="circle" />
-            <BottomSheet variant="menu" title="Menu">
-              {links.map((link) => (
-                <MenuItem key={link} id={link} label={link} href={`#${link.toLowerCase()}`} />
-              ))}
-            </BottomSheet>
-          </DialogTrigger>
+          {links.map((link) => (
+            <MenuItem
+              key={link}
+              id={link}
+              label={link}
+              href={`#${link.toLowerCase()}`}
+              onAction={() => setCurrent(link)}
+            />
+          ))}
+          <Divider />
+          <MenuItem id="language" label="Português" iconBefore={Globe} href="#pt" hrefLang="pt" />
         </>
       }
     >
@@ -109,6 +127,22 @@ function Example(args: NavBarProps) {
 
 export const Playground: Story = {
   render: (args) => <Example {...args} />,
+};
+
+// Figma's `menuOpen`: the menu button shows x and NavBarMenu fills the screen below the bar. The
+// story opens it by default; the bar, the links and Esc work as on a page.
+export const MenuOpenPhone: Story = {
+  name: 'Menu open · phone',
+  tags: ['!autodocs'],
+  globals: { viewport: { value: 'phone', isRotated: false } },
+  render: (args) => <Example {...args} defaultMenuOpen />,
+};
+
+export const MenuOpenTablet: Story = {
+  name: 'Menu open · tablet',
+  tags: ['!autodocs'],
+  globals: { viewport: { value: 'md', isRotated: false } },
+  render: (args) => <Example {...args} defaultMenuOpen />,
 };
 
 export const Scrolled: Story = {

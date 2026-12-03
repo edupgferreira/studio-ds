@@ -1,7 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, MenuTrigger } from 'react-aria-components';
+import { DialogTrigger, Link, MenuTrigger, type Key } from 'react-aria-components';
+import { Menu as MenuIcon, X } from 'lucide-react';
+import { useFromLg } from '../../utils/useFromLg';
 import { Divider } from '../Divider';
+import { IconButton } from '../IconButton';
 import { LanguageButton } from './LanguageButton';
+import { NavBarMenu } from './NavBarMenu';
 
 export interface NavBarProps {
   /** The Logo. It sits inside a link to `logoHref`, named by `homeLabel`. */
@@ -24,8 +28,25 @@ export interface NavBarProps {
   utilities?: ReactNode;
   /** Shown from lg, after a vertical Divider: the main Button. */
   actions?: ReactNode;
-  /** Shown below lg: for example the theme IconButton and the menu IconButton, which opens a BottomSheet. */
+  /** Shown below lg, before the menu button: for example the theme IconButton. */
   compactActions?: ReactNode;
+  /**
+   * Below lg the menu button opens NavBarMenu, a full-page menu below the bar. These are its
+   * MenuItems (lg), with a Divider and the language link (`hrefLang`) at the end, `space-2` apart.
+   * Without them there is no menu button.
+   */
+  menu?: ReactNode;
+  /** The id of the current page's MenuItem in `menu`: it is checked. */
+  menuSelectedKey?: Key;
+  /** The main action in NavBarMenu: a primary lg Button, at full width, at the bottom. */
+  menuActions?: ReactNode;
+  /** Whether the menu is open: Figma's `menuOpen`. The bar then shows x in place of the menu icon. */
+  isMenuOpen?: boolean;
+  defaultMenuOpen?: boolean;
+  onMenuOpenChange?: (isOpen: boolean) => void;
+  /** The menu button's label while the menu is closed and open. */
+  openMenuLabel?: string;
+  closeMenuLabel?: string;
   /** The “Skip to content” link, first in the page. */
   skipLabel?: string;
   skipHref?: string;
@@ -80,6 +101,14 @@ export function NavBar({
   utilities,
   actions,
   compactActions,
+  menu,
+  menuSelectedKey,
+  menuActions,
+  isMenuOpen,
+  defaultMenuOpen = false,
+  onMenuOpenChange,
+  openMenuLabel = 'Open menu',
+  closeMenuLabel = 'Close menu',
   skipLabel = 'Skip to content',
   skipHref = '#main',
   navLabel = 'Main',
@@ -87,8 +116,25 @@ export function NavBar({
 }: NavBarProps) {
   const scrolled = useScrolled();
   const showLine = isScrolled ?? scrolled;
+  const [innerOpen, setInnerOpen] = useState(defaultMenuOpen);
+  const fromLg = useFromLg();
+  const open = !fromLg && (isMenuOpen ?? innerOpen);
+  const setOpen = (next: boolean) => {
+    setInnerOpen(next);
+    onMenuOpenChange?.(next);
+  };
+  // The menu closes when the viewport reaches lg.
+  useEffect(() => {
+    if (fromLg && (isMenuOpen ?? innerOpen)) setOpen(false);
+  }, [fromLg]);
   return (
-    <header className={header} data-scrolled={showLine || undefined}>
+    // While the menu is open the bar stays visible and clickable above it: React Aria leaves
+    // elements marked as top layer alone when it hides the page behind a modal.
+    <header
+      className={header}
+      data-scrolled={showLine || undefined}
+      data-react-aria-top-layer={open || undefined}
+    >
       <a href={skipHref} className={skip}>
         {skipLabel}
       </a>
@@ -122,8 +168,28 @@ export function NavBar({
             {actions}
           </div>
         )}
-        {compactActions && (
-          <div className="flex items-center gap-2 lg:hidden">{compactActions}</div>
+        {(compactActions || menu) && (
+          <div className="flex items-center gap-2 lg:hidden">
+            {compactActions}
+            {menu && (
+              <DialogTrigger isOpen={open} onOpenChange={setOpen}>
+                <IconButton
+                  icon={open ? X : MenuIcon}
+                  label={open ? closeMenuLabel : openMenuLabel}
+                  variant="tertiary"
+                  shape="circle"
+                />
+                <NavBarMenu
+                  isOpen={open}
+                  onOpenChange={setOpen}
+                  selectedKey={menuSelectedKey}
+                  actions={menuActions}
+                >
+                  {menu}
+                </NavBarMenu>
+              </DialogTrigger>
+            )}
+          </div>
         )}
       </nav>
     </header>

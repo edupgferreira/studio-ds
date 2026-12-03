@@ -26,7 +26,7 @@ const meta = {
         component: [
           'One link in the NavBar. It is not used on its own.',
           '',
-          '**Sizes.** `sm` is 32px (`size-lg`) with `radius-sm`, side padding `space-3` and a `space-1` gap. It is the size the NavBar uses. `md` is 40px with `radius-md`, `space-4` padding and a `space-2` gap, kept for larger bars. The label is always 14px semibold (`body/sm/sm-semibold`).',
+          '**Sizes.** `sm` is 32px (`size-lg`) with `radius-sm`, side padding `space-2` and a `space-1` gap. It is the size the NavBar uses. `md` is 40px with `radius-md`, `space-3` padding and a `space-2` gap, kept for larger bars. The label is always 14px semibold (`body/sm/sm-semibold`).',
           '',
           '**States.** The label is `Text/Neutral/Subtle`. Hover adds `Background/Highlight/Subtlest Hover`. A selected item has `Background/Highlight/Selected` and a `Text/Neutral/Default` label; it keeps that fill on hover. The weight never changes, so nothing shifts. Keyboard focus shows the focus ring on the edge, following the radius.',
           '',

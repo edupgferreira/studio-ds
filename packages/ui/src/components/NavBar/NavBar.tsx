@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-aria-components';
+import { Link, MenuTrigger } from 'react-aria-components';
+import { Divider } from '../Divider';
+import { LanguageButton } from './LanguageButton';
 
 export interface NavBarProps {
   /** The Logo. It sits inside a link to `logoHref`, named by `homeLabel`. */
@@ -10,7 +12,17 @@ export interface NavBarProps {
   homeLabel?: string;
   /** The NavBarItems, shown from lg (1024px). The NavBar wraps them in a row with a `space-2` gap. */
   children?: ReactNode;
-  /** Shown from lg: for example the language Button, the theme IconButton, a vertical Divider and the main Button. */
+  /**
+   * The language code on the language Button (“EN”). With `languageMenu`, the NavBar renders its own
+   * LanguageButton: a tertiary md Button with a globe and chevron-down, which opens the Menu. It has
+   * 8px side padding (px-2) instead of Button's px-4: an exception that belongs to the NavBar.
+   */
+  languageLabel?: string;
+  /** The language Menu the LanguageButton opens, for example a `Menu` of `MenuItem`s. */
+  languageMenu?: ReactNode;
+  /** Shown from lg after the language Button, `space-2` apart: for example the theme IconButton. */
+  utilities?: ReactNode;
+  /** Shown from lg, after a vertical Divider: the main Button. */
   actions?: ReactNode;
   /** Shown below lg: for example the theme IconButton and the menu IconButton, which opens a BottomSheet. */
   compactActions?: ReactNode;
@@ -63,6 +75,9 @@ export function NavBar({
   logoHref = '/',
   homeLabel = 'Home',
   children,
+  languageLabel,
+  languageMenu,
+  utilities,
   actions,
   compactActions,
   skipLabel = 'Skip to content',
@@ -86,7 +101,27 @@ export function NavBar({
           {logo}
         </Link>
         <div className="hidden grow items-center gap-2 lg:flex">{children}</div>
-        {actions && <div className="hidden items-center gap-3 lg:flex">{actions}</div>}
+        {(languageLabel || utilities || actions) && (
+          <div className="hidden items-center gap-3 lg:flex">
+            {(languageLabel || utilities) && (
+              <div className="flex items-center gap-2">
+                {languageLabel && (
+                  <MenuTrigger>
+                    <LanguageButton label={languageLabel} />
+                    {languageMenu}
+                  </MenuTrigger>
+                )}
+                {utilities}
+              </div>
+            )}
+            {(languageLabel || utilities) && actions && (
+              <div className="h-6">
+                <Divider orientation="vertical" decorative />
+              </div>
+            )}
+            {actions}
+          </div>
+        )}
         {compactActions && (
           <div className="flex items-center gap-2 lg:hidden">{compactActions}</div>
         )}

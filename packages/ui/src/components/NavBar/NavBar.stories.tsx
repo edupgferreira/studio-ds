@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChevronDown, Globe, Menu as MenuIcon, Moon } from 'lucide-react';
-import { DialogTrigger, MenuTrigger } from 'react-aria-components';
+import { Menu as MenuIcon, Moon } from 'lucide-react';
+import { DialogTrigger } from 'react-aria-components';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
-import { Divider } from '../Divider';
 import { IconButton } from '../IconButton';
 import { Logo } from '../Logo';
 import { Menu } from '../Menu';
@@ -29,6 +28,9 @@ const meta: Meta<NavBarProps> = {
     homeLabel: { control: 'text' },
     logo: { table: { disable: true } },
     children: { table: { disable: true } },
+    languageLabel: { table: { disable: true } },
+    languageMenu: { table: { disable: true } },
+    utilities: { table: { disable: true } },
     actions: { table: { disable: true } },
     compactActions: { table: { disable: true } },
     skipLabel: { table: { disable: true } },
@@ -42,7 +44,9 @@ const meta: Meta<NavBarProps> = {
         component: [
           'The site’s top bar: logo, main links and actions. It stays at the top of the page (sticky).',
           '',
-          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so hover and selected fills never touch) and the `actions`: a tertiary language Button that opens a Menu, a tertiary theme IconButton, a 24px vertical Divider and a primary Button (gap `space-3`).',
+          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so hover and selected fills never touch) and the actions (gap `space-3`): the language Button that opens a Menu (`languageLabel`, `languageMenu`), a tertiary theme IconButton (`utilities`), a 24px vertical Divider the NavBar adds, and a primary Button (`actions`).',
+          '',
+          '**LanguageButton exception.** The language Button is a tertiary md Button (globe, code, chevron-down) with 8px side padding (`px-2`) instead of Button’s `px-4`. This is a NavBar-only exception (decision 045): Button stays closed, with no extra size or variant. The NavBar renders its own internal LanguageButton, built from React Aria’s Button and Button’s style map; height (40px), radius, 48px touch target and focus ring are Button’s.',
           '',
           '**Below lg:** 56px tall, with the Logo and `compactActions`: two tertiary IconButtons, the theme and the menu. The menu opens a BottomSheet with the links and the language switch.',
           '',
@@ -65,34 +69,17 @@ function Example(args: NavBarProps) {
     <NavBar
       {...args}
       logo={<Logo size="lg" />}
-      actions={
-        <>
-          <div className="flex items-center gap-2">
-            <MenuTrigger>
-              <Button
-                label={language.toUpperCase()}
-                variant="tertiary"
-                iconBefore={Globe}
-                iconAfter={ChevronDown}
-              />
-              <Menu aria-label="Language" selectionMode="single" selectedKeys={[language]}>
-                <MenuItem id="en" label="English" onAction={() => setLanguage('en')} />
-                <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
-              </Menu>
-            </MenuTrigger>
-            <IconButton
-              icon={Moon}
-              label="Switch to dark theme"
-              variant="tertiary"
-              shape="circle"
-            />
-          </div>
-          <div className="h-6">
-            <Divider orientation="vertical" decorative />
-          </div>
-          <Button label="Contact me" />
-        </>
+      languageLabel={language.toUpperCase()}
+      languageMenu={
+        <Menu aria-label="Language" selectionMode="single" selectedKeys={[language]}>
+          <MenuItem id="en" label="English" onAction={() => setLanguage('en')} />
+          <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
+        </Menu>
       }
+      utilities={
+        <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />
+      }
+      actions={<Button label="Contact me" />}
       compactActions={
         <>
           <IconButton icon={Moon} label="Switch to dark theme" variant="tertiary" shape="circle" />

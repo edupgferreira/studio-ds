@@ -59,6 +59,8 @@ const sizes = {
   sm: 'h-8 rounded-sm px-3 body-sm-semibold',
   md: 'touch-target h-10 rounded-md px-4 body-sm-semibold',
   lg: 'h-12 rounded-lg px-5 body-md-semibold',
+  // md with px-2: only for the NavBar's LanguageButton (decision 045). Not a public size.
+  mdTight: 'touch-target h-10 rounded-md px-2 body-sm-semibold',
 } as const;
 
 // The gap between the icons and the label.
@@ -105,3 +107,9 @@ export function Button({
     </AriaButton>
   );
 }
+
+/**
+ * Button's style map, shared with components that need a Button look without a new public size or
+ * variant (the NavBar's LanguageButton). Not exported from the package index.
+ */
+export const buttonLook = { base, variants, sizes, gaps, iconBeforeSize } as const;

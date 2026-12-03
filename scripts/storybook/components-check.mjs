@@ -1141,8 +1141,8 @@ for (const theme of ['light', 'dark']) {
 
 // ─── NavBarItem, against the Figma NavBarItem set (node 2199:3118) ──────────────────────────
 const NAV = {
-  sm: { h: 32, radius: '--radius-sm', px: 12, gap: 4 },
-  md: { h: 40, radius: '--radius-md', px: 16, gap: 8 },
+  sm: { h: 32, radius: '--radius-sm', px: 8, gap: 4 },
+  md: { h: 40, radius: '--radius-md', px: 12, gap: 8 },
 };
 for (const theme of ['light', 'dark']) {
   const { page, context } = await openStory(
@@ -1276,13 +1276,15 @@ for (const theme of ['light', 'dark']) {
       await rest.locator('svg').count(),
     );
     const ms = page.getByRole('button', { name: `${size} menu selected`, exact: true });
+    const msChevron = await ms.locator('svg').evaluate((e) => getComputedStyle(e).color);
     t.check(
       `${name}: selected menu item`,
       (await css(ms, ['background-color']))['background-color'] ===
         (await bg('Background/Highlight/Selected')) &&
-        (await ms.getAttribute('aria-current')) === 'page',
-      'Selected',
-      await css(ms, ['background-color']),
+        (await ms.getAttribute('aria-current')) === 'page' &&
+        msChevron === (await fg('Icon/Neutral/Default')),
+      'Selected, chevron Icon/Neutral/Default',
+      [await css(ms, ['background-color']), msChevron],
     );
   }
   await context.close();
@@ -2770,15 +2772,15 @@ for (const theme of ['light', 'dark']) {
     'light',
     { width: 1440, height: 400 },
   );
-  const l0 = await css(page.locator('header'), ['border-bottom-width'], '::after');
+  const l0 = await css(page.locator('header'), ['border-bottom-color'], '::after');
   t.check(
-    'NavBar: no bottom line at the top of the page',
-    l0['border-bottom-width'] === '0px',
-    '0px',
+    'NavBar: no bottom line at the top of the page (the border is transparent)',
+    l0['border-bottom-color'] === 'rgba(0, 0, 0, 0)',
+    'transparent',
     l0,
   );
   await page.evaluate(() => {
-    document.body.style.minHeight = '3000px';
+    document.getElementById('storybook-root').style.minHeight = '3000px';
     window.scrollTo(0, 200);
   });
   await page.waitForTimeout(200);
@@ -2827,8 +2829,55 @@ for (const theme of ['light', 'dark']) {
     width: 1440,
     height: 500,
   });
-  await lang.page.getByRole('button', { name: 'EN' }).click();
-  await lang.page.getByRole('menu', { name: 'Language' }).waitFor();
+  const langBtn = lang.page.getByRole('button', { name: 'EN', exact: true });
+  const lb = await css(langBtn, [
+    'height',
+    'padding-left',
+    'padding-right',
+    'border-top-left-radius',
+    'color',
+    'background-color',
+  ]);
+  const lbSvgs = await langBtn
+    .locator('svg')
+    .evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).width)));
+  const lbAfter = await langBtn.evaluate((e) => {
+    const cs = getComputedStyle(e, '::before');
+    return { h: parseFloat(cs.height), w: parseFloat(cs.width) };
+  });
+  const lbPad = await resolver(lang.page)('padding-left', 'calc(var(--spacing) * 2)');
+  t.check(
+    'NavBar LanguageButton: 40px tall, 8px side padding (px-2), radius-md, tertiary, globe 20 and chevron 16',
+    lb.height === '40px' &&
+      lb['padding-left'] === lbPad &&
+      lb['padding-right'] === lbPad &&
+      lb['border-top-left-radius'] ===
+        (await resolver(lang.page)('border-radius', 'var(--radius-md)')) &&
+      lb['background-color'] === 'rgba(0, 0, 0, 0)' &&
+      lbSvgs.join() === '20,16',
+    '40px, 8px, radius-md, 20/16',
+    [lb, lbSvgs],
+  );
+  t.check(
+    'NavBar LanguageButton: keeps the 48px touch target',
+    Math.abs(lbAfter.h - 48) < 0.5,
+    48,
+    lbAfter,
+  );
+  await langBtn.focus();
+  await lang.page.keyboard.press('Shift+Tab');
+  await lang.page.keyboard.press('Tab');
+  const lf = await css(langBtn, ['outline-style', 'outline-width', 'outline-offset']);
+  t.check(
+    'NavBar LanguageButton: the focus ring is the edge ring, as on a tertiary Button',
+    lf['outline-style'] === 'solid' &&
+      lf['outline-width'] === '1px' &&
+      lf['outline-offset'] === '-1px',
+    'edge ring',
+    lf,
+  );
+  await langBtn.click();
+  await lang.page.getByRole('menu').waitFor();
   t.check(
     'NavBar lg: the language Button opens a Menu of languages in their own names',
     (await lang.page.getByRole('menuitemradio', { name: 'Português' }).count()) === 1,

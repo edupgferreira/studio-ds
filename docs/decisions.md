@@ -612,3 +612,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** with no gap, the hover fill of one item touched the selected fill of the next, and they read as one block.
 - **Not yet:** BottomSheet's menu variant still has no gap between its MenuItems. NavBarMenu already uses `space-2`.
 - **For Claude Code:** add `gap-1` (`space-1`) between items in Menu and in Select's and Autocomplete's lists. Section headers and Dividers sit in the same flow. Update the geometry checks (item positions, list heights).
+
+## 062 · Disabled selected MenuItems keep the semibold label
+- **Decision:** a disabled, selected `selection=check` MenuItem keeps the semibold label (`field/md-semibold` for sm and md, `body/md/md-semibold` for lg) in the disabled colour, with no fill. This settles the open point in decision 060.
+- **Why:** with `showCheck` off by default, a disabled selected item would otherwise look the same as an unselected one. The weight marks the choice quietly, without bringing the check back.
+- **For Claude Code:** in MenuItem, a selected item uses the semibold text style whether or not it's disabled. Only the fill drops when it's disabled. Add a story and a check for it.

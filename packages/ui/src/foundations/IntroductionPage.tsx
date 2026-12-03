@@ -292,7 +292,7 @@ export function IntroductionPage() {
             label="Explore foundations"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
           <Stat value={tokenCount} label="tokens" />
           <div className="hidden h-10 md:block">
             <Divider orientation="vertical" decorative />

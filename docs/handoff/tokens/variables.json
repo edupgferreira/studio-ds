@@ -3,7 +3,7 @@
   "source": {
     "file": "Studio DS – Foundations",
     "fileKey": "wnZw8bbbrDSmkwSTbDGtl9",
-    "exportedAt": "2026-12-02"
+    "exportedAt": "2026-12-03"
   },
   "collections": [
     {
@@ -2959,7 +2959,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "100ms. Colour and state changes on small things: hover, pressed, a Checkbox tick, a Tooltip fading.",
+          "description": "100ms. Colour and state changes on small things: hover, pressed, a Checkbox tick, a Tooltip fading. Closing a BottomSheet or NavBarMenu.",
           "valuesByMode": {
             "Global": 100
           }
@@ -2972,7 +2972,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "200ms. Small movement near the trigger: Switch knob, Disclosure, Menu and Tooltip opening, Dialog closing.",
+          "description": "200ms. Overlays and small movement: the scrim and Dialog fading, a BottomSheet or NavBarMenu sliding up, Menu opening, Switch knob, Disclosure.",
           "valuesByMode": {
             "Global": 200
           }
@@ -2985,7 +2985,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "300ms. Larger surfaces: Dialog and scrim opening, BottomSheet closing, Carousel slide, page transitions.",
+          "description": "300ms. Larger movement across the page: Carousel slide, page transitions.",
           "valuesByMode": {
             "Global": 300
           }
@@ -2998,7 +2998,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "400ms. Long travel: BottomSheet sliding up from the bottom edge, expressive moments.",
+          "description": "400ms. Expressive portfolio moments only, such as a case study cover opening.",
           "valuesByMode": {
             "Global": 400
           }
@@ -3024,7 +3024,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "Things arriving: Menus, Tooltips, Dialogs, BottomSheets opening. Material 3 standard decelerate, Carbon entrance.",
+          "description": "Things arriving: Menus, Tooltips, Dialogs, BottomSheets and NavBarMenu opening. Material 3 standard decelerate, Carbon entrance.",
           "valuesByMode": {
             "Global": "cubic-bezier(0, 0, 0, 1)"
           }

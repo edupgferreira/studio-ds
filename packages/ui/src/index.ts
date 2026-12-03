@@ -46,3 +46,8 @@ export { Radio, RadioGroup } from './components/Radio';
 export type { RadioProps, RadioGroupProps } from './components/Radio';
 export { Switch } from './components/Switch';
 export type { SwitchProps } from './components/Switch';
+export { SegmentedControl, SegmentedControlItem } from './components/SegmentedControl';
+export type {
+  SegmentedControlProps,
+  SegmentedControlItemProps,
+} from './components/SegmentedControl';

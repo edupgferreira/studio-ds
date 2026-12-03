@@ -489,3 +489,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Focus ring:** on the box, circle or track, never the label: on the edge when empty or off, 2px outside when filled, on or in error.
 - **Docs:** props tables list the Figma properties and the React Aria props that matter; the Radio page documents `RadioGroup` with `Radio` as a subcomponent.
 - **Tests:** geometry, fills, borders, marks, text, hover, focus ring, error, disabled, sizes, group gaps and passing size down, label click, Space, arrow keys and the hidden label, in Light and Dark.
+
+## 053 · SegmentedControl
+- **API:** `SegmentedControl` takes `size` (sm | md), `value`, `defaultValue`, `onChange`, `isDisabled`, a required `aria-label` and `children`; `SegmentedControlItem` takes `id`, `label`, `iconBefore`, `hideLabel` (Figma's design-only `iconOnly`: a square, icon-only item whose label stays as the `aria-label`) and `isDisabled`. `value`, `defaultValue` and `onChange` use the item `id` (a single key) instead of React Aria's key sets. The control gives its size to the items by context.
+- **Built on** React Aria's `ToggleButtonGroup` (`selectionMode="single"`, `disallowEmptySelection`), a `radiogroup` of `radio` buttons.
+- **Look:** track `Background/Neutral/Subtlest`, `space-1` padding; sm 32px `radius-sm`, md 40px `radius-md`. Items sm 24px `radius-xs` `body/xs/xs-semibold` 16px icon, md 32px `radius-sm` `body/sm/sm-semibold` 20px icon. Selected: `Surface/Overlay`, 1px `Border/Neutral/Subtle` drawn inside by `::before`, `shadow-xs`. Selected and disabled: `Background/Neutral/Disabled`, no border or shadow. The focus ring is on the item's edge.
+- **Icon colours** are not set in Figma (the icon is an instance swap), so they follow the text: `Icon/Neutral/Subtle`, `Icon/Neutral/Default` when hovered or selected, `Icon/Neutral/Disabled` when disabled.
+- **Tests:** track and item geometry, colours, shadow and border per state in Light and Dark, icons, icon-only squares, hover, focus ring, disabled, click, arrow keys, Space and Enter.

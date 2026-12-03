@@ -4203,6 +4203,275 @@ for (const theme of ['light', 'dark']) {
   await h.context.close();
 }
 
+// ─── SegmentedControl, against the Figma SegmentedControl (2222:1441) and Item (2222:1376) ────────
+for (const theme of ['light', 'dark']) {
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-segmentedcontrol--sizes',
+    theme,
+  );
+  const resolve = resolver(page);
+  const bg = (f) => resolve('background-color', `var(${tokenVar(f)})`);
+  const fg = (f) => resolve('color', `var(${tokenVar(f)})`);
+  const bd = (f) => resolve('border-top-color', `var(${tokenVar(f)})`);
+  const edge = (loc) =>
+    css(loc, ['border-top-width', 'border-top-color', 'border-top-left-radius'], '::before');
+  const grp = (name) => page.getByRole('radiogroup', { name, exact: true });
+  const item = (g, name) => g.getByRole('radio', { name, exact: true });
+  const sp = (n) => resolve('padding-left', `calc(var(--spacing) * ${n})`);
+
+  const md = grp('Size md');
+  const mc = await css(md, [
+    'height',
+    'padding-left',
+    'padding-top',
+    'border-top-left-radius',
+    'background-color',
+    'column-gap',
+  ]);
+  t.check(
+    `SegmentedControl md (${theme}): a 40px track, radius-md, space-1 padding, Background/Neutral/Subtlest, no gap`,
+    mc.height === '40px' &&
+      mc['padding-left'] === (await sp(1)) &&
+      mc['padding-top'] === (await sp(1)) &&
+      mc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-md)')) &&
+      mc['background-color'] === (await bg('Background/Neutral/Subtlest')) &&
+      (mc['column-gap'] === '0px' || mc['column-gap'] === 'normal'),
+    'Figma md track',
+    mc,
+  );
+  const sel = item(md, 'List');
+  const un = item(md, 'Grid');
+  const sc = await css(sel, [
+    'height',
+    'padding-left',
+    'border-top-left-radius',
+    'background-color',
+    'color',
+    'font-size',
+    'line-height',
+    'font-weight',
+    'box-shadow',
+  ]);
+  const se = await edge(sel);
+  t.check(
+    `SegmentedControl md (${theme}): the selected item is 32px, radius-sm, space-3 sides, 14/20 semibold, Surface/Overlay with a 1px Border/Neutral/Subtle line and shadow-xs`,
+    sc.height === '32px' &&
+      sc['padding-left'] === (await sp(3)) &&
+      sc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-sm)')) &&
+      sc['font-size'] === '14px' &&
+      sc['line-height'] === '20px' &&
+      sc['font-weight'] === '600' &&
+      sc.color === (await fg('Text/Neutral/Default')) &&
+      sc['background-color'] ===
+        (await resolve('background-color', 'var(--color-surface-overlay)')) &&
+      se['border-top-width'] === '1px' &&
+      se['border-top-color'] === (await bd('Border/Neutral/Subtle')) &&
+      sc['box-shadow'].includes(await resolve('box-shadow', 'var(--shadow-xs)')),
+    'Figma md selected',
+    [sc, se],
+  );
+  const uc = await css(un, ['height', 'background-color', 'color', 'font-weight', 'box-shadow']);
+  t.check(
+    `SegmentedControl md (${theme}): an unselected item has no fill, Text/Neutral/Subtle and the same weight`,
+    uc['background-color'] === 'rgba(0, 0, 0, 0)' &&
+      uc.color === (await fg('Text/Neutral/Subtle')) &&
+      uc['font-weight'] === '600' &&
+      uc['box-shadow'] === 'none',
+    'unselected',
+    uc,
+  );
+  await un.hover();
+  const hv = await css(un, ['background-color', 'color']);
+  t.check(
+    `SegmentedControl (${theme}): hover on an unselected item is Background/Neutral/Subtle Hover and Text/Neutral/Default`,
+    hv['background-color'] === (await bg('Background/Neutral/Subtle Hover')) &&
+      hv.color === (await fg('Text/Neutral/Default')),
+    'hover',
+    hv,
+  );
+  await sel.hover();
+  t.check(
+    `SegmentedControl (${theme}): hover on the selected item changes nothing`,
+    (await css(sel, ['background-color']))['background-color'] ===
+      (await resolve('background-color', 'var(--color-surface-overlay)')),
+    'no change',
+    await css(sel, ['background-color']),
+  );
+  await page.mouse.move(0, 0);
+  await un.focus();
+  const fo = await css(un, ['outline-style', 'outline-width', 'outline-offset', 'outline-color']);
+  t.check(
+    `SegmentedControl (${theme}): the focus ring is on the item's edge`,
+    fo['outline-style'] === 'solid' &&
+      fo['outline-width'] === '1px' &&
+      fo['outline-offset'] === '-1px' &&
+      fo['outline-color'] === (await resolve('color', 'var(--color-border-highlight-focus)')),
+    'edge ring',
+    fo,
+  );
+  await un.blur();
+
+  const sm = grp('Size sm');
+  const smc = await css(sm, ['height', 'border-top-left-radius']);
+  const sms = await css(item(sm, 'List'), [
+    'height',
+    'padding-left',
+    'border-top-left-radius',
+    'font-size',
+    'line-height',
+  ]);
+  t.check(
+    `SegmentedControl sm (${theme}): a 32px track with radius-sm, items 24px with radius-xs, space-2 sides and 12/16 text`,
+    smc.height === '32px' &&
+      smc['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-sm)')) &&
+      sms.height === '24px' &&
+      sms['padding-left'] === (await sp(2)) &&
+      sms['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-xs)')) &&
+      sms['font-size'] === '12px' &&
+      sms['line-height'] === '16px',
+    'Figma sm',
+    [smc, sms],
+  );
+  await context.close();
+
+  const ic = await openStory(browser, origin, 'components-segmentedcontrol--with-icons', theme);
+  const iresolve = resolver(ic.page);
+  const g = ic.page.getByRole('radiogroup', { name: 'Icons md', exact: true });
+  const icon = async (name) =>
+    g
+      .getByRole('radio', { name, exact: true })
+      .locator('svg')
+      .evaluate((e) => ({
+        w: parseFloat(getComputedStyle(e).width),
+        color: getComputedStyle(e).color,
+        hidden: e.getAttribute('aria-hidden'),
+      }));
+  const iSel = await icon('Light');
+  const iUn = await icon('Dark');
+  const sg = ic.page.getByRole('radiogroup', { name: 'Icons sm', exact: true });
+  const iSm = await sg
+    .getByRole('radio', { name: 'Light' })
+    .locator('svg')
+    .evaluate((e) => parseFloat(getComputedStyle(e).width));
+  const gap = (await css(g.getByRole('radio', { name: 'Light' }), ['column-gap']))['column-gap'];
+  t.check(
+    `SegmentedControl (${theme}): icons are 20px (16px at sm), decorative, Icon/Neutral/Default when selected and Subtle otherwise, 8px from the text`,
+    iSel.w === 20 &&
+      iSm === 16 &&
+      iSel.hidden === 'true' &&
+      iSel.color === (await iresolve('color', 'var(--color-icon-neutral-default)')) &&
+      iUn.color === (await iresolve('color', 'var(--color-icon-neutral-subtle)')) &&
+      gap === '8px',
+    'icons',
+    [iSel, iUn, iSm, gap],
+  );
+  await ic.context.close();
+
+  const d = await openStory(browser, origin, 'components-segmentedcontrol--disabled', theme);
+  const dres = resolver(d.page);
+  const all = d.page.getByRole('radiogroup', { name: 'All disabled', exact: true });
+  const dsel = all.getByRole('radio', { name: 'List' });
+  const dun = all.getByRole('radio', { name: 'Grid' });
+  const dsc = await css(dsel, ['background-color', 'color', 'box-shadow']);
+  const dse = await css(dsel, ['border-top-width'], '::before');
+  const duc = await css(dun, ['color']);
+  t.check(
+    `SegmentedControl disabled (${theme}): the selected item is Background/Neutral/Disabled with no border or shadow, text is Text/Neutral/Disabled`,
+    dsc['background-color'] ===
+      (await dres('background-color', `var(${tokenVar('Background/Neutral/Disabled')})`)) &&
+      dsc['box-shadow'] === 'none' &&
+      dsc.color === (await dres('color', `var(${tokenVar('Text/Neutral/Disabled')})`)) &&
+      duc.color === (await dres('color', `var(${tokenVar('Text/Neutral/Disabled')})`)) &&
+      (await dsel.isDisabled()) &&
+      (await dun.isDisabled()),
+    'disabled',
+    [dsc, dse, duc],
+  );
+  const one = d.page.getByRole('radiogroup', { name: 'One disabled', exact: true });
+  t.check(
+    `SegmentedControl (${theme}): one disabled item is skipped while the rest work`,
+    (await one.getByRole('radio', { name: 'Grid' }).isDisabled()) &&
+      !(await one.getByRole('radio', { name: 'List' }).isDisabled()),
+    'one disabled',
+    null,
+  );
+  await d.context.close();
+}
+
+{
+  const { page, context } = await openStory(
+    browser,
+    origin,
+    'components-segmentedcontrol--icon-only',
+    'light',
+  );
+  const g = page.getByRole('radiogroup', { name: 'Theme md', exact: true });
+  const b = g.getByRole('radio', { name: 'Light', exact: true });
+  const box = await b.boundingBox();
+  const sg = page.getByRole('radiogroup', { name: 'Theme sm', exact: true });
+  const sb = await sg.getByRole('radio', { name: 'Light', exact: true }).boundingBox();
+  t.check(
+    'SegmentedControl icon-only: square segments (32px md, 24px sm) named by their label, with no text',
+    Math.round(box.width) === 32 &&
+      Math.round(box.height) === 32 &&
+      Math.round(sb.width) === 24 &&
+      Math.round(sb.height) === 24 &&
+      (await b.innerText()).trim() === '',
+    'square',
+    [box, sb],
+  );
+  await context.close();
+
+  const p = await openStory(browser, origin, 'components-segmentedcontrol--playground', 'light');
+  const grp = p.page.getByRole('radiogroup', { name: 'View', exact: true });
+  const list = grp.getByRole('radio', { name: 'List' });
+  const gridb = grp.getByRole('radio', { name: 'Grid' });
+  const map = grp.getByRole('radio', { name: 'Map' });
+  t.check(
+    'SegmentedControl: a radiogroup named by its aria-label with three radios and the default one checked',
+    (await grp.count()) === 1 &&
+      (await grp.getByRole('radio').count()) === 3 &&
+      (await list.isChecked()),
+    'group',
+    await grp.count(),
+  );
+  await gridb.click();
+  t.check(
+    'SegmentedControl: clicking an item selects it and clears the previous one',
+    (await gridb.isChecked()) && !(await list.isChecked()),
+    'grid',
+    null,
+  );
+  await gridb.click();
+  t.check(
+    'SegmentedControl: clicking the active item keeps it selected',
+    await gridb.isChecked(),
+    true,
+    false,
+  );
+  await gridb.focus();
+  await p.page.keyboard.press('ArrowRight');
+  t.check(
+    'SegmentedControl: ArrowRight moves to the next item',
+    await map.evaluate((e) => e === document.activeElement),
+    true,
+    false,
+  );
+  await p.page.keyboard.press('Space');
+  t.check('SegmentedControl: Space selects the focused item', await map.isChecked(), true, false);
+  await p.page.keyboard.press('ArrowLeft');
+  await p.page.keyboard.press('Enter');
+  t.check(
+    'SegmentedControl: ArrowLeft then Enter selects the previous item',
+    await gridb.isChecked(),
+    true,
+    false,
+  );
+  await p.context.close();
+}
+
 // ─── Slide-up motion: BottomSheet and NavBarMenu slide up in and down out (not on reduced motion) ──
 {
   // Samples the dialog's top edge on every frame while `act` runs, and returns the samples.

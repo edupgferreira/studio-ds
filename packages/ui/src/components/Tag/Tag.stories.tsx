@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Star } from 'lucide-react';
-import { iconArg, tagIconControl } from '../../utils/docsProps';
+import { hrefControl, iconArg, tagIconControl } from '../../utils/docsProps';
 import { Tag, TagGroup, type TagProps } from './Tag';
 
 const variants = [
@@ -32,6 +32,7 @@ const meta: Meta<Args> = {
     variant: 'default',
     removable: true,
     iconBefore: iconArg('none'),
+    href: 'none' as never,
   },
   argTypes: {
     variant: { control: 'select', options: variants },
@@ -43,7 +44,10 @@ const meta: Meta<Args> = {
     },
     // Figma has this as an on/off switch plus an icon swap. In code it takes an icon component.
     iconBefore: tagIconControl,
-    href: { control: 'text', description: 'Makes the Tag a link. It then reacts to hover.' },
+    href: {
+      ...hrefControl(true),
+      description: 'Makes the Tag a link. It then reacts to hover.',
+    },
     id: { table: { disable: true } },
     target: { table: { disable: true } },
     rel: { table: { disable: true } },

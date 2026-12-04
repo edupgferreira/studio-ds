@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CloseButton } from './CloseButton';
-import { buttonNoise, hideProps } from '../../utils/docsProps';
+import { accessibilityLabel, buttonNoise, hideProps } from '../../utils/docsProps';
 
 const meta = {
   title: 'Components/CloseButton',
@@ -11,7 +11,7 @@ const meta = {
   argTypes: {
     ...hideProps(...buttonNoise, 'type'),
     size: { control: 'inline-radio', options: ['sm', 'md'] },
-    label: { control: 'text' },
+    label: accessibilityLabel(),
     isDisabled: { control: 'boolean' },
     onPress: { action: 'pressed' },
   },

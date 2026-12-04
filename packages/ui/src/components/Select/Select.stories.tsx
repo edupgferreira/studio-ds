@@ -21,7 +21,9 @@ const countries = [
 const S = (props: Record<string, unknown>) => <Select {...(props as unknown as SelectProps)} />;
 
 const options = countries.map(([id, label]) => <MenuItem key={id} id={id} label={label} />);
-
+const manyOptions = Array.from({ length: 20 }, (_, i) => (
+  <MenuItem key={i} id={`c${i}`} label={`Country ${i + 1}`} />
+));
 const meta = {
   title: 'Components/Select',
   component: Select,
@@ -39,7 +41,9 @@ const meta = {
     isLoading: false,
     isDisabled: false,
     isMulti: false,
-    children: options,
+    errorMessage: 'Select a country',
+    defaultValue: 'none' as never,
+    children: 'six countries' as never,
   },
   argTypes: {
     ...hideProps('id', 'name', 'isRequired', 'aria-label'),
@@ -51,7 +55,7 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     isRequired: { control: 'boolean' },
-    errorMessage: { control: 'text' },
+    errorMessage: { control: 'text', if: { arg: 'validation', eq: 'error' } },
     // Figma's iconBefore is a boolean with an icon swap. Here it picks one of a few icons, or none.
     iconBefore: selectIconControl,
     clearable: { control: 'boolean' },
@@ -59,9 +63,26 @@ const meta = {
     isDisabled: { control: 'boolean' },
     isMulti: { control: 'boolean' },
     value: { table: { disable: true } },
-    defaultValue: { control: false },
+    defaultValue: {
+      name: 'initial choice',
+      control: 'select',
+      options: ['none', 'pt', 'es', 'fr'],
+      mapping: { none: undefined, pt: 'pt', es: 'es', fr: 'fr' },
+      description: 'Which option starts selected (a country code).',
+    },
     onChange: { control: false },
-    children: { control: false },
+    children: {
+      name: 'options',
+      control: 'select',
+      options: ['three countries', 'six countries', 'many (20)', 'empty'],
+      mapping: {
+        'three countries': options.slice(0, 3),
+        'six countries': options,
+        'many (20)': [...options, ...manyOptions],
+        empty: [],
+      },
+      description: 'Ready-made options for the list.',
+    },
   },
   parameters: {
     layout: 'padded',
@@ -92,7 +113,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <S {...args} />,
+  render: (args) => <S {...args} key={String(args.defaultValue)} />,
 };
 
 export const Sizes: Story = {

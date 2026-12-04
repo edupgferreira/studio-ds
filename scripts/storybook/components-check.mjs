@@ -1540,6 +1540,7 @@ if (run('always')) {
                 hidden: v.table?.disable === true,
                 options: v.options ?? null,
                 action: !!v.action,
+                cond: v.if ?? null,
               },
             ]),
           ),
@@ -1573,12 +1574,25 @@ if (run('always')) {
             : a.options
               ? a.options.filter((o) => o !== cur && o !== '[component]')
               : ['Changed'];
+        // A gated control (`if`) only shows once its condition holds, so the walk sets the
+        // condition first and compares with that, as someone using the panel would.
+        let gate = '';
+        let base0 = html0;
+        const c = a.cond;
+        if (c) {
+          const want = 'eq' in c ? c.eq : c.truthy === false ? false : true;
+          if (info.args[c.arg] !== want) {
+            gate = `${c.arg}:${typeof want === 'boolean' ? `!${want}` : String(want).replace(/ /g, '+')};`;
+            const g = await openStory(browser, origin, `${id}&args=${gate}`, 'light');
+            base0 = await g.page.locator('#storybook-root').innerHTML();
+            await g.context.close();
+          }
+        }
         for (const val of values) {
           const enc = typeof val === 'boolean' ? `!${val}` : String(val).replace(/ /g, '+');
-          const p = await openStory(browser, origin, `${id}&args=${prop}:${enc}`, 'light');
+          const p = await openStory(browser, origin, `${id}&args=${gate}${prop}:${enc}`, 'light');
           const html = await p.page.locator('#storybook-root').innerHTML();
-          // The icon pick starts on Moon: choosing Moon again draws the same thing.
-          const same = html === html0;
+          const same = html === base0;
           t.check(
             `${title} controls: ${prop}=${val} changes the story`,
             !same && p.problems.length === 0,

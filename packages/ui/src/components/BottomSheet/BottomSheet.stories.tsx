@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy, Pencil, Trash } from 'lucide-react';
 import { DialogTrigger } from 'react-aria-components';
+import { actionsPresetControl, bodyPresetControl } from '../../utils/docsProps';
 import { Button } from '../Button';
+import { Input } from '../Input';
 import { MenuItem } from '../MenuItem';
 import { BottomSheet, BottomSheetPanel, type BottomSheetProps } from './BottomSheet';
 
@@ -16,6 +18,8 @@ const meta: Meta<BottomSheetProps> = {
     showHeader: true,
     hideClose: false,
     role: 'dialog',
+    children: 'short text' as never,
+    actions: 'two buttons' as never,
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['menu', 'dialog'] },
@@ -28,8 +32,11 @@ const meta: Meta<BottomSheetProps> = {
     },
     role: { control: 'inline-radio', options: ['dialog', 'alertdialog'] },
     onAction: { action: 'action' },
-    actions: { table: { disable: true } },
-    children: { table: { disable: true } },
+    actions: {
+      ...actionsPresetControl(),
+      if: { arg: 'variant', eq: 'dialog' },
+    },
+    children: bodyPresetControl,
     isOpen: { table: { disable: true } },
     defaultOpen: { table: { disable: true } },
     onOpenChange: { table: { disable: true } },
@@ -70,6 +77,35 @@ const items = (
   </>
 );
 const body = <p>Explain what happens next in one or two short sentences.</p>;
+const bodyFor = (name: unknown) =>
+  name === 'long text (scrolls)' ? (
+    <>
+      {Array.from({ length: 8 }, (_, i) => (
+        <p key={i}>
+          Explain what happens next in one or two short sentences. Say what changes and how to undo
+          it.
+        </p>
+      ))}
+    </>
+  ) : name === 'form' ? (
+    <>
+      <Input label="Name" autoComplete="name" />
+      <Input label="Email" type="email" autoComplete="email" />
+    </>
+  ) : (
+    body
+  );
+const actionsFor = (name: unknown) =>
+  name === 'none' ? undefined : name === 'one button' ? (
+    <Button label="Got it" size="lg" />
+  ) : name === 'destructive' ? (
+    <>
+      <Button label="Delete project" variant="danger" size="lg" />
+      <Button label="Cancel" variant="tertiary" size="lg" />
+    </>
+  ) : (
+    buttons
+  );
 const buttons = (
   <>
     <Button label="Cancel" variant="tertiary" size="lg" />
@@ -79,7 +115,17 @@ const buttons = (
 
 // The sheet drawn on the page at phone width, so the controls show. Real sheets open from a trigger.
 export const Playground: Story = {
-  render: ({ variant, title, showHandle, showHeader, hideClose, role, onAction }) => (
+  render: ({
+    variant,
+    title,
+    showHandle,
+    showHeader,
+    hideClose,
+    role,
+    onAction,
+    children,
+    actions,
+  }) => (
     <div className="w-full max-w-sm">
       <BottomSheetPanel
         variant={variant}
@@ -89,9 +135,9 @@ export const Playground: Story = {
         hideClose={hideClose}
         role={role}
         onAction={onAction}
-        actions={variant === 'dialog' ? buttons : undefined}
+        actions={variant === 'dialog' ? actionsFor(actions) : undefined}
       >
-        {variant === 'menu' ? items : body}
+        {variant === 'menu' ? items : bodyFor(children)}
       </BottomSheetPanel>
     </div>
   ),
@@ -99,7 +145,7 @@ export const Playground: Story = {
 
 export const FromAButton: Story = {
   name: 'From a button',
-  render: ({ variant, title, showHandle, showHeader, hideClose }) => (
+  render: ({ variant, title, showHandle, showHeader, hideClose, children, actions }) => (
     <DialogTrigger>
       <Button label="Open sheet" variant="secondary" />
       <BottomSheet
@@ -108,9 +154,9 @@ export const FromAButton: Story = {
         showHandle={showHandle}
         showHeader={showHeader}
         hideClose={hideClose}
-        actions={variant === 'dialog' ? buttons : undefined}
+        actions={variant === 'dialog' ? actionsFor(actions) : undefined}
       >
-        {variant === 'menu' ? items : body}
+        {variant === 'menu' ? items : bodyFor(children)}
       </BottomSheet>
     </DialogTrigger>
   ),

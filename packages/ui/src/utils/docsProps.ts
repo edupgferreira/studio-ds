@@ -153,3 +153,72 @@ export const tagIconControl = iconControl({ check: Check, star: Star, clock: Clo
 // The arg that goes with an icon select: the option's name (`'none'`, `'search'`, …). Args are typed
 // as the component's props, so the name needs this cast; the control's mapping turns it into the icon.
 export const iconArg = (name: string): never => name as never;
+
+// Groups the strings that become accessible names (labels for screen readers) in one place in the
+// Controls panel, so they are easy to find and are not mistaken for visible copy.
+export const accessibilityLabel = (extra: Record<string, unknown> = {}) => ({
+  control: 'text' as const,
+  table: { category: 'Accessibility labels' },
+  ...extra,
+});
+
+// `autoComplete` as a select of the standard tokens, so nobody has to remember the spelling.
+export const autoCompleteControl = {
+  control: 'select' as const,
+  options: [
+    'off',
+    'name',
+    'given-name',
+    'family-name',
+    'email',
+    'username',
+    'current-password',
+    'new-password',
+    'one-time-code',
+    'tel',
+    'url',
+    'street-address',
+    'postal-code',
+    'country-name',
+  ],
+  description:
+    'The browser’s autofill hint. Pair it with `type`: `email` with `email`, `password` with `current-password` or `new-password`, `tel` with `tel`.',
+};
+
+// Link targets as a select. Free text would let a typo navigate the Storybook iframe away. The
+// options are names (the characters of a real address do not survive in a story URL); the mapping
+// turns the name into the address. Use `hrefArg` for the arg that goes with it.
+const hrefTargets = {
+  top: '#',
+  projects: '#projects',
+  main: '#main',
+  home: '/',
+  external: 'https://example.com',
+};
+export const hrefControl = (optional = false, names = ['top', 'projects', 'home', 'external']) => ({
+  control: 'select' as const,
+  options: [...(optional ? ['none'] : []), ...names],
+  mapping: {
+    ...(optional ? { none: undefined } : {}),
+    ...Object.fromEntries(names.map((n) => [n, hrefTargets[n as keyof typeof hrefTargets]])),
+  },
+});
+export const hrefArg = (name: string): never => name as never;
+
+// Slot presets for Dialog and BottomSheet: a select of ready-made body and action sets. The story
+// turns the chosen name into content (see `bodyFor` and `actionsFor` in the stories).
+export const bodyPresetControl = {
+  name: 'body',
+  control: 'select' as const,
+  options: ['short text', 'long text (scrolls)', 'form'],
+  description: 'Ready-made body content for the `children` slot.',
+};
+
+export const actionsPresetControl = (
+  options = ['two buttons', 'one button', 'destructive', 'none'],
+) => ({
+  name: 'actions',
+  control: 'select' as const,
+  options,
+  description: 'Ready-made Buttons for the `actions` slot.',
+});

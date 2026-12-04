@@ -7,8 +7,8 @@ const meta = {
   tags: ['autodocs'],
   args: { size: 'md' },
   argTypes: {
-    size: { control: 'inline-radio', options: ['md', 'lg', 'xl', '2xl', '4xl'] },
-    label: { control: 'text' },
+    size: { control: 'select', options: ['md', 'lg', 'xl', '2xl', '4xl'] },
+    label: { control: 'text', table: { category: 'Accessibility labels' } },
   },
   parameters: {
     layout: 'padded',
@@ -31,7 +31,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { args: { label: 'Studio' } };
 
 export const Sizes: Story = {
   render: (args) => (

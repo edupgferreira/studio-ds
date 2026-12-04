@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NavBarItem } from './NavBarItem';
-import { buttonNoise, hideProps } from '../../utils/docsProps';
+import { buttonNoise, hideProps, hrefArg, hrefControl } from '../../utils/docsProps';
 
 const meta = {
   title: 'Components/NavBarItem',
   component: NavBarItem,
   tags: ['autodocs'],
-  args: { label: 'Projects', href: '#projects', size: 'sm', iconAfter: false },
+  args: { label: 'Projects', href: hrefArg('projects'), size: 'sm', iconAfter: false },
   argTypes: {
     ...hideProps(...buttonNoise, 'type'),
     label: { control: 'text' },
@@ -18,7 +18,10 @@ const meta = {
       description:
         'On: a button with a chevron, for an item that opens a Menu (no href). Off: a link.',
     },
-    href: { control: 'text', description: 'The link’s address. Used when iconAfter is off.' },
+    href: {
+      ...hrefControl(),
+      description: 'The link’s address. Used when iconAfter is off.',
+    },
     onPress: { action: 'pressed' },
   },
   parameters: {

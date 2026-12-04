@@ -34,7 +34,9 @@ const meta = {
     clearable: true,
     isLoading: false,
     isDisabled: false,
-    children: suggestions,
+    errorMessage: 'Choose one of the suggestions',
+    defaultValue: 'none' as never,
+    children: 'topics' as never,
   },
   argTypes: {
     ...hideProps('name', 'aria-label'),
@@ -46,17 +48,29 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     isRequired: { control: 'boolean' },
-    errorMessage: { control: 'text' },
+    errorMessage: { control: 'text', if: { arg: 'validation', eq: 'error' } },
     // On by default, with the search icon. Off removes it.
     iconBefore: autocompleteIconControl,
     clearable: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
-    value: { control: 'text' },
-    defaultValue: { control: false },
+    value: { table: { disable: true } },
+    defaultValue: {
+      name: 'initial value',
+      control: 'select',
+      options: ['none', 'short text', 'matching text'],
+      mapping: { none: undefined, 'short text': 'Ad', 'matching text': 'Design' },
+      description: 'The text the field starts with. It stays editable.',
+    },
     onChange: { control: false },
     onSelect: { control: false },
-    children: { control: false },
+    children: {
+      name: 'suggestions',
+      control: 'select',
+      options: ['topics', 'few', 'none'],
+      mapping: { topics: suggestions, few: suggestions.slice(0, 2), none: [] },
+      description: 'Ready-made suggestions. With none, typing shows the empty message.',
+    },
   },
   parameters: {
     layout: 'padded',
@@ -84,7 +98,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: (args) => <Autocomplete {...args} key={String(args.defaultValue)} />,
+};
 
 export const Sizes: Story = {
   render: (args) => (
@@ -137,7 +153,7 @@ export const HiddenLabel: Story = {
 
 export const Loading: Story = {
   tags: ['!autodocs'],
-  args: { isLoading: true, children: [] },
+  args: { isLoading: true, children: 'none' as never },
 };
 
 // Required (decision 058): submit empty and the field shows its message. Nothing is marked.

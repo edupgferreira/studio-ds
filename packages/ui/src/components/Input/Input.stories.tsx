@@ -2,7 +2,13 @@ import { useEffect, useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Mail, Phone, Search } from 'lucide-react';
 import { Form as AriaForm } from 'react-aria-components';
-import { fieldIconControl, hideProps, iconArg } from '../../utils/docsProps';
+import {
+  accessibilityLabel,
+  autoCompleteControl,
+  fieldIconControl,
+  hideProps,
+  iconArg,
+} from '../../utils/docsProps';
 import { Button } from '../Button';
 import { MenuItem } from '../MenuItem';
 import { Radio, RadioGroup } from '../Radio';
@@ -27,6 +33,11 @@ const meta = {
     clearable: false,
     isDisabled: false,
     isReadOnly: false,
+    errorMessage: 'Enter your email address',
+    showPasswordLabel: 'Show password',
+    hidePasswordLabel: 'Hide password',
+    autoComplete: 'off',
+    value: 'none' as never,
   },
   argTypes: {
     ...hideProps(
@@ -49,27 +60,30 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     isRequired: { control: 'boolean' },
-    errorMessage: { control: 'text' },
+    errorMessage: { control: 'text', if: { arg: 'validation', eq: 'error' } },
     // Figma's iconBefore is a boolean with an icon swap. Here it is a select of the icons that suit the types.
     iconBefore: fieldIconControl,
     // Code only (Figma has no type variant). A select, so the options are the six real types.
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'search'] },
     revealable: { control: 'boolean', if: { arg: 'clearable', truthy: false } },
-    showPasswordLabel: {
-      control: 'text',
-      if: { arg: 'revealable' },
-      table: { category: 'Accessibility labels', defaultValue: { summary: 'Show password' } },
-    },
-    hidePasswordLabel: {
-      control: 'text',
-      if: { arg: 'revealable' },
-      table: { category: 'Accessibility labels', defaultValue: { summary: 'Hide password' } },
-    },
-    autoComplete: { control: 'text' },
+    showPasswordLabel: accessibilityLabel({ if: { arg: 'revealable' } }),
+    hidePasswordLabel: accessibilityLabel({ if: { arg: 'revealable' } }),
+    autoComplete: autoCompleteControl,
     clearable: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
     isReadOnly: { control: 'boolean' },
-    value: { control: 'text' },
+    // The text the field starts with. It stays editable: typing replaces it until the control changes.
+    value: {
+      name: 'initial value',
+      control: 'select',
+      options: ['none', 'short text', 'email address', 'long text'],
+      mapping: {
+        none: undefined,
+        'short text': 'Ada',
+        'email address': 'ada@example.com',
+        'long text': 'A longer value that is wider than the field, to see how it is cut off',
+      },
+    },
     defaultValue: { control: false },
     onChange: { control: false },
   },

@@ -704,3 +704,17 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the first run of the GitHub Checks workflow failed "a second Esc clears the text" in both themes. With the timer as the only reset, a second Esc that arrives before the timer fires (the browser handles input first, so on a slow machine or a held key it can) was swallowed as another "close". A probe showed the old code leaving the text in place and the new code clearing it. A person pressing Esc twice was never likely to hit it, but the behaviour is now exact.
 - **Checks:** `components:check` waits for the field to update instead of reading it straight after the key press, and has a new check for the fast second Esc.
 - **Figma:** nothing to change.
+
+## 073 · Storybook controls: ready-made presets instead of free text
+- **Decision:** the Controls panel offers choices wherever a free string was asked for. Stories only; no component API changes.
+  1. **Slot presets** (selects): Dialog and BottomSheet `children` (short text, long text that scrolls, form) and `actions` (two buttons, one, destructive, none); NavBar links, actions and utilities; items for Menu, Select, Autocomplete (few, many, empty), Radio and SegmentedControl (two to five).
+  2. **`autoComplete`** is a select of the standard tokens.
+  3. **Sample text** fills the empty strings (`errorMessage`, MenuItem `description`, `shortcut` and `tag`, Logo `label`, password labels), and `errorMessage` shows only when `validation="error"` (`if`).
+  4. **Link targets** (`href`, `logoHref`, `skipHref`) are a select of named targets (top, projects, home, external). The names are what the story URL carries; a mapping turns them into addresses.
+  5. **Initial values** are selects: `defaultValue` on Radio, SegmentedControl, Select and Autocomplete; Input `value` ("initial value"); NavBar selected link and `defaultMenuOpen`. Checkbox, Switch and IconButton keep `isSelected` as their boolean.
+  6. **Accessible names** (labels for screen readers) sit under "Accessibility labels" in the Controls panel.
+  7. Logo `size` is a select.
+- **Why:** a text box invites typos and, for links, can navigate the Storybook iframe away; empty strings showed as a "Set string" button; slots had no control at all.
+- **Checks:** the Controls walk now sets a gated control's condition first, then compares with that, so gated and preset controls are tested like the others.
+- **Not done:** a "force state" control (hover, pressed, focus) is left for later.
+- **Figma:** nothing to change.

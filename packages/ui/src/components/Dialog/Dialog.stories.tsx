@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { actionsPresetControl, bodyPresetControl } from '../../utils/docsProps';
 import { Button } from '../Button';
+import { Input } from '../Input';
 import { Dialog, DialogPanel, type DialogProps } from './Dialog';
 import { DialogTrigger } from 'react-aria-components';
 
@@ -9,7 +11,14 @@ const meta: Meta<DialogProps> = {
   title: 'Components/Dialog',
   component: Dialog,
   tags: ['autodocs'],
-  args: { size: 'md', title: 'Dialog title', hideClose: false, role: 'dialog' },
+  args: {
+    size: 'md',
+    title: 'Dialog title',
+    hideClose: false,
+    role: 'dialog',
+    children: 'short text' as never,
+    actions: 'two buttons' as never,
+  },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     title: { control: 'text' },
@@ -18,8 +27,8 @@ const meta: Meta<DialogProps> = {
       description: 'Figma’s `showClose`, turned round. Keep another way to close the Dialog.',
     },
     role: { control: 'inline-radio', options: ['dialog', 'alertdialog'] },
-    actions: { table: { disable: true } },
-    children: { table: { disable: true } },
+    actions: actionsPresetControl(),
+    children: bodyPresetControl,
     isOpen: { table: { disable: true } },
     defaultOpen: { table: { disable: true } },
     onOpenChange: { table: { disable: true } },
@@ -62,12 +71,43 @@ const buttons = (
   </>
 );
 
+// The `children` and `actions` controls hold the name of a preset; these turn it into content.
+const bodyFor = (name: unknown) =>
+  name === 'long text (scrolls)' ? (
+    <>
+      {Array.from({ length: 8 }, (_, i) => (
+        <p key={i}>
+          Explain what happens next in one or two short sentences, so nobody has to guess. Say what
+          changes, who sees it and how to undo it.
+        </p>
+      ))}
+    </>
+  ) : name === 'form' ? (
+    <>
+      <Input label="Name" autoComplete="name" />
+      <Input label="Email" type="email" autoComplete="email" />
+    </>
+  ) : (
+    sample
+  );
+const actionsFor = (name: unknown) =>
+  name === 'none' ? undefined : name === 'one button' ? (
+    <Button label="Got it" />
+  ) : name === 'destructive' ? (
+    <>
+      <Button label="Cancel" variant="tertiary" />
+      <Button label="Delete project" variant="danger" />
+    </>
+  ) : (
+    buttons
+  );
+
 // The Dialog drawn on the page, so the controls show. Real dialogs open from a trigger.
 export const Playground: Story = {
-  render: ({ size = 'md', title, hideClose, role }) => (
+  render: ({ size = 'md', title, hideClose, role, children, actions }) => (
     <div className={`w-full ${widths[size]}`}>
-      <DialogPanel title={title} hideClose={hideClose} role={role} actions={buttons}>
-        {sample}
+      <DialogPanel title={title} hideClose={hideClose} role={role} actions={actionsFor(actions)}>
+        {bodyFor(children)}
       </DialogPanel>
     </div>
   ),
@@ -75,11 +115,11 @@ export const Playground: Story = {
 
 export const FromAButton: Story = {
   name: 'From a button',
-  render: ({ size, title, hideClose }) => (
+  render: ({ size, title, hideClose, children, actions }) => (
     <DialogTrigger>
       <Button label="Open dialog" variant="secondary" />
-      <Dialog size={size} title={title} hideClose={hideClose} actions={buttons}>
-        {sample}
+      <Dialog size={size} title={title} hideClose={hideClose} actions={actionsFor(actions)}>
+        {bodyFor(children)}
       </Dialog>
     </DialogTrigger>
   ),

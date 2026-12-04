@@ -15,7 +15,7 @@ const meta: Meta<MenuProps> = {
   title: 'Components/Menu',
   component: Menu,
   tags: ['autodocs'],
-  args: { size: 'md', isLoading: false, selectionMode: 'none' },
+  args: { size: 'md', isLoading: false, selectionMode: 'none', children: 'three actions' as never },
   argTypes: {
     size: { control: 'inline-radio', options: sizes },
     isLoading: { control: 'boolean' },
@@ -26,7 +26,12 @@ const meta: Meta<MenuProps> = {
         'none for actions, single for one choice (drawn as a check). Multiple choices come with the Checkbox.',
     },
     onAction: { action: 'action' },
-    children: { table: { disable: true } },
+    children: {
+      name: 'items',
+      control: 'select',
+      options: ['three actions', 'with sections', 'many (12)', 'empty'],
+      description: 'Ready-made content for the Menu.',
+    },
     'aria-label': { table: { disable: true } },
     'aria-labelledby': { table: { disable: true } },
     selectedKeys: { table: { disable: true } },
@@ -67,8 +72,33 @@ const actions = (
 );
 
 // The Menu drawn on the page, so the controls show. Real menus open from a trigger.
+const many = Array.from({ length: 12 }, (_, i) => (
+  <MenuItem key={i} id={`item-${i}`} label={`Item ${i + 1}`} />
+));
+const sections = (
+  <>
+    <MenuSection>
+      <MenuSectionHeader label="Project" />
+      <MenuItem id="edit" label="Edit" iconBefore={Pencil} />
+      <MenuItem id="copy" label="Duplicate" iconBefore={Copy} />
+    </MenuSection>
+    <MenuSection>
+      <MenuSectionHeader label="Danger zone" />
+      <MenuItem id="delete" label="Delete project" iconBefore={Trash} variant="danger" />
+    </MenuSection>
+  </>
+);
+const itemsFor = (name: unknown) =>
+  name === 'with sections'
+    ? sections
+    : name === 'many (12)'
+      ? many
+      : name === 'empty'
+        ? null
+        : actions;
+
 export const Playground: Story = {
-  render: ({ size, isLoading, selectionMode, onAction }) => (
+  render: ({ size, isLoading, selectionMode, onAction, children }) => (
     <div className="w-full max-w-xs">
       <MenuPanel
         aria-label="Playground"
@@ -78,7 +108,7 @@ export const Playground: Story = {
         defaultSelectedKeys={['edit']}
         onAction={onAction}
       >
-        {actions}
+        {itemsFor(children)}
       </MenuPanel>
     </div>
   ),

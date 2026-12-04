@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Globe } from 'lucide-react';
+import { accessibilityLabel, hrefArg, hrefControl } from '../../utils/docsProps';
 import { Button } from '../Button';
 import { Divider } from '../Divider';
 import { Logo } from '../Logo';
@@ -17,7 +18,22 @@ const meta: Meta<NavBarProps> = {
   component: NavBar,
   tags: ['autodocs'],
   decorators: [ToolbarThemeProvider],
-  args: { isScrolled: false, showDivider: true, logoHref: '/', homeLabel: 'Home' },
+  args: {
+    isScrolled: false,
+    showDivider: true,
+    logoHref: hrefArg('home'),
+    homeLabel: 'Home',
+    children: 'four links' as never,
+    actions: 'one button' as never,
+    utilities: 'theme button' as never,
+    menuSelectedKey: 'Work',
+    defaultMenuOpen: false,
+    openMenuLabel: 'Open menu',
+    closeMenuLabel: 'Close menu',
+    skipLabel: 'Skip to content',
+    skipHref: hrefArg('main'),
+    navLabel: 'Main',
+  },
   argTypes: {
     isScrolled: {
       control: 'boolean',
@@ -29,26 +45,48 @@ const meta: Meta<NavBarProps> = {
       description:
         'Shows the vertical Divider (32px tall) between the utilities and the main Button, from lg.',
     },
-    logoHref: { control: 'text' },
-    homeLabel: { control: 'text' },
+    logoHref: { ...hrefControl(), description: 'Where the logo link goes.' },
+    homeLabel: accessibilityLabel(),
     logo: { control: false },
-    children: { control: false },
+    // Slot presets: each option fills the slot with ready-made content.
+    children: {
+      name: 'links',
+      control: 'select',
+      options: ['four links', 'two links', 'none'],
+      description: 'The main links (NavBarItems), and the same links in the phone menu.',
+    },
+    actions: {
+      control: 'select',
+      options: ['one button', 'two buttons', 'none'],
+      description: 'The main action area from lg.',
+    },
+    utilities: {
+      control: 'select',
+      options: ['theme button', 'none'],
+      description: 'The utilities before the divider from lg, and the theme button on phones.',
+    },
     languageLabel: { control: false },
     languageMenu: { control: false },
-    utilities: { control: false },
-    actions: { control: false },
     compactActions: { control: false },
     menu: { control: false },
-    menuSelectedKey: { control: false },
+    menuSelectedKey: {
+      name: 'selected link',
+      control: 'select',
+      options: ['Work', 'About', 'Experiments', 'Design system'],
+      description: 'The current page: `aria-current` and the checked row in the phone menu.',
+    },
     menuActions: { control: false },
     isMenuOpen: { control: false },
-    defaultMenuOpen: { control: false },
+    defaultMenuOpen: {
+      control: 'boolean',
+      description: 'Starts with the phone menu open. The menu button still toggles it.',
+    },
     onMenuOpenChange: { control: false },
-    openMenuLabel: { control: 'text' },
-    closeMenuLabel: { control: 'text' },
-    skipLabel: { control: false },
-    skipHref: { control: false },
-    navLabel: { control: false },
+    openMenuLabel: accessibilityLabel(),
+    closeMenuLabel: accessibilityLabel(),
+    skipLabel: accessibilityLabel(),
+    skipHref: hrefControl(false, ['main', 'top', 'projects']),
+    navLabel: accessibilityLabel(),
   },
   parameters: {
     layout: 'fullscreen',
@@ -79,9 +117,16 @@ const meta: Meta<NavBarProps> = {
 export default meta;
 type Story = StoryObj<NavBarProps>;
 
-function Example(args: NavBarProps) {
-  const [current, setCurrent] = useState('Work');
+// The slot controls hold the name of a preset; the story turns it into the real content.
+function Example({ children, actions, utilities, menuSelectedKey, ...args }: NavBarProps) {
+  const [current, setCurrent] = useState(menuSelectedKey ?? 'Work');
+  useEffect(() => setCurrent(menuSelectedKey ?? 'Work'), [menuSelectedKey]);
   const [language, setLanguage] = useState('en');
+  const linkSet = String(children) === 'two links' ? links.slice(0, 2) : links;
+  const noLinks = String(children) === 'none';
+  const shown = noLinks ? [] : linkSet;
+  const none = String(actions) === 'none';
+  const two = String(actions) === 'two buttons';
   return (
     <NavBar
       {...args}
@@ -93,14 +138,23 @@ function Example(args: NavBarProps) {
           <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
         </Menu>
       }
-      utilities={<ToolbarThemeButton />}
-      actions={<Button label="Contact me" />}
+      utilities={String(utilities) === 'none' ? undefined : <ToolbarThemeButton />}
+      actions={
+        none ? undefined : two ? (
+          <>
+            <Button label="Resume" variant="secondary" />
+            <Button label="Contact me" />
+          </>
+        ) : (
+          <Button label="Contact me" />
+        )
+      }
       compactActions={<ToolbarThemeButton />}
       menuSelectedKey={current}
-      menuActions={<Button label="Contact me" size="lg" />}
+      menuActions={none ? undefined : <Button label="Contact me" size="lg" />}
       menu={
         <>
-          {links.map((link) => (
+          {shown.map((link) => (
             <MenuItem
               key={link}
               id={link}
@@ -109,12 +163,12 @@ function Example(args: NavBarProps) {
               onAction={() => setCurrent(link)}
             />
           ))}
-          <Divider />
+          {shown.length > 0 && <Divider />}
           <MenuItem id="language" label="Português" iconBefore={Globe} href="#pt" hrefLang="pt" />
         </>
       }
     >
-      {links.map((link) => (
+      {shown.map((link) => (
         <NavBarItem
           key={link}
           href={`#${link.toLowerCase()}`}

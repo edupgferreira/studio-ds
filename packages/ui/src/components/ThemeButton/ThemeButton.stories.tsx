@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ToolbarThemeButton, ToolbarThemeProvider } from '../../utils/ToolbarThemeButton';
-import { hideProps } from '../../utils/docsProps';
+import { accessibilityLabel, hideProps } from '../../utils/docsProps';
 import { ThemeButton, type ThemeButtonProps } from './ThemeButton';
 
 const meta = {
@@ -14,8 +14,8 @@ const meta = {
   },
   argTypes: {
     ...hideProps('theme', 'onThemeChange'),
-    switchToDarkLabel: { control: 'text' },
-    switchToLightLabel: { control: 'text' },
+    switchToDarkLabel: accessibilityLabel(),
+    switchToLightLabel: accessibilityLabel(),
   },
   parameters: {
     layout: 'padded',

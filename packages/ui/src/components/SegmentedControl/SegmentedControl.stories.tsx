@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Moon, Monitor, Sun } from 'lucide-react';
 import type { Key } from 'react-aria-components';
@@ -17,16 +17,26 @@ const meta = {
     isDisabled: false,
     'aria-label': 'View',
     defaultValue: 'list',
-    children: null,
+    children: 'three items' as never,
   },
   argTypes: {
     'aria-describedby': { table: { disable: true } },
     size: { control: 'inline-radio', options: sizes },
     isDisabled: { control: 'boolean' },
     value: { table: { disable: true } },
-    defaultValue: { control: false },
+    defaultValue: {
+      name: 'initial choice',
+      control: 'select',
+      options: ['list', 'grid', 'map'],
+      description: 'Which item starts selected.',
+    },
     onChange: { control: false },
-    children: { control: false },
+    children: {
+      name: 'items',
+      control: 'select',
+      options: ['two items', 'three items', 'four items'],
+      description: 'How many items the control holds.',
+    },
   },
   parameters: {
     layout: 'padded',
@@ -52,13 +62,21 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => {
+  render: ({ children, ...args }) => {
     const [value, setValue] = useState<Key>(args.defaultValue ?? 'list');
+    useEffect(() => setValue(args.defaultValue ?? 'list'), [args.defaultValue]);
+    const all: [string, string][] = [
+      ['list', 'List'],
+      ['grid', 'Grid'],
+      ['map', 'Map'],
+      ['table', 'Table'],
+    ];
+    const count = children === 'two items' ? 2 : children === 'four items' ? 4 : 3;
     return (
       <SegmentedControl {...args} value={value} onChange={setValue}>
-        <SegmentedControlItem id="list" label="List" />
-        <SegmentedControlItem id="grid" label="Grid" />
-        <SegmentedControlItem id="map" label="Map" />
+        {all.slice(0, count).map(([id, label]) => (
+          <SegmentedControlItem key={id} id={id} label={label} />
+        ))}
       </SegmentedControl>
     );
   },

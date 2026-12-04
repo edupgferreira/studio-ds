@@ -24,9 +24,9 @@ const meta: Meta<Args> = {
     variant: 'default',
     selection: 'none',
     selected: false,
-    description: '',
-    shortcut: '',
-    tag: '',
+    description: 'A few words',
+    shortcut: '⌘E',
+    tag: 'New',
     showCheck: false,
   },
   argTypes: {

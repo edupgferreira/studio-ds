@@ -6,6 +6,18 @@ import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 const sizes = ['sm', 'md'] as const;
 const variants = ['default', 'highlight'] as const;
 
+const items = (disabled?: boolean) => [
+  <Radio key="a" value="a" label="One" description="Auxiliary text" />,
+  <Radio key="b" value="b" label="Two" />,
+  <Radio key="c" value="c" label="Three" isDisabled={disabled} />,
+];
+
+const allItems = [
+  ...items(),
+  <Radio key="d" value="d" label="Four" />,
+  <Radio key="e" value="e" label="Five" />,
+];
+
 // Radio is only meaningful inside a RadioGroup, so the stories document the group and its items.
 const meta = {
   title: 'Components/Radio',
@@ -22,7 +34,7 @@ const meta = {
     optional: false,
     isDisabled: false,
     defaultValue: 'b',
-    children: null,
+    children: 'three options' as never,
   },
   argTypes: {
     ...hideProps(
@@ -42,9 +54,25 @@ const meta = {
     description: { control: 'text' },
     optional: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
-    defaultValue: { control: false },
+    defaultValue: {
+      name: 'initial choice',
+      control: 'select',
+      options: ['none', 'a', 'b', 'c'],
+      mapping: { none: undefined, a: 'a', b: 'b', c: 'c' },
+      description: 'Which option starts selected. Radios the group does not have are ignored.',
+    },
     onChange: { control: false },
-    children: { control: false },
+    children: {
+      name: 'options',
+      control: 'select',
+      options: ['two options', 'three options', 'five options'],
+      mapping: {
+        'two options': allItems.slice(0, 2),
+        'three options': allItems.slice(0, 3),
+        'five options': allItems,
+      },
+      description: 'How many Radios the group holds.',
+    },
   },
   parameters: {
     layout: 'padded',
@@ -70,14 +98,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const items = (disabled?: boolean) => [
-  <Radio key="a" value="a" label="One" description="Auxiliary text" />,
-  <Radio key="b" value="b" label="Two" />,
-  <Radio key="c" value="c" label="Three" isDisabled={disabled} />,
-];
-
 export const Playground: Story = {
-  render: (args) => <RadioGroup {...args}>{items()}</RadioGroup>,
+  render: (args) => <RadioGroup {...args} key={String(args.defaultValue)} />,
 };
 
 export const Variants: Story = {

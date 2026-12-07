@@ -40,11 +40,10 @@
   gap: calc(var(--spacing) * 6);
 }
 
-/* The Introduction's cards: the same wrap, with a tighter row gap (space-4). */
+/* The Introduction's cards: the same wrap. The gaps come from the page's classes. */
 .intro-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--container-xs), 1fr));
-  gap: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
 }
 
 /* Extra grid cells fall into rows of no height, so only --grid-columns cells show. */

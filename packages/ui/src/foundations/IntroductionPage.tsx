@@ -247,15 +247,15 @@ const components = [
 function DocCard({ href, title, text }: { href: string; title: string; text: string }) {
   return (
     <Link href={href} target="_top" className={cardLink + ' no-underline outline-none'}>
-      <span className="body-sm-bold text-neutral-default">{title}</span>
-      <span className="body-xs-regular text-neutral-subtle">{text}</span>
+      <span className="body-md-bold text-neutral-default">{title}</span>
+      <span className="body-sm-regular text-neutral-subtle">{text}</span>
     </Link>
   );
 }
 
 export function IntroductionPage() {
   return (
-    <div className="sb-unstyled flex flex-col gap-10">
+    <div className="sb-unstyled -mx-5 flex flex-col gap-12 md:mx-0 lg:gap-10">
       <header className="flex flex-col gap-6 pb-4">
         <div className="flex flex-col gap-3">
           <Logo size="2xl" />
@@ -268,7 +268,7 @@ export function IntroductionPage() {
           The design system behind my portfolio. Every token and component crafted in Figma, then
           built in React with Claude Code, value for value.
         </p>
-        <p className="detail-sm-light text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>By Eduardo Ferreira, Product Designer</span>
           <Outside href={LINKEDIN}>LinkedIn</Outside>
         </p>
@@ -344,7 +344,7 @@ export function IntroductionPage() {
         title="Foundations"
         intro="The tokens the whole system is built on, drawn from the same exported data the CSS is generated from. Use the toolbar to switch between Light and Dark and between the Layout widths."
       >
-        <div className="intro-cards">
+        <div className="intro-cards gap-6 lg:gap-y-4">
           {foundations.map(([id, title, text]) => (
             <DocCard key={id} href={`./?path=/story/${id}`} title={title} text={text} />
           ))}
@@ -355,7 +355,7 @@ export function IntroductionPage() {
         title="Components"
         intro="Each page has the purpose, every property with a working control, all the states, and the accessibility and code notes from Figma."
       >
-        <div className="intro-cards" data-component-cards={components.length}>
+        <div className="intro-cards gap-6 lg:gap-y-4" data-component-cards={components.length}>
           {components.map(([id, title, text]) => (
             <DocCard
               key={id}

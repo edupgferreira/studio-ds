@@ -1,15 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-aria-components';
-import {
-  ArrowRight,
-  CircleCheck,
-  Copy,
-  ExternalLink,
-  Mail,
-  Pencil,
-  Tags,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, CircleCheck, ExternalLink, Mail, Pencil, Tags, Users } from 'lucide-react';
 import { Divider } from '../components/Divider';
 import { Logo } from '../components/Logo';
 import { buttonLook } from '../components/Button/Button';
@@ -23,21 +14,26 @@ import './docs.css';
 
 const LINKEDIN = 'https://www.linkedin.com/in/eduardo-pg-ferreira/';
 const GITHUB = 'https://github.com/edupgferreira/studio-ds';
-const DECISIONS = 'https://github.com/edupgferreira/studio-ds/blob/main/docs/decisions.md';
+// Until a resume file exists, the button goes to the LinkedIn profile.
+const RESUME = LINKEDIN;
 const EMAIL = 'eduardopgferreira@gmail.com';
 
 const tokenCount = primitive.length + semantic.length + layout.length;
 const componentCount = Object.keys(import.meta.glob('../components/*/*.stories.tsx')).length;
 
 // One card look for every card on the page; the interactive ones add the hover fill.
-const cardBox = 'border border-neutral-subtle bg-base flex flex-col rounded-md';
+// Figma draws these borders inside the box, so they never change its size: a ::before draws them.
+const inside =
+  'relative before:pointer-events-none before:absolute before:inset-0 before:rounded-md before:border';
+const cardBox = inside + ' before:border-neutral-subtle bg-base flex flex-col rounded-md';
 const card = cardBox + ' gap-2 p-4';
 const cardLink =
-  card +
-  ' hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
+  cardBox +
+  ' gap-1 p-4 hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
   ' data-focus-visible:focus-ring-edge';
 const highlightBox =
-  'flex max-w-page flex-col gap-4 rounded-md border border-highlight-default bg-highlight-subtlest p-4';
+  inside +
+  ' before:border-highlight-default flex flex-col gap-4 rounded-md bg-highlight-subtlest p-4';
 const inlineLink =
   'link-sm-semibold text-info-default data-hovered:text-info-hover data-focus-visible:focus-ring-edge ' +
   'inline-flex items-center gap-1 rounded-xs outline-none';
@@ -105,8 +101,8 @@ function LinkButton({
 function Stat({ value, label }: { value: number | string; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="heading-2xl-semibold text-neutral-default">{value}</span>
-      <span className="body-sm-regular text-neutral-subtle">{label}</span>
+      <span className="heading-2xl-bold text-neutral-default">{value}</span>
+      <span className="body-sm-regular text-neutral-subtlest">{label}</span>
     </div>
   );
 }
@@ -179,8 +175,6 @@ const stack = [
   ['Tailwind CSS v4', 'styling, limited to tokens generated from Figma'],
   ['Lucide', 'icons'],
   ['Storybook', 'these docs, with visual and accessibility checks'],
-  ['Vite and pnpm', 'build, and one repo for the design system and the portfolio'],
-  ['GitHub Pages', 'hosting'],
   ['Claude Code', 'implementation, from the Figma files and the decision log'],
 ] as const;
 
@@ -253,15 +247,15 @@ const components = [
 function DocCard({ href, title, text }: { href: string; title: string; text: string }) {
   return (
     <Link href={href} target="_top" className={cardLink + ' no-underline outline-none'}>
-      <span className="body-md-bold text-neutral-default">{title}</span>
-      <span className="body-sm-regular text-neutral-subtle">{text}</span>
+      <span className="body-sm-bold text-neutral-default">{title}</span>
+      <span className="body-xs-regular text-neutral-subtle">{text}</span>
     </Link>
   );
 }
 
 export function IntroductionPage() {
   return (
-    <div className="sb-unstyled flex flex-col gap-12">
+    <div className="sb-unstyled flex flex-col gap-10">
       <header className="flex flex-col gap-6 pb-4">
         <div className="flex flex-col gap-3">
           <Logo size="2xl" />
@@ -270,40 +264,35 @@ export function IntroductionPage() {
           </p>
         </div>
         <h1 className="display-md-semibold text-neutral-default">Studio Design System</h1>
-        <p className="heading-lg-semibold text-neutral-subtlest max-w-md">
+        <p className="heading-lg-semibold text-neutral-subtlest max-w-lg">
           The design system behind my portfolio. Every token and component crafted in Figma, then
           built in React with Claude Code, value for value.
         </p>
-        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="detail-sm-light text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>By Eduardo Ferreira, Product Designer</span>
           <Outside href={LINKEDIN}>LinkedIn</Outside>
-          <Outside href={GITHUB}>Code on GitHub</Outside>
         </p>
         <div className="flex flex-wrap gap-3">
           <LinkButton
             variant="primary"
-            href="./?path=/docs/components-button--docs"
-            label="Browse components"
-            iconAfter={ArrowRight}
-          />
-          <LinkButton
-            variant="secondary"
             href="./?path=/story/foundations-colour--semantic"
             label="Explore foundations"
+            iconAfter={ArrowRight}
           />
+          <LinkButton variant="secondary" href={RESUME} label="View resume" external />
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
           <Stat value={tokenCount} label="tokens" />
           <div className="hidden h-10 md:block">
-            <Divider orientation="vertical" decorative />
+            <Divider orientation="vertical" size="md" decorative />
           </div>
           <Stat value={componentCount} label="components" />
           <div className="hidden h-10 md:block">
-            <Divider orientation="vertical" decorative />
+            <Divider orientation="vertical" size="md" decorative />
           </div>
           <Stat value={2} label="themes" />
           <div className="hidden h-10 md:block">
-            <Divider orientation="vertical" decorative />
+            <Divider orientation="vertical" size="md" decorative />
           </div>
           <Stat value={3} label="breakpoints" />
         </div>
@@ -324,19 +313,19 @@ export function IntroductionPage() {
           <p className="body-md-regular text-neutral-default">
             I’m a Product Designer, and handoff is the part of the job I invest in most. This system
             puts it to the test: I made every design and product decision, from the tokens to the
-            stack, and wrote each one down as a spec. Claude Code turned those specs into code and
-            filled the technical gaps a designer has next to a full-stack developer. Design and code
-            still match.
+            stack, and wrote each one down as a spec. I then turned those specs into code –
+            co-created with AI, and filled the technical gaps a designer has next to a full-stack
+            developer. Design and code still match.
           </p>
-          <Outside href={DECISIONS}>Read the decision log</Outside>
+          <Outside href={GITHUB}>Code on GitHub</Outside>
         </div>
       </Section>
 
       <Section
         title="The stack"
-        intro="Chosen with Claude’s help, each weighed for impact against effort."
+        intro="Each and every decision matters: weighed for impact against effort."
       >
-        <div className={cx(cardBox, 'max-w-page')}>
+        <div className={cardBox}>
           <ul className="flex flex-col">
             {stack.map(([name, role], i) => (
               <li key={name}>
@@ -351,23 +340,11 @@ export function IntroductionPage() {
         </div>
       </Section>
 
-      <Section title="Built to be reused">
-        <div className={cx(card, 'max-w-page')}>
-          <Copy aria-hidden className="size-5 icon-highlight-default" />
-          <p className="body-sm-regular text-neutral-subtle">
-            Studio DS runs my portfolio and my own projects, and it’s built to travel. Every value
-            starts as a Figma variable, so a new brand is a new set of tokens: re-theme Figma,
-            regenerate, and every component follows. The token pipeline, the component architecture
-            and the documentation standards can start a client’s system on day one.
-          </p>
-        </div>
-      </Section>
-
       <Section
         title="Foundations"
         intro="The tokens the whole system is built on, drawn from the same exported data the CSS is generated from. Use the toolbar to switch between Light and Dark and between the Layout widths."
       >
-        <div className="doc-cards">
+        <div className="intro-cards">
           {foundations.map(([id, title, text]) => (
             <DocCard key={id} href={`./?path=/story/${id}`} title={title} text={text} />
           ))}
@@ -378,7 +355,7 @@ export function IntroductionPage() {
         title="Components"
         intro="Each page has the purpose, every property with a working control, all the states, and the accessibility and code notes from Figma."
       >
-        <div className="doc-cards" data-component-cards={components.length}>
+        <div className="intro-cards" data-component-cards={components.length}>
           {components.map(([id, title, text]) => (
             <DocCard
               key={id}
@@ -401,7 +378,7 @@ export function IntroductionPage() {
           <LinkButton
             variant="secondary"
             href={LINKEDIN}
-            label="LinkedIn"
+            label="Get in touch"
             iconAfter={ExternalLink}
             external
           />

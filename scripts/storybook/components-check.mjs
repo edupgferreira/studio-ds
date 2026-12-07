@@ -6712,7 +6712,7 @@ if (run('introduction')) {
       await page.locator('.sbdocs h1').waitFor();
       await settled(page);
       const info = await page.evaluate(() => {
-        const stats = [...document.querySelectorAll('.sbdocs header .heading-2xl-semibold')].map(
+        const stats = [...document.querySelectorAll('.sbdocs header .heading-2xl-bold')].map(
           (e) => [e.textContent.trim(), e.nextElementSibling?.textContent.trim()],
         );
         const links = [...document.querySelectorAll('.sbdocs a')].map((a) => ({
@@ -6728,7 +6728,7 @@ if (run('introduction')) {
           a.getAttribute('href'),
         );
         const primary = [...document.querySelectorAll('.sbdocs a')].find((a) =>
-          a.textContent.includes('Browse components'),
+          a.textContent.includes('Explore foundations'),
         );
         const probe = document.createElement('div');
         probe.style.backgroundColor = 'var(--color-bg-neutral-strong)';

@@ -718,3 +718,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Checks:** the Controls walk now sets a gated control's condition first, then compares with that, so gated and preset controls are tested like the others.
 - **Not done:** a "force state" control (hover, pressed, focus) is left for later.
 - **Figma:** nothing to change.
+
+## 074 · Introduction page follows the updated Figma frame
+- **Decision:** the Introduction matches the Figma frame "Introduction / Desktop" (node 2475:2348) again: every section height equals Figma's (header 448, How it’s made 344, case study 196, stack 420, Foundations 288, Components 648, contact 196; 2780 in all).
+  1. **Content:** "Built to be reused" is gone; the stack list has seven rows (Vite and pnpm, GitHub Pages removed) and a new intro; the case study ends with a "Code on GitHub" link in place of the decision-log link; the byline has only LinkedIn; the actions are "Explore foundations" and "View resume"; the contact box has "Get in touch" and "Email me".
+  2. **Style:** stat numbers are `heading/2xl-bold` with `Text/Neutral/Subtlest` labels; the byline author is `detail/sm-light`; the lede is `container-lg` wide; the stat dividers are size md (2px); the page gap is `space-10`; cards are `body/sm/sm-bold` titles with `body/xs/xs-regular` text and a `space-1` gap, with a `space-4` row gap (`.intro-cards`).
+  3. **Borders** are drawn inside the box (a `::before`, as the components do), because Figma's strokes sit inside the frame and a CSS border would add 2px to every card.
+- **Open:** Figma's "View resume" has no link target in the repo. It points to the LinkedIn profile until a resume file or URL exists (`RESUME` in `IntroductionPage.tsx`).
+- **Figma:** nothing to change.

@@ -14,8 +14,6 @@ import './docs.css';
 
 const LINKEDIN = 'https://www.linkedin.com/in/eduardo-pg-ferreira/';
 const GITHUB = 'https://github.com/edupgferreira/studio-ds';
-// Until a resume file exists, the button goes to the LinkedIn profile.
-const RESUME = LINKEDIN;
 const EMAIL = 'eduardopgferreira@gmail.com';
 
 const tokenCount = primitive.length + semantic.length + layout.length;
@@ -74,7 +72,7 @@ function LinkButton({
 }) {
   const props = external
     ? { target: '_blank', rel: 'noopener noreferrer' }
-    : href.startsWith('./')
+    : href.startsWith('./') || href.startsWith('../')
       ? { target: '_top' }
       : {};
   return (
@@ -273,13 +271,12 @@ export function IntroductionPage() {
           <Outside href={LINKEDIN}>LinkedIn</Outside>
         </p>
         <div className="flex flex-wrap gap-3">
+          <LinkButton variant="primary" href="../" label="Open portfolio" iconAfter={ArrowRight} />
           <LinkButton
-            variant="primary"
+            variant="secondary"
             href="./?path=/story/foundations-colour--semantic"
             label="Explore foundations"
-            iconAfter={ArrowRight}
           />
-          <LinkButton variant="secondary" href={RESUME} label="View resume" external />
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
           <Stat value={tokenCount} label="tokens" />

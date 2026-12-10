@@ -6728,7 +6728,7 @@ if (run('introduction')) {
           a.getAttribute('href'),
         );
         const primary = [...document.querySelectorAll('.sbdocs a')].find((a) =>
-          a.textContent.includes('Explore foundations'),
+          a.textContent.includes('Open portfolio'),
         );
         const probe = document.createElement('div');
         probe.style.backgroundColor = 'var(--color-bg-neutral-strong)';
@@ -6763,7 +6763,7 @@ if (run('introduction')) {
       const external = info.links.filter((l) => /^https?:/.test(l.href));
       t.check(
         `Introduction (${theme}): external links open in a new tab, safely, and say so`,
-        external.length >= 4 &&
+        external.length >= 3 &&
           external.every((l) => l.target === '_blank' && l.rel === 'noopener noreferrer' && l.sr),
         'blank, noopener noreferrer, sr-only text',
         external,
@@ -6774,6 +6774,13 @@ if (run('introduction')) {
         internal.length >= 9 && internal.every((l) => l.target === '_top'),
         '_top',
         internal.filter((l) => l.target !== '_top'),
+      );
+      const portfolio = info.links.find((l) => l.text.startsWith('Open portfolio'));
+      t.check(
+        `Introduction (${theme}): "Open portfolio" goes to the site root, in the top window`,
+        portfolio?.href === '../' && portfolio?.target === '_top',
+        '../ and _top',
+        portfolio,
       );
       t.check(
         `Introduction (${theme}): link-buttons are links, with Button’s primary fill`,

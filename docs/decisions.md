@@ -760,3 +760,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Icons:** `arrow-left-right` is new in Icons & Media (Lucide `ArrowLeftRight`, 2px stroke outlined, `Icon/Neutral/Default`) and is in the Icon wrapper's preferred values.
 - **Code:** `iconAfter` takes a lucide icon the same way as `iconBefore`. Both are `aria-hidden`, so the label alone names the item.
 - **Figma:** MenuItem (2144:965) has the property in all 72 variants. The MenuItem, NavBarMenu and Menu page docs are updated.
+
+## 078 · MenuSectionHeader is 24px; NavBarMenu opens with a "Menu" header
+- **Decision:** MenuSectionHeader is 24px tall (`size-md`, was 32px `size-lg`), in every Menu size. The text and padding are unchanged (`body/xs/xs-bold`, `Text/Neutral/Subtlest`, `space-3` on the sides).
+  - The gap around the header now does the spacing: `space-1` in a floating Menu, `space-2` in NavBarMenu.
+- **NavBarMenu:** the children slot starts with a MenuSectionHeader "Menu", then the links, the Divider and the language link, all `space-2` apart.
+  - **Naming:** the visible header also names the Dialog (`aria-labelledby` pointing at it). The dialog drops its `aria-label="Menu"`, so screen readers hear the name once.
+  - **Code:** the links sit in a `MenuSection` whose `<Header>` is that title. The language link sits in its own section after the Divider.
+- **Why:** the owner shortened the header because NavBarMenu items are now 8px apart, so 32px left too much air above the links. I checked 24px in a floating Menu ("Sort by" / "Show" with a Divider) as well, and it reads well there too.
+- **Figma:** MenuSectionHeader (2274:1614), the NavBarMenu (2370:455) and Menu page docs, and CLAUDE.md are updated.
+- **Fixed on the way:** some component descriptions had stored HTML entities as literal text (`&quot;`). They now hold plain text.

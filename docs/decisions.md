@@ -740,3 +740,23 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the swap felt abrupt next to the sliding NavBarMenu. Moving and turning at once gives a lopsided ">" shape halfway through, so opening runs in two steps. My first draft split closing into two 50ms halves, but no token exists for 50ms, so closing is a single step. A Figma line layer has no height, so it didn't turn about its middle and the x ended off-centre. The draft now uses rounded bars, and I checked the end state against Lucide's x.
 - **Figma:** the spec and live preview are in the Drafts section "MenuButton Motion · menu to x (Draft)" (node 2471:2314, timeline 2.2s), and the NavBar description now covers the motion.
 - **For Claude Code:** build it inside NavBar (not exported) as an inline SVG at the IconButton's icon size. Each moving line sits in its own `<g>`: the outer one translates, the inner one rotates and scales, with `transform-box: fill-box` and `transform-origin: center`. Opening delays the turn by `duration-fast`; closing has no delay. Transitions sit behind `motion-safe:`. Durations and easing use tokens only.
+
+## 076 · NavBarItem: the current page is violet text with an underline bar
+- **Decision:** a selected NavBarItem has no fill. Its label is `Text/Highlight/Default`, the iconAfter chevron is `Icon/Highlight/Default`, and a SelectedIndicator bar runs under the content.
+  - **Bar:** `border-width-2` tall, `Border/Highlight/Default`, `radius-full`. It is inset by the item's side padding (`space-2` at sm, `space-3` at md) and sits `space-1` above the item's bottom edge.
+  - **Selected on hover:** the hover fill (`Background/Highlight/Subtlest Hover`) with `Text/Highlight/Hover`, `Icon/Highlight/Hover` and a `Border/Highlight/Hover` bar.
+  - **Focused:** the FocusRing on the edge, and the bar stays.
+  - The label weight never changes, so nothing shifts.
+- **Why:** the owner replaced the `Background/Highlight/Selected` fill with highlight text for a lighter bar. On its own, the violet label differs from the grey ones in hue but hardly in lightness (about 1.1:1), so the current page would rely on colour alone (WCAG 1.4.1). The bar gives a cue that doesn't depend on colour. It clears 3:1 against the bar in both themes (about 5.4:1), and the text still clears 4.5:1 (about 8:1). The chevron was still `Icon/Neutral/Default` when selected, so it now follows the label again.
+- **Figma:** NavBarItem (2199:3118) variants and descriptions, the NavBar description and the NavBar page docs are updated.
+- **For Claude Code:** style it from `aria-current="page"`. The bar is an absolutely positioned `::after` (`inset-x-2` / `inset-x-3`, `bottom-1`, height `border-width-2`, `rounded-full`), so it takes no layout space. Remove the selected fill.
+
+## 077 · MenuItem gets iconAfter; the language link shows arrow-left-right
+- **Decision:** MenuItem has a new `iconAfter` boolean (default false) with a swappable IconAfter icon.
+  - It has the same size and colour as IconBefore and sits straight after the label, so the label pushes it to the end of the row.
+  - Trailing order: iconAfter, Tag, shortcut, submenu chevron.
+  - It doesn't go with `showSubmenu`, which already ends the row with a chevron-right.
+- **Use:** in NavBarMenu, the language link ("Português" / "English") shows a globe before and Lucide `arrow-left-right` after, which reads as "switch to the other language". It stays a plain link, never a dropdown, so `chevron-down` was not used. With three or more languages the list has no iconAfter.
+- **Icons:** `arrow-left-right` is new in Icons & Media (Lucide `ArrowLeftRight`, 2px stroke outlined, `Icon/Neutral/Default`) and is in the Icon wrapper's preferred values.
+- **Code:** `iconAfter` takes a lucide icon the same way as `iconBefore`. Both are `aria-hidden`, so the label alone names the item.
+- **Figma:** MenuItem (2144:965) has the property in all 72 variants. The MenuItem, NavBarMenu and Menu page docs are updated.

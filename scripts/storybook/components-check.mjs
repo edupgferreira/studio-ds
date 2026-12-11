@@ -4432,7 +4432,30 @@ if (run('Input')) {
         [
           'components-menuitem--playground',
           'iconBefore',
-          ['none', 'pencil', 'copy', 'share-2', 'download', 'globe', 'settings'],
+          [
+            'none',
+            'pencil',
+            'copy',
+            'share-2',
+            'download',
+            'globe',
+            'settings',
+            'arrow-left-right',
+          ],
+        ],
+        [
+          'components-menuitem--playground',
+          'iconAfter',
+          [
+            'none',
+            'pencil',
+            'copy',
+            'share-2',
+            'download',
+            'globe',
+            'settings',
+            'arrow-left-right',
+          ],
         ],
         ['components-tag--playground', 'iconBefore', ['none', 'check', 'star', 'clock']],
       ];

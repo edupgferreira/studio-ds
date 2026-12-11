@@ -34,10 +34,16 @@ export interface NavBarProps {
   compactActions?: ReactNode;
   /**
    * Below lg the menu button opens NavBarMenu, a full-page menu below the bar. These are its
-   * MenuItems (lg), with a Divider and the language link (`hrefLang`) at the end, `space-2` apart.
-   * Without them there is no menu button.
+   * links (MenuItems, lg) under the `menuTitle` header, `space-2` apart, then a Divider and the
+   * language link (`menuLanguage`). Without links there is no menu button.
    */
   menu?: ReactNode;
+  /** The language link in NavBarMenu: a MenuItem with `hrefLang`, after a Divider, in its own section. */
+  menuLanguage?: ReactNode;
+  /** The visible header over the links in NavBarMenu. It also names the menu's Dialog. */
+  menuTitle?: string;
+  /** The name of the language section in NavBarMenu, for screen readers. Default “Language”. */
+  menuLanguageLabel?: string;
   /** The id of the current page's MenuItem in `menu`: it is checked. */
   menuSelectedKey?: Key;
   /** The main action in NavBarMenu: a primary lg Button, at full width, at the bottom. */
@@ -105,6 +111,9 @@ export function NavBar({
   showDivider = true,
   compactActions,
   menu,
+  menuLanguage,
+  menuTitle,
+  menuLanguageLabel,
   menuSelectedKey,
   menuActions,
   isMenuOpen,
@@ -185,6 +194,9 @@ export function NavBar({
                 <NavBarMenu
                   isOpen={open}
                   onOpenChange={setOpen}
+                  title={menuTitle}
+                  language={menuLanguage}
+                  languageLabel={menuLanguageLabel}
                   selectedKey={menuSelectedKey}
                   actions={menuActions}
                 >

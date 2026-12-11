@@ -32,6 +32,12 @@ export interface MenuItemProps extends Pick<
   /** An icon component, for example a lucide-react icon. It is decorative (aria-hidden). */
   iconBefore?: IconComponent;
   /**
+   * An icon component after the label, with the size and colour of `iconBefore`. The label pushes it
+   * to the end of the row, before the Tag, shortcut and check. It is decorative (aria-hidden). Not
+   * for an item with a submenu, which already ends with a chevron.
+   */
+  iconAfter?: IconComponent;
+  /**
    * Shows the trailing check on the selected item of a checked list (a Select's options, a single
    * selection Menu), and keeps its space on the others. Off: the Highlight fill and the semibold
    * label alone mark the choice, with no check and no space for one. `aria-selected` is the same.
@@ -99,6 +105,7 @@ export function MenuItem({
   shortcut,
   tag,
   iconBefore: IconBefore,
+  iconAfter: IconAfter,
   showCheck = false,
   textValue,
   hrefLang,
@@ -195,6 +202,20 @@ export function MenuItem({
                 </span>
               )}
             </span>
+            {IconAfter && !hasSubmenu && (
+              <IconAfter
+                aria-hidden
+                className={cx(
+                  s.icon,
+                  'shrink-0',
+                  isDisabled
+                    ? 'icon-neutral-disabled'
+                    : variant === 'danger'
+                      ? 'icon-danger-default'
+                      : 'icon-neutral-default',
+                )}
+              />
+            )}
             {tag && <TagBadge label={tag} />}
             {shortcut && (
               <kbd

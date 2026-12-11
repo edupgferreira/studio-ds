@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Star, Trash } from 'lucide-react';
+import { ArrowLeftRight, Copy, Globe, Pencil, Star, Trash } from 'lucide-react';
 import { iconArg, menuItemIconControl } from '../../utils/docsProps';
 import { MenuPanel } from '../Menu/Menu';
 import { MenuItem, MenuSection, type MenuItemProps } from './MenuItem';
@@ -20,6 +20,7 @@ const meta: Meta<Args> = {
     id: 'item',
     label: 'Label',
     iconBefore: iconArg('none'),
+    iconAfter: iconArg('none'),
     size: 'md',
     variant: 'default',
     selection: 'none',
@@ -48,6 +49,8 @@ const meta: Meta<Args> = {
     tag: { control: 'text', description: 'The text of a Tag at the end. Empty hides it.' },
     // Figma has an on/off switch. In code it takes an icon component.
     iconBefore: menuItemIconControl,
+    // Figma’s `iconAfter` switch. After the label, before the tag and shortcut; not with a submenu.
+    iconAfter: menuItemIconControl,
     showCheck: {
       control: 'boolean',
       if: { arg: 'selection', eq: 'check' },
@@ -75,7 +78,7 @@ const meta: Meta<Args> = {
           '',
           '**Selection.** With a single choice (`selectionMode="single"` on the Menu) the selected item has `Background/Highlight/Subtle`, and a semibold label, and keeps that fill on hover. There is no check and no space for one. `showCheck` (off by default) adds the trailing check on the selected item, and the others keep its space so the labels line up. `aria-selected` is the same either way. With several choices (`selectionMode="multiple"` on the Menu, or a Select with `isMulti`) the item is in `checkbox` mode: a leading Checkbox (16px, or 20px in `lg`) that is filled for chosen items, with no selected fill and a regular label. The Checkbox is decorative (`aria-hidden`); `aria-selected` or `aria-checked` carries the state. The `radio` mode comes later, with the Radio.',
           '',
-          '**Parts.** `iconBefore` (an icon component), `description` (a few words, especially in sm), then at the end in this order: `tag`, `shortcut`, a chevron when the item opens a submenu (wrap the item and a Menu in React Aria’s `SubmenuTrigger`).',
+          '**Parts.** `iconBefore` (an icon component), `description` (a few words, especially in sm), then `iconAfter` (an icon component with the same size and colour, straight after the label, so the label pushes it to the end; the NavBar’s language link uses arrow-left-right), then at the end in this order: `tag`, `shortcut`, a chevron when the item opens a submenu (wrap the item and a Menu in React Aria’s `SubmenuTrigger`).',
           '',
           '**Code.** React Aria’s `MenuItem` (`role="menuitem"`; `menuitemradio` or `menuitemcheckbox` with a selection). The accessible name is everything the item shows (label, description and shortcut), so it matches what people see. Use `onAction`.',
         ].join('\n'),
@@ -127,6 +130,7 @@ export const Parts: Story = {
         <MenuItem id="edit" label="Edit" iconBefore={Pencil} shortcut="⌘E" />
         <MenuItem id="copy" label="Duplicate" iconBefore={Copy} description="Makes a copy" />
         <MenuItem id="star" label="Star" iconBefore={Star} tag="New" />
+        <MenuItem id="lang" label="Português" iconBefore={Globe} iconAfter={ArrowLeftRight} />
         <MenuItem id="off" label="Disabled" isDisabled />
         <MenuItem id="delete" label="Delete project" iconBefore={Trash} variant="danger" />
       </MenuPanel>

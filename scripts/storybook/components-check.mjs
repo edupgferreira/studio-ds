@@ -1339,25 +1339,89 @@ if (run('NavBarItem')) {
         (await rest.boundingBox()).width,
       );
       await page.mouse.move(0, 0);
-      const s = await css(sel, ['background-color', 'color', 'font-weight']);
+      // Selected (decision 076): no fill, highlight text, and a 2px bar drawn by ::after.
+      const bar = (el) =>
+        el.evaluate((e) => {
+          const c = getComputedStyle(e, '::after');
+          const host = e.getBoundingClientRect();
+          return {
+            display: c.display,
+            position: c.position,
+            height: c.height,
+            borderTop: c.borderTopWidth,
+            color: c.borderTopColor,
+            radius: c.borderTopLeftRadius,
+            left: parseFloat(c.left),
+            right: parseFloat(c.right),
+            bottom: parseFloat(c.bottom),
+            hostHeight: host.height,
+          };
+        });
+      const s = await css(sel, ['background-color', 'color', 'font-weight', 'height']);
+      const sb = await bar(sel);
       t.check(
-        `${name}: selected fill, label and aria-current`,
-        s['background-color'] === (await bg('Background/Highlight/Selected')) &&
-          s.color === (await fg('Text/Neutral/Default')) &&
+        `${name}: selected has no fill, Text/Highlight/Default, aria-current`,
+        s['background-color'] === 'rgba(0, 0, 0, 0)' &&
+          s.color === (await fg('Text/Highlight/Default')) &&
           s['font-weight'] === '600' &&
+          s.height === `${z.h}px` &&
           (await sel.getAttribute('aria-current')) === 'page' &&
           (await rest.getAttribute('aria-current')) === null,
-        'Selected',
+        'no fill, Text/Highlight/Default',
         [s, await sel.getAttribute('aria-current')],
       );
-      await sel.hover();
       t.check(
-        `${name}: selected keeps its fill on hover`,
-        (await css(sel, ['background-color']))['background-color'] ===
-          (await bg('Background/Highlight/Selected')),
-        'Selected',
-        await css(sel, ['background-color']),
+        `${name}: selected bar is 2px, Border/Highlight/Default, rounded, inset by the padding, 4px up`,
+        sb.display === 'block' &&
+          sb.position === 'absolute' &&
+          sb.borderTop === '2px' &&
+          sb.height === '2px' &&
+          sb.color === (await fg('Border/Highlight/Default')) &&
+          parseFloat(sb.radius) >= 1 &&
+          sb.left === z.px &&
+          sb.right === z.px &&
+          sb.bottom === 4,
+        { inset: z.px, bottom: 4, height: 2 },
+        sb,
       );
+      t.check(
+        `${name}: the bar takes no layout space and an unselected item has none`,
+        (await sel.boundingBox()).height === z.h &&
+          (await bar(rest)).display === 'none' &&
+          (await sel.boundingBox()).width ===
+            (await page.getByRole('link', { name: `${size} selected`, exact: true }).boundingBox())
+              .width,
+        z.h,
+        [(await sel.boundingBox()).height, (await bar(rest)).display],
+      );
+      await sel.hover();
+      const sh = await css(sel, ['background-color', 'color']);
+      const shb = await bar(sel);
+      t.check(
+        `${name}: selected on hover has the hover fill, Text/Highlight/Hover and a Border/Highlight/Hover bar`,
+        sh['background-color'] === (await bg('Background/Highlight/Subtlest Hover')) &&
+          sh.color === (await fg('Text/Highlight/Hover')) &&
+          shb.color === (await fg('Border/Highlight/Hover')),
+        'Subtlest Hover, Text and Border Highlight/Hover',
+        [sh, shb.color],
+      );
+      await page.mouse.move(0, 0);
+      await sel.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      const sf = await css(sel, ['outline-style', 'outline-offset', 'color']);
+      const sfb = await bar(sel);
+      t.check(
+        `${name}: selected with focus keeps the edge ring and the bar`,
+        sf['outline-style'] === 'solid' &&
+          sf['outline-offset'] === '-1px' &&
+          sf.color === (await fg('Text/Highlight/Default')) &&
+          sfb.borderTop === '2px' &&
+          sfb.color === (await fg('Border/Highlight/Default')),
+        'edge ring, bar stays',
+        [sf, sfb],
+      );
+      await sel.blur();
       await page.mouse.move(0, 0);
       await page.keyboard.press('Tab');
       await rest.focus();
@@ -1405,16 +1469,27 @@ if (run('NavBarItem')) {
         await rest.locator('svg').count(),
       );
       const ms = page.getByRole('button', { name: `${size} menu selected`, exact: true });
-      const msChevron = await ms.locator('svg').evaluate((e) => getComputedStyle(e).color);
+      const msChevron = async () => ms.locator('svg').evaluate((e) => getComputedStyle(e).color);
+      const msc = await css(ms, ['background-color', 'color']);
       t.check(
-        `${name}: selected menu item`,
-        (await css(ms, ['background-color']))['background-color'] ===
-          (await bg('Background/Highlight/Selected')) &&
+        `${name}: selected menu item has no fill, a highlight label and chevron, and the bar`,
+        msc['background-color'] === 'rgba(0, 0, 0, 0)' &&
+          msc.color === (await fg('Text/Highlight/Default')) &&
           (await ms.getAttribute('aria-current')) === 'page' &&
-          msChevron === (await fg('Icon/Neutral/Default')),
-        'Selected, chevron Icon/Neutral/Default',
-        [await css(ms, ['background-color']), msChevron],
+          (await msChevron()) === (await fg('Icon/Highlight/Default')) &&
+          (await bar(ms)).borderTop === '2px',
+        'Icon/Highlight/Default chevron',
+        [msc, await msChevron()],
       );
+      await ms.hover();
+      t.check(
+        `${name}: selected menu item on hover has the Icon/Highlight/Hover chevron`,
+        (await msChevron()) === (await fg('Icon/Highlight/Hover')) &&
+          (await bar(ms)).color === (await fg('Border/Highlight/Hover')),
+        'Icon/Highlight/Hover',
+        await msChevron(),
+      );
+      await page.mouse.move(0, 0);
     }
     await context.close();
   }
@@ -1515,7 +1590,7 @@ if (run('always')) {
       'onSelect',
       // NavBar: slots and state shown in the props table without a control.
       ...['logo', 'children', 'languageLabel', 'languageMenu', 'utilities', 'actions'],
-      ...['compactActions', 'menu', 'menuSelectedKey', 'menuActions', 'isMenuOpen'],
+      ...['compactActions', 'menu', 'menuLanguage', 'menuSelectedKey', 'menuActions', 'isMenuOpen'],
       ...['defaultMenuOpen', 'onMenuOpenChange', 'skipLabel', 'skipHref', 'navLabel'],
     ]);
     const firstOf = new Map();
@@ -2093,6 +2168,37 @@ if (run('Menu', 'MenuItem', 'MenuSectionHeader', 'MenuMessage')) {
       '20px',
       ico,
     );
+    const langItem = menu.getByRole('menuitem', { name: 'Português' });
+    const after = await langItem.evaluate((e) => {
+      const icons = [...e.querySelectorAll('svg')].map((i) => {
+        const r = i.getBoundingClientRect();
+        return {
+          cls: i.getAttribute('class') ?? '',
+          w: r.width,
+          x: r.x,
+          hidden: i.getAttribute('aria-hidden'),
+          color: getComputedStyle(i).color,
+        };
+      });
+      const label = [...e.querySelectorAll('span')].find((x) => x.textContent === 'Português');
+      return {
+        icons,
+        labelRight: label.getBoundingClientRect().right,
+        right: e.getBoundingClientRect().right,
+      };
+    });
+    t.check(
+      `MenuItem iconAfter (${theme}): 20px, Icon/Neutral/Default, aria-hidden, after the label and at the end of the row`,
+      after.icons.length === 2 &&
+        /lucide-arrow-left-right/.test(after.icons[1].cls) &&
+        after.icons[1].w === 20 &&
+        after.icons[1].hidden === 'true' &&
+        after.icons[1].color === (await pcol('Icon/Neutral/Default', 'color')) &&
+        after.icons[1].x >= after.labelRight &&
+        after.icons[1].x + 20 + 12 === after.right,
+      'after the label, at the end',
+      after,
+    );
     const kbd = await css(edit.locator('kbd'), ['font-size', 'line-height', 'color']);
     t.check(
       `MenuItem parts (${theme}): shortcut 12/16 in Text/Neutral/Subtlest`,
@@ -2271,8 +2377,8 @@ if (run('Menu', 'MenuItem', 'MenuSectionHeader', 'MenuMessage')) {
       'color',
     ]);
     t.check(
-      `MenuSectionHeader (${theme}): 32px, 12px sides, 12/16 bold, Text/Neutral/Subtlest`,
-      hd.height === '32px' &&
+      `MenuSectionHeader (${theme}): 24px, 12px sides, 12/16 bold, Text/Neutral/Subtlest`,
+      hd.height === '24px' &&
         hd['padding-left'] === (await hres('padding-left', 'calc(var(--spacing) * 3)')) &&
         hd['font-size'] === '12px' &&
         hd['line-height'] === '16px' &&
@@ -3332,6 +3438,23 @@ if (run('NavBar', 'NavBarMenu')) {
         dc,
       );
       const nav = dlg.getByRole('navigation', { name: 'Main' });
+      // Decisions 077 and 078: the visible "Menu" header names the dialog, with no aria-label.
+      const head = nav.getByText('Menu', { exact: true });
+      const hbox = await head.boundingBox();
+      const dialogName = await dlg.evaluate((e) => ({
+        label: e.getAttribute('aria-label'),
+        by: e.getAttribute('aria-labelledby'),
+        target: document.getElementById(e.getAttribute('aria-labelledby') ?? '')?.textContent,
+      }));
+      t.check(
+        `NavBarMenu ${label}: the visible "Menu" header (24px) names the dialog, with no aria-label`,
+        dialogName.label === null &&
+          !!dialogName.by &&
+          dialogName.target === 'Menu' &&
+          hbox.height === 24,
+        'aria-labelledby → Menu, 24px',
+        [dialogName, hbox],
+      );
       const items = nav.getByRole('menuitemradio');
       const geo = await items.evaluateAll((els) =>
         els.map((e) => {
@@ -3347,12 +3470,14 @@ if (run('NavBar', 'NavBarMenu')) {
         [geo, sep],
       );
       const gapsBetween = geo.slice(1).map((g, i) => g.top - geo[i].bottom);
+      const headGap = geo[0].top - (hbox.y + hbox.height);
       t.check(
-        `NavBarMenu ${label}: items are space-2 apart (the Divider is a 4px row between two gaps)`,
-        gapsBetween.filter((g) => g === 8).length === 3 &&
+        `NavBarMenu ${label}: the header sits space-2 above the first link, and items are space-2 apart (the Divider is a 4px row between two gaps)`,
+        headGap === 8 &&
+          gapsBetween.filter((g) => g === 8).length === 3 &&
           gapsBetween.filter((g) => g === 20).length === 1,
         '8px (20px around the Divider)',
-        gapsBetween,
+        [headGap, gapsBetween],
       );
       const firstFocused = await items.first().evaluate((e) => e === document.activeElement);
       t.check(
@@ -3371,6 +3496,31 @@ if (run('NavBar', 'NavBarMenu')) {
           await items.first().getAttribute('aria-current'),
           await items.nth(1).getAttribute('aria-current'),
         ],
+      );
+      const langItem = nav.getByRole('menuitemradio', { name: 'Português' });
+      const langParts = await langItem.evaluate((e) => {
+        const icons = [...e.querySelectorAll('svg')].map((i) => ({
+          cls: i.getAttribute('class') ?? '',
+          w: i.getBoundingClientRect().width,
+          x: i.getBoundingClientRect().x,
+          hidden: i.getAttribute('aria-hidden'),
+        }));
+        const text = [...e.querySelectorAll('span')].find((x) => x.textContent === 'Português');
+        return {
+          icons,
+          textRight: text.getBoundingClientRect().right,
+          right: e.getBoundingClientRect().right,
+        };
+      });
+      t.check(
+        `NavBarMenu ${label}: the language link has a globe before and arrow-left-right after (20px, aria-hidden), the arrow at the end`,
+        langParts.icons.length === 2 &&
+          /lucide-globe/.test(langParts.icons[0].cls) &&
+          /lucide-arrow-left-right/.test(langParts.icons[1].cls) &&
+          langParts.icons.every((i) => i.w === 20 && i.hidden === 'true') &&
+          langParts.icons[1].x + 20 + 12 === langParts.right,
+        'globe, label, arrow at the end',
+        langParts,
       );
       t.check(
         `NavBarMenu ${label}: the language link has lang and hreflang`,

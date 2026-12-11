@@ -49,7 +49,7 @@ const meta: Meta<MenuProps> = {
           '',
           '**Look.** `Surface/Overlay`, a 1px `Border/Neutral/Subtle` line, 8px padding (`space-2`), 4px between items (`space-1`) and the medium shadow (`shadow-md`, which switches with the theme). `size` sets the radius to match the trigger: `radius-sm`, `radius-md` or `radius-lg`; use MenuItems of the same size, which take it from the Menu. It opens 8px (`space-2`) below its trigger and sits above overlays (`z-popover`).',
           '',
-          '**Content.** MenuItems, grouped with `MenuSection` and a `MenuSectionHeader`, with a Divider between groups. When nothing matches or results are loading, give a MenuMessage to `renderEmptyState` and set `isLoading`.',
+          '**Content.** MenuItems, grouped with `MenuSection` and a `MenuSectionHeader` (24px tall, `size-md`), with a Divider between groups. When nothing matches or results are loading, give a MenuMessage to `renderEmptyState` and set `isLoading`.',
           '',
           '**Code.** A dropdown is a trigger (a Button, IconButton or NavBarItem) plus a Menu inside React Aria’s `MenuTrigger`: Enter runs the action, Esc closes and returns focus to the trigger. Arrow keys move, and typing jumps to an item.',
           '',

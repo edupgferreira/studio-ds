@@ -1,18 +1,27 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   Menu as AriaMenu,
+  MenuSection,
   Modal,
   ModalOverlay,
   type Key,
 } from 'react-aria-components';
+import { Divider } from '../Divider';
 import { MenuSizeContext } from '../Menu/context';
+import { MenuSectionHeader } from '../MenuSectionHeader';
 
 export interface NavBarMenuProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  /** MenuItems (lg), Dividers and the language link. */
+  /** The links: MenuItems (lg), under the title. */
   children: ReactNode;
+  /** The language link, a MenuItem after a Divider, in its own section. */
+  language?: ReactNode;
+  /** The visible header over the links. It also names the Dialog. */
+  title?: string;
+  /** The name of the language section, for screen readers. */
+  languageLabel?: string;
   /** The id of the current page's MenuItem. It is checked and gets `aria-current`. */
   selectedKey?: Key;
   /** The main action: a primary lg Button, at full width, at the bottom. */
@@ -38,7 +47,7 @@ const dialog = 'flex min-h-0 w-full flex-col overflow-y-auto px-4 pt-6 pb-8 outl
 
 /**
  * The full-page menu the NavBar's menu button opens below lg. Internal: the NavBar renders it, and
- * it is not exported from the package. React Aria's Modal and Dialog (named “Menu”) around a
+ * it is not exported from the package. React Aria's Modal and Dialog (named by the visible title) around a
  * `<nav aria-label="Main">`. React Aria keeps focus inside, makes the page behind inert and stops
  * it scrolling, and Esc closes it. Choosing a link closes it too.
  */
@@ -46,15 +55,23 @@ export function NavBarMenu({
   isOpen,
   onOpenChange,
   children,
+  language,
+  title = 'Menu',
+  languageLabel = 'Language',
   selectedKey,
   actions,
 }: NavBarMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const fallbackId = useId();
   // React Aria doesn't pass aria-current to a MenuItem, so the checked link is marked here: the
   // current page, as in the bar.
   useEffect(() => {
     if (!isOpen) return;
-    const mark = () =>
+    const mark = () => {
+      // React Aria gives the section header its own id, so the Dialog is named by pointing at it.
+      const header = menuRef.current?.querySelector('header');
+      if (header?.id) dialogRef.current?.setAttribute('aria-labelledby', header.id);
       menuRef.current?.querySelectorAll<HTMLElement>('a[role^="menuitem"]').forEach((item) => {
         if (item.getAttribute('aria-checked') === 'true') item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
@@ -65,6 +82,7 @@ export function NavBarMenu({
           item.setAttribute('lang', language);
         }
       });
+    };
     // The menu mounts after the overlay, so wait for it.
     const frame = requestAnimationFrame(mark);
     return () => cancelAnimationFrame(frame);
@@ -77,7 +95,7 @@ export function NavBarMenu({
       className={overlay}
     >
       <Modal className={`flex min-h-0 w-full outline-none ${slide}`}>
-        <AriaDialog aria-label="Menu" className={dialog}>
+        <AriaDialog ref={dialogRef} aria-labelledby={fallbackId} className={dialog}>
           <nav aria-label="Main">
             <MenuSizeContext.Provider value="lg">
               <AriaMenu
@@ -90,7 +108,18 @@ export function NavBarMenu({
                 onAction={() => onOpenChange(false)}
                 className="flex flex-col gap-2 outline-none"
               >
-                {children}
+                <MenuSection className="flex flex-col gap-2">
+                  <MenuSectionHeader label={title} />
+                  {children}
+                </MenuSection>
+                {language && (
+                  <>
+                    <Divider />
+                    <MenuSection aria-label={languageLabel} className="flex flex-col gap-2">
+                      {language}
+                    </MenuSection>
+                  </>
+                )}
               </AriaMenu>
             </MenuSizeContext.Provider>
           </nav>

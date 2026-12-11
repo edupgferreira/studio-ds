@@ -17,7 +17,7 @@ const meta = {
         component: [
           'Names a group of MenuItems in a Menu, such as “Sort by”. Not used on its own.',
           '',
-          '**Look.** `body/xs/xs-bold` in `Text/Neutral/Subtlest`, 32px tall (`size-lg`), 12px side padding (`space-3`), the same in every Menu size. Put a Divider between sections.',
+          '**Look.** `body/xs/xs-bold` in `Text/Neutral/Subtlest`, 24px tall (`size-md`), 12px side padding (`space-3`), the same in every Menu size. Put a Divider between sections.',
           '',
           '**Code.** Inside React Aria’s `MenuSection`, which labels the group for screen readers: `<MenuSection><MenuSectionHeader label="Sort by" />…items…</MenuSection>`.',
         ].join('\n'),

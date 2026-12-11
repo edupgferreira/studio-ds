@@ -8,6 +8,7 @@ import {
   Ellipsis,
   ExternalLink,
   FileText,
+  ArrowLeftRight,
   Globe,
   Link,
   Lock,
@@ -146,6 +147,7 @@ export const menuItemIconControl = iconControl({
   download: Download,
   globe: Globe,
   settings: Settings,
+  'arrow-left-right': ArrowLeftRight,
 });
 
 export const tagIconControl = iconControl({ check: Check, star: Star, clock: Clock });

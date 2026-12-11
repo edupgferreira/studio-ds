@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Globe } from 'lucide-react';
+import { ArrowLeftRight, Globe } from 'lucide-react';
 import { accessibilityLabel, hrefArg, hrefControl } from '../../utils/docsProps';
 import { Button } from '../Button';
-import { Divider } from '../Divider';
 import { Logo } from '../Logo';
 import { Menu } from '../Menu';
 import { MenuItem } from '../MenuItem';
@@ -69,6 +68,13 @@ const meta: Meta<NavBarProps> = {
     languageMenu: { control: false },
     compactActions: { control: false },
     menu: { control: false },
+    menuLanguage: { control: false },
+    menuTitle: {
+      control: 'text',
+      description:
+        'The visible header over the links in the phone menu. It also names the menu’s dialog. Default “Menu”.',
+    },
+    menuLanguageLabel: accessibilityLabel(),
     menuSelectedKey: {
       name: 'selected link',
       control: 'select',
@@ -101,13 +107,13 @@ const meta: Meta<NavBarProps> = {
           '',
           '**Below lg:** 56px tall, with the Logo and two tertiary IconButtons: the theme (`compactActions`) and the menu button, which shows when `menu` is given.',
           '',
-          '**NavBarMenu.** The menu button opens NavBarMenu, a full-page menu below the bar (not a BottomSheet: it has no handle, scrim or drag, and it replaces the page instead of sitting over it). It is an internal subcomponent the NavBar renders: `menu` holds its MenuItems (lg, the current page checked through `menuSelectedKey`), then a Divider and the language link (`hrefLang`), `space-2` apart; `menuActions` holds the main action, a primary lg Button at full width, pinned to the bottom. It fills the screen below the 56px bar on Surface/Base, with the Layout margin at the sides, `space-6` at the top and `space-8` at the bottom, in the overlay layer (`z-overlay`) with the bar above it and no scrim. It fades in at `duration-moderate` (`ease-enter`) and out at `duration-fast` (`ease-exit`), and the menu slides up from below with it (`motion-safe` only), so reduced motion keeps just the fade. The bar shows Figma’s `menuOpen` as x in place of the menu icon (`isMenuOpen`, or `defaultMenuOpen` to start open).',
+          '**NavBarMenu.** The menu button opens NavBarMenu, a full-page menu below the bar (not a BottomSheet: it has no handle, scrim or drag, and it replaces the page instead of sitting over it). It is an internal subcomponent the NavBar renders: `menu` holds its MenuItems (lg, the current page checked through `menuSelectedKey`), under a visible “Menu” MenuSectionHeader (`menuTitle`), then a Divider and the language link (`menuLanguage`, with `hrefLang`, a globe before and arrow-left-right after) in its own section, `space-2` apart; `menuActions` holds the main action, a primary lg Button at full width, pinned to the bottom. It fills the screen below the 56px bar on Surface/Base, with the Layout margin at the sides, `space-6` at the top and `space-8` at the bottom, in the overlay layer (`z-overlay`) with the bar above it and no scrim. It fades in at `duration-moderate` (`ease-enter`) and out at `duration-fast` (`ease-exit`), and the menu slides up from below with it (`motion-safe` only), so reduced motion keeps just the fade. The bar shows Figma’s `menuOpen` as x in place of the menu icon (`isMenuOpen`, or `defaultMenuOpen` to start open).',
           '',
           '**Look.** `Surface/Blur Strong` (92%: white in Light, the page grey in Dark) with the bar blur (`blur-bar`), so large type scrolling behind it stays a faint tint. Under `prefers-reduced-transparency: reduce` the bar is `Surface/Base` and has no blur (`bg-blur-strong` and `blur-bar` handle it, nothing is written per component). `isScrolled` adds a 1px `Border/Neutral/Subtle` bottom line, drawn so it never moves anything; by default it follows the scroll position.',
           '',
           '**Code.** `<header>` with `<nav aria-label="Main">`. The current link has `aria-current="page"`, and a “Skip to content” link comes first (it shows on focus). The logo is a link named “Home”. The language Button opens a Menu whose items link to the translated page (`lang` and `hreflang`), each labelled in its own language. The theme IconButton is `ThemeButton`: it sets `data-theme` on `<html>`, follows `prefers-color-scheme` until the visitor chooses, stores the choice and swaps its icon (moon in Light, sun in Dark) and its label (“Switch to dark theme” / “Switch to light theme”, both props). In these stories it is wired to the toolbar theme. The bar switches in CSS at lg (`h-14 lg:h-16`; links and actions from lg, `compactActions` and the menu button below).',
           '',
-          '**Menu code.** React Aria `Modal` and `Dialog` (`aria-label="Menu"`) around `<nav aria-label="Main">`. The menu button has `aria-expanded` and switches its label between “Open menu” and “Close menu” (`openMenuLabel`, `closeMenuLabel`). Focus goes to the first link and stays inside; Esc, the menu button and choosing a link close it, and focus returns to the menu button. The page behind is inert and doesn’t scroll. The bar stays usable above it, so it is marked as a top layer for React Aria. The menu closes when the viewport reaches lg.',
+          '**Menu code.** React Aria `Modal` and `Dialog` (named by the visible header through `aria-labelledby`, with no `aria-label`) around `<nav aria-label="Main">`. The menu button has `aria-expanded` and switches its label between “Open menu” and “Close menu” (`openMenuLabel`, `closeMenuLabel`). Focus goes to the first link and stays inside; Esc, the menu button and choosing a link close it, and focus returns to the menu button. The page behind is inert and doesn’t scroll. The bar stays usable above it, so it is marked as a top layer for React Aria. The menu closes when the viewport reaches lg.',
         ].join('\n'),
       },
     },
@@ -152,20 +158,24 @@ function Example({ children, actions, utilities, menuSelectedKey, ...args }: Nav
       compactActions={<ToolbarThemeButton />}
       menuSelectedKey={current}
       menuActions={none ? undefined : <Button label="Contact me" size="lg" />}
-      menu={
-        <>
-          {shown.map((link) => (
-            <MenuItem
-              key={link}
-              id={link}
-              label={link}
-              href={`#${link.toLowerCase()}`}
-              onAction={() => setCurrent(link)}
-            />
-          ))}
-          {shown.length > 0 && <Divider />}
-          <MenuItem id="language" label="Português" iconBefore={Globe} href="#pt" hrefLang="pt" />
-        </>
+      menu={shown.map((link) => (
+        <MenuItem
+          key={link}
+          id={link}
+          label={link}
+          href={`#${link.toLowerCase()}`}
+          onAction={() => setCurrent(link)}
+        />
+      ))}
+      menuLanguage={
+        <MenuItem
+          id="language"
+          label="Português"
+          iconBefore={Globe}
+          iconAfter={ArrowLeftRight}
+          href="#pt"
+          hrefLang="pt"
+        />
       }
     >
       {shown.map((link) => (

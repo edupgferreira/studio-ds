@@ -770,3 +770,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the owner shortened the header because NavBarMenu items are now 8px apart, so 32px left too much air above the links. I checked 24px in a floating Menu ("Sort by" / "Show" with a Divider) as well, and it reads well there too.
 - **Figma:** MenuSectionHeader (2274:1614), the NavBarMenu (2370:455) and Menu page docs, and CLAUDE.md are updated.
 - **Fixed on the way:** some component descriptions had stored HTML entities as literal text (`&quot;`). They now hold plain text.
+
+## 079 · NavBarItem selected: neutral text, violet bar with round ends
+- **Decision:** this replaces 076's colours. A selected NavBarItem's label is `Text/Neutral/Default` and its chevron `Icon/Neutral/Default`, one step stronger than the other links (`Neutral/Subtle`). This also holds on hover and focus.
+  - The bar is unchanged in size and place, and it is the only coloured part: `Border/Highlight/Default`, `Border/Highlight/Hover` on hover.
+  - The bar's ends are fully round. It is a filled shape `border-width-2` tall with `radius-full`.
+- **Why:** the owner prefers a calmer bar with the colour kept to the indicator. The text still clears 4.5:1, and the bar remains the cue that doesn't rely on colour (WCAG 1.4.1).
+  - The round ends: in code the bar was a 2px `border-top` on a zero-height `::after`. A border on a box with no height doesn't round its ends the way a filled box does, so the ends looked square. A filled box with `rounded-full` gives a true capsule, as in Figma.
+- **Figma:** NavBarItem (2199:3118) selected variants, its description, the NavBar description and the NavBar page docs are updated.

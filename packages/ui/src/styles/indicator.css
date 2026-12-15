@@ -1,0 +1,15 @@
+/* The selected indicator: a filled bar `border-width-2` tall with round ends, in a border colour.
+   Tailwind has no height from a border width and no background in a border colour, so these two
+   utilities give them from the tokens. Used by NavBarItem's ::after (decision 079).
+
+   Add indicator-bar to the (absolutely positioned) bar, and indicator-bar-hover where it hovers. */
+
+@utility indicator-bar {
+  height: var(--border-width-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-highlight-default);
+}
+
+@utility indicator-bar-hover {
+  background-color: var(--color-border-highlight-hover);
+}

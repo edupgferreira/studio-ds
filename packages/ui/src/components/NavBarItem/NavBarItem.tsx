@@ -36,22 +36,19 @@ export interface NavBarItemMenuProps
 
 export type NavBarItemProps = NavBarItemLinkProps | NavBarItemMenuProps;
 
-// Transparent at rest, with the highlight fill on hover. The current page (aria-current="page") has
-// no fill (the styles key off data-current, set with aria-current): its label and chevron turn highlight, and a 2px bar (SelectedIndicator) underlines it.
-// The bar is an absolutely positioned ::after, so it takes no layout space: a zero-height box whose
-// top border is the 2px (border-width-2), inset by the side padding and space-1 above the bottom.
+// Transparent at rest, with the highlight fill on hover. The current page (data-current, set with
+// aria-current="page") has no fill: its label and chevron are one step stronger (neutral default,
+// in every state) and a 2px bar (SelectedIndicator) underlines it. The bar is the only coloured
+// part. It is an absolutely positioned ::after, so it takes no layout space: a filled capsule
+// `border-width-2` tall (indicator-bar), inset by the side padding and space-1 above the bottom.
 // The label keeps its weight in every state, so nothing shifts. The ring sits on the edge.
 const base =
   'group relative inline-flex shrink-0 cursor-pointer items-center outline-none body-sm-semibold ' +
   'text-neutral-subtle data-hovered:bg-highlight-subtlest-hover data-pressed:bg-highlight-subtlest-hover ' +
-  'data-focus-visible:focus-ring-edge ' +
-  'data-current:text-highlight-default ' +
-  'data-current:data-hovered:text-highlight-hover data-current:data-pressed:text-highlight-hover ' +
-  'after:pointer-events-none after:absolute after:bottom-1 after:hidden after:h-0 ' +
-  'after:rounded-full after:border-t-2 after:border-highlight-default ' +
+  'data-focus-visible:focus-ring-edge data-current:text-neutral-default ' +
+  'after:pointer-events-none after:absolute after:bottom-1 after:hidden after:indicator-bar ' +
   'data-current:after:block ' +
-  'data-current:data-hovered:after:border-highlight-hover ' +
-  'data-current:data-pressed:after:border-highlight-hover';
+  'data-current:data-hovered:after:indicator-bar-hover data-current:data-pressed:after:indicator-bar-hover';
 
 const sizes = {
   sm: 'h-8 gap-1 rounded-sm px-2 after:inset-x-2',
@@ -89,12 +86,7 @@ export function NavBarItem(props: NavBarItemProps) {
       <ChevronDown
         aria-hidden="true"
         strokeWidth={2}
-        className={cx(
-          'size-4',
-          isSelected
-            ? 'icon-highlight-default group-data-hovered:icon-highlight-hover group-data-pressed:icon-highlight-hover'
-            : 'icon-neutral-subtle',
-        )}
+        className={cx('size-4', isSelected ? 'icon-neutral-default' : 'icon-neutral-subtle')}
       />
     </AriaButton>
   );

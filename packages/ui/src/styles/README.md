@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `index.css` | Imports everything below, in order: fonts, tokens, motion, theme, base, focus, touch target. |
+| `index.css` | Imports everything below, in order: fonts, tokens, motion, theme, base, focus, touch target, popover, indicator. |
 | `fonts.css` | `@font-face` for the fonts the text styles use, and only those. |
 | `theme.css` | The Tailwind v4 theme. Tailwind's default theme and its preflight are **not** imported, so no default colour, spacing, size, radius, font, shadow, breakpoint or easing exists. |
 | `theme.generated.css` | **Generated** (`pnpm tokens`). Every token mapping, the text and effect utilities. Don't edit by hand. |
@@ -12,6 +12,7 @@
 | `motion.css` | Reduced motion: every duration collapses to `duration-fast`. |
 | `focus.css` | The FocusRing utilities. The 2px gap is `border-width-2`, and the radius + 2px of an outside ring comes from the browser, so no raw value is needed. |
 | `touch-target.css` | The `touch-target` utility. |
+| `indicator.css` | The `indicator-bar` utility (a bar `border-width-2` tall, `radius-full`, `Border/Highlight/Default`) and `indicator-bar-hover` (`Border/Highlight/Hover`): Tailwind has no height from a border width or background in a border colour. |
 | `popover.css` | The `popover-trigger-width` utility: a Select or Autocomplete list as wide as its field. |
 
 Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The one exception Figma allows (the Spinner's one turn per second in `theme.css`) is marked in place with a reason.
@@ -37,6 +38,7 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 | Breakpoints | `sm:` `md:` `lg:` `xl:` | `md:p-8` (from 768px) |
 | Opacity | `opacity-0`, `opacity-100` (no others) | `opacity-0` hides content but keeps its space |
 | Z-index | `z-base`, `z-sticky`, `z-overlay`, `z-popover`, `z-tooltip` (no others) | `z-sticky` for the NavBar, `z-popover` for Menus |
+| Indicator bar | `indicator-bar`, `indicator-bar-hover` | NavBarItem's selected bar: `after:indicator-bar` |
 | Containers | `max-w-{xs,sm,md,lg,page}`, `@xs:` … | `max-w-xs` |
 | Focus ring | `focus-ring-edge`, `focus-ring-outside` | `data-focus-visible:focus-ring-edge` |
 | Touch target | `touch-target` | `relative touch-target` |

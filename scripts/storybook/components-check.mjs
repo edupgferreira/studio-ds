@@ -1349,6 +1349,7 @@ if (run('NavBarItem')) {
             position: c.position,
             height: c.height,
             borderTop: c.borderTopWidth,
+            bg: c.backgroundColor,
             color: c.borderTopColor,
             radius: c.borderTopLeftRadius,
             left: parseFloat(c.left),
@@ -1360,23 +1361,23 @@ if (run('NavBarItem')) {
       const s = await css(sel, ['background-color', 'color', 'font-weight', 'height']);
       const sb = await bar(sel);
       t.check(
-        `${name}: selected has no fill, Text/Highlight/Default, aria-current`,
+        `${name}: selected has no fill, Text/Neutral/Default, aria-current`,
         s['background-color'] === 'rgba(0, 0, 0, 0)' &&
-          s.color === (await fg('Text/Highlight/Default')) &&
+          s.color === (await fg('Text/Neutral/Default')) &&
           s['font-weight'] === '600' &&
           s.height === `${z.h}px` &&
           (await sel.getAttribute('aria-current')) === 'page' &&
           (await rest.getAttribute('aria-current')) === null,
-        'no fill, Text/Highlight/Default',
+        'no fill, Text/Neutral/Default',
         [s, await sel.getAttribute('aria-current')],
       );
       t.check(
-        `${name}: selected bar is 2px, Border/Highlight/Default, rounded, inset by the padding, 4px up`,
+        `${name}: selected bar is a 2px filled Border/Highlight/Default capsule, inset by the padding, 4px up`,
         sb.display === 'block' &&
           sb.position === 'absolute' &&
-          sb.borderTop === '2px' &&
+          sb.borderTop === '0px' &&
           sb.height === '2px' &&
-          sb.color === (await fg('Border/Highlight/Default')) &&
+          sb.bg === (await bg('Border/Highlight/Default')) &&
           parseFloat(sb.radius) >= 1 &&
           sb.left === z.px &&
           sb.right === z.px &&
@@ -1398,11 +1399,11 @@ if (run('NavBarItem')) {
       const sh = await css(sel, ['background-color', 'color']);
       const shb = await bar(sel);
       t.check(
-        `${name}: selected on hover has the hover fill, Text/Highlight/Hover and a Border/Highlight/Hover bar`,
+        `${name}: selected on hover has the hover fill, Text/Neutral/Default and a Border/Highlight/Hover bar`,
         sh['background-color'] === (await bg('Background/Highlight/Subtlest Hover')) &&
-          sh.color === (await fg('Text/Highlight/Hover')) &&
-          shb.color === (await fg('Border/Highlight/Hover')),
-        'Subtlest Hover, Text and Border Highlight/Hover',
+          sh.color === (await fg('Text/Neutral/Default')) &&
+          shb.bg === (await bg('Border/Highlight/Hover')),
+        'Subtlest Hover, Text/Neutral/Default, Border/Highlight/Hover bar',
         [sh, shb.color],
       );
       await page.mouse.move(0, 0);
@@ -1415,9 +1416,9 @@ if (run('NavBarItem')) {
         `${name}: selected with focus keeps the edge ring and the bar`,
         sf['outline-style'] === 'solid' &&
           sf['outline-offset'] === '-1px' &&
-          sf.color === (await fg('Text/Highlight/Default')) &&
-          sfb.borderTop === '2px' &&
-          sfb.color === (await fg('Border/Highlight/Default')),
+          sf.color === (await fg('Text/Neutral/Default')) &&
+          sfb.height === '2px' &&
+          sfb.bg === (await bg('Border/Highlight/Default')),
         'edge ring, bar stays',
         [sf, sfb],
       );
@@ -1472,22 +1473,34 @@ if (run('NavBarItem')) {
       const msChevron = async () => ms.locator('svg').evaluate((e) => getComputedStyle(e).color);
       const msc = await css(ms, ['background-color', 'color']);
       t.check(
-        `${name}: selected menu item has no fill, a highlight label and chevron, and the bar`,
+        `${name}: selected menu item has no fill, a neutral default label and chevron, and the bar`,
         msc['background-color'] === 'rgba(0, 0, 0, 0)' &&
-          msc.color === (await fg('Text/Highlight/Default')) &&
+          msc.color === (await fg('Text/Neutral/Default')) &&
           (await ms.getAttribute('aria-current')) === 'page' &&
-          (await msChevron()) === (await fg('Icon/Highlight/Default')) &&
-          (await bar(ms)).borderTop === '2px',
-        'Icon/Highlight/Default chevron',
+          (await msChevron()) === (await fg('Icon/Neutral/Default')) &&
+          (await bar(ms)).height === '2px',
+        'Icon/Neutral/Default chevron',
         [msc, await msChevron()],
       );
       await ms.hover();
       t.check(
-        `${name}: selected menu item on hover has the Icon/Highlight/Hover chevron`,
-        (await msChevron()) === (await fg('Icon/Highlight/Hover')) &&
-          (await bar(ms)).color === (await fg('Border/Highlight/Hover')),
-        'Icon/Highlight/Hover',
+        `${name}: selected menu item on hover keeps the Icon/Neutral/Default chevron and Text/Neutral/Default, with a Border/Highlight/Hover bar`,
+        (await msChevron()) === (await fg('Icon/Neutral/Default')) &&
+          (await css(ms, ['color'])).color === (await fg('Text/Neutral/Default')) &&
+          (await bar(ms)).bg === (await bg('Border/Highlight/Hover')),
+        'Icon/Neutral/Default',
         await msChevron(),
+      );
+      await ms.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      t.check(
+        `${name}: selected menu item with focus keeps the neutral chevron and label and the bar`,
+        (await msChevron()) === (await fg('Icon/Neutral/Default')) &&
+          (await css(ms, ['color'])).color === (await fg('Text/Neutral/Default')) &&
+          (await bar(ms)).height === '2px',
+        'neutral, bar stays',
+        [await msChevron(), await bar(ms)],
       );
       await page.mouse.move(0, 0);
     }

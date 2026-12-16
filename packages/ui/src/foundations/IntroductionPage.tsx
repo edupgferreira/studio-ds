@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-aria-components';
-import { ArrowRight, CircleCheck, ExternalLink, Mail, Pencil, Tags, Users } from 'lucide-react';
+import { ArrowRight, CircleCheck, ExternalLink, Pencil, Tags, Users } from 'lucide-react';
 import { Divider } from '../components/Divider';
 import { Logo } from '../components/Logo';
+import { Linkedin } from '../icons/Linkedin';
 import { buttonLook } from '../components/Button/Button';
 import type { IconComponent } from '../utils/icon';
 import { cx } from '../utils/cx';
@@ -14,6 +15,8 @@ import './docs.css';
 
 const LINKEDIN = 'https://www.linkedin.com/in/eduardo-pg-ferreira/';
 const GITHUB = 'https://github.com/edupgferreira/studio-ds';
+// The portfolio's address. Until the site exists it shows the redirect to this Storybook.
+const PORTFOLIO = 'https://edupgferreira.com/';
 const EMAIL = 'eduardopgferreira@gmail.com';
 
 const tokenCount = primitive.length + semantic.length + layout.length;
@@ -271,7 +274,13 @@ export function IntroductionPage() {
           <Outside href={LINKEDIN}>LinkedIn</Outside>
         </p>
         <div className="flex flex-wrap gap-3">
-          <LinkButton variant="primary" href="../" label="Open portfolio" iconAfter={ArrowRight} />
+          <LinkButton
+            variant="primary"
+            href={PORTFOLIO}
+            label="See portfolio"
+            iconAfter={ArrowRight}
+            external
+          />
           <LinkButton
             variant="secondary"
             href="./?path=/story/foundations-colour--semantic"
@@ -376,15 +385,10 @@ export function IntroductionPage() {
             variant="secondary"
             href={LINKEDIN}
             label="Get in touch"
-            iconAfter={ExternalLink}
+            iconBefore={Linkedin}
             external
           />
-          <LinkButton
-            variant="secondary"
-            href={`mailto:${EMAIL}`}
-            label="Email me"
-            iconBefore={Mail}
-          />
+          <LinkButton variant="secondary" href={PORTFOLIO} label="See portfolio" external />
         </div>
         <p className="body-sm-regular text-neutral-subtle">
           <Link href={`mailto:${EMAIL}`} className={inlineLink}>

@@ -778,3 +778,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the owner prefers a calmer bar with the colour kept to the indicator. The text still clears 4.5:1, and the bar remains the cue that doesn't rely on colour (WCAG 1.4.1).
   - The round ends: in code the bar was a 2px `border-top` on a zero-height `::after`. A border on a box with no height doesn't round its ends the way a filled box does, so the ends looked square. A filled box with `rounded-full` gives a true capsule, as in Figma.
 - **Figma:** NavBarItem (2199:3118) selected variants, its description, the NavBar description and the NavBar page docs are updated.
+
+## 080 · Introduction: "See portfolio" opens edupgferreira.com in a new tab
+- **Decision:** the hero's "Open portfolio" is now "See portfolio" (arrow-right after) and links to `https://edupgferreira.com/`, always in a new tab (`target="_blank"`, `rel="noopener noreferrer"`, with the "(opens in a new tab)" text for screen readers). The address is set already: until the portfolio exists the site root redirects to this Storybook.
+- **Contact box (Figma node 2494:2822):** "Get in touch" (LinkedIn, new tab) has the LinkedIn mark before its label, and the second button, which was "Email me", is another "See portfolio" with no icon. The email address stays as a link under the buttons.
+- **LinkedIn icon:** Lucide has no brand icons, so `Linkedin` is a custom icon in `packages/ui/src/icons` (path from the Figma `linkedin` icon, same `size` and `color` props as Pix) and is exported from the package.
+- **Supersedes:** item 5 of decision 074, where the hero button went to `../` in the top window.

@@ -6914,7 +6914,7 @@ if (run('introduction')) {
           a.getAttribute('href'),
         );
         const primary = [...document.querySelectorAll('.sbdocs a')].find((a) =>
-          a.textContent.includes('Open portfolio'),
+          a.textContent.includes('See portfolio'),
         );
         const probe = document.createElement('div');
         probe.style.backgroundColor = 'var(--color-bg-neutral-strong)';
@@ -6949,7 +6949,7 @@ if (run('introduction')) {
       const external = info.links.filter((l) => /^https?:/.test(l.href));
       t.check(
         `Introduction (${theme}): external links open in a new tab, safely, and say so`,
-        external.length >= 3 &&
+        external.length >= 4 &&
           external.every((l) => l.target === '_blank' && l.rel === 'noopener noreferrer' && l.sr),
         'blank, noopener noreferrer, sr-only text',
         external,
@@ -6961,12 +6961,54 @@ if (run('introduction')) {
         '_top',
         internal.filter((l) => l.target !== '_top'),
       );
-      const portfolio = info.links.find((l) => l.text.startsWith('Open portfolio'));
+      const portfolios = info.links.filter((l) => l.text.startsWith('See portfolio'));
       t.check(
-        `Introduction (${theme}): "Open portfolio" goes to the site root, in the top window`,
-        portfolio?.href === '../' && portfolio?.target === '_top',
-        '../ and _top',
-        portfolio,
+        `Introduction (${theme}): both "See portfolio" buttons go to edupgferreira.com and open in a new tab`,
+        portfolios.length === 2 &&
+          portfolios.every(
+            (l) =>
+              l.href === 'https://edupgferreira.com/' &&
+              l.target === '_blank' &&
+              l.rel === 'noopener noreferrer' &&
+              l.sr,
+          ),
+        '2 × https://edupgferreira.com/, _blank',
+        portfolios,
+      );
+      const icons = await page.evaluate(() => {
+        const icon = (text) => {
+          const a = [...document.querySelectorAll('.sbdocs a')].find((x) =>
+            x.textContent.trim().startsWith(text),
+          );
+          const kids = [...(a?.querySelectorAll('svg') ?? [])];
+          const label = [...(a?.querySelectorAll('span') ?? [])].find((x) =>
+            x.textContent.trim().startsWith(text),
+          );
+          return kids.map((k) => ({
+            before: label ? k.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING : 0,
+            w: k.getBoundingClientRect().width,
+            hidden: k.getAttribute('aria-hidden'),
+          }));
+        };
+        const all = [...document.querySelectorAll('.sbdocs a')].filter((x) =>
+          x.textContent.trim().startsWith('See portfolio'),
+        );
+        return {
+          touch: icon('Get in touch'),
+          hero: all[0].querySelectorAll('svg').length,
+          contact: all[1].querySelectorAll('svg').length,
+        };
+      });
+      t.check(
+        `Introduction (${theme}): "Get in touch" has a 20px LinkedIn icon before the label, and the contact "See portfolio" has no icon`,
+        icons.touch.length === 1 &&
+          icons.touch[0].before > 0 &&
+          icons.touch[0].w === 20 &&
+          icons.touch[0].hidden === 'true' &&
+          icons.hero === 1 &&
+          icons.contact === 0,
+        'LinkedIn before, no icon on the second',
+        icons,
       );
       t.check(
         `Introduction (${theme}): link-buttons are links, with Button’s primary fill`,

@@ -1,6 +1,8 @@
 // Public entry point for @studio/ui.
 export { Pix } from './icons/Pix';
 export type { PixProps } from './icons/Pix';
+export { Linkedin } from './icons/Linkedin';
+export type { LinkedinProps } from './icons/Linkedin';
 export { Divider } from './components/Divider';
 export type { DividerProps } from './components/Divider';
 export { Spinner } from './components/Spinner';

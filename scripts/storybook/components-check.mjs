@@ -6981,8 +6981,8 @@ if (run('introduction')) {
             x.textContent.trim().startsWith(text),
           );
           const kids = [...(a?.querySelectorAll('svg') ?? [])];
-          const label = [...(a?.querySelectorAll('span') ?? [])].find((x) =>
-            x.textContent.trim().startsWith(text),
+          const label = [...(a?.querySelectorAll('span') ?? [])].find(
+            (x) => !x.children.length && x.textContent.trim().startsWith(text),
           );
           return kids.map((k) => ({
             before: label ? k.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING : 0,

@@ -799,3 +799,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - `showDivider` stays a prop (default true).
 - **Why:** the owner wants to switch Buttons and Utilities on and off per design, and to keep the Divider for when both show. Booleans avoid multiplying the five variants. Nesting the Divider inside ButtonGroup makes the impossible case (a Divider with no buttons) impossible in Figma as well. Before this, a second Button in `actions` would have sat `space-3` from the first, because `actions` went straight into the Actions row.
 - **Figma:** NavBar (2253:130) structure and description, the Properties table (four new rows, updated notes) and a new Usage example, "actions (lg)" (2549:1045), are updated.
+
+## 082 · NavBar size: sm (32px, default) or md (40px) controls from lg; square IconButtons
+- **Decision:** the NavBar has a `size` prop, `sm` (default) or `md`. It applies from lg and gives every control in the bar one height.
+  - **sm:** NavBarItem sm, Button sm and IconButton sm. 32px, `radius-sm`, 16px icons.
+  - **md:** NavBarItem md, Button md and IconButton md. 40px, `radius-md`, 20px icons; the NavBarItem chevron stays 16px.
+  - Labels are 14px semibold in both, the bar stays 64px, and the Divider stays 32px (`size-lg`).
+  - **LanguageButton exception:** its side padding now follows the NavBarItems': `space-2` at sm, `space-3` at md, instead of Button's `space-3` / `space-4`.
+- **IconButtons:** every IconButton in the NavBar (ThemeButton, and MenuButton below lg) is `shape="default"`, no longer `circle`.
+- **Below lg:** one size only. The IconButtons stay md (40px), as they're tapped; the base variants carry `size=sm` in Figma, and `size` has no effect there.
+- **Why:** the owner wanted smaller action buttons and square icon buttons. At each size the three components share height, radius, icon size and type, so pairing them by size keeps the bar on one line and one rhythm. 32px targets with 8px gaps still meet WCAG 2.5.8 (24px minimum). The square IconButton echoes the NavBarItem's hover fill shape.
+- **Figma:** NavBar (2253:130) has a `size` variant property and two new variants (lg md, scrolled false and true: 2553:592, 2553:611). The Overview matrix rows are now size → scrolled. The description, the Properties table (`size` row, Button notes), the Usage caption, and the NavBarItem description and docs are updated.
+- **For Claude Code:** the NavBar passes `size` down by context to its NavBarItems, its LanguageButton, and the Buttons and IconButtons in `utilities` and `actions`, so consumers don't repeat it. A size set on a child wins. Below lg, `compactActions` and the menu button stay md.

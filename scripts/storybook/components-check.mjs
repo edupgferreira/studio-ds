@@ -3226,9 +3226,9 @@ if (run('NavBar', 'NavBarMenu')) {
       return { gap: getComputedStyle(row).columnGap, right: row.getBoundingClientRect().right };
     });
     t.check(
-      `NavBar lg (${theme}): the actions are 12px apart (space-3), at the right`,
-      act.gap === (await sp(3)),
-      '12px',
+      `NavBar lg (${theme}): the Buttons sit in their own row, space-2 apart, at the right`,
+      act.gap === (await sp(2)),
+      '8px',
       act,
     );
     t.check(
@@ -3243,20 +3243,26 @@ if (run('NavBar', 'NavBarMenu')) {
       .evaluateAll((els) =>
         els.map((e) => {
           const r = e.getBoundingClientRect();
-          const row = e.parentElement.parentElement;
-          const kids = [...row.children];
+          const group = e.parentElement.parentElement;
+          const kids = [...group.children];
           return {
             w: r.width,
             h: r.height,
             pos: kids.indexOf(e.parentElement),
             count: kids.length,
+            gap: getComputedStyle(group).columnGap,
           };
         }),
       );
     t.check(
-      `NavBar lg (${theme}): one vertical Divider, 32px tall, between the utilities and the main Button`,
-      dv.length === 1 && dv[0].h === 32 && dv[0].w === 4 && dv[0].pos === 1 && dv[0].count === 3,
-      'one 4 x 32 divider in the middle',
+      `NavBar lg (${theme}): one vertical Divider, 32px tall, at the start of the Buttons group (space-3)`,
+      dv.length === 1 &&
+        dv[0].h === 32 &&
+        dv[0].w === 4 &&
+        dv[0].pos === 0 &&
+        dv[0].count === 2 &&
+        dv[0].gap === (await sp(3)),
+      'one 4 x 32 divider, then the Buttons',
       dv,
     );
     await lg.context.close();
@@ -3317,12 +3323,151 @@ if (run('NavBar', 'NavBarMenu')) {
     );
     const mb = await base.page.getByRole('button', { name: 'Menu' }).boundingBox();
     t.check(
-      `NavBar base (${theme}): IconButtons are 40px circles`,
-      mb.width === 40 && mb.height === 40,
+      `NavBar base (${theme}): the menu IconButton is 40px with radius-md, not a circle`,
+      mb.width === 40 &&
+        mb.height === 40 &&
+        (await css(base.page.getByRole('button', { name: 'Menu' }), ['border-top-left-radius']))[
+          'border-top-left-radius'
+        ] === (await bres('border-radius', 'var(--radius-md)')),
       40,
       mb,
     );
     await base.context.close();
+    {
+      const th = await openStory(browser, origin, 'components-navbar--playground', theme, {
+        width: 390,
+        height: 400,
+      });
+      const themeName = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      const tb = th.page.getByRole('button', { name: themeName });
+      const tbBox = await tb.boundingBox();
+      const tr = await css(tb, ['border-top-left-radius']);
+      t.check(
+        `NavBar base (${theme}): the theme IconButton is 40px with radius-md`,
+        tbBox.width === 40 &&
+          tbBox.height === 40 &&
+          tr['border-top-left-radius'] ===
+            (await resolver(th.page)('border-radius', 'var(--radius-md)')),
+        '40px, radius-md',
+        [tbBox, tr],
+      );
+      await th.context.close();
+      // Without utilities only the logo and the menu button show.
+      const only = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground&args=showUtilities:!false',
+        theme,
+        { width: 390, height: 400 },
+      );
+      const shown = await only.page.evaluate(() =>
+        [...document.querySelectorAll('header a, header button')]
+          .filter((e) => e.getBoundingClientRect().width > 1 && !e.closest('.sr-only'))
+          .map((e) => e.getAttribute('aria-label') ?? e.textContent.trim()),
+      );
+      t.check(
+        `NavBar base (${theme}): without utilities only the logo and the menu button show`,
+        JSON.stringify(shown) === JSON.stringify(['Home', 'Open menu']),
+        ['Home', 'Open menu'],
+        shown,
+      );
+      await only.context.close();
+    }
+    // From lg, at both sizes (decisions 081 and 082).
+    for (const [size, px, radius] of [
+      ['sm', 32, '--radius-sm'],
+      ['md', 40, '--radius-md'],
+    ]) {
+      const s3 = await openStory(
+        browser,
+        origin,
+        `components-navbar--three-buttons&args=size:${size}`,
+        theme,
+        { width: 1440, height: 400 },
+      );
+      const page3 = s3.page;
+      const r3 = resolver(page3);
+      const sp3 = (n) => r3('padding-left', `calc(var(--spacing) * ${n})`);
+      const themeName = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      const box = async (loc) => loc.boundingBox();
+      const nav3 = page3.getByRole('navigation', { name: 'Main' });
+      const controls = {
+        link: nav3.getByRole('link', { name: 'About' }),
+        language: nav3.getByRole('button', { name: 'EN' }),
+        theme: nav3.getByRole('button', { name: themeName }),
+        blog: nav3.getByRole('button', { name: 'Blog' }),
+        resume: nav3.getByRole('button', { name: 'Resume' }),
+        contact: nav3.getByRole('button', { name: 'Contact me' }),
+      };
+      const boxes = {};
+      for (const [k, l] of Object.entries(controls)) boxes[k] = await box(l);
+      t.check(
+        `NavBar lg ${size} (${theme}): every control is ${px}px tall (links, language, theme, three Buttons)`,
+        Object.values(boxes).every((b) => b.height === px),
+        px,
+        Object.fromEntries(Object.entries(boxes).map(([k, b]) => [k, b.height])),
+      );
+      t.check(
+        `NavBar lg ${size} (${theme}): the bar is 64px tall`,
+        (await box(page3.locator('header'))).height === 64,
+        64,
+        await box(page3.locator('header')),
+      );
+      const gapsB = [
+        boxes.resume.x - (boxes.blog.x + boxes.blog.width),
+        boxes.contact.x - (boxes.resume.x + boxes.resume.width),
+      ];
+      t.check(
+        `NavBar lg ${size} (${theme}): the three Buttons are space-2 apart, the primary last`,
+        gapsB.every((g) => Math.abs(g - 8) < 0.5) &&
+          boxes.blog.x < boxes.resume.x &&
+          boxes.resume.x < boxes.contact.x,
+        '8px, tertiary · secondary · primary',
+        gapsB,
+      );
+      const div = await box(page3.locator('header div.h-8 > div[aria-hidden="true"]'));
+      t.check(
+        `NavBar lg ${size} (${theme}): the Divider is 32px tall and space-3 from the utilities and the Buttons`,
+        div.height === 32 &&
+          Math.abs(div.x - (boxes.theme.x + boxes.theme.width) - 12) < 0.5 &&
+          Math.abs(boxes.blog.x - (div.x + div.width) - 12) < 0.5,
+        '12px each side',
+        [div, boxes.theme, boxes.blog],
+      );
+      const lp = await css(controls.language, ['padding-left', 'padding-right']);
+      const lpx = size === 'sm' ? 2 : 3;
+      t.check(
+        `NavBar lg ${size} (${theme}): the language Button's side padding is the NavBarItems' (px-${lpx})`,
+        lp['padding-left'] === (await sp3(lpx)) && lp['padding-right'] === (await sp3(lpx)),
+        `${lpx * 4}px`,
+        lp,
+      );
+      const ir = await css(controls.theme, ['border-top-left-radius']);
+      t.check(
+        `NavBar lg ${size} (${theme}): the theme IconButton is ${px}px square-cornered (${radius}), not a circle`,
+        boxes.theme.width === px &&
+          ir['border-top-left-radius'] === (await r3('border-radius', `var(${radius})`)),
+        radius,
+        [boxes.theme, ir],
+      );
+      await s3.context.close();
+    }
+    // The Divider shows only with both groups.
+    for (const [story, expected] of [
+      ['components-navbar--buttons-only', 0],
+      ['components-navbar--utilities-only', 0],
+      ['components-navbar--playground', 1],
+    ]) {
+      const d = await openStory(browser, origin, story, theme, { width: 1440, height: 400 });
+      const n = await d.page.locator('header div.h-8 > div[aria-hidden="true"]').count();
+      t.check(
+        `NavBar lg (${theme}): ${story.split('--')[1]} draws ${expected} Divider(s)`,
+        n === expected,
+        expected,
+        n,
+      );
+      await d.context.close();
+    }
   }
   {
     const { page, context } = await openStory(
@@ -3605,10 +3750,14 @@ if (run('NavBar', 'NavBarMenu')) {
       t.check(`NavBarMenu ${label}: it closes when the viewport reaches lg`, true, true, true);
       await m.context.close();
     }
-    const lang = await openStory(browser, origin, 'components-navbar--playground', 'light', {
-      width: 1440,
-      height: 500,
-    });
+    // The language Button at size md (40px); size sm is checked with the other controls above.
+    const lang = await openStory(
+      browser,
+      origin,
+      'components-navbar--playground&args=size:md',
+      'light',
+      { width: 1440, height: 500 },
+    );
     const langBtn = lang.page.getByRole('button', { name: 'EN', exact: true });
     const lb = await css(langBtn, [
       'height',
@@ -3625,9 +3774,9 @@ if (run('NavBar', 'NavBarMenu')) {
       const cs = getComputedStyle(e, '::before');
       return { h: parseFloat(cs.height), w: parseFloat(cs.width) };
     });
-    const lbPad = await resolver(lang.page)('padding-left', 'calc(var(--spacing) * 2)');
+    const lbPad = await resolver(lang.page)('padding-left', 'calc(var(--spacing) * 3)');
     t.check(
-      'NavBar LanguageButton: 40px tall, 8px side padding (px-2), radius-md, tertiary, globe 20 and chevron 16',
+      'NavBar LanguageButton (size md): 40px tall, 12px side padding (px-3, the NavBarItems’), radius-md, tertiary, globe 20 and chevron 16',
       lb.height === '40px' &&
         lb['padding-left'] === lbPad &&
         lb['padding-right'] === lbPad &&
@@ -3635,11 +3784,11 @@ if (run('NavBar', 'NavBarMenu')) {
           (await resolver(lang.page)('border-radius', 'var(--radius-md)')) &&
         lb['background-color'] === 'rgba(0, 0, 0, 0)' &&
         lbSvgs.join() === '20,16',
-      '40px, 8px, radius-md, 20/16',
+      '40px, 12px, radius-md, 20/16',
       [lb, lbSvgs],
     );
     t.check(
-      'NavBar LanguageButton: keeps the 48px touch target',
+      'NavBar LanguageButton (size md): keeps the 48px touch target',
       Math.abs(lbAfter.h - 48) < 0.5,
       48,
       lbAfter,

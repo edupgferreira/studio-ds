@@ -31,7 +31,7 @@ const meta = {
         component: [
           'One link in the NavBar. It is not used on its own.',
           '',
-          '**Sizes.** `sm` is 32px (`size-lg`) with `radius-sm`, side padding `space-2` and a `space-1` gap. It is the size the NavBar uses. `md` is 40px with `radius-md`, `space-3` padding and a `space-2` gap, kept for larger bars. The label is always 14px semibold (`body/sm/sm-semibold`).',
+          '**Sizes.** `sm` is 32px (`size-lg`) with `radius-sm`, side padding `space-2` and a `space-1` gap. It is the default, and the NavBar’s default size. `md` is 40px with `radius-md`, `space-3` padding and a `space-2` gap: the NavBar at `size="md"`. Each pairs with Buttons and IconButtons of the same size, so every control in the bar has one height. Inside a NavBar the bar’s `size` is the default (passed down by context) and a `size` on the item wins. The label is always 14px semibold (`body/sm/sm-semibold`).',
           '',
           '**States.** The label is `Text/Neutral/Subtle`. Hover adds `Background/Highlight/Subtlest Hover`. The current page (selected) has no fill: its label is `Text/Neutral/Default` and the chevron `Icon/Neutral/Default`, one step stronger than the other links, and a SelectedIndicator underlines the content: a `border-width-2` bar in `Border/Highlight/Default` with fully round ends (`radius-full`), inset by the side padding and `space-1` above the bottom edge. The violet bar is the only coloured part and the cue that doesn’t rely on colour (WCAG 1.4.1). On hover it takes the hover fill and a `Border/Highlight/Hover` bar; the label and chevron stay neutral default. The weight never changes, so nothing shifts. Keyboard focus shows the focus ring on the edge, following the radius.',
           '',

@@ -784,3 +784,18 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Contact box (Figma node 2494:2822):** "Get in touch" (LinkedIn, new tab) has the LinkedIn mark before its label, and the second button, which was "Email me", is another "See portfolio" with no icon. The email address stays as a link under the buttons.
 - **LinkedIn icon:** Lucide has no brand icons, so `Linkedin` is a custom icon in `packages/ui/src/icons` (path from the Figma `linkedin` icon, same `size` and `color` props as Pix) and is exported from the package.
 - **Supersedes:** item 5 of decision 074, where the hero button went to `../` in the top window.
+
+## 081 · NavBar: switch Utilities and Buttons on and off, one to three Buttons
+- **Decision:** the NavBar's Actions can be configured. These Figma booleans are new; none adds a variant.
+  - `showUtilities` (default true) shows the Utilities group: the LanguageButton and ThemeButton from lg, and the ThemeButton below lg.
+  - `showButtons` (default true) shows ButtonGroup from lg: the vertical Divider (`showDivider`), then Buttons (`space-2` apart).
+  - Buttons holds one to three md Buttons, the primary always last. `showSecondaryButton` and `showTertiaryButton` (both default false) add a secondary and then a tertiary before it: tertiary · secondary · primary.
+  - The three Buttons are exposed instances, so designers edit their labels and icons from the NavBar's panel.
+- **Divider:** it now sits inside ButtonGroup, so it can't show without Buttons. Figma shows `showDivider` and the extra-button toggles only while `showButtons` is on. When Utilities is off, designers turn `showDivider` off. Code already draws the Divider only when both groups have content, and `showDivider={false}` still hides it.
+- **Below lg:** `showButtons` has no effect, because the main action lives in NavBarMenu's `actions`.
+- **Code mapping:** Figma's group toggles are design only; a group shows when you pass its content.
+  - Utilities: `languageLabel` (with `languageMenu`) plus `utilities` (`compactActions` below lg).
+  - Buttons: `actions`, one to three Buttons that the NavBar lays out in a row with `gap-2`, in the order given, primary last.
+  - `showDivider` stays a prop (default true).
+- **Why:** the owner wants to switch Buttons and Utilities on and off per design, and to keep the Divider for when both show. Booleans avoid multiplying the five variants. Nesting the Divider inside ButtonGroup makes the impossible case (a Divider with no buttons) impossible in Figma as well. Before this, a second Button in `actions` would have sat `space-3` from the first, because `actions` went straight into the Actions row.
+- **Figma:** NavBar (2253:130) structure and description, the Properties table (four new rows, updated notes) and a new Usage example, "actions (lg)" (2549:1045), are updated.

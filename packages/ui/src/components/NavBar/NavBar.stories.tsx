@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowLeftRight, Globe } from 'lucide-react';
 import { accessibilityLabel, hrefArg, hrefControl } from '../../utils/docsProps';
@@ -12,19 +12,31 @@ import { NavBar, type NavBarProps } from './NavBar';
 
 const links = ['Work', 'About', 'Experiments', 'Design system'];
 
-const meta: Meta<NavBarProps> = {
+// Figma's showUtilities, showButtons, showSecondaryButton and showTertiaryButton are design only. In
+// code a group shows when its content is passed, so the stories turn the four booleans into props.
+type Args = NavBarProps & {
+  showUtilities: boolean;
+  showButtons: boolean;
+  showSecondaryButton: boolean;
+  showTertiaryButton: boolean;
+};
+
+const meta: Meta<Args> = {
   title: 'Components/NavBar',
-  component: NavBar,
+  component: NavBar as ComponentType<Args>,
   tags: ['autodocs'],
   decorators: [ToolbarThemeProvider],
   args: {
-    isScrolled: false,
+    size: 'sm',
+    showUtilities: true,
+    showButtons: true,
     showDivider: true,
+    showSecondaryButton: false,
+    showTertiaryButton: false,
+    isScrolled: false,
     logoHref: hrefArg('home'),
     homeLabel: 'Home',
     children: 'four links' as never,
-    actions: 'one button' as never,
-    utilities: 'theme button' as never,
     menuSelectedKey: 'Work',
     defaultMenuOpen: false,
     openMenuLabel: 'Open menu',
@@ -34,15 +46,42 @@ const meta: Meta<NavBarProps> = {
     navLabel: 'Main',
   },
   argTypes: {
-    isScrolled: {
+    size: {
+      control: 'select',
+      options: ['sm', 'md'],
+      description:
+        'The control size from lg: sm (32px, default) or md (40px). It sets every NavBarItem, Button and IconButton in the bar, and the language Button, to one height. The bar stays 64px. Below lg nothing reads it.',
+    },
+    // Figma's groups. In code a group shows when its content is passed.
+    showUtilities: {
       control: 'boolean',
       description:
-        'Figma’s `scrolled`. By default it follows the scroll position; this forces the 1px bottom line.',
+        'Figma’s `showUtilities`, design only. Shows the Utilities group: the language Button and the theme IconButton from lg, and the theme IconButton below lg. In code, pass `languageLabel`, `languageMenu`, `utilities` and `compactActions`, or leave them out.',
+    },
+    showButtons: {
+      control: 'boolean',
+      description:
+        'Figma’s `showButtons`, design only. Shows the Buttons group from lg: the Divider and the Buttons. In code, pass `actions` or leave it out. Below lg the main action lives in the menu.',
     },
     showDivider: {
       control: 'boolean',
       description:
-        'Shows the vertical Divider (32px tall) between the utilities and the main Button, from lg.',
+        'Shows the vertical Divider (32px tall) at the start of the Buttons group, from lg. It only renders when the Utilities and the Buttons both have content.',
+    },
+    showSecondaryButton: {
+      control: 'boolean',
+      if: { arg: 'showButtons', truthy: true },
+      description: 'Figma’s `showSecondaryButton`, design only. Adds a secondary “Resume” Button.',
+    },
+    showTertiaryButton: {
+      control: 'boolean',
+      if: { arg: 'showButtons', truthy: true },
+      description: 'Figma’s `showTertiaryButton`, design only. Adds a tertiary “Blog” Button.',
+    },
+    isScrolled: {
+      control: 'boolean',
+      description:
+        'Figma’s `scrolled`. By default it follows the scroll position; this forces the 1px bottom line.',
     },
     logoHref: { ...hrefControl(), description: 'Where the logo link goes.' },
     homeLabel: accessibilityLabel(),
@@ -54,16 +93,8 @@ const meta: Meta<NavBarProps> = {
       options: ['four links', 'two links', 'none'],
       description: 'The main links (NavBarItems), and the same links in the phone menu.',
     },
-    actions: {
-      control: 'select',
-      options: ['one button', 'two buttons', 'none'],
-      description: 'The main action area from lg.',
-    },
-    utilities: {
-      control: 'select',
-      options: ['theme button', 'none'],
-      description: 'The utilities before the divider from lg, and the theme button on phones.',
-    },
+    actions: { control: false },
+    utilities: { control: false },
     languageLabel: { control: false },
     languageMenu: { control: false },
     compactActions: { control: false },
@@ -101,11 +132,13 @@ const meta: Meta<NavBarProps> = {
         component: [
           'The site’s top bar: logo, main links and actions. It stays at the top of the page (sticky).',
           '',
-          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so hover and selected fills never touch) and the actions (gap `space-3`): the language Button that opens a Menu (`languageLabel`, `languageMenu`), a tertiary theme IconButton (`utilities`), a 32px vertical Divider the NavBar adds (`showDivider`, on by default) and a primary Button (`actions`).',
+          '**From lg (1024px):** 64px tall, full width, with a centred container (`container-page`, side padding the Layout margin, gap `space-8`) holding the Logo, the links (NavBarItems, `space-2` apart so neighbouring hover fills never touch) and the actions (gap `space-3`), in two groups. **Utilities** (`gap-2`): the tertiary language Button that opens a Menu (`languageLabel`, `languageMenu`) and the tertiary theme IconButton (`utilities`). **Buttons** (`gap-3`): a 32px vertical Divider the NavBar adds (`showDivider`, on by default) and one to three Buttons (`actions`), which the NavBar lays out in a row (`gap-2`) in the order given, the primary last: a tertiary “Blog”, a secondary “Resume” and a primary “Contact me” in these stories. The Divider only renders when both groups have content. Figma’s `showUtilities`, `showButtons`, `showSecondaryButton` and `showTertiaryButton` are design only: a group shows when its content is passed.',
           '',
-          '**LanguageButton exception.** The language Button is a tertiary md Button (globe, code, chevron-down) with 8px side padding (`px-2`) instead of Button’s `px-4`. This is a NavBar-only exception (decision 045): Button stays closed, with no extra size or variant. The NavBar renders its own internal LanguageButton, built from React Aria’s Button and Button’s style map; height (40px), radius, 48px touch target and focus ring are Button’s.',
+          '**Size.** `size` (`sm` by default, or `md`) applies from lg and gives every control one height: `sm` is 32px (NavBarItem sm, Button sm, IconButton sm, `radius-sm`, 16px icons) and `md` is 40px (all md, `radius-md`, 20px icons; the NavBarItem chevron stays 16px). Labels are 14px semibold in both, the bar stays 64px and the Divider 32px. The NavBar passes `size` down by context to its NavBarItems, its language Button and the Buttons and IconButtons in `utilities` and `actions`, so nobody repeats it; a `size` set on a child wins. Below lg nothing reads it: the theme and menu IconButtons stay md (40px), as they are tapped. Every IconButton in the bar is `shape="default"` (square corners, not circles).',
           '',
-          '**Below lg:** 56px tall, with the Logo and two tertiary IconButtons: the theme (`compactActions`) and the menu button, which shows when `menu` is given.',
+          '**LanguageButton exception.** The language Button is a tertiary Button (globe, code, chevron-down) at the bar’s size, with the NavBarItems’ side padding (`px-2` at sm, `px-3` at md) instead of Button’s (`px-3` / `px-4`), so every item in the bar has the same side padding. This is a NavBar-only exception (decisions 045 and 082): Button stays closed, with no extra size or variant. The NavBar renders its own internal LanguageButton, built from React Aria’s Button and Button’s style map; height, radius, touch target and focus ring are Button’s.',
+          '',
+          '**Below lg:** 56px tall, with the Logo and two tertiary md IconButtons (40px, `radius-md`): the theme (`compactActions`) and the menu button, which shows when `menu` is given. The Buttons don’t show in the bar: the main action is in the menu’s `menuActions`.',
           '',
           '**NavBarMenu.** The menu button opens NavBarMenu, a full-page menu below the bar (not a BottomSheet: it has no handle, scrim or drag, and it replaces the page instead of sitting over it). It is an internal subcomponent the NavBar renders: `menu` holds its MenuItems (lg, the current page checked through `menuSelectedKey`), under a visible “Menu” MenuSectionHeader (`menuTitle`), then a Divider and the language link (`menuLanguage`, with `hrefLang`, a globe before and arrow-left-right after) in its own section, `space-2` apart; `menuActions` holds the main action, a primary lg Button at full width, pinned to the bottom. It fills the screen below the 56px bar on Surface/Base, with the Layout margin at the sides, `space-6` at the top and `space-8` at the bottom, in the overlay layer (`z-overlay`) with the bar above it and no scrim. It fades in at `duration-moderate` (`ease-enter`) and out at `duration-fast` (`ease-exit`), and the menu slides up from below with it (`motion-safe` only), so reduced motion keeps just the fade. The bar shows Figma’s `menuOpen` as x in place of the menu icon (`isMenuOpen`, or `defaultMenuOpen` to start open).',
           '',
@@ -121,43 +154,50 @@ const meta: Meta<NavBarProps> = {
 };
 
 export default meta;
-type Story = StoryObj<NavBarProps>;
+type Story = StoryObj<Args>;
 
 // The slot controls hold the name of a preset; the story turns it into the real content.
-function Example({ children, actions, utilities, menuSelectedKey, ...args }: NavBarProps) {
+function Example({
+  children,
+  menuSelectedKey,
+  showUtilities,
+  showButtons,
+  showSecondaryButton,
+  showTertiaryButton,
+  ...args
+}: Args) {
   const [current, setCurrent] = useState(menuSelectedKey ?? 'Work');
   useEffect(() => setCurrent(menuSelectedKey ?? 'Work'), [menuSelectedKey]);
   const [language, setLanguage] = useState('en');
   const linkSet = String(children) === 'two links' ? links.slice(0, 2) : links;
   const noLinks = String(children) === 'none';
   const shown = noLinks ? [] : linkSet;
-  const none = String(actions) === 'none';
-  const two = String(actions) === 'two buttons';
   return (
     <NavBar
       {...args}
       logo={<Logo size="lg" />}
-      languageLabel={language.toUpperCase()}
+      languageLabel={showUtilities ? language.toUpperCase() : undefined}
       languageMenu={
-        <Menu aria-label="Language" selectionMode="single" selectedKeys={[language]}>
-          <MenuItem id="en" label="English" onAction={() => setLanguage('en')} />
-          <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
-        </Menu>
+        showUtilities ? (
+          <Menu aria-label="Language" selectionMode="single" selectedKeys={[language]}>
+            <MenuItem id="en" label="English" onAction={() => setLanguage('en')} />
+            <MenuItem id="pt" label="Português" onAction={() => setLanguage('pt')} />
+          </Menu>
+        ) : undefined
       }
-      utilities={String(utilities) === 'none' ? undefined : <ToolbarThemeButton />}
+      utilities={showUtilities ? <ToolbarThemeButton /> : undefined}
       actions={
-        none ? undefined : two ? (
+        showButtons ? (
           <>
-            <Button label="Resume" variant="secondary" />
+            {showTertiaryButton && <Button label="Blog" variant="tertiary" />}
+            {showSecondaryButton && <Button label="Resume" variant="secondary" />}
             <Button label="Contact me" />
           </>
-        ) : (
-          <Button label="Contact me" />
-        )
+        ) : undefined
       }
-      compactActions={<ToolbarThemeButton />}
+      compactActions={showUtilities ? <ToolbarThemeButton /> : undefined}
       menuSelectedKey={current}
-      menuActions={none ? undefined : <Button label="Contact me" size="lg" />}
+      menuActions={showButtons ? <Button label="Contact me" size="lg" /> : undefined}
       menu={shown.map((link) => (
         <MenuItem
           key={link}
@@ -191,7 +231,39 @@ function Example({ children, actions, utilities, menuSelectedKey, ...args }: Nav
   );
 }
 
+// The default: size sm (32px controls) with Utilities and one primary Button.
 export const Playground: Story = {
+  render: (args) => <Example {...args} />,
+};
+
+// size md: NavBarItem, language Button, theme IconButton and Button are all 40px.
+export const SizeMd: Story = {
+  name: 'Size md',
+  tags: ['!autodocs'],
+  args: { size: 'md' },
+  render: (args) => <Example {...args} />,
+};
+
+// Tertiary, secondary and primary, in that order: the primary is always last.
+export const ThreeButtons: Story = {
+  tags: ['!autodocs'],
+  args: { showSecondaryButton: true, showTertiaryButton: true },
+  render: (args) => <Example {...args} />,
+};
+
+// No Utilities group: the Divider has nothing to separate, so it isn't drawn.
+export const ButtonsOnly: Story = {
+  name: 'Buttons only (no utilities)',
+  tags: ['!autodocs'],
+  args: { showUtilities: false },
+  render: (args) => <Example {...args} />,
+};
+
+// No Buttons group: the language Button and the theme IconButton only, with no Divider.
+export const UtilitiesOnly: Story = {
+  name: 'Utilities only',
+  tags: ['!autodocs'],
+  args: { showButtons: false },
   render: (args) => <Example {...args} />,
 };
 

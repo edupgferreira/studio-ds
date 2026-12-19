@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'A tertiary circle IconButton (md, 40px) that switches the page between Light and Dark. It lives in the NavBar’s utilities and compact actions, but works anywhere.',
+          'A tertiary IconButton (square corners, md 40px by default; in a NavBar it takes the bar’s size from lg) that switches the page between Light and Dark. It lives in the NavBar’s utilities and compact actions, but works anywhere.',
           '',
           '**Look.** It shows the theme you are in: `moon` in Light and `sun` in Dark. The label names the action: “Switch to dark theme” in Light and “Switch to light theme” in Dark. Both are props (`switchToDarkLabel`, `switchToLightLabel`), so they can be translated.',
           '',

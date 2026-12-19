@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
+import { useBarSize } from '../../utils/barSize';
 import { useBusy } from '../../utils/useBusy';
 import { Spinner } from '../Spinner';
 
@@ -32,7 +33,7 @@ interface IconButtonBase extends Pick<
   icon: IconComponent;
   /** Names the action for screen readers (the `aria-label`). Required: the button has no text. */
   label: string;
-  /** sm is 32px (desktop only), md is 40px with a 48px touch target, lg is 48px. */
+  /** sm is 32px (desktop only), md (default) is 40px with a 48px touch target, lg is 48px. In a NavBar the bar's size is the default. */
   size?: 'sm' | 'md' | 'lg';
   /** `circle` is fully round. */
   shape?: 'default' | 'circle';
@@ -128,7 +129,7 @@ const STRONG = new Set(['primary', 'danger', 'highlight']);
 export function IconButton(props: IconButtonProps) {
   const {
     variant = 'primary',
-    size = 'md',
+    size: sizeProp,
     shape = 'default',
     icon: Icon,
     label,
@@ -138,6 +139,9 @@ export function IconButton(props: IconButtonProps) {
     onChange,
     ...rest
   } = props;
+  // Inside a NavBar from lg the bar's size is the default (decision 082); `size` wins.
+  const barSize = useBarSize();
+  const size = sizeProp ?? barSize ?? 'md';
   const ref = useRef<HTMLButtonElement>(null);
   useBusy(ref, isLoading);
   const [inner, setInner] = useState(defaultSelected ?? false);

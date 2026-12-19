@@ -5,12 +5,13 @@ import {
   type ButtonProps as AriaButtonProps,
   type LinkProps as AriaLinkProps,
 } from 'react-aria-components';
+import { useBarSize } from '../../utils/barSize';
 import { cx } from '../../utils/cx';
 
 interface NavBarItemBase {
   /** The item's text. Figma's `✏️ label`. */
   label: string;
-  /** sm (32px) is the NavBar's size. md (40px) is kept for larger bars. */
+  /** sm (32px, the default) or md (40px). In a NavBar the bar's size is the default. */
   size?: 'sm' | 'md';
   /** The current page. Sets aria-current="page". */
   isSelected?: boolean;
@@ -56,7 +57,10 @@ const sizes = {
 } as const;
 
 export function NavBarItem(props: NavBarItemProps) {
-  const { label, size = 'sm', isSelected = false, iconAfter, ...rest } = props;
+  const { label, size: sizeProp, isSelected = false, iconAfter, ...rest } = props;
+  // In a NavBar the bar's size is the default (decision 082); `size` wins.
+  const barSize = useBarSize();
+  const size = sizeProp ?? barSize ?? 'sm';
   const className = cx(base, sizes[size]);
   const current = isSelected ? 'page' : undefined;
 

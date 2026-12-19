@@ -3,6 +3,7 @@ import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react
 import { cx } from '../../utils/cx';
 import type { IconComponent } from '../../utils/icon';
 import { useBusy } from '../../utils/useBusy';
+import { useBarSize } from '../../utils/barSize';
 import { Spinner } from '../Spinner';
 
 export interface ButtonProps extends Omit<
@@ -11,7 +12,7 @@ export interface ButtonProps extends Omit<
 > {
   /** Emphasis runs primary, subtle, secondary, tertiary. Danger and highlight are roles. */
   variant?: 'primary' | 'subtle' | 'secondary' | 'tertiary' | 'danger' | 'highlight';
-  /** sm (32px) is for desktop only; md is 40px with a 48px touch target; lg is 48px. */
+  /** sm (32px) is for desktop only; md (default) is 40px with a 48px touch target; lg is 48px. In a NavBar the bar's size is the default. */
   size?: 'sm' | 'md' | 'lg';
   /** The button's text. Figma's `✏️ label`. */
   label: string;
@@ -61,8 +62,10 @@ const sizes = {
   sm: 'h-8 rounded-sm after:rounded-sm px-3 body-sm-semibold',
   md: 'touch-target h-10 rounded-md after:rounded-md px-4 body-sm-semibold',
   lg: 'h-12 rounded-lg after:rounded-lg px-5 body-md-semibold',
-  // md with px-2: only for the NavBar's LanguageButton (decision 045). Not a public size.
-  mdTight: 'touch-target h-10 rounded-md after:rounded-md px-2 body-sm-semibold',
+  // The NavBar's LanguageButton only (decisions 045 and 082): its side padding matches the
+  // NavBarItems' (px-2 at sm, px-3 at md) instead of Button's px-3 / px-4. Not public sizes.
+  navSm: 'h-8 rounded-sm after:rounded-sm px-2 body-sm-semibold',
+  navMd: 'touch-target h-10 rounded-md after:rounded-md px-3 body-sm-semibold',
 } as const;
 
 // The gap between the icons and the label.
@@ -76,13 +79,16 @@ const strong = new Set(['primary', 'danger', 'highlight']);
 
 export function Button({
   variant = 'primary',
-  size = 'md',
+  size: sizeProp,
   label,
   iconBefore: IconBefore,
   iconAfter: IconAfter,
   isLoading = false,
   ...props
 }: ButtonProps) {
+  // Inside a NavBar from lg the bar's size is the default (decision 082); `size` wins.
+  const barSize = useBarSize();
+  const size = sizeProp ?? barSize ?? 'md';
   const ref = useRef<HTMLButtonElement>(null);
   useBusy(ref, isLoading);
 

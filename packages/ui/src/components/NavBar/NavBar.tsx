@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { DialogTrigger, Link, MenuTrigger, type Key } from 'react-aria-components';
 import { Menu as MenuIcon, X } from 'lucide-react';
+import { BarSizeContext, type BarSize } from '../../utils/barSize';
 import { useFromLg } from '../../utils/useFromLg';
 import { Divider } from '../Divider';
 import { IconButton } from '../IconButton';
@@ -17,18 +18,41 @@ export interface NavBarProps {
   /** The NavBarItems, shown from lg (1024px). The NavBar wraps them in a row with a `space-2` gap. */
   children?: ReactNode;
   /**
-   * The language code on the language Button (“EN”). With `languageMenu`, the NavBar renders its own
-   * LanguageButton: a tertiary md Button with a globe and chevron-down, which opens the Menu. It has
-   * 8px side padding (px-2) instead of Button's px-4: an exception that belongs to the NavBar.
+   * The control size from lg: `sm` (default) is 32px (NavBarItem sm, Button sm, IconButton sm),
+   * `md` is 40px (all md). The NavBar passes it down, so the NavBarItems, the LanguageButton and
+   * the Buttons and IconButtons in `utilities` and `actions` share one height without repeating
+   * it; a `size` set on a child wins. The bar stays 64px tall and the Divider 32px. Below lg
+   * nothing reads it: `compactActions` and the menu button stay md.
+   */
+  size?: BarSize;
+  /**
+   * The Utilities group, from lg. The language code on the language Button (“EN”). With
+   * `languageMenu`, the NavBar renders its own LanguageButton: a tertiary Button at the bar's size
+   * with a globe and chevron-down, which opens the Menu. Its side padding matches the NavBarItems'
+   * (px-2 at sm, px-3 at md) instead of Button's: an exception that belongs to the NavBar.
+   *
+   * Figma's `showUtilities`, `showButtons`, `showSecondaryButton` and `showTertiaryButton` are
+   * design only: a group shows when its content is passed, and is left out when it isn't.
    */
   languageLabel?: string;
   /** The language Menu the LanguageButton opens, for example a `Menu` of `MenuItem`s. */
   languageMenu?: ReactNode;
-  /** Shown from lg after the language Button, `space-2` apart: for example the theme IconButton. */
+  /**
+   * Shown from lg after the language Button, `space-2` apart: for example the theme IconButton
+   * (square, shape default, at the bar's size).
+   */
   utilities?: ReactNode;
-  /** Shown from lg, after a vertical Divider: the main Button. */
+  /**
+   * The Buttons group, from lg: one to three Buttons (Figma's tertiary, secondary and primary),
+   * which the NavBar lays out in a row (`flex items-center gap-2`) in the order given, the primary
+   * last. They take the bar's size. With a Divider they form one group (`gap-3`), as in Figma's
+   * ButtonGroup. Leave it out to hide the group.
+   */
   actions?: ReactNode;
-  /** Shows the vertical Divider between the utilities and the main Button, from lg. */
+  /**
+   * Shows the vertical Divider (32px tall) at the start of the Buttons group. It renders only when
+   * the Utilities (`languageLabel` or `utilities`) and `actions` both have content.
+   */
   showDivider?: boolean;
   /** Shown below lg, before the menu button: for example the theme IconButton. */
   compactActions?: ReactNode;
@@ -104,6 +128,7 @@ export function NavBar({
   logoHref = '/',
   homeLabel = 'Home',
   children,
+  size = 'sm',
   languageLabel,
   languageMenu,
   utilities,
@@ -158,28 +183,36 @@ export function NavBar({
         >
           {logo}
         </Link>
-        <div className="hidden grow items-center gap-2 lg:flex">{children}</div>
-        {(languageLabel || utilities || actions) && (
-          <div className="hidden items-center gap-3 lg:flex">
-            {(languageLabel || utilities) && (
-              <div className="flex items-center gap-2">
-                {languageLabel && (
-                  <MenuTrigger>
-                    <LanguageButton label={languageLabel} />
-                    {languageMenu}
-                  </MenuTrigger>
-                )}
-                {utilities}
-              </div>
-            )}
-            {showDivider && (languageLabel || utilities) && actions && (
-              <div className="h-8">
-                <Divider orientation="vertical" decorative />
-              </div>
-            )}
-            {actions}
-          </div>
-        )}
+        {/* From lg the bar's size is handed down; below lg nothing reads it. */}
+        <BarSizeContext.Provider value={size}>
+          <div className="hidden grow items-center gap-2 lg:flex">{children}</div>
+          {(languageLabel || utilities || actions) && (
+            <div className="hidden items-center gap-3 lg:flex">
+              {(languageLabel || utilities) && (
+                <div className="flex items-center gap-2">
+                  {languageLabel && (
+                    <MenuTrigger>
+                      <LanguageButton label={languageLabel} />
+                      {languageMenu}
+                    </MenuTrigger>
+                  )}
+                  {utilities}
+                </div>
+              )}
+              {actions && (
+                // Figma's ButtonGroup: the Divider and the Buttons, space-3 apart.
+                <div className="flex items-center gap-3">
+                  {showDivider && (languageLabel || utilities) && (
+                    <div className="h-8">
+                      <Divider orientation="vertical" decorative />
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">{actions}</div>
+                </div>
+              )}
+            </div>
+          )}
+        </BarSizeContext.Provider>
         {(compactActions || menu) && (
           <div className="flex items-center gap-2 lg:hidden">
             {compactActions}
@@ -189,7 +222,6 @@ export function NavBar({
                   icon={open ? X : MenuIcon}
                   label={open ? closeMenuLabel : openMenuLabel}
                   variant="tertiary"
-                  shape="circle"
                 />
                 <NavBarMenu
                   isOpen={open}

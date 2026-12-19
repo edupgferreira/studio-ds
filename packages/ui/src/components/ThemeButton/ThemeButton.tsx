@@ -31,7 +31,6 @@ function View({ theme, onToggle, switchToDarkLabel, switchToLightLabel }: ViewPr
       icon={isDark ? Sun : Moon}
       label={isDark ? switchToLightLabel : switchToDarkLabel}
       variant="tertiary"
-      shape="circle"
       onPress={onToggle}
     />
   );
@@ -45,7 +44,7 @@ function Automatic(
 }
 
 /**
- * A tertiary circle IconButton that switches the page between Light and Dark. It shows `moon` in
+ * A tertiary IconButton that switches the page between Light and Dark. It shows `moon` in
  * Light and `sun` in Dark.
  */
 export function ThemeButton({

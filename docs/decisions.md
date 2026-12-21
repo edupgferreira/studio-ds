@@ -850,3 +850,17 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the owner found the phone values in the style labels misleading. "display/lg-semibold · 40/48" looked like a wrong style, because Figma resolves a style's label in the collection's default mode. Desktop is where the docs and most designs are read; phones are always set on purpose.
 - **Token export:** `docs/handoff/tokens/figma-export.js` now writes mode values by name in a fixed order (`base, md, lg` for Layout), not in Figma's column order. With lg first in Figma, the old index-based export would have labelled lg values as base. `scripts/tokens/ingest.mjs` is unchanged.
 - **Figma:** the Grid page's Layout text and `claude/component-docs-standard.md` (§1, §2, §10) now say so. The owner moves the lg column first in the Variables panel, because the Plugin API can't reorder modes.
+
+## 085 · Docs kit: page titles in display lg; every Docs kit description rewritten
+- **Decision:** the owner changed the Docs kit in Foundations' Local components. `Docs/Header`'s title (category, slash and page title) is now `display/lg-semibold`, not `display/md-semibold`. Storybook's Foundations pages follow it.
+- **Descriptions:** every Docs kit component and Logo now has a full description in the §8 format (purpose, Props, spec): `Docs/Header`, `Docs/Divider`, `Docs/SectionHeader`, `Docs/TableItem`, `Docs/CodeTag`, `Docs/TableHeader` and `Logo`. The old ones left out variants and props that exist:
+  - Header's `spaced` / `compact` and its show toggles;
+  - CodeTag's `linked` variant;
+  - TableItem's `stamp` and `background-stamp`;
+  - TableHeader's `showIcon`;
+  - the Divider weights;
+  - Logo's radius steps.
+- **Storybook:** the Foundations pages' title (`Page` in `packages/ui/src/foundations/ui.tsx`) moves from `display-md-semibold` to `display-lg-semibold`, to match the Figma doc pages side by side. The Introduction page keeps `display-md-semibold`, as in its own Figma frames. Section headings stay `heading-xl-semibold`.
+- **Open:**
+  - `Docs/SectionHeader` has a `stack` variant that is identical to `default`.
+  - The `background-stamp` backdrop is a raw gradient, the only Docs kit fill not bound to tokens.

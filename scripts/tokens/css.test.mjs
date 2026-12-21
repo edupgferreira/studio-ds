@@ -300,30 +300,45 @@ test.describe('layout modes', () => {
     assert.equal(md['--field-md-size'], 'var(--text-sm)');
   });
 
-  test('only display lg and the field text change size at md (decision 083)', () => {
+  test('all three display styles and the field text change size at md (decision 083)', () => {
     const md = declarations(
       [...css['layout.css'].matchAll(/@media \(min-width: 768px\) \{([\s\S]*?)\n\}/g)][0][1],
     );
-    assert.deepEqual(
-      Object.keys(md).filter((k) => k.startsWith('--display-') || k.startsWith('--field-')),
-      [
-        '--display-lg-size',
-        '--display-lg-leading',
-        '--display-lg-tracking',
-        '--field-md-size',
-        '--field-md-leading',
+    // [base, from md] for each, in the order the rem scale steps.
+    const steps = {
+      'display-lg': [
+        ['text-4xl', 'leading-4xl', 'tracking-tight'],
+        ['text-5xl', 'leading-5xl', 'tracking-tighter'],
       ],
+      'display-md': [
+        ['text-3xl', 'leading-3xl', 'tracking-snug'],
+        ['text-4xl', 'leading-4xl', 'tracking-tight'],
+      ],
+      'display-sm': [
+        ['text-2xl', 'leading-2xl', 'tracking-snug'],
+        ['text-3xl', 'leading-3xl', 'tracking-snug'],
+      ],
+    };
+    for (const [name, [base, up]] of Object.entries(steps)) {
+      const props = ['size', 'leading', 'tracking'].map((p) => `--${name}-${p}`);
+      assert.deepEqual(
+        props.map((p) => layoutBase[p]),
+        base.map((t) => `var(--${t})`),
+        `${name} on phones`,
+      );
+      // Display sm keeps its tracking, so it has no override at md.
+      const changed = props.filter((p, i) => base[i] !== up[i]);
+      assert.deepEqual(
+        Object.keys(md).filter((k) => props.includes(k)),
+        changed,
+        `${name} overrides`,
+      );
+      for (const p of changed)
+        assert.equal(md[p], `var(--${up[props.indexOf(p)]})`, `${name} from md`);
+    }
+    assert.deepEqual(
+      Object.keys(md).filter((k) => k.startsWith('--field-')),
+      ['--field-md-size', '--field-md-leading'],
     );
-    assert.equal(layoutBase['--display-lg-size'], 'var(--text-4xl)');
-    assert.equal(layoutBase['--display-lg-leading'], 'var(--leading-4xl)');
-    assert.equal(layoutBase['--display-lg-tracking'], 'var(--tracking-tight)');
-    assert.equal(md['--display-lg-size'], 'var(--text-5xl)');
-    assert.equal(md['--display-lg-leading'], 'var(--leading-5xl)');
-    assert.equal(md['--display-lg-tracking'], 'var(--tracking-tighter)');
-    assert.equal(layoutBase['--display-md-size'], 'var(--text-4xl)');
-    assert.equal(layoutBase['--display-md-tracking'], 'var(--tracking-tight)');
-    assert.equal(layoutBase['--display-sm-size'], 'var(--text-3xl)');
-    assert.equal(layoutBase['--display-sm-leading'], 'var(--leading-3xl)');
-    assert.equal(layoutBase['--display-sm-tracking'], 'var(--tracking-snug)');
   });
 });

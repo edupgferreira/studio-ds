@@ -289,6 +289,53 @@ for (const id of STORIES) {
       });
     }
 
+    // ── display sizes (decision 083): only display lg changes size at md, the others never do
+    if (id === 'foundations-typography--overview') {
+      const vp = page.viewportSize();
+      const expected = {
+        390: {
+          'display-lg-semibold': [40, 48, -0.64],
+          'display-md-semibold': [40, 48, -0.64],
+          'display-sm-semibold': [32, 40, -0.32],
+        },
+        1280: {
+          'display-lg-semibold': [48, 56, -0.96],
+          'display-md-semibold': [40, 48, -0.64],
+          'display-sm-semibold': [32, 40, -0.32],
+        },
+      };
+      for (const [width, want] of Object.entries(expected)) {
+        await page.setViewportSize({ width: Number(width), height: vp.height });
+        await page.waitForTimeout(100);
+        const got = await page.evaluate(
+          (classes) =>
+            Object.fromEntries(
+              classes.map((c) => {
+                const el = document.querySelector(`li > span.${c}`);
+                const st = getComputedStyle(el);
+                return [
+                  c,
+                  [
+                    parseFloat(st.fontSize),
+                    parseFloat(st.lineHeight),
+                    parseFloat(st.letterSpacing),
+                  ],
+                ];
+              }),
+            ),
+          Object.keys(want),
+        );
+        for (const [c, w] of Object.entries(want))
+          checks.push({
+            what: `${c} at ${width}px is ${w[0]}/${w[1]}, ${w[2]}px tracking`,
+            ok: w.every((n, i) => near(got[c][i], n)),
+            expected: w.join(' / '),
+            got: got[c].join(' / '),
+          });
+      }
+      await page.setViewportSize(vp);
+    }
+
     // ── axe
     // Storybook's a11y addon runs axe on the page too, so wait for it to finish before our own run.
     await page.addScriptTag({ path: path.join(root, 'node_modules/axe-core/axe.min.js') });

@@ -50,7 +50,15 @@ if (MODE === 'variables') {
   const col = cols.find((c) => c.name === COLLECTION);
   for (const id of col.variableIds.slice(OFFSET, OFFSET + LIMIT)) {
     const v = await figma.variables.getVariableByIdAsync(id);
-    const vals = col.modes.map((m) => val(v.valuesByMode[m.modeId]));
+    // Values are written in the code's mode order, by name, not in Figma's column order: Figma
+    // shows Layout with lg first (its default for previews), but code is mobile-first (base, md, lg).
+    const ORDER = { Primitive: ['Global'], Semantic: ['Light', 'Dark'], Layout: ['base', 'md', 'lg'] }[COLLECTION];
+    const modes = ORDER.map((name) => {
+      const m = col.modes.find((x) => x.name === name);
+      if (!m) throw new Error(`Mode "${name}" is missing from ${COLLECTION}`);
+      return m;
+    });
+    const vals = modes.map((m) => val(v.valuesByMode[m.modeId]));
     lines.push(
       JSON.stringify([
         v.name,

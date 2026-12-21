@@ -839,3 +839,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The LG preview read "Text content", and the Display section's header didn't wrap.
   - Several variable descriptions were stale or wrong: line-height 3xl said 36, `line-height-md` said it pairs with "font-size-md", and field line-height pointed at Tailwind's removed `leading-6` / `leading-5`. Every typography and Display variable description is now rewritten.
 - **Figma:** Foundations primitives, the Layout Display variables, the three display text style descriptions and the Typography page (Specs, Display section text and the page intro). The Components file states no display sizes, so nothing there changes beyond the published styles.
+
+## 084 · Figma previews in lg by default; code stays mobile-first
+- **Decision:** in Figma, the Layout collection's default mode is **lg**. It is the first mode, so lg, md, base appear in that order in the Variables panel. In code, nothing changes: base is the default and md and lg are media queries from 768 and 1024px.
+- **What it changes in Figma:**
+  - Any frame without an explicit Layout mode now shows desktop values.
+  - So do the text style labels and the style picker. `display/lg-semibold · 48/56` and `field/md-regular · 14/20` used to read as the phone values.
+  - Every phone frame sets **base** explicitly. That covers the three NavBar `breakpoint: base` variants, NavBarMenu's `Component Frame`, the phone `Example Canvas`es, the Introduction / Mobile draft, and the two 375px mock-ups in the Header explorations draft. A scan of all three files found no other content that relied on the default mode.
+- **Why:** the owner found the phone values in the style labels misleading. "display/lg-semibold · 40/48" looked like a wrong style, because Figma resolves a style's label in the collection's default mode. Desktop is where the docs and most designs are read; phones are always set on purpose.
+- **Token export:** `docs/handoff/tokens/figma-export.js` now writes mode values by name in a fixed order (`base, md, lg` for Layout), not in Figma's column order. With lg first in Figma, the old index-based export would have labelled lg values as base. `scripts/tokens/ingest.mjs` is unchanged.
+- **Figma:** the Grid page's Layout text and `claude/component-docs-standard.md` (§1, §2, §10) now say so. The owner moves the lg column first in the Variables panel, because the Plugin API can't reorder modes.

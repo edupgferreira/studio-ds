@@ -3,7 +3,7 @@
   "source": {
     "file": "Studio DS – Foundations",
     "fileKey": "wnZw8bbbrDSmkwSTbDGtl9",
-    "exportedAt": "2026-12-03"
+    "exportedAt": "2026-12-21"
   },
   "collections": [
     {
@@ -127,7 +127,7 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "28px (1.75rem). Heading 2xl; display sm on mobile. Tailwind: text-2xl (theme value).",
+          "description": "28px (1.75rem). Heading 2xl. Tailwind: text-2xl (theme value).",
           "valuesByMode": {
             "Global": 28
           }
@@ -142,7 +142,7 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "32px (2rem). Display sm; display md on mobile. Tailwind: text-3xl (theme value).",
+          "description": "32px (2rem). Display sm. Tailwind: text-3xl (theme value).",
           "valuesByMode": {
             "Global": 32
           }
@@ -157,9 +157,9 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "48px (3rem). Display md; display lg on mobile. Tailwind: text-4xl (theme value).",
+          "description": "40px (2.5rem). Display md, and display lg on mobile. Tailwind: text-4xl (theme value).",
           "valuesByMode": {
-            "Global": 48
+            "Global": 40
           }
         },
         {
@@ -172,9 +172,9 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "64px (4rem). Display lg. Tailwind: text-5xl (theme value).",
+          "description": "48px (3rem). Display lg from md (768px). Tailwind: text-5xl (theme value).",
           "valuesByMode": {
-            "Global": 64
+            "Global": 48
           }
         },
         {
@@ -247,7 +247,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "16px (1rem). Pairs with font-size-xs.",
+          "description": "16px (1rem). Pairs with font-size-xs (12px). Tailwind: leading-xs.",
           "valuesByMode": {
             "Global": 16
           }
@@ -262,7 +262,7 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display lg at 64px. -1.92px = -3% (-0.03em, -0.12rem). Tailwind: tracking-tightest. Size-matched: don't reuse at other sizes.",
+          "description": "-1.92px (-0.12rem). Not used by any style: it belonged to display lg at 64px, which no longer exists. Tailwind: tracking-tightest. Keep or remove (decision 083).",
           "valuesByMode": {
             "Global": -1.92
           }
@@ -277,7 +277,7 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display md at 48px, and display lg at 48px on mobile. -0.96px = -2% (-0.02em, -0.06rem). Tailwind: tracking-tighter. Size-matched: don't reuse at other sizes.",
+          "description": "Display lg at 48px (md and up). -0.96px = -2% (-0.02em, -0.06rem). Tailwind: tracking-tighter. Size-matched: don’t reuse at other sizes.",
           "valuesByMode": {
             "Global": -0.96
           }
@@ -292,7 +292,7 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display md at 32px on mobile. -0.64px = -2% (-0.02em, -0.04rem). Tailwind: tracking-tight. Size-matched: don't reuse at other sizes.",
+          "description": "Display md at 40px, and display lg at 40px on mobile. -0.64px = -1.6% (-0.016em, -0.04rem). Tailwind: tracking-tight. Size-matched: don’t reuse at other sizes.",
           "valuesByMode": {
             "Global": -0.64
           }
@@ -352,7 +352,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "20px (1.25rem). Pairs with font-size-sm.",
+          "description": "20px (1.25rem). Pairs with font-size-sm (14px). Tailwind: leading-sm.",
           "valuesByMode": {
             "Global": 20
           }
@@ -367,7 +367,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "24px (1.5rem). Pairs with font-size-md.",
+          "description": "24px (1.5rem). Pairs with font-size-base (16px). Tailwind: leading-md.",
           "valuesByMode": {
             "Global": 24
           }
@@ -382,7 +382,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "28px (1.75rem). Pairs with font-size-lg.",
+          "description": "28px (1.75rem). Pairs with font-size-lg (20px). Tailwind: leading-lg.",
           "valuesByMode": {
             "Global": 28
           }
@@ -397,7 +397,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "36px (2.25rem). Pairs with font-size-2xl (heading 28px).",
+          "description": "36px (2.25rem). Pairs with font-size-2xl (28px, heading 2xl). Tailwind: leading-2xl.",
           "valuesByMode": {
             "Global": 36
           }
@@ -412,9 +412,9 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "36px (2.25rem). Pairs with font-size-3xl (display 32px). Display line heights are tighter than headings.",
+          "description": "40px (2.5rem). Pairs with font-size-3xl (32px, display sm). Tailwind: leading-3xl.",
           "valuesByMode": {
-            "Global": 36
+            "Global": 40
           }
         },
         {
@@ -427,9 +427,9 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "52px (3.25rem). Pairs with font-size-4xl (display 48px).",
+          "description": "48px (3rem). Pairs with font-size-4xl (40px: display md, and display lg on mobile). Tailwind: leading-4xl.",
           "valuesByMode": {
-            "Global": 52
+            "Global": 48
           }
         },
         {
@@ -442,9 +442,9 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "68px (4.25rem). Pairs with font-size-5xl (display 64px).",
+          "description": "56px (3.5rem). Pairs with font-size-5xl (48px, display lg from md). Tailwind: leading-5xl.",
           "valuesByMode": {
-            "Global": 68
+            "Global": 56
           }
         },
         {
@@ -457,7 +457,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "32px (2rem). Pairs with font-size-xl. Also display sm at 28px on mobile.",
+          "description": "32px (2rem). Pairs with font-size-xl (24px, heading xl). Tailwind: leading-xl.",
           "valuesByMode": {
             "Global": 32
           }
@@ -2871,7 +2871,7 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display sm at 32px (and 28px on mobile). -0.32px = -1% at 32px (-0.01em, -0.02rem). Tailwind: tracking-snug. Size-matched: don't reuse at other sizes.",
+          "description": "Display sm at 32px. -0.32px = -1% (-0.01em, -0.02rem). Tailwind: tracking-snug. Size-matched: don’t reuse at other sizes.",
           "valuesByMode": {
             "Global": -0.32
           }
@@ -2886,7 +2886,7 @@
             "FONT_FAMILY"
           ],
           "hiddenFromPublishing": false,
-          "description": "Familjen Grotesk. Display styles only (32px and up). Load SemiBold only. Tailwind: font-display.",
+          "description": "Familjen Grotesk. Display styles only (32px and up: display sm 32, md 40, lg 48). Load SemiBold only. Tailwind: font-display.",
           "valuesByMode": {
             "Global": "Familjen Grotesk"
           }
@@ -5610,7 +5610,7 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display lg font-size (base / md / lg): 48 / 64 / 64. Mobile uses the smaller value. Code: text-4xl md:text-5xl",
+          "description": "Display lg font-size (base / md / lg): 40 / 48 / 48. Mobile uses the smaller value. Code: text-4xl md:text-5xl",
           "valuesByMode": {
             "base": {
               "alias": "Typography/Font size/font-size-4xl"
@@ -5633,7 +5633,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display lg line-height (base / md / lg): 52 / 68 / 68. Mobile uses the smaller value. Code: leading-4xl md:leading-5xl",
+          "description": "Display lg line-height (base / md / lg): 48 / 56 / 56. Mobile uses the smaller value. Code: leading-4xl md:leading-5xl",
           "valuesByMode": {
             "base": {
               "alias": "Typography/Line height/line-height-4xl"
@@ -5656,16 +5656,16 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display lg letter-spacing (base / md / lg): -0.96 / -1.92 / -1.92px. Mobile uses the smaller value. Code: tracking-tighter md:tracking-tightest",
+          "description": "Display lg letter-spacing (base / md / lg): -0.64 / -0.96 / -0.96px. Mobile uses the smaller value. Code: tracking-tight md:tracking-tighter",
           "valuesByMode": {
             "base": {
-              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+              "alias": "Typography/Letter spacing/letter-spacing-tight"
             },
             "md": {
-              "alias": "Typography/Letter spacing/letter-spacing-tightest"
+              "alias": "Typography/Letter spacing/letter-spacing-tighter"
             },
             "lg": {
-              "alias": "Typography/Letter spacing/letter-spacing-tightest"
+              "alias": "Typography/Letter spacing/letter-spacing-tighter"
             }
           }
         },
@@ -5679,10 +5679,10 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display md font-size (base / md / lg): 32 / 48 / 48. Mobile uses the smaller value. Code: text-3xl md:text-4xl",
+          "description": "Display md font-size (base / md / lg): 40 / 40 / 40. The same at every size. Code: text-4xl",
           "valuesByMode": {
             "base": {
-              "alias": "Typography/Font size/font-size-3xl"
+              "alias": "Typography/Font size/font-size-4xl"
             },
             "md": {
               "alias": "Typography/Font size/font-size-4xl"
@@ -5702,10 +5702,10 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display md line-height (base / md / lg): 36 / 52 / 52. Mobile uses the smaller value. Code: leading-3xl md:leading-4xl",
+          "description": "Display md line-height (base / md / lg): 48 / 48 / 48. The same at every size. Code: leading-4xl",
           "valuesByMode": {
             "base": {
-              "alias": "Typography/Line height/line-height-3xl"
+              "alias": "Typography/Line height/line-height-4xl"
             },
             "md": {
               "alias": "Typography/Line height/line-height-4xl"
@@ -5725,16 +5725,16 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display md letter-spacing (base / md / lg): -0.64 / -0.96 / -0.96px. Mobile uses the smaller value. Code: tracking-tight md:tracking-tighter",
+          "description": "Display md letter-spacing (base / md / lg): -0.64px at every size. Code: tracking-tight",
           "valuesByMode": {
             "base": {
               "alias": "Typography/Letter spacing/letter-spacing-tight"
             },
             "md": {
-              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+              "alias": "Typography/Letter spacing/letter-spacing-tight"
             },
             "lg": {
-              "alias": "Typography/Letter spacing/letter-spacing-tighter"
+              "alias": "Typography/Letter spacing/letter-spacing-tight"
             }
           }
         },
@@ -5748,10 +5748,10 @@
             "FONT_SIZE"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display sm font-size (base / md / lg): 28 / 32 / 32. Mobile uses the smaller value. Code: text-2xl md:text-3xl",
+          "description": "Display sm font-size (base / md / lg): 32 / 32 / 32. The same at every size, one step after heading 2xl (28). Code: text-3xl",
           "valuesByMode": {
             "base": {
-              "alias": "Typography/Font size/font-size-2xl"
+              "alias": "Typography/Font size/font-size-3xl"
             },
             "md": {
               "alias": "Typography/Font size/font-size-3xl"
@@ -5771,10 +5771,10 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display sm line-height (base / md / lg): 32 / 36 / 36. Mobile uses the smaller value. Code: leading-xl md:leading-3xl",
+          "description": "Display sm line-height (base / md / lg): 40 / 40 / 40. The same at every size. Code: leading-3xl",
           "valuesByMode": {
             "base": {
-              "alias": "Typography/Line height/line-height-xl"
+              "alias": "Typography/Line height/line-height-3xl"
             },
             "md": {
               "alias": "Typography/Line height/line-height-3xl"
@@ -5794,7 +5794,7 @@
             "LETTER_SPACING"
           ],
           "hiddenFromPublishing": false,
-          "description": "Display sm letter-spacing (base / md / lg): -0.32px (all). Mobile uses the smaller value. Code: tracking-snug",
+          "description": "Display sm letter-spacing (base / md / lg): -0.32px at every size. Code: tracking-snug",
           "valuesByMode": {
             "base": {
               "alias": "Typography/Letter spacing/letter-spacing-snug"
@@ -5840,7 +5840,7 @@
             "LINE_HEIGHT"
           ],
           "hiddenFromPublishing": false,
-          "description": "Input md text line-height (base / md / lg): 24 / 20 / 20. Pairs with field-md font-size. Code: leading-6 md:leading-5",
+          "description": "Input md text line-height (base / md / lg): 24 / 20 / 20. Pairs with field-md font-size. Code: leading-md md:leading-sm",
           "valuesByMode": {
             "base": {
               "alias": "Typography/Line height/line-height-md"

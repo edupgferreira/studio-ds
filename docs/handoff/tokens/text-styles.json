@@ -678,14 +678,14 @@
     "name": "display/lg-semibold",
     "fontFamily": "Familjen Grotesk",
     "fontStyle": "SemiBold",
-    "fontSize": 48,
+    "fontSize": 40,
     "lineHeight": {
       "unit": "PIXELS",
-      "value": 52
+      "value": 48
     },
     "letterSpacing": {
       "unit": "PIXELS",
-      "value": -0.96
+      "value": -0.64
     },
     "textDecoration": "NONE",
     "textCase": "ORIGINAL",
@@ -697,16 +697,16 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-lg/line-height"
     },
-    "description": "Display 64px / line-height 68px / SemiBold (Familjen Grotesk). Letter-spacing: -1.92px (-3% = -0.12rem) via letter-spacing-tightest. Responsive: mobile 48/52, -0.96px (Layout base). Tailwind: display-lg-semibold (it changes size at md on its own)."
+    "description": "Display 48px / line-height 56px / SemiBold (Familjen Grotesk). Letter-spacing: -0.96px (-2% = -0.06rem) via letter-spacing-tighter. Responsive: mobile 40/48, -0.64px via letter-spacing-tight (Layout base), the size of display-md. Tailwind: display-lg-semibold (it changes size at md on its own)."
   },
   {
     "name": "display/md-semibold",
     "fontFamily": "Familjen Grotesk",
     "fontStyle": "SemiBold",
-    "fontSize": 32,
+    "fontSize": 40,
     "lineHeight": {
       "unit": "PIXELS",
-      "value": 36
+      "value": 48
     },
     "letterSpacing": {
       "unit": "PIXELS",
@@ -722,16 +722,16 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-md/line-height"
     },
-    "description": "Display 48px / line-height 52px / SemiBold (Familjen Grotesk). Letter-spacing: -0.96px (-2% = -0.06rem) via letter-spacing-tighter. Responsive: mobile 32/36, -0.64px (Layout base). Tailwind: display-md-semibold (it changes size at md on its own)."
+    "description": "Display 40px / line-height 48px / SemiBold (Familjen Grotesk). Letter-spacing: -0.64px (-1.6% = -0.04rem) via letter-spacing-tight. The same at every screen size. Tailwind: display-md-semibold."
   },
   {
     "name": "display/sm-semibold",
     "fontFamily": "Familjen Grotesk",
     "fontStyle": "SemiBold",
-    "fontSize": 28,
+    "fontSize": 32,
     "lineHeight": {
       "unit": "PIXELS",
-      "value": 32
+      "value": 40
     },
     "letterSpacing": {
       "unit": "PIXELS",
@@ -747,7 +747,7 @@
       "fontFamily": "Typography/Font family/font-family-display",
       "lineHeight": "Display/display-sm/line-height"
     },
-    "description": "Display 32px / line-height 36px / SemiBold (Familjen Grotesk). Letter-spacing: -0.32px (-1% = -0.02rem) via letter-spacing-snug. Responsive: mobile 28/32, same tracking (Layout base). Tailwind: display-sm-semibold (it changes size at md on its own)."
+    "description": "Display 32px / line-height 40px / SemiBold (Familjen Grotesk). Letter-spacing: -0.32px (-1% = -0.02rem) via letter-spacing-snug. The same at every screen size: the step after heading/2xl (28/36). Tailwind: display-sm-semibold."
   },
   {
     "name": "field/md-regular",

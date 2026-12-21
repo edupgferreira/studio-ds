@@ -97,6 +97,8 @@ Do this whenever a value, name or description changes in Foundations. Figma chan
 
    If a collection has grown, add chunks. Each record is one line of JSON.
 
+   Figma shows Layout with lg first (its default mode for previews, decision 084). The export always writes Layout values in the order base, md, lg, by mode name, so `layout.ndjson` reads base first: margin 16, 32, 32 and field-md font-size 16, 14, 14. Check that before you ingest.
+
 2. Check each saved chunk against the `bytes` and `sum` that Figma returned:
 
    ```bash

@@ -9,11 +9,11 @@
   --display-lg-size: var(--text-4xl);
   --display-lg-leading: var(--leading-4xl);
   --display-lg-tracking: var(--tracking-tight);
-  --display-md-size: var(--text-4xl);
-  --display-md-leading: var(--leading-4xl);
-  --display-md-tracking: var(--tracking-tight);
-  --display-sm-size: var(--text-3xl);
-  --display-sm-leading: var(--leading-3xl);
+  --display-md-size: var(--text-3xl);
+  --display-md-leading: var(--leading-3xl);
+  --display-md-tracking: var(--tracking-snug);
+  --display-sm-size: var(--text-2xl);
+  --display-sm-leading: var(--leading-2xl);
   --display-sm-tracking: var(--tracking-snug);
   --field-md-size: var(--text-base);
   --field-md-leading: var(--leading-md);
@@ -27,6 +27,11 @@
     --display-lg-size: var(--text-5xl);
     --display-lg-leading: var(--leading-5xl);
     --display-lg-tracking: var(--tracking-tighter);
+    --display-md-size: var(--text-4xl);
+    --display-md-leading: var(--leading-4xl);
+    --display-md-tracking: var(--tracking-tight);
+    --display-sm-size: var(--text-3xl);
+    --display-sm-leading: var(--leading-3xl);
     --field-md-size: var(--text-sm);
     --field-md-leading: var(--leading-sm);
   }

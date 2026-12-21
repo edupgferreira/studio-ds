@@ -435,3 +435,54 @@ test.describe('every variable can become a CSS variable', () => {
     }
   });
 });
+
+test.describe('Layout mode order (decision 084)', () => {
+  // Figma lists Layout as lg, md, base. Code is mobile-first, so the export writes the values by
+  // mode name in base, md, lg order and ingest reads them in that order. If either slips, every
+  // Layout value would land in the wrong media query.
+  const exportSource = fs.readFileSync(
+    path.join(root, 'docs/handoff/tokens/figma-export.js'),
+    'utf8',
+  );
+  const ingestSource = fs.readFileSync(path.join(root, 'scripts/tokens/ingest.mjs'), 'utf8');
+
+  test('the export writes Layout values by mode name in base, md, lg order', () => {
+    const order = exportSource.match(/Layout:\s*\[([^\]]*)\]/);
+    assert.ok(order, 'figma-export.js sets an ORDER for Layout');
+    assert.deepEqual(
+      [...order[1].matchAll(/'([^']+)'/g)].map((m) => m[1]),
+      ['base', 'md', 'lg'],
+    );
+    assert.match(
+      exportSource,
+      /col\.modes\.find\(\(x\) => x\.name === name\)/,
+      'modes are found by name',
+    );
+  });
+
+  test('ingest reads Layout in the same order, and the saved export agrees', () => {
+    const modes = ingestSource.match(/name: 'Layout'[^}]*modes: \[([^\]]*)\]/);
+    assert.ok(modes, 'ingest.mjs lists the Layout modes');
+    assert.deepEqual(
+      [...modes[1].matchAll(/'([^']+)'/g)].map((m) => m[1]),
+      ['base', 'md', 'lg'],
+    );
+    assert.deepEqual(layout.modes, ['base', 'md', 'lg']);
+  });
+
+  test('the base column holds the phone values, so the order cannot have flipped', () => {
+    const at = (name, mode) => lay.get(name).valuesByMode[mode];
+    assert.deepEqual(
+      ['base', 'md', 'lg'].map((m) => at('margin', m).alias),
+      ['Spacing/space-4', 'Spacing/space-8', 'Spacing/space-8'],
+    );
+    assert.deepEqual(
+      ['base', 'md', 'lg'].map((m) => at('columns', m)),
+      [4, 8, 12],
+    );
+    assert.deepEqual(
+      ['base', 'md', 'lg'].map((m) => layoutValue('Field/field-md/font-size', m)),
+      [16, 14, 14],
+    );
+  });
+});

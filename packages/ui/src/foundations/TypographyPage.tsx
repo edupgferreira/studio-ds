@@ -18,7 +18,7 @@ const GROUPS = [
   {
     key: 'display',
     title: 'Display',
-    note: 'Familjen Grotesk SemiBold, 32px and up. Sizes shrink on phones.',
+    note: 'Familjen Grotesk SemiBold, 32px and up. Only display lg shrinks on phones (48 to 40).',
   },
   { key: 'heading', title: 'Heading', note: 'Aileron, Bold or SemiBold.' },
   { key: 'body', title: 'Body', note: 'Aileron, the text of the interface.' },
@@ -170,7 +170,7 @@ function Specs() {
   return (
     <Section
       title="Text styles"
-      subtitle="Every style, with the class that applies it. display and field change size at md (768px): the class does it by itself."
+      subtitle="Every style, with the class that applies it. display lg and field change size at md (768px): the class does it by itself."
     >
       <Table
         head={[
@@ -183,9 +183,11 @@ function Specs() {
         ]}
       >
         {textStyles.map((s) => {
-          const responsive =
-            s.boundVariables.fontSize!.startsWith('Display') ||
-            s.boundVariables.fontSize!.startsWith('Field');
+          // Responsive means the Layout variable differs between base and md, not just that
+          // it comes from Layout: display md and sm are the same at every size.
+          const responsive = (['fontSize', 'lineHeight', 'letterSpacing'] as const).some(
+            (p) => sizeAtMode(s, p, 'base') !== sizeAtMode(s, p, 'md'),
+          );
           const at = (mode: string) =>
             `${sizeAtMode(s, 'fontSize', mode)} / ${sizeAtMode(s, 'lineHeight', mode)}`;
           return (
@@ -221,7 +223,7 @@ export function TypographyOverviewPage() {
     <Page
       group="Typography"
       title="Overview"
-      intro="Every text style, set in its own class. Resize the window or use the viewport toolbar to see display and field change size at md."
+      intro="Every text style, set in its own class. Resize the window or use the viewport toolbar to see display lg and field change size at md."
     >
       <Overview />
     </Page>

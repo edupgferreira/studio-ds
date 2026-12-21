@@ -49,7 +49,7 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 
 **Dark mode is automatic.** The semantic tokens switch on `[data-theme="dark"]`, so `bg-neutral-base` is right in both themes. The `dark:` variant exists for the rare class that should differ. Themes nest: any element with `data-theme="light"` or `data-theme="dark"` sets its own colours, shadows and `color-scheme` for everything inside it, whatever the page's theme is.
 
-**Text styles and responsive sizes.** `display-*` and `field-*` use the Layout variables, so they change size at md on their own. Text styles carry no paragraph spacing (decision 028), so spacing between paragraphs is the layout's job.
+**Text styles and responsive sizes.** `display-*` and `field-*` use the Layout variables. Only `display-lg-semibold` (40/48 on phones, 48/56 from md) and `field-*` (16/24, then 14/20) change size at md on their own; `display-md` and `display-sm` are the same at every size (decision 083). Text styles carry no paragraph spacing (decision 028), so spacing between paragraphs is the layout's job.
 
 ## Ring, touch target and motion
 

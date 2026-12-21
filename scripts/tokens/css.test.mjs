@@ -173,8 +173,11 @@ test.describe('units and values', () => {
     assert.equal(v('--spacing'), '0.25rem');
     assert.equal(v('--text-xs'), '0.75rem');
     assert.equal(v('--text-base'), '1rem');
-    assert.equal(v('--text-5xl'), '4rem');
-    assert.equal(v('--leading-5xl'), '4.25rem');
+    assert.equal(v('--text-4xl'), '2.5rem');
+    assert.equal(v('--text-5xl'), '3rem');
+    assert.equal(v('--leading-3xl'), '2.5rem');
+    assert.equal(v('--leading-4xl'), '3rem');
+    assert.equal(v('--leading-5xl'), '3.5rem');
     assert.equal(v('--container-page'), '80rem');
     assert.equal(v('--container-xs'), '15rem');
   });
@@ -295,5 +298,32 @@ test.describe('layout modes', () => {
       [...css['layout.css'].matchAll(/@media \(min-width: 768px\) \{([\s\S]*?)\n\}/g)][0][1],
     );
     assert.equal(md['--field-md-size'], 'var(--text-sm)');
+  });
+
+  test('only display lg and the field text change size at md (decision 083)', () => {
+    const md = declarations(
+      [...css['layout.css'].matchAll(/@media \(min-width: 768px\) \{([\s\S]*?)\n\}/g)][0][1],
+    );
+    assert.deepEqual(
+      Object.keys(md).filter((k) => k.startsWith('--display-') || k.startsWith('--field-')),
+      [
+        '--display-lg-size',
+        '--display-lg-leading',
+        '--display-lg-tracking',
+        '--field-md-size',
+        '--field-md-leading',
+      ],
+    );
+    assert.equal(layoutBase['--display-lg-size'], 'var(--text-4xl)');
+    assert.equal(layoutBase['--display-lg-leading'], 'var(--leading-4xl)');
+    assert.equal(layoutBase['--display-lg-tracking'], 'var(--tracking-tight)');
+    assert.equal(md['--display-lg-size'], 'var(--text-5xl)');
+    assert.equal(md['--display-lg-leading'], 'var(--leading-5xl)');
+    assert.equal(md['--display-lg-tracking'], 'var(--tracking-tighter)');
+    assert.equal(layoutBase['--display-md-size'], 'var(--text-4xl)');
+    assert.equal(layoutBase['--display-md-tracking'], 'var(--tracking-tight)');
+    assert.equal(layoutBase['--display-sm-size'], 'var(--text-3xl)');
+    assert.equal(layoutBase['--display-sm-leading'], 'var(--leading-3xl)');
+    assert.equal(layoutBase['--display-sm-tracking'], 'var(--tracking-snug)');
   });
 });

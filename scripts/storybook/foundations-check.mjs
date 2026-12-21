@@ -172,6 +172,41 @@ for (const id of STORIES) {
         expected: want.rows,
         got: counts.rows,
       });
+    if (id === 'foundations-typography--specs') {
+      // The Specs rows read straight from the tokens: the class column has the real class names,
+      // and the display rows show the phone and md values with their rem letter spacing.
+      const rows = await page.evaluate(() =>
+        [...document.querySelectorAll('tr')].map((tr) =>
+          [...tr.children].map((c) => c.textContent.trim()),
+        ),
+      );
+      const byStyle = Object.fromEntries(rows.map((r) => [r[0], r]));
+      const classes = rows.map((r) => r[1]).filter(Boolean);
+      checks.push({
+        what: 'the class column has body-md-regular and link-*-semibold, never body-md-md-regular or link-*-regular',
+        ok:
+          classes.includes('body-md-regular') &&
+          classes.includes('link-md-semibold') &&
+          !classes.some((c) => /md-md|^link-\w+-regular$/.test(c)),
+        expected: 'body-md-regular, link-md-semibold',
+        got: classes.filter((c) => /^(body-md|link)/.test(c)).join(', '),
+      });
+      const want = {
+        'display/lg-semibold': ['40 / 48', '48 / 56', '-0.64px (-0.04rem) → -0.96px (-0.06rem)'],
+        'display/md-semibold': ['32 / 40', '40 / 48', '-0.32px (-0.02rem) → -0.64px (-0.04rem)'],
+        'display/sm-semibold': ['28 / 36', '32 / 40', '-0.32px (-0.02rem) → -0.32px'],
+      };
+      for (const [name, [phone, md, tracking]] of Object.entries(want)) {
+        const r = byStyle[name] ?? [];
+        const ok = r[3] === phone && r[4] === md && r[5]?.startsWith(tracking.split(' → ')[0]);
+        checks.push({
+          what: `${name} specs: ${phone} on phones, ${md} from md`,
+          ok,
+          expected: [phone, md, tracking].join(' | '),
+          got: r.slice(3).join(' | '),
+        });
+      }
+    }
     if (id === 'foundations-spacing--overview')
       checks.push({
         what: 'the 21 spacing steps and the layout, breakpoint and container rows are there',
@@ -289,19 +324,21 @@ for (const id of STORIES) {
       });
     }
 
-    // ── display sizes (decision 083): only display lg changes size at md, the others never do
+    // ── display sizes (decisions 083, 084): all three step down one size on phones; the field text is 16/24, then 14/20
     if (id === 'foundations-typography--overview') {
       const vp = page.viewportSize();
       const expected = {
         390: {
           'display-lg-semibold': [40, 48, -0.64],
-          'display-md-semibold': [40, 48, -0.64],
-          'display-sm-semibold': [32, 40, -0.32],
+          'display-md-semibold': [32, 40, -0.32],
+          'display-sm-semibold': [28, 36, -0.32],
+          'field-md-regular': [16, 24, 0.16],
         },
         1280: {
           'display-lg-semibold': [48, 56, -0.96],
           'display-md-semibold': [40, 48, -0.64],
           'display-sm-semibold': [32, 40, -0.32],
+          'field-md-regular': [14, 20, 0.16],
         },
       };
       for (const [width, want] of Object.entries(expected)) {

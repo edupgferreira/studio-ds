@@ -18,7 +18,7 @@ const GROUPS = [
   {
     key: 'display',
     title: 'Display',
-    note: 'Familjen Grotesk SemiBold, 32px and up. Only display lg shrinks on phones (48 to 40).',
+    note: 'Familjen Grotesk SemiBold. 32, 40 and 48px from md (768px); each steps down one size on phones, to 28, 32 and 40px.',
   },
   { key: 'heading', title: 'Heading', note: 'Aileron, Bold or SemiBold.' },
   { key: 'body', title: 'Body', note: 'Aileron, the text of the interface.' },
@@ -69,7 +69,7 @@ function Families() {
   return (
     <Section
       title="Fonts"
-      subtitle="Three families. Aileron does nearly everything, Familjen Grotesk is only for large display text, Source Code Pro is for code."
+      subtitle="Three families. Aileron does nearly everything, Familjen Grotesk is only for display titles, 28px and up on phones and 32px and up from md, Source Code Pro is for code."
     >
       <ul className="doc-cards">
         {families.map((v) => {
@@ -170,7 +170,7 @@ function Specs() {
   return (
     <Section
       title="Text styles"
-      subtitle="Every style, with the class that applies it. display lg and field change size at md (768px): the class does it by itself."
+      subtitle="Every style, with the class that applies it. display and field change size at md (768px): the class does it by itself."
     >
       <Table
         head={[
@@ -183,8 +183,8 @@ function Specs() {
         ]}
       >
         {textStyles.map((s) => {
-          // Responsive means the Layout variable differs between base and md, not just that
-          // it comes from Layout: display md and sm are the same at every size.
+          // Responsive means the Layout variable differs between base and md, not just that it
+          // comes from Layout, so a style that never changes would say "the same".
           const responsive = (['fontSize', 'lineHeight', 'letterSpacing'] as const).some(
             (p) => sizeAtMode(s, p, 'base') !== sizeAtMode(s, p, 'md'),
           );
@@ -204,10 +204,10 @@ function Specs() {
               <Cell>{at('base')}</Cell>
               <Cell>{responsive ? at('md') : 'the same'}</Cell>
               <Cell>
-                {px(sizeAtMode(s, 'letterSpacing', 'base'))}
+                {pxRem(sizeAtMode(s, 'letterSpacing', 'base'))}
                 {responsive &&
                 sizeAtMode(s, 'letterSpacing', 'base') !== sizeAtMode(s, 'letterSpacing', 'md')
-                  ? ` → ${px(sizeAtMode(s, 'letterSpacing', 'md'))}`
+                  ? ` → ${pxRem(sizeAtMode(s, 'letterSpacing', 'md'))}`
                   : ''}
               </Cell>
             </Row>
@@ -223,7 +223,7 @@ export function TypographyOverviewPage() {
     <Page
       group="Typography"
       title="Overview"
-      intro="Every text style, set in its own class. Resize the window or use the viewport toolbar to see display lg and field change size at md."
+      intro="Every text style, set in its own class. Resize the window or use the viewport toolbar to see display and field change size at md."
     >
       <Overview />
     </Page>

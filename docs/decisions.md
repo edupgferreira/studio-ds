@@ -865,3 +865,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Open:**
   - `Docs/SectionHeader` has a `stack` variant that is identical to `default`.
   - The `background-stamp` backdrop is a raw gradient, the only Docs kit fill not bound to tokens.
+
+## 086 · Introduction contact box: "See portfolio" leads, highlighted
+- **Decision:** the last section's buttons follow Figma node 2494:2625, on desktop and phones.
+  - First: "See portfolio", `highlight` variant, with the external-link icon after the label. It opens `edupgferreira.com` in a new tab.
+  - Second: "Get in touch", `secondary`, with no icon (the LinkedIn mark before it is gone). It still opens LinkedIn in a new tab; the screen-reader text says so.
+- **Supersedes:** the contact-box part of decision 080, which had "Get in touch" first with the LinkedIn mark and a second "See portfolio" without an icon. The hero's buttons are unchanged.
+- **Code:** `LinkButton` in `IntroductionPage.tsx` accepts `highlight`. The `Linkedin` icon stays in the package and the Icons page; nothing on the Introduction uses it now.
+- **Figma:** nothing to change.

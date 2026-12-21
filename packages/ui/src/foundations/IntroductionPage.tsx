@@ -3,7 +3,6 @@ import { Link } from 'react-aria-components';
 import { ArrowRight, CircleCheck, ExternalLink, Pencil, Tags, Users } from 'lucide-react';
 import { Divider } from '../components/Divider';
 import { Logo } from '../components/Logo';
-import { Linkedin } from '../icons/Linkedin';
 import { buttonLook } from '../components/Button/Button';
 import type { IconComponent } from '../utils/icon';
 import { cx } from '../utils/cx';
@@ -67,7 +66,7 @@ function LinkButton({
   external = false,
 }: {
   href: string;
-  variant: 'primary' | 'secondary';
+  variant: 'primary' | 'secondary' | 'highlight';
   label: string;
   iconBefore?: IconComponent;
   iconAfter?: IconComponent;
@@ -382,13 +381,13 @@ export function IntroductionPage() {
         </p>
         <div className="flex flex-wrap gap-3">
           <LinkButton
-            variant="secondary"
-            href={LINKEDIN}
-            label="Get in touch"
-            iconBefore={Linkedin}
+            variant="highlight"
+            href={PORTFOLIO}
+            label="See portfolio"
+            iconAfter={ExternalLink}
             external
           />
-          <LinkButton variant="secondary" href={PORTFOLIO} label="See portfolio" external />
+          <LinkButton variant="secondary" href={LINKEDIN} label="Get in touch" external />
         </div>
         <p className="body-sm-regular text-neutral-subtle">
           <Link href={`mailto:${EMAIL}`} className={inlineLink}>

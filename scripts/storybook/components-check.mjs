@@ -7125,38 +7125,45 @@ if (run('introduction')) {
         portfolios,
       );
       const icons = await page.evaluate(() => {
-        const icon = (text) => {
-          const a = [...document.querySelectorAll('.sbdocs a')].find((x) =>
+        const link = (text) =>
+          [...document.querySelectorAll('.sbdocs a')].filter((x) =>
             x.textContent.trim().startsWith(text),
           );
-          const kids = [...(a?.querySelectorAll('svg') ?? [])];
-          const label = [...(a?.querySelectorAll('span') ?? [])].find(
-            (x) => !x.children.length && x.textContent.trim().startsWith(text),
+        const info = (a) => {
+          const label = [...a.querySelectorAll('span')].find(
+            (x) =>
+              !x.children.length &&
+              x.textContent.trim().startsWith(a.textContent.trim().slice(0, 8)),
           );
-          return kids.map((k) => ({
-            before: label ? k.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING : 0,
-            w: k.getBoundingClientRect().width,
-            hidden: k.getAttribute('aria-hidden'),
-          }));
+          return {
+            bg: getComputedStyle(a).backgroundColor,
+            icons: [...a.querySelectorAll('svg')].map((k) => ({
+              after: label
+                ? !!(k.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_PRECEDING)
+                : false,
+              w: k.getBoundingClientRect().width,
+              hidden: k.getAttribute('aria-hidden'),
+            })),
+          };
         };
-        const all = [...document.querySelectorAll('.sbdocs a')].filter((x) =>
-          x.textContent.trim().startsWith('See portfolio'),
-        );
-        return {
-          touch: icon('Get in touch'),
-          hero: all[0].querySelectorAll('svg').length,
-          contact: all[1].querySelectorAll('svg').length,
-        };
+        const probe = document.createElement('div');
+        probe.style.backgroundColor = 'var(--color-bg-highlight-strong)';
+        document.body.appendChild(probe);
+        const highlight = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        const [, contact] = link('See portfolio');
+        return { highlight, contact: info(contact), touch: info(link('Get in touch')[0]) };
       });
       t.check(
-        `Introduction (${theme}): "Get in touch" has a 20px LinkedIn icon before the label, and the contact "See portfolio" has no icon`,
-        icons.touch.length === 1 &&
-          icons.touch[0].before > 0 &&
-          icons.touch[0].w === 20 &&
-          icons.touch[0].hidden === 'true' &&
-          icons.hero === 1 &&
-          icons.contact === 0,
-        'LinkedIn before, no icon on the second',
+        `Introduction (${theme}): the contact "See portfolio" is the highlight button with a 16px external-link icon after, and "Get in touch" is secondary with no icon`,
+        icons.contact.bg === icons.highlight &&
+          icons.contact.icons.length === 1 &&
+          icons.contact.icons[0].after &&
+          icons.contact.icons[0].w === 16 &&
+          icons.contact.icons[0].hidden === 'true' &&
+          icons.touch.icons.length === 0 &&
+          icons.touch.bg !== icons.highlight,
+        'highlight + icon after, then secondary without icon',
         icons,
       );
       t.check(

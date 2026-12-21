@@ -811,3 +811,27 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the owner wanted smaller action buttons and square icon buttons. At each size the three components share height, radius, icon size and type, so pairing them by size keeps the bar on one line and one rhythm. 32px targets with 8px gaps still meet WCAG 2.5.8 (24px minimum). The square IconButton echoes the NavBarItem's hover fill shape.
 - **Figma:** NavBar (2253:130) has a `size` variant property and two new variants (lg md, scrolled false and true: 2553:592, 2553:611). The Overview matrix rows are now size → scrolled. The description, the Properties table (`size` row, Button notes), the Usage caption, and the NavBarItem description and docs are updated.
 - **For Claude Code:** the NavBar passes `size` down by context to its NavBarItems, its LanguageButton, and the Buttons and IconButtons in `utilities` and `actions`, so consumers don't repeat it. A size set on a child wins. Below lg, `compactActions` and the menu button stay md.
+
+## 083 · Display scale: sm 32/40, md 40/48, lg 48/56 (40/48 on phones)
+- **Decision:** Display continues the type scale straight after `heading/2xl` (28/36), one primitive step at a time.
+
+  | Style | Size / line height | Letter-spacing | On phones (Layout base) |
+  |---|---|---|---|
+  | `display/sm-semibold` | 32/40 | `letter-spacing-snug`, -0.32px, -1% | same at every size |
+  | `display/md-semibold` | 40/48 | `letter-spacing-tight`, -0.64px, -1.6% | same at every size |
+  | `display/lg-semibold` | 48/56 | `letter-spacing-tighter`, -0.96px, -2%, from md | 40/48 with `letter-spacing-tight` |
+
+  Only display lg still changes size at md.
+- **Primitives:** each font size now pairs with the line height of the same name.
+  - Font size: `font-size-4xl` 48 → **40**, `font-size-5xl` 64 → **48**.
+  - Line height: `line-height-3xl` **40**, `line-height-4xl` **48**, `line-height-5xl` **56**. In code these were 36, 52 and 68, which never matched Figma.
+  - Nothing uses 64px type any more.
+  - `letter-spacing-tightest` (-1.92px) is now unused. It stays until the owner decides whether to remove it.
+- **Why:** the old display sm (32) and the new 28/36 option sat on top of heading 2xl. The owner chose a continuum: heading 20 → 24 → 28, then display 32 → 40 → 48. A 40px top display on desktop felt slightly small for a portfolio hero, so lg keeps 48 from md and steps down to 40 only on phones.
+- **Fixed in Foundations on the way:**
+  - The Typography page's Specs column was wrong for every display row. It said 64/68, 48/52 and 32/36, values that never existed as tokens.
+  - The token tags read `body-md-md-regular` (and so on) instead of `body-md-regular`, and `link-*-regular` instead of `link-*-semibold`.
+  - The `field-md-semibold` preview used the regular style.
+  - The LG preview read "Text content", and the Display section's header didn't wrap.
+  - Several variable descriptions were stale or wrong: line-height 3xl said 36, `line-height-md` said it pairs with "font-size-md", and field line-height pointed at Tailwind's removed `leading-6` / `leading-5`. Every typography variable description is now rewritten.
+- **Figma:** Foundations primitives, the Layout Display variables, the three display text style descriptions and the Typography page.

@@ -324,6 +324,29 @@ for (const id of STORIES) {
       });
     }
 
+    // ── the page title is display lg (decision 085): 40/48 on phones, 48/56 from md
+    {
+      const vp = page.viewportSize();
+      for (const [width, want] of [
+        [390, [40, 48, -0.64]],
+        [1280, [48, 56, -0.96]],
+      ]) {
+        await page.setViewportSize({ width, height: vp.height });
+        await page.waitForTimeout(100);
+        const got = await page.evaluate(() => {
+          const st = getComputedStyle(document.querySelector('#storybook-root h1'));
+          return [parseFloat(st.fontSize), parseFloat(st.lineHeight), parseFloat(st.letterSpacing)];
+        });
+        checks.push({
+          what: `the page title is display lg at ${width}px (${want[0]}/${want[1]})`,
+          ok: want.every((n, i) => near(got[i], n)),
+          expected: want.join(' / '),
+          got: got.join(' / '),
+        });
+      }
+      await page.setViewportSize(vp);
+    }
+
     // ── display sizes (decisions 083, 084): all three step down one size on phones; the field text is 16/24, then 14/20
     if (id === 'foundations-typography--overview') {
       const vp = page.viewportSize();

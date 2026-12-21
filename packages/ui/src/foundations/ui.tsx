@@ -24,7 +24,7 @@ export function Page({
             <Logo size="md" />
             Studio Foundations
           </p>
-          <h1 className="display-md-semibold">
+          <h1 className="display-lg-semibold">
             <span className="text-neutral-subtle">{group}</span> / {title}
           </h1>
           <p className="body-md-regular text-neutral-subtle max-w-page">{intro}</p>

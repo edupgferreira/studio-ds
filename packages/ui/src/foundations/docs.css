@@ -21,7 +21,7 @@
 /* Everything below applies to the page's own text, not to the stories inside it (Storybook marks
    a story with .sb-unstyled), so a NavBarItem link in a preview keeps its own look. */
 
-/* Headings: display/md for the page title, heading/xl and heading/lg below it. */
+/* Headings (docs pages and the Introduction, not the Foundations Page title): display/md for the page title, heading/xl and heading/lg below it. */
 .sbdocs .sbdocs-title,
 .sbdocs.sbdocs-content h1:not(.sb-unstyled *) {
   font-family: var(--font-display);

@@ -8,6 +8,7 @@ const DURATION_CLASS = {
   moderate: 'duration-moderate',
   slow: 'duration-slow',
   slower: 'duration-slower',
+  ambient: 'duration-ambient',
 } as const;
 const EASE_CLASS = {
   standard: 'ease-standard',
@@ -18,8 +19,18 @@ const EASE_CLASS = {
 type Duration = keyof typeof DURATION_CLASS;
 type Ease = keyof typeof EASE_CLASS;
 
-const DURATIONS = Object.keys(DURATION_CLASS) as Duration[];
+// `ambient` is for a decorative background only, so "Try it" doesn't offer it.
+const DURATIONS = (Object.keys(DURATION_CLASS) as Duration[]).filter((d) => d !== 'ambient');
 const EASES = Object.keys(EASE_CLASS) as Ease[];
+
+const AMBIENT = [
+  'One glide of duration-ambient (4800ms) with ease-expressive as the page opens, then it stays in its new place.',
+  'After each glide it rests for at least delay-ambient (3000ms). Coming back sooner doesn’t start another, so two glides never run together.',
+  'It glides again only when people scroll away and come back, never on a timer. Each glide ends within 5 seconds, so WCAG 2.2.2 doesn’t ask for a pause button.',
+  'Decorative only: one per page, behind the content and hidden from screen readers (aria-hidden). Text on top keeps 4.5:1 wherever the background rests or passes.',
+  'Move and scale only, in percentages of the shape’s own size, so it works at every width.',
+  'Reduced motion: it doesn’t move at all.',
+];
 
 /** A plain button in the system's tokens, until the Button component exists. */
 function Choice({
@@ -93,7 +104,7 @@ function Tokens() {
     <>
       <Section
         title="Duration"
-        subtitle="How long a change takes. Small changes are quick and big surfaces take a little longer. Nothing goes over 400ms."
+        subtitle="How long a change takes. Small changes are quick and big surfaces take a little longer. Nothing in the interface goes over 400ms; duration-ambient is only for a decorative background."
       >
         <Table head={['Token', 'Value', 'Class', 'Use it for']}>
           {primitives('Duration/').map((v) => (
@@ -139,7 +150,7 @@ function Tokens() {
       </Section>
       <Section
         title="Delay"
-        subtitle="One delay, for tooltips only. Everything else starts the moment people act."
+        subtitle="One delay for tooltips, and one for the rest between a decorative background’s glides. Everything else starts the moment people act."
       >
         <Table head={['Token', 'Value', 'Class', 'Why']}>
           {primitives('Delay/').map((v) => (
@@ -149,14 +160,26 @@ function Tokens() {
               </Cell>
               <Cell>{Number(primitiveValue(v))}ms</Cell>
               <Cell>
-                <Code>delay-tooltip</Code>
+                <Code>{cssName(v).slice(2)}</Code>
               </Cell>
               <Cell wrap>
-                <span className="text-neutral-subtle">{v.description.replace(/^\d+ms /, '')}</span>
+                <span className="text-neutral-subtle">
+                  {v.description.replace(/^\d+ms (?!of )/, '')}
+                </span>
               </Cell>
             </Row>
           ))}
         </Table>
+      </Section>
+      {/* The text of Figma's Motion page, node 1054:241. */}
+      <Section title="Ambient background">
+        <ul className="flex max-w-xl flex-col gap-2">
+          {AMBIENT.map((note) => (
+            <li key={note} className="body-sm-regular text-neutral-subtle">
+              • {note}
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

@@ -885,3 +885,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Supersedes:** point 2 of decision 065, for the bar at rest only.
 - **Reduced transparency:** the generated rules are unchanged (decision 068). The blur turns off, the dense fill becomes `Surface/Base`, and the bar at rest keeps its 8% fill.
 - **New tokens:** `Color/Alpha/Neutral Dark/8` and `Surface/Blur Subtlest` (White 8% in Light, the page grey at 8% in Dark).
+
+## 088 · Ambient background: one glide, then rest
+- **Decision:** a page may have one decorative background that moves. It glides once to a new place over `duration-ambient` (4800ms, `ease-expressive`) as the page opens, then rests. It glides again only when it has left the screen and come back, and only after `delay-ambient` (3000ms) of rest. With Reduce motion on, it never moves.
+- **The exception:** this is the one exception to "nothing moves on its own", and to the 400ms ceiling on durations. Never in components, or on anything people read or press.
+- **No pause button:** each glide ends within 5 seconds, two glides never run together and there is no timer, so WCAG 2.2.2 doesn't ask for one.
+- **Rejected:**
+  - A continuous drift: it needs a pause button.
+  - A repeat on a timer: a grey area under 2.2.2.
+- **Figma:** Foundations, Motion page (node 926:947): the two variables and the “Ambient background” section.
+

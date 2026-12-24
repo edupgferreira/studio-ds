@@ -48,12 +48,12 @@ const tokenRules = [
     // duration-150, delay-300 (duration-fast and delay-tooltip are fine)
     selector: `Literal[value=/${START}(duration|delay)-[0-9]/]`,
     message:
-      'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower or delay-tooltip.',
+      'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower | ambient, delay-tooltip or delay-ambient.',
   },
   {
     selector: `TemplateElement[value.raw=/${START}(duration|delay)-[0-9]/]`,
     message:
-      'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower or delay-tooltip.',
+      'Numeric durations and delays are not allowed. Use duration-fast | moderate | slow | slower | ambient, delay-tooltip or delay-ambient.',
   },
   ...classRules(
     // opacity-50, opacity-5 (opacity-0 and opacity-100 are the two Opacity tokens)

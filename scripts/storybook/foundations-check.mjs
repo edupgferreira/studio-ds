@@ -78,7 +78,7 @@ const expected = {
   'foundations-spacing--overview': { rows: 21 + 9 * 0 },
   'foundations-radius-and-border--overview': { items: 8 + 3 },
   'foundations-effects--overview': { items: 10 + 6, rows: 2 + 5 },
-  'foundations-motion--overview': { rows: 4 + 4 + 1 },
+  'foundations-motion--overview': { rows: 5 + 4 + 2 },
   'foundations-icons--library': { items: icons.lucide.length + 1 },
 };
 const STORIES = Object.keys(expected);

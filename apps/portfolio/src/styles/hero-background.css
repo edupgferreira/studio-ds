@@ -2,6 +2,10 @@
    transparent, which looks like Figma's blurred ellipse without a large, slow CSS blur.
    Positions, sizes and moves are percentages, so they work at every width. */
 .hero-background {
+  /* The one exception to "translucency comes from colour tokens, never opacity": it softens this
+     single decorative layer as a whole. Portfolio only, so it isn't a token (the owner's choice). */
+  opacity: 80%;
+
   position: absolute;
   inset: 0;
   overflow: hidden;

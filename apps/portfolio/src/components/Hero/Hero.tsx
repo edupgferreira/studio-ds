@@ -1,16 +1,16 @@
 import { MapPin, Pencil, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-// The "Hero Banner" frame in Figma (node 17:1470).
+// The "Hero Banner" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-10 py-8">
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-3">
+    <div className="flex max-w-lg flex-col gap-12 py-8">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             {/* A placeholder for the photo, as in Figma. */}
             <span aria-hidden className="bg-neutral-default size-10 rounded-full" />
-            <p className="body-md-semibold text-neutral-subtlest">Hello, I’m Eduardo</p>
+            <p className="body-md-regular">Hello, I’m Eduardo</p>
           </div>
           <h1 className="display-md-semibold">
             I design <span className="text-highlight-default">impactful</span> products focused on
@@ -23,8 +23,9 @@ export function Hero() {
         </p>
       </div>
       <ul className="flex flex-wrap gap-x-12 gap-y-6">
-        <Highlight icon={Pencil} title="Recent experience">
-          Product Designer @ <span className="body-sm-semibold">RD Station · TOTVS</span>
+        {/* Figma sets this item 447px wide, which no token gives. 5/8 of the banner is 450px. */}
+        <Highlight icon={Pencil} title="Recent experience" className="w-full md:w-5/8">
+          Product Designer @ RD Station · TOTVS
         </Highlight>
         <Highlight icon={MapPin} title="Location">
           Fortaleza, Brazil · UTC−3
@@ -38,13 +39,15 @@ function Highlight({
   icon: Icon,
   title,
   children,
+  className,
 }: {
   icon: LucideIcon;
   title: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <li className="flex flex-col gap-3">
+    <li className={className ? `flex flex-col gap-3 ${className}` : 'flex flex-col gap-3'}>
       <Icon aria-hidden strokeWidth={2} className="icon-highlight-default size-5" />
       <div className="flex flex-col gap-1">
         <h2 className="body-sm-semibold">{title}</h2>

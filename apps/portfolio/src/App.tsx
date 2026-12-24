@@ -1,8 +1,9 @@
 import { Button, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
+import { Work } from './components/Work';
 
-// The links in the Figma frames. Their sections aren't built yet.
+// The links in the Figma frame. Only Work has a section so far.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const href = (link: string) => `#${link.toLowerCase()}`;
 
@@ -35,16 +36,19 @@ export function App() {
         ))}
       </NavBar>
       <main id="main">
-        {/* Pulled up under the bar, so the glow shows through it at rest, as in the frames. */}
-        <section className="relative -mt-14 min-h-dvh lg:-mt-16">
+        {/* Figma: "Portfolio / Home" (node 9:186). Pulled up under the bar, so the glow shows through
+            it at rest. */}
+        <div className="relative -mt-14 min-h-dvh pb-16 lg:-mt-16">
           <HeroBackground />
-          {/* The outer space makes up for the bar the section is pulled under. */}
-          <div className="max-w-page relative mx-auto px-4 pt-14 lg:px-8 lg:pt-16">
-            <div className="pt-6 lg:pt-16">
+          {/* The outer space makes up for the bar the page is pulled under. */}
+          <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
+            {/* Figma: "Container Page". */}
+            <div className="flex flex-col gap-8 pt-6 lg:pt-16">
               <Hero />
+              <Work />
             </div>
           </div>
-        </section>
+        </div>
       </main>
     </>
   );

@@ -37,19 +37,20 @@ export interface NavBarItemMenuProps
 
 export type NavBarItemProps = NavBarItemLinkProps | NavBarItemMenuProps;
 
-// Transparent at rest, with the highlight fill on hover. The current page (data-current, set with
-// aria-current="page") has no fill: its label and chevron are one step stronger (neutral default,
-// in every state) and a 2px bar (SelectedIndicator) underlines it. The bar is the only coloured
-// part. It is an absolutely positioned ::after, so it takes no layout space: a filled capsule
-// `border-width-2` tall (indicator-bar), inset by the side padding and space-1 above the bottom.
-// The label keeps its weight in every state, so nothing shifts. The ring sits on the edge.
+// No fill in any state. A 2px bar (SelectedIndicator) underlines the current page (data-current, set
+// with aria-current="page"), and any item while it is hovered or pressed, where the bar is
+// Border/Highlight/Hover. The bar is the only coloured part and fades at duration-fast. The current
+// page's label and chevron are one step stronger (neutral default, in every state); hover leaves
+// them alone. The bar is an absolutely positioned ::after, so it takes no layout space: a filled
+// capsule `border-width-2` tall (indicator-bar), inset by the side padding and space-1 above the
+// bottom. The label keeps its weight in every state, so nothing shifts. The ring sits on the edge.
 const base =
   'group relative inline-flex shrink-0 cursor-pointer items-center outline-none body-sm-semibold ' +
-  'text-neutral-subtle data-hovered:bg-highlight-subtlest-hover data-pressed:bg-highlight-subtlest-hover ' +
-  'data-focus-visible:focus-ring-edge data-current:text-neutral-default ' +
-  'after:pointer-events-none after:absolute after:bottom-1 after:hidden after:indicator-bar ' +
-  'data-current:after:block ' +
-  'data-current:data-hovered:after:indicator-bar-hover data-current:data-pressed:after:indicator-bar-hover';
+  'text-neutral-subtle data-focus-visible:focus-ring-edge data-current:text-neutral-default ' +
+  'after:pointer-events-none after:absolute after:bottom-1 after:opacity-0 after:indicator-bar ' +
+  'after:transition after:duration-fast after:ease-standard ' +
+  'data-hovered:after:opacity-100 data-pressed:after:opacity-100 data-current:after:opacity-100 ' +
+  'data-hovered:after:indicator-bar-hover data-pressed:after:indicator-bar-hover';
 
 const sizes = {
   sm: 'h-8 gap-1 rounded-sm px-2 after:inset-x-2',

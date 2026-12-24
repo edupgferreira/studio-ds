@@ -1323,29 +1323,17 @@ if (run('NavBarItem')) {
         r,
       );
       const widthRest = (await rest.boundingBox()).width;
-      await rest.hover();
-      const h = await css(rest, ['background-color', 'color', 'font-weight']);
-      t.check(
-        `${name}: hover is Background/Highlight/Subtlest Hover`,
-        h['background-color'] === (await bg('Background/Highlight/Subtlest Hover')) &&
-          h.color === (await fg('Text/Neutral/Subtle')),
-        'Subtlest Hover',
-        h,
-      );
-      t.check(
-        `${name}: hover does not change the width`,
-        (await rest.boundingBox()).width === widthRest,
-        widthRest,
-        (await rest.boundingBox()).width,
-      );
-      await page.mouse.move(0, 0);
-      // Selected (decision 076): no fill, highlight text, and a 2px bar drawn by ::after.
-      const bar = (el) =>
-        el.evaluate((e) => {
+      // The bar is always there, at opacity 0 or 1, and fades: wait for it before reading.
+      const bar = async (el) => {
+        await el.evaluate((e) =>
+          Promise.all(e.getAnimations({ subtree: true }).map((a) => a.finished)),
+        );
+        return el.evaluate((e) => {
           const c = getComputedStyle(e, '::after');
           const host = e.getBoundingClientRect();
           return {
-            display: c.display,
+            opacity: c.opacity,
+            duration: c.transitionDuration,
             position: c.position,
             height: c.height,
             borderTop: c.borderTopWidth,
@@ -1358,6 +1346,40 @@ if (run('NavBarItem')) {
             hostHeight: host.height,
           };
         });
+      };
+      const atRest = await bar(rest);
+      t.check(
+        `${name}: the bar is hidden at rest and has a 0.1s transition`,
+        atRest.opacity === '0' && atRest.duration.split(', ').every((d) => d === '0.1s'),
+        'opacity 0, 0.1s',
+        [atRest.opacity, atRest.duration],
+      );
+      await rest.hover();
+      const hb = await bar(rest);
+      const h = await css(rest, ['background-color', 'color', 'font-weight']);
+      t.check(
+        `${name}: hover has no fill and the same label, with a 2px Border/Highlight/Hover bar inset by the padding, 4px up`,
+        h['background-color'] === 'rgba(0, 0, 0, 0)' &&
+          h.color === (await fg('Text/Neutral/Subtle')) &&
+          hb.opacity === '1' &&
+          hb.height === '2px' &&
+          hb.bg === (await bg('Border/Highlight/Hover')) &&
+          hb.left === z.px &&
+          hb.right === z.px &&
+          hb.bottom === 4,
+        { inset: z.px, bottom: 4, height: 2 },
+        [h, hb],
+      );
+      t.check(
+        `${name}: hover does not change the width`,
+        (await rest.boundingBox()).width === widthRest,
+        widthRest,
+        (await rest.boundingBox()).width,
+      );
+      await page.mouse.move(0, 0);
+      const left = (await bar(rest)).opacity;
+      t.check(`${name}: the bar goes when the pointer leaves`, left === '0', '0', left);
+      // Selected (decision 079): no fill, neutral default text, and a 2px bar drawn by ::after.
       const s = await css(sel, ['background-color', 'color', 'font-weight', 'height']);
       const sb = await bar(sel);
       t.check(
@@ -1373,7 +1395,7 @@ if (run('NavBarItem')) {
       );
       t.check(
         `${name}: selected bar is a 2px filled Border/Highlight/Default capsule, inset by the padding, 4px up`,
-        sb.display === 'block' &&
+        sb.opacity === '1' &&
           sb.position === 'absolute' &&
           sb.borderTop === '0px' &&
           sb.height === '2px' &&
@@ -1386,24 +1408,24 @@ if (run('NavBarItem')) {
         sb,
       );
       t.check(
-        `${name}: the bar takes no layout space and an unselected item has none`,
+        `${name}: the bar takes no layout space and an unselected item shows none`,
         (await sel.boundingBox()).height === z.h &&
-          (await bar(rest)).display === 'none' &&
+          (await bar(rest)).opacity === '0' &&
           (await sel.boundingBox()).width ===
             (await page.getByRole('link', { name: `${size} selected`, exact: true }).boundingBox())
               .width,
         z.h,
-        [(await sel.boundingBox()).height, (await bar(rest)).display],
+        [(await sel.boundingBox()).height, (await bar(rest)).opacity],
       );
       await sel.hover();
       const sh = await css(sel, ['background-color', 'color']);
       const shb = await bar(sel);
       t.check(
-        `${name}: selected on hover has the hover fill, Text/Neutral/Default and a Border/Highlight/Hover bar`,
-        sh['background-color'] === (await bg('Background/Highlight/Subtlest Hover')) &&
+        `${name}: selected on hover has no fill, Text/Neutral/Default and a Border/Highlight/Hover bar`,
+        sh['background-color'] === 'rgba(0, 0, 0, 0)' &&
           sh.color === (await fg('Text/Neutral/Default')) &&
           shb.bg === (await bg('Border/Highlight/Hover')),
-        'Subtlest Hover, Text/Neutral/Default, Border/Highlight/Hover bar',
+        'no fill, Text/Neutral/Default, Border/Highlight/Hover bar',
         [sh, shb.color],
       );
       await page.mouse.move(0, 0);

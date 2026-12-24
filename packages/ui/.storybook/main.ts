@@ -6,7 +6,11 @@ const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   // The font files, for Storybook's own interface (see manager-head.html).
-  staticDirs: [{ from: '../src/fonts', to: '/fonts' }],
+  staticDirs: [
+    { from: '../src/fonts', to: '/fonts' },
+    // The favicon and icons, at the root of the build (pnpm icons).
+    { from: '../src/brand', to: '/' },
+  ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-themes'],
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {

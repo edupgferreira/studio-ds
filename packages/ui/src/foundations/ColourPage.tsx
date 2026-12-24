@@ -145,7 +145,7 @@ function PrimitiveColours() {
         </SubSection>
         <SubSection title="Neutral Dark, shown in dark mode">
           <p className="body-sm-regular text-neutral-subtle">
-            The Dark page grey (Neutral/Dark/0) at 8%, 64% and 92%. In Dark, Surface/Blur Subtlest,
+            The Dark page grey (Neutral/Dark/0) at 8%, 64% and 88%. In Dark, Surface/Blur Subtlest,
             Surface/Blur and Surface/Blur Strong use these, so a frosted bar reads as the page, not
             as a black band.
           </p>

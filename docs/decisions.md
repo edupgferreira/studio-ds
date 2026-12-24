@@ -922,3 +922,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - The maskable mark stays inside the safe circle (80% of the width).
 - **Figma:** Components file, “Favicon & App icons” page (node 2593:2).
 
+## 092 · NavBar: an 88% fill and a gentler fade on scroll
+- **Decision:** once the page scrolls or the menu is open, `Surface/Blur Strong` is 88% (was 92%), in both themes. The NavBar's fill and bottom line fade at `duration-moderate` (200ms) · `ease-standard` (was `duration-fast`). At rest nothing changes. No new token: `Color/Alpha/White/92` and `Neutral Dark/92` became `/88`.
+- **Why:** 92, 88, 84 and 80% were compared over dark, light and colourful covers. At 88% the lowest link contrast was 5.7:1 in Light and 7.1:1 in Dark. From 84% down, the bar turns grey over dark covers in Light.
+- **The change on scroll stays:** at a fixed 8%, links drop to about 1.4:1 over a dark cover.
+- **Replaces:** the 92% fill in 065 and 087, and the NavBar's `duration-fast` in 087 and 090. `duration-fast` itself is unchanged.

@@ -3475,10 +3475,10 @@ if (run('NavBar', 'NavBarMenu')) {
     }
   }
   // The two fills (decision 087), following the real scroll position and the menu. `FAINT` is
-  // Surface/Blur Subtlest (8%), `DENSE` Surface/Blur Strong (92%).
+  // Surface/Blur Subtlest (8%), `DENSE` Surface/Blur Strong (88%).
   const FILLS = {
-    light: { FAINT: 'rgba(255, 255, 255, 0.08)', DENSE: 'rgba(255, 255, 255, 0.92)' },
-    dark: { FAINT: 'rgba(19, 18, 22, 0.08)', DENSE: 'rgba(19, 18, 22, 0.92)' },
+    light: { FAINT: 'rgba(255, 255, 255, 0.08)', DENSE: 'rgba(255, 255, 255, 0.88)' },
+    dark: { FAINT: 'rgba(19, 18, 22, 0.08)', DENSE: 'rgba(19, 18, 22, 0.88)' },
   };
   for (const theme of ['light', 'dark']) {
     for (const [label, width] of [
@@ -3529,18 +3529,18 @@ if (run('NavBar', 'NavBarMenu')) {
         'transition-timing-function',
       ]);
       t.check(
-        `${name}: the fill fades at duration-fast, ease-standard`,
+        `${name}: the fill fades at duration-moderate, ease-standard`,
         tr['transition-property'].includes('background-color') &&
           tr['transition-duration'] ===
-            (await resolve('transition-duration', 'var(--duration-fast)')) &&
+            (await resolve('transition-duration', 'var(--duration-moderate)')) &&
           tr['transition-timing-function'] ===
             (await resolve('transition-timing-function', 'var(--ease-standard)')),
-        'background-color 100ms',
+        'background-color 200ms',
         tr,
       );
       await scroll(200);
       r = await look();
-      t.check(`${name}: scrolled, Blur Strong (92%) and the line`, is(r, DENSE, true), DENSE, r);
+      t.check(`${name}: scrolled, Blur Strong (88%) and the line`, is(r, DENSE, true), DENSE, r);
       await scroll(0);
       r = await look();
       t.check(`${name}: back at the top, Blur Subtlest again and no line`, is(r, FAINT), FAINT, r);

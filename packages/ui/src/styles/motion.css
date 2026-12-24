@@ -7,5 +7,6 @@
     --duration-moderate: var(--duration-fast);
     --duration-slow: var(--duration-fast);
     --duration-slower: var(--duration-fast);
+    --duration-ambient: var(--duration-fast);
   }
 }

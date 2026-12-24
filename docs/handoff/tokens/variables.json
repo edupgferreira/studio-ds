@@ -3050,7 +3050,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "Rare portfolio moments only, such as a case study opening or the hero settling in. Never in components. Use with duration-slower. Carbon expressive.",
+          "description": "Rare portfolio moments only, such as a case study opening or the hero background gliding. Never in components. Use with duration-slower, or duration-ambient for a decorative background. Carbon expressive.",
           "valuesByMode": {
             "Global": "cubic-bezier(0.4, 0.14, 0.3, 1)"
           }
@@ -3242,6 +3242,32 @@
           "valuesByMode": {
             "Global": "#13121614"
           }
+        },
+        {
+          "name": "Duration/duration-ambient",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--duration-ambient)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "4800ms. One slow glide of a decorative background, such as the portfolio hero. Always under 5 seconds (WCAG 2.2.2). Never in components or on anything people read or press.",
+          "valuesByMode": {
+            "Global": 4800
+          }
+        },
+        {
+          "name": "Delay/delay-ambient",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--delay-ambient)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": false,
+          "description": "3000ms of rest after a decorative background glides, before it can glide again. Pair with duration-ambient.",
+          "valuesByMode": {
+            "Global": 3000
+          }
         }
       ]
     },
@@ -3358,6 +3384,27 @@
           }
         },
         {
+          "name": "Surface/Blur Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "The faintest frosted fill (8%), almost clear: the NavBar at rest (top of the page), so the page or hero background shows through. White 8% in Light; the page grey (Neutral/Dark/0) at 8% in Dark. Too clear for text over scrolling content: switch to surface/blur-strong there. Pair with blur/*/bar and no border. With reduced transparency (prefers-reduced-transparency) the blur turns off and the fill stays.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/8"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Neutral Dark/8"
+            }
+          }
+        },
+        {
           "name": "Background/Neutral/Base Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -3369,6 +3416,27 @@
           ],
           "hiddenFromPublishing": false,
           "description": "Hover and pressed (touch) for Base fills and transparent controls, such as inputs, rows and tertiary buttons. Neutral 25 in both modes: one step from Base, the same colour as Surface/Alt.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/25"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/25"
+            }
+          }
+        },
+        {
+          "name": "Background/Neutral/Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Quiet wash, ghost button, card on surface/base. Hover: background/neutral/subtlest hover.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Neutral/Light/25"
@@ -3400,23 +3468,23 @@
           }
         },
         {
-          "name": "Background/Neutral/Subtlest",
+          "name": "Background/Neutral/Subtlest Hover",
           "type": "COLOR",
           "codeSyntax": {
-            "WEB": "var(--color-bg-neutral-subtlest)"
+            "WEB": "var(--color-bg-neutral-subtlest-hover)"
           },
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Quiet wash, ghost button, card on surface/base. Hover: background/neutral/subtlest hover.",
+          "description": "Hover and pressed (touch) for Subtlest fills. Neutral 50 in both modes.",
           "valuesByMode": {
             "Light": {
-              "alias": "Color/Neutral/Light/25"
+              "alias": "Color/Neutral/Light/50"
             },
             "Dark": {
-              "alias": "Color/Neutral/Dark/25"
+              "alias": "Color/Neutral/Dark/50"
             }
           }
         },
@@ -3438,27 +3506,6 @@
             },
             "Dark": {
               "alias": "Color/Alpha/Neutral Dark/64"
-            }
-          }
-        },
-        {
-          "name": "Background/Neutral/Subtlest Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-neutral-subtlest-hover)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch) for Subtlest fills. Neutral 50 in both modes.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/50"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/50"
             }
           }
         },
@@ -4240,27 +4287,6 @@
           }
         },
         {
-          "name": "Background/Accent/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-accent-hover)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch).",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Orchid/600"
-            },
-            "Dark": {
-              "alias": "Color/Orchid/600"
-            }
-          }
-        },
-        {
           "name": "Background/Danger/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4278,6 +4304,27 @@
             },
             "Dark": {
               "alias": "Color/Red/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Accent/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-accent-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Orchid/600"
+            },
+            "Dark": {
+              "alias": "Color/Orchid/600"
             }
           }
         },
@@ -4622,26 +4669,6 @@
           }
         },
         {
-          "name": "Icon/Neutral/Subtle",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-icon-neutral-subtle)"
-          },
-          "scopes": [
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Secondary icons. Neutral 500 in Light, 600 in Dark, one step below Text/Neutral/Subtle in both modes.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/500"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/600"
-            }
-          }
-        },
-        {
           "name": "Text/Danger/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4658,6 +4685,26 @@
             },
             "Dark": {
               "alias": "Color/Red/200"
+            }
+          }
+        },
+        {
+          "name": "Icon/Neutral/Subtle",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-icon-neutral-subtle)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Secondary icons. Neutral 500 in Light, 600 in Dark, one step below Text/Neutral/Subtle in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/500"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/600"
             }
           }
         },
@@ -5540,27 +5587,6 @@
           "valuesByMode": {
             "Light": "#864bca1f",
             "Dark": "#c6a0fe1f"
-          }
-        },
-        {
-          "name": "Surface/Blur Subtlest",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-surface-blur-subtlest)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "The faintest frosted fill (8%), almost clear: the NavBar at rest (top of the page), so the page or hero background shows through. White 8% in Light; the page grey (Neutral/Dark/0) at 8% in Dark. Too clear for text over scrolling content: switch to surface/blur-strong there. Pair with blur/*/bar and no border. With reduced transparency (prefers-reduced-transparency) the blur turns off and the fill stays.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Alpha/White/8"
-            },
-            "Dark": {
-              "alias": "Color/Alpha/Neutral Dark/8"
-            }
           }
         }
       ]

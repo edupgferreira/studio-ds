@@ -152,8 +152,8 @@ test.describe('every token has its class', () => {
     }
     assert.deepEqual(missing, []);
     // 112 colours, 21 spacing, 8 radius, 9 + 9 + 7 type scales, 4 weights, 3 families,
-    // 5 containers, 3 border widths, 4 durations, 1 delay, 4 easings, 2 opacities and 5 z-indexes.
-    assert.equal(expected.length, 112 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 4 + 1 + 4 + 2 + 5);
+    // 5 containers, 3 border widths, 5 durations, 2 delays, 4 easings, 2 opacities and 5 z-indexes.
+    assert.equal(expected.length, 112 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 5 + 2 + 4 + 2 + 5);
   });
 
   test('the colour roles keep their own namespaces: the same name gives a different token', async () => {

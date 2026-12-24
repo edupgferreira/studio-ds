@@ -89,7 +89,7 @@ Do this whenever a value, name or description changes in Foundations. Figma chan
 
    | `MODE` | `COLLECTION`, `OFFSET`, `LIMIT` | Save `data` as |
    |---|---|---|
-   | `variables` | `Primitive`, 0, 75 then 75, 75 then 150, 75 | `primitive.ndjson` (join the three chunks; the last has 73 records) |
+   | `variables` | `Primitive`, 0, 75 then 75, 75 then 150, 75 then 225, 75 | `primitive.ndjson` (join the four chunks; the last has 12 records) |
    | `variables` | `Semantic`, 0, 56 then 56, 56 | `semantic.ndjson` (join the two chunks) |
    | `variables` | `Layout`, 0, 75 | `layout.ndjson` |
    | `textStyles` | none | `textstyles.ndjson` |

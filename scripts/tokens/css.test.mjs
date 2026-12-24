@@ -240,6 +240,8 @@ test.describe('units and values', () => {
       ['100ms', '200ms', '300ms', '400ms'],
     );
     assert.equal(v('--delay-tooltip'), '700ms');
+    assert.equal(v('--duration-ambient'), '4800ms');
+    assert.equal(v('--delay-ambient'), '3000ms');
     assert.equal(v('--ease-standard'), 'cubic-bezier(0.2, 0, 0, 1)');
     assert.equal(v('--ease-expressive'), 'cubic-bezier(0.4, 0.14, 0.3, 1)');
   });

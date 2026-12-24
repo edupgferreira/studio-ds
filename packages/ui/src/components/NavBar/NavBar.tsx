@@ -98,7 +98,7 @@ export interface NavBarProps {
 // The bottom line, only when scrolled, is drawn by ::after so it never moves anything.
 const header =
   'sticky top-0 z-sticky flex h-14 w-full items-center bg-blur-subtlest blur-bar lg:h-16 ' +
-  'transition-colors duration-fast ease-standard ' +
+  'hover-fade ' +
   'data-scrolled:bg-blur-strong data-menu-open:bg-blur-strong ' +
   'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:border-b ' +
   'after:border-transparent data-scrolled:after:border-neutral-subtle';

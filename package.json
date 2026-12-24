@@ -1,7 +1,7 @@
 {
   "name": "studio-ds",
   "private": true,
-  "description": "Studio Design System (React + Tailwind + React Aria) and the portfolio built with it",
+  "description": "Edu Ferreira Studio’s design system (React + Tailwind + React Aria) and the portfolio built with it",
   "scripts": {
     "dev:ui": "pnpm --filter @studio/ui storybook",
     "dev:portfolio": "pnpm --filter @studio/portfolio dev",
@@ -12,6 +12,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "icons": "node scripts/icons/build.mjs",
     "tokens:ingest": "node scripts/tokens/ingest.mjs",
     "tokens:check": "node --test \"scripts/tokens/*.test.mjs\"",
     "check": "pnpm lint && pnpm format:check && pnpm tokens:check",

@@ -54,6 +54,7 @@ const knob = { sm: 'size-3', md: 'size-4' } as const;
 
 const trackLook =
   'relative flex shrink-0 items-center rounded-full bg-neutral-base outline-none ' +
+  'hover-fade before:hover-fade ' +
   'before:pointer-events-none before:absolute before:inset-0 before:border before:border-neutral-strong ' +
   'data-hovered:bg-neutral-base-hover data-hovered:before:border-neutral-strong-hover ' +
   'data-focus-visible:focus-ring-edge ' +

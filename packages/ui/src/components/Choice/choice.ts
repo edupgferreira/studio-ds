@@ -49,6 +49,7 @@ export const choiceDescriptionColour =
 // `data-filled` is set by the component (selected or indeterminate), `data-invalid` by validation.
 export const choiceBoxBase =
   'relative flex shrink-0 items-center justify-center bg-neutral-base outline-none ' +
+  'hover-fade before:hover-fade data-invalid:transition-none data-invalid:before:transition-none ' +
   'before:pointer-events-none before:absolute before:inset-0 before:border before:border-neutral-strong ' +
   'data-hovered:bg-neutral-base-hover data-hovered:before:border-neutral-strong-hover ' +
   'data-invalid:before:border-danger-default data-invalid:data-hovered:before:border-danger-hover ' +

@@ -45,14 +45,25 @@ const resolver = (page) => (prop, value) =>
     },
     [prop, value],
   );
-const css = (loc, props, pseudo) =>
-  loc.evaluate(
+// Hover colours fade, so wait for the transitions before reading them. Only CSSTransitions: the
+// Spinner's animation never ends.
+const faded = () =>
+  Promise.allSettled(
+    document
+      .getAnimations()
+      .filter((a) => a instanceof CSSTransition)
+      .map((a) => a.finished),
+  );
+const css = async (loc, props, pseudo) => {
+  await loc.page().evaluate(faded);
+  return loc.evaluate(
     (el, [ps, pseudoEl]) => {
       const s = getComputedStyle(el, pseudoEl || null);
       return Object.fromEntries(ps.map((p) => [p, s.getPropertyValue(p)]));
     },
     [props, pseudo],
   );
+};
 
 // ─── Quick runs ───────────────────────────────────────────────────────────────────────────────────
 // `--only=Button,Menu` (or COMPONENTS_ONLY) runs the generic story checks and the sections of just
@@ -89,6 +100,7 @@ async function pool(items, fn) {
 const settled = async (page) => {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState('networkidle');
+  await page.evaluate(faded);
 };
 
 // bg / text / border per state, as the Figma variants are bound (Button page, node 2002:50).
@@ -1323,11 +1335,9 @@ if (run('NavBarItem')) {
         r,
       );
       const widthRest = (await rest.boundingBox()).width;
-      // The bar is always there, at opacity 0 or 1, and fades: wait for it before reading.
+      // The bar is always there, at opacity 0 or 1, and fades.
       const bar = async (el) => {
-        await el.evaluate((e) =>
-          Promise.all(e.getAnimations({ subtree: true }).map((a) => a.finished)),
-        );
+        await el.page().evaluate(faded);
         return el.evaluate((e) => {
           const c = getComputedStyle(e, '::after');
           const host = e.getBoundingClientRect();
@@ -4221,6 +4231,70 @@ if (run('Input', 'Select', 'Autocomplete', 'Checkbox', 'Radio')) {
     );
     await context.close();
   }
+}
+
+// ─── The hover fade (decision 090) ────────────────────────────────────────────────────────────
+if (run('Button', 'Input', 'Checkbox', 'MenuItem', 'ThemeButton')) {
+  const transition = (loc, pseudo) =>
+    css(loc, ['transition-property', 'transition-duration'], pseudo);
+  const fades = (s) =>
+    s['transition-duration'] === '0.1s' && s['transition-property'].includes('background-color');
+  const instant = (s) => s['transition-property'] === 'none' || s['transition-duration'] === '0s';
+
+  const b = await openStory(browser, origin, 'components-button--press-counter', 'light');
+  const button = b.page.getByRole('button').first();
+  const bs = await transition(button);
+  t.check('Hover fade: Button takes 0.1s', fades(bs), '0.1s', bs);
+  t.check(
+    'Hover fade: the focus ring is not in it',
+    !/outline|all/.test(bs['transition-property']),
+    'no outline',
+    bs['transition-property'],
+  );
+  await b.context.close();
+
+  const i = await openStory(browser, origin, 'components-input--playground', 'light');
+  const box = i.page.getByRole('textbox').locator('..');
+  const is = await transition(box);
+  t.check('Hover fade: a field takes 0.1s', fades(is), '0.1s', is);
+  await i.page.getByRole('textbox').focus();
+  const focused = await transition(box, '::before');
+  t.check('Hover fade: a field’s focus border is instant', instant(focused), 'none', focused);
+  await i.context.close();
+
+  const e = await openStory(
+    browser,
+    origin,
+    'components-input--playground&args=validation:error',
+    'light',
+  );
+  const error = await transition(e.page.getByRole('textbox').locator('..'), '::before');
+  t.check('Hover fade: an error border is instant', instant(error), 'none', error);
+  await e.context.close();
+
+  const c = await openStory(browser, origin, 'components-checkbox--playground', 'light');
+  const check = await transition(c.page.locator('label [class*="hover-fade"]').first());
+  t.check('Hover fade: Checkbox takes 0.1s', fades(check), '0.1s', check);
+  await c.context.close();
+
+  const m = await openStory(browser, origin, 'components-menuitem--playground', 'light');
+  const item = await transition(m.page.locator('[role^="menuitem"], [role="option"]').first());
+  t.check('Hover fade: MenuItem is instant', instant(item), '0s', item);
+  await m.context.close();
+
+  const th = await openStory(browser, origin, 'components-themebutton--automatic', 'light');
+  const theme = th.page.getByRole('button', { name: 'Switch to dark theme' });
+  await theme.hover();
+  await th.page.evaluate(faded);
+  await th.page.evaluate(() => {
+    window.__fades = 0;
+    document.addEventListener('transitionrun', () => (window.__fades += 1));
+  });
+  await theme.click();
+  await th.page.waitForTimeout(300);
+  const started = await th.page.evaluate(() => window.__fades);
+  t.check('Hover fade: switching the theme starts no fades', started === 0, 0, started);
+  await th.context.close();
 }
 
 // ─── NavBar showDivider and the ThemeButton (decision 056) ────────────────────────────────────

@@ -24,7 +24,7 @@ export interface ButtonProps extends Omit<
 }
 
 const base =
-  'relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none ' +
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none hover-fade ' +
   'data-disabled:cursor-not-allowed data-pending:cursor-progress';
 
 // The secondary border is drawn inside by ::after (::before is the touch target), so it takes no
@@ -39,7 +39,7 @@ const variants = {
     'data-pressed:bg-neutral-subtle-hover data-disabled:bg-neutral-disabled ' +
     'data-disabled:text-neutral-disabled data-focus-visible:focus-ring-edge',
   secondary:
-    'after:pointer-events-none after:absolute after:inset-0 after:border after:border-neutral-default bg-neutral-base text-neutral-default ' +
+    'after:pointer-events-none after:absolute after:inset-0 after:border after:border-neutral-default after:hover-fade bg-neutral-base text-neutral-default ' +
     'data-hovered:after:border-neutral-hover data-hovered:bg-neutral-base-hover ' +
     'data-pressed:after:border-neutral-hover data-pressed:bg-neutral-base-hover ' +
     'data-disabled:after:border-neutral-disabled data-disabled:bg-neutral-base ' +

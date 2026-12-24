@@ -29,14 +29,14 @@ const cardBox = inside + ' before:border-neutral-subtle bg-base flex flex-col ro
 const card = cardBox + ' gap-2 p-4';
 const cardLink =
   cardBox +
-  ' gap-1 p-4 hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
+  ' gap-1 p-4 hover-fade hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
   ' data-focus-visible:focus-ring-edge';
 const highlightBox =
   inside +
   ' before:border-highlight-default flex flex-col gap-4 rounded-md bg-highlight-subtlest p-4';
 const inlineLink =
   'link-sm-semibold text-info-default data-hovered:text-info-hover data-focus-visible:focus-ring-edge ' +
-  'inline-flex items-center gap-1 rounded-xs outline-none';
+  'inline-flex items-center gap-1 rounded-xs outline-none hover-fade';
 
 function NewTab() {
   return <span className="sr-only"> (opens in a new tab)</span>;
@@ -259,16 +259,14 @@ export function IntroductionPage() {
       <header className="flex flex-col gap-6 pb-4">
         <div className="flex flex-col gap-3">
           <Logo size="2xl" />
-          <p className="body-sm-regular text-neutral-subtle">
-            Eduardo Ferreira Studio · Design system
-          </p>
+          <p className="body-sm-regular text-neutral-subtle">Edu Ferreira Studio · Design system</p>
         </div>
         <h1 className="display-md-semibold text-neutral-default">Studio Design System</h1>
         <p className="heading-lg-semibold text-neutral-subtlest max-w-lg">
           The design system behind my portfolio. Every token and component crafted in Figma, then
           built in React with Claude Code, value for value.
         </p>
-        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-x-2">
           <span>By Eduardo Ferreira, Product Designer</span>
           <Outside href={LINKEDIN}>LinkedIn</Outside>
         </p>

@@ -18,7 +18,14 @@ function storedTheme(): Theme | null {
   }
 }
 
-const apply = (theme: Theme) => document.documentElement.setAttribute('data-theme', theme);
+// Everything changes at once: hover fades are off while the theme switches (hover-fade.css).
+const apply = (theme: Theme) => {
+  const html = document.documentElement;
+  html.setAttribute('data-theme-switching', '');
+  html.setAttribute('data-theme', theme);
+  void html.offsetHeight; // applies the new colours now, before the fades come back
+  html.removeAttribute('data-theme-switching');
+};
 
 // The theme is whatever <html data-theme> says, so anything that sets it (the toolbar in Storybook,
 // another tab's script) keeps every button in step.

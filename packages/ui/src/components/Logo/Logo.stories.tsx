@@ -15,7 +15,9 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The Studio Design System logo mark: a tile with the mark inside it.',
+          'The Edu Ferreira Studio logo mark: a tile with the mark inside it.',
+          '',
+          '**Browser tabs and home screens.** Use the files in `src/brand` (`pnpm icons`), not the Logo: they are drawn for those sizes.',
           '',
           '**Colour.** The tile is `Background/Neutral/Strong` and the mark `Icon/Neutral/Inverse`, so it flips by itself in Dark mode (a near-white tile with a dark mark).',
           '',
@@ -31,7 +33,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { args: { label: 'Studio' } };
+export const Playground: Story = { args: { label: 'Edu Ferreira Studio' } };
 
 export const Sizes: Story = {
   render: (args) => (
@@ -44,7 +46,7 @@ export const Sizes: Story = {
 };
 
 export const WithLabel: Story = {
-  args: { label: 'Studio', size: '2xl' },
+  args: { label: 'Edu Ferreira Studio', size: '2xl' },
 };
 
 export const InALink: Story = {

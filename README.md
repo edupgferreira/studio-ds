@@ -1,6 +1,6 @@
-# Studio DS
+# Edu Ferreira Studio · Design system
 
-The Studio Design System in code, and the portfolio built with it.
+The design system in code (Studio DS for short), and the portfolio built with it.
 
 - **Design source:** Figma (Foundations, Icons & Media, Components)
 - **Stack:** React, TypeScript, Vite, Tailwind CSS v4 (defaults removed), React Aria Components, Storybook
@@ -16,6 +16,7 @@ studio-ds/
 │           ├── tokens/      # CSS variables generated from Figma (never edit by hand)
 │           ├── styles/      # Tailwind theme, focus ring, touch target, base styles
 │           ├── icons/       # Custom icons not in Lucide (e.g. Pix)
+│           ├── brand/       # Favicon and app icons, from `pnpm icons` (never edit by hand)
 │           └── components/  # One folder per component, with its stories
 ├── apps/
 │   └── portfolio/           # @studio/portfolio – the site, built from @studio/ui
@@ -35,6 +36,7 @@ Requirements: Node 22.12 or later (Node 26 is recommended: it is the version in 
 pnpm install
 pnpm dev:ui          # Storybook for the design system
 pnpm dev:portfolio   # the portfolio site
+pnpm icons           # rebuild the favicon and app icons (needs Playwright)
 ```
 
 > The packages are scaffolded but not initialised yet. The first session follows `docs/handoff/README.md` (the Claude Code brief) and `CLAUDE.md` → "Kick-off".

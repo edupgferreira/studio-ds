@@ -3273,33 +3273,6 @@ if (run('NavBar', 'NavBarMenu')) {
     });
     const bh = await css(base.page.locator('header'), ['height']);
     t.check(`NavBar base (${theme}): 56px tall`, bh.height === '56px', '56px', bh);
-    {
-      const bar = base.page.locator('header').first();
-      const barCss = await css(bar, ['background-color', 'backdrop-filter']);
-      t.check(
-        `NavBar base (${theme}): Blur Strong fill (92%) with blur-bar`,
-        barCss['background-color'] ===
-          (theme === 'light' ? 'rgba(255, 255, 255, 0.92)' : 'rgba(19, 18, 22, 0.92)') &&
-          barCss['backdrop-filter'] !== 'none',
-        theme,
-        barCss,
-      );
-      const cdp = await base.context.newCDPSession(base.page);
-      await cdp.send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
-      });
-      const rt = await css(bar, ['background-color', 'backdrop-filter']);
-      t.check(
-        `NavBar base (${theme}), reduced transparency: no blur and Surface/Base fill`,
-        rt['backdrop-filter'] === 'none' &&
-          rt['background-color'] ===
-            (await resolver(base.page)('background-color', 'var(--color-surface-base)')),
-        'Surface/Base',
-        rt,
-      );
-      await cdp.send('Emulation.setEmulatedMedia', { features: [] });
-      await cdp.detach();
-    }
     const bres = resolver(base.page);
     const bn = await css(base.page.getByRole('navigation', { name: 'Main' }), ['padding-left']);
     t.check(
@@ -3469,6 +3442,110 @@ if (run('NavBar', 'NavBarMenu')) {
       await d.context.close();
     }
   }
+  // The two fills (decision 087), following the real scroll position and the menu. `FAINT` is
+  // Surface/Blur Subtlest (8%), `DENSE` Surface/Blur Strong (92%).
+  const FILLS = {
+    light: { FAINT: 'rgba(255, 255, 255, 0.08)', DENSE: 'rgba(255, 255, 255, 0.92)' },
+    dark: { FAINT: 'rgba(19, 18, 22, 0.08)', DENSE: 'rgba(19, 18, 22, 0.92)' },
+  };
+  for (const theme of ['light', 'dark']) {
+    for (const [label, width] of [
+      ['lg', 1440],
+      ['base', 390],
+    ]) {
+      const { page, context } = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground',
+        theme,
+        { width, height: 400 },
+      );
+      const { FAINT, DENSE } = FILLS[theme];
+      const name = `NavBar ${label} (${theme})`;
+      const bar = page.locator('header').first(); // the menu's section header is one too
+      const resolve = resolver(page);
+      const base = await resolve('background-color', 'var(--color-surface-base)');
+      const lineColour = await resolve('border-bottom-color', 'var(--color-border-neutral-subtle)');
+      // The fill, the blur and the line once the colour transition has finished.
+      const look = async () => {
+        await bar.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+        return {
+          ...(await css(bar, ['background-color', 'backdrop-filter'])),
+          line: (await css(bar, ['border-bottom-color'], '::after'))['border-bottom-color'],
+        };
+      };
+      const is = (r, fill, line, blur = true) =>
+        r['background-color'] === fill &&
+        (r['backdrop-filter'] !== 'none') === blur &&
+        r.line === (line ? lineColour : TRANSPARENT);
+      const scroll = async (y) => {
+        await page.evaluate((to) => {
+          document.getElementById('storybook-root').style.minHeight = '3000px';
+          window.scrollTo(0, to);
+        }, y);
+        await page.waitForFunction(
+          (on) => document.querySelector('header').hasAttribute('data-scrolled') === on,
+          y > 0,
+        );
+      };
+
+      let r = await look();
+      t.check(`${name}: at rest, Blur Subtlest (8%) with blur and no line`, is(r, FAINT), FAINT, r);
+      const tr = await css(bar, [
+        'transition-property',
+        'transition-duration',
+        'transition-timing-function',
+      ]);
+      t.check(
+        `${name}: the fill fades at duration-fast, ease-standard`,
+        tr['transition-property'].includes('background-color') &&
+          tr['transition-duration'] ===
+            (await resolve('transition-duration', 'var(--duration-fast)')) &&
+          tr['transition-timing-function'] ===
+            (await resolve('transition-timing-function', 'var(--ease-standard)')),
+        'background-color 100ms',
+        tr,
+      );
+      await scroll(200);
+      r = await look();
+      t.check(`${name}: scrolled, Blur Strong (92%) and the line`, is(r, DENSE, true), DENSE, r);
+      await scroll(0);
+      r = await look();
+      t.check(`${name}: back at the top, Blur Subtlest again and no line`, is(r, FAINT), FAINT, r);
+
+      if (label === 'base') {
+        await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        r = await look();
+        t.check(`${name}: menu open, Blur Strong and no line`, is(r, DENSE), DENSE, r);
+        await page.getByRole('button', { name: 'Close menu', exact: true }).click();
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+        r = await look();
+        t.check(`${name}: menu closed, Blur Subtlest again`, is(r, FAINT), FAINT, r);
+      }
+
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+      });
+      r = await look();
+      t.check(
+        `${name}, reduced transparency: at rest keeps the 8% fill, with no blur`,
+        is(r, FAINT, false, false),
+        FAINT,
+        r,
+      );
+      await scroll(200);
+      r = await look();
+      t.check(
+        `${name}, reduced transparency: scrolled is Surface/Base, with no blur`,
+        is(r, base, true, false),
+        base,
+        r,
+      );
+      await context.close();
+    }
+  }
   {
     const { page, context } = await openStory(
       browser,
@@ -3488,7 +3565,7 @@ if (run('NavBar', 'NavBarMenu')) {
       document.getElementById('storybook-root').style.minHeight = '3000px';
       window.scrollTo(0, 200);
     });
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => document.querySelector('header[data-scrolled]'));
     const l1 = await css(page.locator('header'), ['border-bottom-width'], '::after');
     t.check(
       'NavBar: the line appears once the page has scrolled',

@@ -85,16 +85,21 @@ export interface NavBarProps {
   /** The nav's accessible name. */
   navLabel?: string;
   /**
-   * Adds the 1px bottom line. By default it follows the scroll position: on as soon as the page has
-   * scrolled. Set it to force the line, as the docs do.
+   * Figma's `scrolled`: the dense fill (Surface/Blur Strong) and the 1px bottom line. By default it
+   * follows the scroll position: on as soon as the page has scrolled. Set it to force both on or
+   * off, as the docs do. An open menu has the dense fill either way.
    */
   isScrolled?: boolean;
 }
 
-// Surface/Blur Strong with the bar blur, 56px tall (h-14) and 64px (h-16) from lg, above the page
-// (z-sticky) and sticky at the top. The bottom line is drawn by ::after so it never moves anything.
+// 56px tall (h-14) and 64px (h-16) from lg, above the page (z-sticky) and sticky at the top, with
+// the bar blur. At rest the fill is Surface/Blur Subtlest (8%), so the page shows through; once
+// scrolled, or while the menu is open, it is Surface/Blur Strong (92%), so the links stay readable.
+// The bottom line, only when scrolled, is drawn by ::after so it never moves anything.
 const header =
-  'sticky top-0 z-sticky flex h-14 w-full items-center bg-blur-strong blur-bar lg:h-16 ' +
+  'sticky top-0 z-sticky flex h-14 w-full items-center bg-blur-subtlest blur-bar lg:h-16 ' +
+  'transition-colors duration-fast ease-standard ' +
+  'data-scrolled:bg-blur-strong data-menu-open:bg-blur-strong ' +
   'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:border-b ' +
   'after:border-transparent data-scrolled:after:border-neutral-subtle';
 
@@ -152,7 +157,7 @@ export function NavBar({
   isScrolled,
 }: NavBarProps) {
   const scrolled = useScrolled();
-  const showLine = isScrolled ?? scrolled;
+  const isDense = isScrolled ?? scrolled;
   const [innerOpen, setInnerOpen] = useState(defaultMenuOpen);
   const fromLg = useFromLg();
   const open = !fromLg && (isMenuOpen ?? innerOpen);
@@ -169,7 +174,8 @@ export function NavBar({
     // elements marked as top layer alone when it hides the page behind a modal.
     <header
       className={header}
-      data-scrolled={showLine || undefined}
+      data-scrolled={isDense || undefined}
+      data-menu-open={open || undefined}
       data-react-aria-top-layer={open || undefined}
     >
       <a href={skipHref} className={skip}>

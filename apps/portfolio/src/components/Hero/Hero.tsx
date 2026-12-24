@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <div className="flex max-w-lg flex-col gap-12 py-8">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
             {/* A placeholder for the photo, as in Figma. */}
             <span aria-hidden className="bg-neutral-default size-10 rounded-full" />

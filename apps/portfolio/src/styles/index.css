@@ -1,0 +1,7 @@
+@import '@studio/ui/styles.css';
+
+/* The components are imported as source from outside this app, so Tailwind is told to read their
+   classes. Stories and docs pages are left out: the site doesn't use their classes. */
+@source '../../../../packages/ui/src/components';
+@source '../../../../packages/ui/src/utils';
+@source not '../../../../packages/ui/src/components/**/*.stories.tsx';

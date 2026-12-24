@@ -38,7 +38,7 @@ Every class below comes from a token. If a token doesn't exist, the class doesn'
 | Breakpoints | `sm:` `md:` `lg:` `xl:` | `md:p-8` (from 768px) |
 | Opacity | `opacity-0`, `opacity-100` (no others) | `opacity-0` hides content but keeps its space |
 | Z-index | `z-base`, `z-sticky`, `z-overlay`, `z-popover`, `z-tooltip` (no others) | `z-sticky` for the NavBar, `z-popover` for Menus |
-| Indicator bar | `indicator-bar`, `indicator-bar-hover` | NavBarItem's selected bar: `after:indicator-bar` |
+| Indicator bar | `indicator-bar`, `indicator-bar-hover` | NavBarItem's bar, on the current page and on hover: `after:indicator-bar` |
 | Containers | `max-w-{xs,sm,md,lg,page}`, `@xs:` … | `max-w-xs` |
 | Focus ring | `focus-ring-edge`, `focus-ring-outside` | `data-focus-visible:focus-ring-edge` |
 | Touch target | `touch-target` | `relative touch-target` |

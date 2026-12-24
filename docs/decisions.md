@@ -895,3 +895,11 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - A repeat on a timer: a grey area under 2.2.2.
 - **Figma:** Foundations, Motion page (node 926:947): the two variables and the “Ambient background” section.
 
+## 089 · NavBarItem hover: an underline bar, no fill
+- **Decision:** this replaces the hover fill in decisions 076 and 079. A hovered NavBarItem has no fill: the 2px bar underlines its content while the pointer is over it, in `Border/Highlight/Hover`, and goes when the pointer leaves. The label and chevron don't change. Pressed (touch) is the same.
+  - **Current page:** also no fill on hover. Its bar turns `Border/Highlight/Hover`.
+  - **Motion:** the bar fades in and out at `duration-fast` · `ease-standard`.
+  - **Unchanged:** rest, focus, sizes, spacing, and the hover fills of the LanguageButton, ThemeButton and Buttons.
+- **Why:** a calmer bar, and hover uses the same shape as the current page.
+- **Figma:** NavBarItem (2199:3118) is already updated.
+

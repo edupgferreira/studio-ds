@@ -1,0 +1,159 @@
+/* The hero's glow (Figma: Hero Background / 02 Glow). Each glow is a radial gradient that fades to
+   transparent, which looks like Figma's blurred ellipse without a large, slow CSS blur.
+   Positions, sizes and moves are percentages, so they work at every width. */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  transform-origin: bottom;
+  background-image: radial-gradient(closest-side, var(--glow-color), 55%, transparent);
+}
+
+/* Where each glow rests in Figma (place 0): phones and tablets first, then xl. */
+.hero-glow-highlight {
+  --glow-color: var(--color-bg-highlight-selected);
+
+  top: -14%;
+  right: -47%;
+  width: 124%;
+  height: 37%;
+
+  @variant xl {
+    top: -23%;
+    right: -7%;
+    width: 58%;
+    height: 91%;
+  }
+
+  @variant dark {
+    --glow-color: var(--color-bg-highlight-subtlest);
+  }
+}
+
+.hero-glow-accent {
+  --glow-color: var(--color-bg-accent-subtle);
+
+  top: 5%;
+  right: -44%;
+  width: 93%;
+  height: 39%;
+
+  @variant xl {
+    top: 11%;
+    right: -18%;
+    width: 53%;
+    height: 86%;
+  }
+
+  @variant dark {
+    --glow-color: var(--color-bg-accent-subtlest);
+  }
+}
+
+.hero-glow-soft {
+  --glow-color: var(--color-bg-highlight-subtlest);
+
+  top: 41%;
+  left: -57%;
+  width: 120%;
+  height: 42%;
+
+  @variant xl {
+    top: 17%;
+    left: -24%;
+    width: 56%;
+    height: 83%;
+  }
+
+  @variant dark {
+    display: none;
+  }
+}
+
+/* The glide: one move to the next place. HeroBackground.tsx decides when, and how long it rests. */
+.hero-glow {
+  @variant motion-safe {
+    translate: var(--glow-x, 0) var(--glow-y, 0);
+    scale: var(--glow-scale, 1);
+    transition-property: translate, scale;
+    transition-duration: var(--duration-ambient);
+    transition-timing-function: var(--ease-expressive);
+  }
+}
+
+[data-place='1'] {
+  .hero-glow-highlight {
+    --glow-x: 14%;
+    --glow-y: -6%;
+    --glow-scale: 1.05;
+
+    @variant xl {
+      --glow-x: -15%;
+      --glow-y: 2%;
+      --glow-scale: 1.08;
+    }
+  }
+
+  .hero-glow-accent {
+    --glow-x: 4%;
+    --glow-y: 38%;
+    --glow-scale: 1.08;
+
+    @variant xl {
+      --glow-x: -4%;
+      --glow-y: -34%;
+      --glow-scale: 1.12;
+    }
+  }
+
+  .hero-glow-soft {
+    --glow-x: -14%;
+    --glow-y: 12%;
+    --glow-scale: 1.08;
+
+    @variant xl {
+      --glow-x: -14%;
+      --glow-y: -20%;
+      --glow-scale: 1.05;
+    }
+  }
+}
+
+[data-place='2'] {
+  .hero-glow-highlight {
+    --glow-x: 6%;
+    --glow-y: -10%;
+
+    @variant xl {
+      --glow-x: -7%;
+      --glow-y: -8%;
+    }
+  }
+
+  .hero-glow-accent {
+    --glow-x: 8%;
+    --glow-y: 16%;
+    --glow-scale: 1.1;
+
+    @variant xl {
+      --glow-x: -14%;
+      --glow-y: -14%;
+      --glow-scale: 1.18;
+    }
+  }
+
+  .hero-glow-soft {
+    --glow-x: -20%;
+    --glow-y: 4%;
+
+    @variant xl {
+      --glow-x: -6%;
+      --glow-y: -30%;
+    }
+  }
+}

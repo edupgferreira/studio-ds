@@ -1,4 +1,5 @@
 import { Button, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
+import { HeroBackground } from './components/HeroBackground';
 
 // The links in the Figma frames. Their sections aren't built yet.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
@@ -32,7 +33,12 @@ export function App() {
           <NavBarItem key={link} href={href(link)} label={link} />
         ))}
       </NavBar>
-      <main id="main" />
+      <main id="main">
+        {/* Pulled up under the bar, so the glow shows through it at rest, as in the frames. */}
+        <section className="relative -mt-14 min-h-dvh lg:-mt-16">
+          <HeroBackground />
+        </section>
+      </main>
     </>
   );
 }

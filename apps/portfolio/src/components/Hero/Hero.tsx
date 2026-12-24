@@ -23,8 +23,7 @@ export function Hero() {
         </p>
       </div>
       <ul className="flex flex-wrap gap-x-12 gap-y-6">
-        {/* Figma sets this item 447px wide, which no token gives. 5/8 of the banner is 450px. */}
-        <Highlight icon={Pencil} title="Recent experience" className="w-full md:w-5/8">
+        <Highlight icon={Pencil} title="Recent experience">
           Product Designer @ RD Station · TOTVS
         </Highlight>
         <Highlight icon={MapPin} title="Location">
@@ -39,15 +38,13 @@ function Highlight({
   icon: Icon,
   title,
   children,
-  className,
 }: {
   icon: LucideIcon;
   title: string;
   children: ReactNode;
-  className?: string;
 }) {
   return (
-    <li className={className ? `flex flex-col gap-3 ${className}` : 'flex flex-col gap-3'}>
+    <li className="flex flex-col gap-3">
       <Icon aria-hidden strokeWidth={2} className="icon-highlight-default size-5" />
       <div className="flex flex-col gap-1">
         <h2 className="body-sm-semibold">{title}</h2>

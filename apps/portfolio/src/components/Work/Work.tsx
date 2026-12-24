@@ -6,7 +6,7 @@ export function Work() {
         Work
       </h2>
       {/* Placeholder copy from the frame. Replace it before the site goes public. */}
-      <p className="body-md-regular text-neutral-subtlest">
+      <p className="body-md-regular text-neutral-subtle">
         I lead a team of Human Interface designers behind Final Cut Pro, iMovie, and Apple Creator
         Studio, with earlier chapters at Meta, Pocket, Chegg, and Meebo. I pair craft people feel
         with impact the business can measure.

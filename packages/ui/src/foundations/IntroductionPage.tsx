@@ -268,7 +268,7 @@ export function IntroductionPage() {
           The design system behind my portfolio. Every token and component crafted in Figma, then
           built in React with Claude Code, value for value.
         </p>
-        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="body-sm-regular text-neutral-subtle flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-x-2">
           <span>By Eduardo Ferreira, Product Designer</span>
           <Outside href={LINKEDIN}>LinkedIn</Outside>
         </p>

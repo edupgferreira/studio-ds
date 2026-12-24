@@ -117,7 +117,7 @@ export function EffectsPage() {
       </Section>
       <Section
         title="Blur"
-        subtitle="A frosted surface has three parts: a blur class, a surface colour (bg-blur, bg-blur-strong) and a border (border-neutral-blur). Figma shows the blur twice as large as the CSS value. blur-scrim is the exception: it goes with bg-scrim, behind a Dialog or BottomSheet. Under prefers-reduced-transparency every blur turns off, bg-blur and bg-blur-strong become Surface/Base, and the scrim keeps its dim."
+        subtitle="A frosted surface has three parts: a blur class, a surface colour (bg-blur, bg-blur-strong) and a border (border-neutral-blur). The NavBar uses blur-bar without that border: bg-blur-subtlest at rest, so the page shows through, and bg-blur-strong once the page scrolls or its menu is open (with a bottom line only when scrolled). Figma shows the blur twice as large as the CSS value. blur-scrim is the exception: it goes with bg-scrim, behind a Dialog or BottomSheet. Under prefers-reduced-transparency every blur turns off, bg-blur and bg-blur-strong become Surface/Base, bg-blur-subtlest keeps its faint fill, and the scrim keeps its dim."
       >
         <SubSection title="Light mode">
           <ThemePanel theme="light">

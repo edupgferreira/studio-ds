@@ -873,3 +873,15 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Supersedes:** the contact-box part of decision 080, which had "Get in touch" first with the LinkedIn mark and a second "See portfolio" without an icon. The hero's buttons are unchanged.
 - **Code:** `LinkButton` in `IntroductionPage.tsx` accepts `highlight`. The `Linkedin` icon stays in the package and the Icons page; nothing on the Introduction uses it now.
 - **Figma:** nothing to change.
+
+## 087 · NavBar: an almost clear fill at rest, the dense one once scrolled or with the menu open
+- **Decision:** the NavBar has two fills, both with `blur-bar`, as in Figma node 2253:130.
+  - At rest (the top of the page, menu closed): `Surface/Blur Subtlest` (`bg-blur-subtlest`, 8%), so the page or hero background shows through up to the top edge.
+  - Once the page scrolls, or while NavBarMenu is open: `Surface/Blur Strong` (`bg-blur-strong`, 92%).
+  - The fill fades at `duration-fast` `ease-standard`. The 1px bottom line still shows only when scrolled.
+  - `isScrolled` now forces the dense fill as well as the line.
+- **Why two fills:** at 8% the links can drop to about 1.2:1 over a case study cover. At 92% they stay above 6:1.
+- **Why not `Surface/Blur On Solid`:** it is white in both modes, so it shows as a grey strip in Dark.
+- **Supersedes:** point 2 of decision 065, for the bar at rest only.
+- **Reduced transparency:** the generated rules are unchanged (decision 068). The blur turns off, the dense fill becomes `Surface/Base`, and the bar at rest keeps its 8% fill.
+- **New tokens:** `Color/Alpha/Neutral Dark/8` and `Surface/Blur Subtlest` (White 8% in Light, the page grey at 8% in Dark).

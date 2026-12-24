@@ -14,7 +14,7 @@ export interface CloseButtonProps extends Omit<
 
 // No fill at rest. Hover adds a Subtle Hover circle. The ring sits on the edge (a transparent control).
 const base =
-  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none ' +
+  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover-fade ' +
   'icon-neutral-subtle data-hovered:bg-neutral-subtle-hover data-hovered:icon-neutral-hover ' +
   'data-pressed:bg-neutral-subtle-hover data-pressed:icon-neutral-hover ' +
   'data-disabled:cursor-not-allowed data-disabled:icon-neutral-disabled ' +

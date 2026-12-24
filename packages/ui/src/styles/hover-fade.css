@@ -1,0 +1,13 @@
+/* Colour changes on hover and press take duration-fast (the Motion page in Foundations). Add
+   hover-fade to the element whose colours change, and before:/after:hover-fade where a
+   pseudo-element draws its border or bar. The focus ring is left out on purpose: focus is instant.
+   While the theme switches, useTheme sets data-theme-switching on <html> and nothing fades. */
+[data-theme-switching] {
+  --hover-fade: none;
+}
+
+@utility hover-fade {
+  transition-property: var(--hover-fade, color, background-color, border-color, opacity);
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}

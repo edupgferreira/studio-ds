@@ -48,8 +48,7 @@ const base =
   'group relative inline-flex shrink-0 cursor-pointer items-center outline-none body-sm-semibold ' +
   'text-neutral-subtle data-focus-visible:focus-ring-edge data-current:text-neutral-default ' +
   'after:pointer-events-none after:absolute after:bottom-1 after:opacity-0 after:indicator-bar ' +
-  'after:transition after:duration-fast after:ease-standard ' +
-  'data-hovered:after:opacity-100 data-pressed:after:opacity-100 data-current:after:opacity-100 ' +
+  'after:hover-fade data-hovered:after:opacity-100 data-pressed:after:opacity-100 data-current:after:opacity-100 ' +
   'data-hovered:after:indicator-bar-hover data-pressed:after:indicator-bar-hover';
 
 const sizes = {

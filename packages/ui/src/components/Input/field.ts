@@ -22,6 +22,7 @@ export const fieldTextSizes = {
 // ring sits on the edge, and 2px outside in error so the red border stays visible.
 export const fieldBox =
   'relative flex w-full items-center gap-2 bg-neutral-base outline-none ' +
+  'hover-fade before:hover-fade data-focus-within:before:transition-none data-invalid:before:transition-none ' +
   'before:pointer-events-none before:absolute before:inset-0 before:border before:border-neutral-strong ' +
   'data-hovered:bg-neutral-base-hover data-hovered:before:border-neutral-strong-hover ' +
   'data-focus-within:before:border-neutral-strong-hover ' +

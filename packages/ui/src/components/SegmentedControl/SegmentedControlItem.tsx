@@ -34,7 +34,7 @@ const sizes = {
 } as const;
 
 const look =
-  'group relative flex shrink-0 items-center justify-center whitespace-nowrap text-neutral-subtle outline-none ' +
+  'group relative flex shrink-0 items-center justify-center whitespace-nowrap text-neutral-subtle outline-none hover-fade ' +
   'before:pointer-events-none before:absolute before:inset-0 ' +
   'data-hovered:bg-neutral-subtle-hover data-hovered:text-neutral-default ' +
   'data-selected:bg-overlay data-selected:text-neutral-default data-selected:data-hovered:bg-overlay ' +
@@ -63,7 +63,7 @@ export function SegmentedControlItem({
           aria-hidden
           className={cx(
             s.icon,
-            'shrink-0 icon-neutral-subtle group-data-hovered:icon-neutral-default group-data-selected:icon-neutral-default group-data-disabled:icon-neutral-disabled',
+            'shrink-0 hover-fade icon-neutral-subtle group-data-hovered:icon-neutral-default group-data-selected:icon-neutral-default group-data-disabled:icon-neutral-disabled',
           )}
         />
       )}

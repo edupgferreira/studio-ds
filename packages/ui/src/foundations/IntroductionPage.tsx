@@ -29,14 +29,14 @@ const cardBox = inside + ' before:border-neutral-subtle bg-base flex flex-col ro
 const card = cardBox + ' gap-2 p-4';
 const cardLink =
   cardBox +
-  ' gap-1 p-4 hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
+  ' gap-1 p-4 hover-fade hover:bg-highlight-subtlest active:bg-highlight-subtlest-hover' +
   ' data-focus-visible:focus-ring-edge';
 const highlightBox =
   inside +
   ' before:border-highlight-default flex flex-col gap-4 rounded-md bg-highlight-subtlest p-4';
 const inlineLink =
   'link-sm-semibold text-info-default data-hovered:text-info-hover data-focus-visible:focus-ring-edge ' +
-  'inline-flex items-center gap-1 rounded-xs outline-none';
+  'inline-flex items-center gap-1 rounded-xs outline-none hover-fade';
 
 function NewTab() {
   return <span className="sr-only"> (opens in a new tab)</span>;

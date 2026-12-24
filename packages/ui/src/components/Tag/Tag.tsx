@@ -135,7 +135,8 @@ export function Tag({ id, label, variant = 'default', iconBefore: IconBefore, ..
           base,
           look.rest,
           look.ring,
-          (allowsRemoving || link.href !== undefined) && cx(look.active, 'cursor-pointer'),
+          (allowsRemoving || link.href !== undefined) &&
+            cx(look.active, 'cursor-pointer hover-fade'),
         )
       }
     >

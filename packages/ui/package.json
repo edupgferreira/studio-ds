@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Studio Design System components, tokens and Storybook",
+  "description": "Edu Ferreira Studio design system: components, tokens and Storybook",
   "exports": {
     ".": "./src/index.ts",
     "./styles.css": "./src/styles/index.css"

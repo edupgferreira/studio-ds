@@ -2,6 +2,11 @@
 
 This repo turns the Studio Design System (Figma) into a React component library with Storybook, and hosts the owner's portfolio built from it. Write docs, comments and UI copy in **British English**.
 
+## Name and icons
+- The studio's public name is **Edu Ferreira Studio**, with no apostrophe. Beside the Logo on two lines: “Edu Ferreira Studio” / “Design system”. On one line: “Edu Ferreira Studio · Design system”.
+- “By Eduardo Ferreira, Product Designer” is the owner, not the studio, so it stays. “Studio Design System” stays as the Introduction's title. “Studio DS” stays as the short name in code, comments, this file and the Figma file names, as do “Studio Components” and “Studio Foundations”.
+- The favicon and app icons in `packages/ui/src/brand` come from `pnpm icons` (decision 091). Never edit them by hand.
+
 ## Source of truth: Figma
 Use the Figma MCP server to read designs, variables and component descriptions. Don't guess values.
 

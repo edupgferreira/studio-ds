@@ -259,9 +259,7 @@ export function IntroductionPage() {
       <header className="flex flex-col gap-6 pb-4">
         <div className="flex flex-col gap-3">
           <Logo size="2xl" />
-          <p className="body-sm-regular text-neutral-subtle">
-            Eduardo Ferreira Studio · Design system
-          </p>
+          <p className="body-sm-regular text-neutral-subtle">Edu Ferreira Studio · Design system</p>
         </div>
         <h1 className="display-md-semibold text-neutral-default">Studio Design System</h1>
         <p className="heading-lg-semibold text-neutral-subtlest max-w-lg">

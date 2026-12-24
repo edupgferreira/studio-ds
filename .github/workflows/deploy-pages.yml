@@ -52,10 +52,12 @@ jobs:
             # No portfolio yet: send visitors to the design system.
             printf '%s\n' '<!doctype html>' \
               '<meta charset="utf-8">' \
-              '<title>Studio DS</title>' \
+              '<title>Edu Ferreira Studio · Design system</title>' \
+              '<link rel="icon" href="./design-system/favicon.svg" type="image/svg+xml">' \
               '<meta http-equiv="refresh" content="0; url=./design-system/">' \
               '<link rel="canonical" href="./design-system/">' \
-              '<a href="./design-system/">Studio Design System</a>' > site/index.html
+              '<a href="./design-system/">Edu Ferreira Studio · Design system</a>' > site/index.html
+            cp packages/ui/src/brand/favicon.ico site/
           fi
 
       - uses: actions/configure-pages@v5

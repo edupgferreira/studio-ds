@@ -913,3 +913,12 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Rejected:** Tailwind's `transition-colors`, which also fades the focus ring's outline.
 - **Figma:** the Motion page in Foundations (node 926:947).
 
+## 091 · Studio name, favicon and app icons
+- **Name:** the studio is “Edu Ferreira Studio”, with no apostrophe. Two lines beside the Logo (“Edu Ferreira Studio” / “Design system”) in Storybook's menu; one line (“Edu Ferreira Studio · Design system”) in the Introduction's header, the README and the redirect page. “By Eduardo Ferreira, Product Designer” stays (the person, not the studio), as do “Studio Design System” as the Introduction's title and “Studio DS” as the short name.
+- **Icons:** `pnpm icons` draws them from the Logo's mark (`Logo/mark.json`) and the tokens into `packages/ui/src/brand`. Never edited by hand.
+  - The favicon's mark is larger than the Logo's (26 of 32, not 24) so it reads at 16px, with the Logo's corners at the same size (2px at 16, where there's no token).
+  - `favicon.svg` follows the browser's Light or Dark theme, not the ThemeButton.
+  - App icons always use the Light colours. `icon-192.png` and `icon-512.png` have the Logo's `radius-md` corners.
+  - The maskable mark stays inside the safe circle (80% of the width).
+- **Figma:** Components file, “Favicon & App icons” page (node 2593:2).
+

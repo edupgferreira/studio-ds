@@ -424,7 +424,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar), and a Border/Neutral/Subtle bottom border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar once scrolled), and a Border/Neutral/Subtle bottom border. The NavBar at rest pairs it with Surface/Blur Subtlest and no border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
   },
   {
     "name": "blur/light/raised",
@@ -539,7 +539,7 @@
     "boundVariables": {
       "effects": "Blur/blur-lg"
     },
-    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar), and a Border/Neutral/Subtle bottom border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
+    "description": "Background blur 40 (Blur/blur-lg), no shadow. Bars that sit flush with a screen edge: headers, nav bars, bottom nav. Pair with Surface/Blur, or Surface/Blur Strong under large type (the NavBar once scrolled), and a Border/Neutral/Subtle bottom border. The NavBar at rest pairs it with Surface/Blur Subtlest and no border. With reduced transparency the blur turns off (frosted fills become Surface/Base). Tailwind: blur-bar (a background blur at half the Figma radius; it switches with the theme)."
   },
   {
     "name": "blur/dark/raised",

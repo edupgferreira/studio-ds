@@ -228,6 +228,12 @@ test.describe('units and values', () => {
     assert.equal(darkDecls['--color-surface-blur-on-solid'], 'var(--color-alpha-white-8)');
   });
 
+  test('decision 087: the faintest frosted fill, for the NavBar at rest', () => {
+    assert.equal(primitiveDecls['--color-alpha-neutral-dark-8'], '#13121614');
+    assert.equal(lightDecls['--color-surface-blur-subtlest'], 'var(--color-alpha-white-8)');
+    assert.equal(darkDecls['--color-surface-blur-subtlest'], 'var(--color-alpha-neutral-dark-8)');
+  });
+
   test('motion has units and the documented curves', () => {
     assert.deepEqual(
       ['fast', 'moderate', 'slow', 'slower'].map((k) => v(`--duration-${k}`)),
@@ -261,7 +267,7 @@ test.describe('units and values', () => {
 
   test('colours are lower-case hex, and every ramp is complete', () => {
     const colours = Object.entries(primitiveDecls).filter(([k]) => k.startsWith('--color-'));
-    assert.equal(colours.length, 131);
+    assert.equal(colours.length, 132);
     for (const [k, value] of colours) assert.match(value, /^#[0-9a-f]{6}([0-9a-f]{2})?$/, k);
   });
 });

@@ -3,7 +3,7 @@
   "source": {
     "file": "Studio DS – Foundations",
     "fileKey": "wnZw8bbbrDSmkwSTbDGtl9",
-    "exportedAt": "2026-12-21"
+    "exportedAt": "2026-12-24"
   },
   "collections": [
     {
@@ -388,6 +388,21 @@
           }
         },
         {
+          "name": "Typography/Line height/line-height-xl",
+          "type": "FLOAT",
+          "codeSyntax": {
+            "WEB": "var(--leading-xl)"
+          },
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px (2rem). Pairs with font-size-xl (24px, heading xl). Tailwind: leading-xl.",
+          "valuesByMode": {
+            "Global": 32
+          }
+        },
+        {
           "name": "Typography/Line height/line-height-2xl",
           "type": "FLOAT",
           "codeSyntax": {
@@ -445,21 +460,6 @@
           "description": "56px (3.5rem). Pairs with font-size-5xl (48px, display lg from md). Tailwind: leading-5xl.",
           "valuesByMode": {
             "Global": 56
-          }
-        },
-        {
-          "name": "Typography/Line height/line-height-xl",
-          "type": "FLOAT",
-          "codeSyntax": {
-            "WEB": "var(--leading-xl)"
-          },
-          "scopes": [
-            "LINE_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "32px (2rem). Pairs with font-size-xl (24px, heading xl). Tailwind: leading-xl.",
-          "valuesByMode": {
-            "Global": 32
           }
         },
         {
@@ -2655,7 +2655,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "White at 8% | hover overlay, shadow sm, blur on solid",
+          "description": "White at 8% | hover overlay, shadow sm, blur on solid, blur subtlest (light)",
           "valuesByMode": {
             "Global": "#ffffff14"
           }
@@ -3229,6 +3229,19 @@
           "valuesByMode": {
             "Global": "#131216eb"
           }
+        },
+        {
+          "name": "Color/Alpha/Neutral Dark/8",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-alpha-neutral-dark-8)"
+          },
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "Neutral/Dark/0 (the Dark page, #131216) at 8% | blur subtlest (dark)",
+          "valuesByMode": {
+            "Global": "#13121614"
+          }
         }
       ]
     },
@@ -3303,27 +3316,6 @@
           }
         },
         {
-          "name": "Background/Neutral/Base",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-neutral-base)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Fill that matches surface/base: white in Light, the darkest layer in Dark. Card on surface/alt. Hover: background/neutral/base hover.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/0"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/0"
-            }
-          }
-        },
-        {
           "name": "Surface/Scrim",
           "type": "COLOR",
           "codeSyntax": {
@@ -3345,6 +3337,27 @@
           }
         },
         {
+          "name": "Background/Neutral/Base",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-base)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Fill that matches surface/base: white in Light, the darkest layer in Dark. Card on surface/alt. Hover: background/neutral/base hover.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/0"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/0"
+            }
+          }
+        },
+        {
           "name": "Background/Neutral/Base Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -3356,27 +3369,6 @@
           ],
           "hiddenFromPublishing": false,
           "description": "Hover and pressed (touch) for Base fills and transparent controls, such as inputs, rows and tertiary buttons. Neutral 25 in both modes: one step from Base, the same colour as Surface/Alt.",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Neutral/Light/25"
-            },
-            "Dark": {
-              "alias": "Color/Neutral/Dark/25"
-            }
-          }
-        },
-        {
-          "name": "Background/Neutral/Subtlest",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-neutral-subtlest)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Quiet wash, ghost button, card on surface/base. Hover: background/neutral/subtlest hover.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Neutral/Light/25"
@@ -3408,23 +3400,23 @@
           }
         },
         {
-          "name": "Background/Neutral/Subtlest Hover",
+          "name": "Background/Neutral/Subtlest",
           "type": "COLOR",
           "codeSyntax": {
-            "WEB": "var(--color-bg-neutral-subtlest-hover)"
+            "WEB": "var(--color-bg-neutral-subtlest)"
           },
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch) for Subtlest fills. Neutral 50 in both modes.",
+          "description": "Quiet wash, ghost button, card on surface/base. Hover: background/neutral/subtlest hover.",
           "valuesByMode": {
             "Light": {
-              "alias": "Color/Neutral/Light/50"
+              "alias": "Color/Neutral/Light/25"
             },
             "Dark": {
-              "alias": "Color/Neutral/Dark/50"
+              "alias": "Color/Neutral/Dark/25"
             }
           }
         },
@@ -3450,6 +3442,27 @@
           }
         },
         {
+          "name": "Background/Neutral/Subtlest Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-neutral-subtlest-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch) for Subtlest fills. Neutral 50 in both modes.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Neutral/Light/50"
+            },
+            "Dark": {
+              "alias": "Color/Neutral/Dark/50"
+            }
+          }
+        },
+        {
           "name": "Surface/Blur Strong",
           "type": "COLOR",
           "codeSyntax": {
@@ -3460,7 +3473,7 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Dense frosted fill (92%) for the NavBar and text-heavy panels, menus and popovers: large type scrolling behind it stays a faint tint. White 92% in Light; the page grey (Neutral/Dark/0) at 92% in Dark. Pair with blur/*/bar (NavBar) or blur/*/floating, and border/neutral/blur. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
+          "description": "Dense frosted fill (92%) for the NavBar once the page scrolls or its menu is open, and for text-heavy panels, menus and popovers: large type scrolling behind it stays a faint tint. White 92% in Light; the page grey (Neutral/Dark/0) at 92% in Dark. Pair with blur/*/bar (NavBar) or blur/*/floating, and border/neutral/blur. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
           "valuesByMode": {
             "Light": {
               "alias": "Color/Alpha/White/92"
@@ -4227,27 +4240,6 @@
           }
         },
         {
-          "name": "Background/Danger/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-bg-danger-hover)"
-          },
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch).",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Red/600"
-            },
-            "Dark": {
-              "alias": "Color/Red/600"
-            }
-          }
-        },
-        {
           "name": "Background/Accent/Hover",
           "type": "COLOR",
           "codeSyntax": {
@@ -4265,6 +4257,27 @@
             },
             "Dark": {
               "alias": "Color/Orchid/600"
+            }
+          }
+        },
+        {
+          "name": "Background/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-bg-danger-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/600"
+            },
+            "Dark": {
+              "alias": "Color/Red/600"
             }
           }
         },
@@ -4609,26 +4622,6 @@
           }
         },
         {
-          "name": "Text/Danger/Hover",
-          "type": "COLOR",
-          "codeSyntax": {
-            "WEB": "var(--color-text-danger-hover)"
-          },
-          "scopes": [
-            "TEXT_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "Hover and pressed (touch).",
-          "valuesByMode": {
-            "Light": {
-              "alias": "Color/Red/700"
-            },
-            "Dark": {
-              "alias": "Color/Red/200"
-            }
-          }
-        },
-        {
           "name": "Icon/Neutral/Subtle",
           "type": "COLOR",
           "codeSyntax": {
@@ -4645,6 +4638,26 @@
             },
             "Dark": {
               "alias": "Color/Neutral/Dark/600"
+            }
+          }
+        },
+        {
+          "name": "Text/Danger/Hover",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-text-danger-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "Hover and pressed (touch).",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Red/700"
+            },
+            "Dark": {
+              "alias": "Color/Red/200"
             }
           }
         },
@@ -5527,6 +5540,27 @@
           "valuesByMode": {
             "Light": "#864bca1f",
             "Dark": "#c6a0fe1f"
+          }
+        },
+        {
+          "name": "Surface/Blur Subtlest",
+          "type": "COLOR",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-blur-subtlest)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "The faintest frosted fill (8%), almost clear: the NavBar at rest (top of the page), so the page or hero background shows through. White 8% in Light; the page grey (Neutral/Dark/0) at 8% in Dark. Too clear for text over scrolling content: switch to surface/blur-strong there. Pair with blur/*/bar and no border. With reduced transparency (prefers-reduced-transparency) the blur turns off and the fill stays.",
+          "valuesByMode": {
+            "Light": {
+              "alias": "Color/Alpha/White/8"
+            },
+            "Dark": {
+              "alias": "Color/Alpha/Neutral Dark/8"
+            }
           }
         }
       ]

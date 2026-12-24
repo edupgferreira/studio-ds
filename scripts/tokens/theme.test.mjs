@@ -151,9 +151,9 @@ test.describe('every token has its class', () => {
       if (r === null || !r.includes(decl)) missing.push(`${cls} → ${decl}`);
     }
     assert.deepEqual(missing, []);
-    // 111 colours, 21 spacing, 8 radius, 9 + 9 + 7 type scales, 4 weights, 3 families,
+    // 112 colours, 21 spacing, 8 radius, 9 + 9 + 7 type scales, 4 weights, 3 families,
     // 5 containers, 3 border widths, 4 durations, 1 delay, 4 easings, 2 opacities and 5 z-indexes.
-    assert.equal(expected.length, 111 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 4 + 1 + 4 + 2 + 5);
+    assert.equal(expected.length, 112 + 21 + 8 + 9 + 9 + 7 + 4 + 3 + 5 + 3 + 4 + 1 + 4 + 2 + 5);
   });
 
   test('the colour roles keep their own namespaces: the same name gives a different token', async () => {
@@ -261,8 +261,8 @@ test.describe('every token has its class', () => {
     const decls = query[1];
     assert.match(decls, /--color-surface-blur: var\(--color-surface-base\)/);
     assert.match(decls, /--color-surface-blur-strong: var\(--color-surface-base\)/);
-    // The scrim, Blur Subtle and Blur On Solid stay as they are.
-    assert.doesNotMatch(decls, /scrim|blur-subtle|blur-on-solid/);
+    // The scrim, Blur Subtle, Blur Subtlest and Blur On Solid stay as they are.
+    assert.doesNotMatch(decls, /scrim|blur-subtle|blur-subtlest|blur-on-solid/);
   });
 
   test('breakpoint variants sit at the Breakpoint tokens', async () => {

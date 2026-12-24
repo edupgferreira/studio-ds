@@ -45,8 +45,8 @@ test.describe('inventory', () => {
     assert.deepEqual(
       data.collections.map((c) => [c.name, c.modes, c.variables.length]),
       [
-        ['Primitive', ['Global'], 234],
-        ['Semantic', ['Light', 'Dark'], 111],
+        ['Primitive', ['Global'], 235],
+        ['Semantic', ['Light', 'Dark'], 112],
         ['Layout', ['base', 'md', 'lg'], 14],
       ],
     );
@@ -82,7 +82,7 @@ test.describe('inventory', () => {
       'Border width': 3,
       Breakpoint: 4,
       Container: 5,
-      'Color/Alpha': 33,
+      'Color/Alpha': 34,
       Blur: 4,
       Duration: 4,
       Easing: 4,

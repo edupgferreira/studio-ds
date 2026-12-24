@@ -903,3 +903,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** a calmer bar, and hover uses the same shape as the current page.
 - **Figma:** NavBarItem (2199:3118) is already updated.
 
+## 090 · Hover colours fade at duration-fast
+- **Decision:** colour changes on hover and press take `duration-fast` · `ease-standard`, through one utility, `hover-fade` (`styles/hover-fade.css`): text, background, border and opacity. It is on Button, IconButton, CloseButton, Checkbox, Radio, Switch, fields, SegmentedControlItem, interactive Tags, NavBar, NavBarItem's bar and the Introduction page's links.
+- **Instant, on purpose:**
+  - MenuItem: its highlight has to keep up with the pointer and the arrow keys.
+  - The focus ring and a field's focus border: keyboard users need to see where they are at once.
+  - Error borders: an error is information, not a hover.
+- **Theme switch:** `useTheme` sets `data-theme-switching` on `<html>` while it applies the theme, so nothing fades and controls don't lag behind the page.
+- **Rejected:** Tailwind's `transition-colors`, which also fades the focus ring's outline.
+- **Figma:** the Motion page in Foundations (node 926:947).
+

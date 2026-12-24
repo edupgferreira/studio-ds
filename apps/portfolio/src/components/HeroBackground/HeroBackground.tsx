@@ -9,13 +9,10 @@ function milliseconds(element: Element, token: string) {
   return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000);
 }
 
-/** Stillness between glides, in ms. The owner's choice for the portfolio, so it isn't a token. */
-const REST = 1000;
-
 /**
  * The decorative glow behind the hero (Figma: Hero Background / 02 Glow). While any of it is on
- * screen it glides from place to place: each glide is `duration-ambient` long, then it rests for a
- * second before the next. Scrolled off, it finishes the glide it's on and stays there until it comes
+ * screen it glides from place to place, each glide `duration-ambient` long and the next starting as
+ * the last one ends. Scrolled off, it finishes the glide it's on and stays there until it comes
  * back. Under Reduce motion it doesn't move.
  *
  * The owner's choice for the portfolio, in place of decision 088's single glide and rest. Motion
@@ -36,10 +33,9 @@ export function HeroBackground() {
     let timer: number | undefined;
     const glide = () => {
       const duration = milliseconds(element, '--duration-ambient');
-      // When the next glide may start: this one, then the rest.
-      endsAt = performance.now() + duration + REST;
+      endsAt = performance.now() + duration;
       setPlace((current) => (current + 1) % PLACES);
-      timer = window.setTimeout(glide, duration + REST);
+      timer = window.setTimeout(glide, duration);
     };
     // Starts or stops the loop. A glide that's still running is never cut short.
     const update = () => {

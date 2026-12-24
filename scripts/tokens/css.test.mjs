@@ -212,13 +212,13 @@ test.describe('units and values', () => {
   });
 
   test('decision 065: the new alpha steps and the frosted fills', () => {
-    assert.equal(primitiveDecls['--color-alpha-white-92'], '#ffffffeb');
+    assert.equal(primitiveDecls['--color-alpha-white-88'], '#ffffffe0');
     assert.equal(primitiveDecls['--color-alpha-neutral-dark-64'], '#131216a3');
-    assert.equal(primitiveDecls['--color-alpha-neutral-dark-92'], '#131216eb');
+    assert.equal(primitiveDecls['--color-alpha-neutral-dark-88'], '#131216e0');
     // Neutral Dark 0 is the Dark page.
     assert.equal(primitiveDecls['--color-neutral-dark-0'], '#131216');
-    assert.equal(lightDecls['--color-surface-blur-strong'], 'var(--color-alpha-white-92)');
-    assert.equal(darkDecls['--color-surface-blur-strong'], 'var(--color-alpha-neutral-dark-92)');
+    assert.equal(lightDecls['--color-surface-blur-strong'], 'var(--color-alpha-white-88)');
+    assert.equal(darkDecls['--color-surface-blur-strong'], 'var(--color-alpha-neutral-dark-88)');
     assert.equal(lightDecls['--color-surface-blur'], 'var(--color-alpha-white-64)');
     assert.equal(darkDecls['--color-surface-blur'], 'var(--color-alpha-neutral-dark-64)');
     // The scrim, Blur Subtle and Blur On Solid keep their values.

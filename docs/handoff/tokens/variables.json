@@ -2972,7 +2972,7 @@
           },
           "scopes": [],
           "hiddenFromPublishing": false,
-          "description": "200ms. Overlays and small movement: the scrim and Dialog fading, a BottomSheet or NavBarMenu sliding up, Menu opening, Switch knob, Disclosure.",
+          "description": "200ms. Overlays and small movement: the scrim and Dialog fading, a BottomSheet or NavBarMenu sliding up, Menu opening, Switch knob, Disclosure. The NavBar’s fill on scroll.",
           "valuesByMode": {
             "Global": 200
           }
@@ -3192,16 +3192,16 @@
           }
         },
         {
-          "name": "Color/Alpha/White/92",
+          "name": "Color/Alpha/White/88",
           "type": "COLOR",
           "codeSyntax": {
-            "WEB": "var(--color-alpha-white-92)"
+            "WEB": "var(--color-alpha-white-88)"
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "White at 92% | blur strong (light)",
+          "description": "White at 88% | blur strong (light)",
           "valuesByMode": {
-            "Global": "#ffffffeb"
+            "Global": "#ffffffe0"
           }
         },
         {
@@ -3218,16 +3218,16 @@
           }
         },
         {
-          "name": "Color/Alpha/Neutral Dark/92",
+          "name": "Color/Alpha/Neutral Dark/88",
           "type": "COLOR",
           "codeSyntax": {
-            "WEB": "var(--color-alpha-neutral-dark-92)"
+            "WEB": "var(--color-alpha-neutral-dark-88)"
           },
           "scopes": [],
           "hiddenFromPublishing": true,
-          "description": "Neutral/Dark/0 (the Dark page, #131216) at 92% | blur strong (dark)",
+          "description": "Neutral/Dark/0 (the Dark page, #131216) at 88% | blur strong (dark)",
           "valuesByMode": {
-            "Global": "#131216eb"
+            "Global": "#131216e0"
           }
         },
         {
@@ -3520,13 +3520,13 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "Dense frosted fill (92%) for the NavBar once the page scrolls or its menu is open, and for text-heavy panels, menus and popovers: large type scrolling behind it stays a faint tint. White 92% in Light; the page grey (Neutral/Dark/0) at 92% in Dark. Pair with blur/*/bar (NavBar) or blur/*/floating, and border/neutral/blur. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
+          "description": "Dense frosted fill (88%) for the NavBar once the page scrolls or its menu is open, and for text-heavy panels, menus and popovers: large type scrolling behind it stays a faint tint. White 88% in Light; the page grey (Neutral/Dark/0) at 88% in Dark. Pair with blur/*/bar (NavBar) or blur/*/floating, and border/neutral/blur. With reduced transparency (prefers-reduced-transparency) it becomes Surface/Base and the blur turns off.",
           "valuesByMode": {
             "Light": {
-              "alias": "Color/Alpha/White/92"
+              "alias": "Color/Alpha/White/88"
             },
             "Dark": {
-              "alias": "Color/Alpha/Neutral Dark/92"
+              "alias": "Color/Alpha/Neutral Dark/88"
             }
           }
         },

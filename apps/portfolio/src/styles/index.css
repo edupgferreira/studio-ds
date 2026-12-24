@@ -6,3 +6,13 @@
 @source '../../../../packages/ui/src/components';
 @source '../../../../packages/ui/src/utils';
 @source not '../../../../packages/ui/src/components/**/*.stories.tsx';
+
+/* Links to a section stop below the sticky NavBar (56px, and 64px from lg), with space-8 to spare,
+   so the bar never covers the heading. */
+html {
+  scroll-padding-top: calc(var(--spacing) * (14 + 8));
+
+  @variant lg {
+    scroll-padding-top: calc(var(--spacing) * (16 + 8));
+  }
+}

@@ -29,7 +29,8 @@
 
   @variant xl {
     top: -23%;
-    right: -7%;
+    /* Figma moved this glow space-6 (24px) to the right, away from the hero's text. */
+    right: calc(-7% - var(--spacing) * 6);
     width: 58%;
     height: 91%;
   }
@@ -49,7 +50,8 @@
 
   @variant xl {
     top: 11%;
-    right: -18%;
+    /* As above: space-6 (24px) to the right. */
+    right: calc(-18% - var(--spacing) * 6);
     width: 53%;
     height: 86%;
   }

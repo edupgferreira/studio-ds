@@ -94,11 +94,12 @@ export interface NavBarProps {
 
 // 56px tall (h-14) and 64px (h-16) from lg, above the page (z-sticky) and sticky at the top, with
 // the bar blur. At rest the fill is Surface/Blur Subtlest (8%), so the page shows through; once
-// scrolled, or while the menu is open, it is Surface/Blur Strong (92%), so the links stay readable.
-// The bottom line, only when scrolled, is drawn by ::after so it never moves anything.
+// scrolled, or while the menu is open, it is Surface/Blur Strong (88%), so the links stay readable.
+// The bottom line, only when scrolled, is drawn by ::after so it never moves anything. The fill and
+// the line fade at duration-moderate, gentler than a hover: the whole bar changes (decision 092).
 const header =
   'sticky top-0 z-sticky flex h-14 w-full items-center bg-blur-subtlest blur-bar lg:h-16 ' +
-  'hover-fade ' +
+  'hover-fade duration-moderate after:hover-fade after:duration-moderate ' +
   'data-scrolled:bg-blur-strong data-menu-open:bg-blur-strong ' +
   'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:border-b ' +
   'after:border-transparent data-scrolled:after:border-neutral-subtle';

@@ -192,12 +192,12 @@
   --color-alpha-white-64: #ffffffa3;
   --color-alpha-white-72: #ffffffb8;
   --color-alpha-white-80: #ffffffcc;
-  --color-alpha-white-92: #ffffffeb;
+  --color-alpha-white-88: #ffffffe0;
 
   /* Colour: Alpha Neutral Dark */
   --color-alpha-neutral-dark-8: #13121614;
   --color-alpha-neutral-dark-64: #131216a3;
-  --color-alpha-neutral-dark-92: #131216eb;
+  --color-alpha-neutral-dark-88: #131216e0;
 
   /* Spacing base (--spacing × N gives every space and size) */
   --spacing: 0.25rem;

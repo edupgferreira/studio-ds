@@ -81,7 +81,7 @@
   }
 }
 
-/* The glide: one move to the next place. HeroBackground.tsx decides when, and how long it rests. */
+/* The glide: one move to the next place. HeroBackground.tsx decides when. */
 .hero-glow {
   @variant motion-safe {
     translate: var(--glow-x, 0) var(--glow-y, 0);

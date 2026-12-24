@@ -9,11 +9,17 @@ function milliseconds(element: Element, token: string) {
   return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000);
 }
 
+/** Stillness between glides, in ms. The owner's choice for the portfolio, so it isn't a token. */
+const REST = 1000;
+
 /**
- * The decorative glow behind the hero (Figma: Hero Background / 02 Glow). It glides once to its
- * next place over `duration-ambient` as the page opens, then rests. It glides again when the hero
- * leaves the screen and comes back, but only after resting for `delay-ambient`, so two glides
- * never run together. Under Reduce motion it doesn't move.
+ * The decorative glow behind the hero (Figma: Hero Background / 02 Glow). While any of it is on
+ * screen it glides from place to place: each glide is `duration-ambient` long, then it rests for a
+ * second before the next. Scrolled off, it finishes the glide it's on and stays there until it comes
+ * back. Under Reduce motion it doesn't move.
+ *
+ * The owner's choice for the portfolio, in place of decision 088's single glide and rest. Motion
+ * that runs for more than five seconds has no pause control here (WCAG 2.2.2).
  */
 export function HeroBackground() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,21 +28,38 @@ export function HeroBackground() {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    let isAway = true;
-    let restedAt = 0;
+    // Checked here too: under Reduce motion `duration-ambient` is very short, so the loop must
+    // not run at all.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isOnScreen = false;
+    let endsAt = 0;
+    let timer: number | undefined;
+    const glide = () => {
+      const duration = milliseconds(element, '--duration-ambient');
+      // When the next glide may start: this one, then the rest.
+      endsAt = performance.now() + duration + REST;
+      setPlace((current) => (current + 1) % PLACES);
+      timer = window.setTimeout(glide, duration + REST);
+    };
+    // Starts or stops the loop. A glide that's still running is never cut short.
+    const update = () => {
+      window.clearTimeout(timer);
+      if (isOnScreen && !reduced.matches) {
+        timer = window.setTimeout(glide, Math.max(0, endsAt - performance.now()));
+      }
+    };
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry) return;
-      if (entry.isIntersecting && isAway && performance.now() >= restedAt) {
-        restedAt =
-          performance.now() +
-          milliseconds(element, '--duration-ambient') +
-          milliseconds(element, '--delay-ambient');
-        setPlace((current) => (current + 1) % PLACES);
-      }
-      isAway = !entry.isIntersecting;
+      isOnScreen = entry.isIntersecting;
+      update();
     });
     observer.observe(element);
-    return () => observer.disconnect();
+    reduced.addEventListener('change', update);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      reduced.removeEventListener('change', update);
+    };
   }, []);
 
   return (

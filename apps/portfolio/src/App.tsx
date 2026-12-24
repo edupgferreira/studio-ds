@@ -49,9 +49,12 @@ export function App() {
             </div>
           </div>
         </div>
-        {/* Temporary: empty room for testing scroll, until the next sections are built. It sits
-            outside the glow's area, so the glow keeps its size. */}
-        <div aria-hidden="true" className="min-h-dvh" />
+        {/* Temporary: two empty screens for testing scroll, until the next sections are built. They
+            sit outside the glow's area, so the glow keeps its size. */}
+        <div aria-hidden="true">
+          <div className="min-h-dvh" />
+          <div className="min-h-dvh" />
+        </div>
       </main>
     </>
   );

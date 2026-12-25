@@ -1,4 +1,5 @@
 import { Button, Divider, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
+import { useEffect, useState } from 'react';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
 import { Intro } from './components/Intro';
@@ -8,13 +9,29 @@ import { Work } from './components/Work';
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const href = (link: string) => `#${link.toLowerCase()}`;
 
+// On the home page the Logo scrolls back to the very top: browsers read "#top" as that, with no
+// script. A page added later links its Logo to "/" instead, which opens Home at its top.
+const LOGO_HREF = '#top';
+
 export function App() {
+  const [isMenuOpen, setMenuOpen] = useState(false);
+  // The Logo stays usable above the open menu (below lg), so using it closes the menu too.
+  useEffect(() => {
+    const close = (event: MouseEvent) => {
+      if ((event.target as Element).closest(`a[href="${LOGO_HREF}"]`)) setMenuOpen(false);
+    };
+    document.addEventListener('click', close, true);
+    return () => document.removeEventListener('click', close, true);
+  }, []);
+
   return (
     <>
       <NavBar
         size="md"
         logo={<Logo size="lg" />}
-        logoHref="/"
+        logoHref={LOGO_HREF}
+        isMenuOpen={isMenuOpen}
+        onMenuOpenChange={setMenuOpen}
         // English is the only language so far.
         languageLabel="EN"
         languageMenu={

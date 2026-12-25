@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { DialogTrigger, Link, MenuTrigger, type Key } from 'react-aria-components';
-import { Menu as MenuIcon, X } from 'lucide-react';
 import { BarSizeContext, type BarSize } from '../../utils/barSize';
 import { useFromLg } from '../../utils/useFromLg';
 import { Divider } from '../Divider';
 import { IconButton } from '../IconButton';
 import { LanguageButton } from './LanguageButton';
+import { MenuIcon } from './MenuIcon';
 import { NavBarMenu } from './NavBarMenu';
 
 export interface NavBarProps {
@@ -226,7 +226,7 @@ export function NavBar({
             {menu && (
               <DialogTrigger isOpen={open} onOpenChange={setOpen}>
                 <IconButton
-                  icon={open ? X : MenuIcon}
+                  icon={MenuIcon}
                   label={open ? closeMenuLabel : openMenuLabel}
                   variant="tertiary"
                 />

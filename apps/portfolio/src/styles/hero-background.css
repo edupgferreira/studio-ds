@@ -7,9 +7,19 @@
   opacity: 80%;
 
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
   overflow: hidden;
   pointer-events: none;
+
+  /* One screen behind the top of the page, however long the page gets. From xl it's the 728px the
+     glows are drawn against in Figma, so they keep their size there. The one screen is the
+     min-h-dvh class on the element. */
+
+  @variant xl {
+    height: calc(var(--spacing) * 182);
+  }
 }
 
 .hero-glow {

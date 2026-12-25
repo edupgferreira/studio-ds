@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 // The "Hero Banner" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-12 py-8">
+    <div className="flex max-w-lg flex-col gap-14 py-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
@@ -22,12 +22,12 @@ export function Hero() {
           such as Conversational AI, Fintech and CRM.
         </p>
       </div>
-      <ul className="flex flex-wrap gap-x-12 gap-y-6">
+      <ul className="flex flex-wrap gap-x-16 gap-y-6">
         <Highlight icon={Pencil} title="Recent experience">
           Product Designer @ RD Station · TOTVS
         </Highlight>
         <Highlight icon={MapPin} title="Location">
-          Fortaleza, Brazil · UTC−3
+          Fortaleza, Brazil · Remote
         </Highlight>
       </ul>
     </div>
@@ -47,8 +47,8 @@ function Highlight({
     <li className="flex flex-col gap-3">
       <Icon aria-hidden strokeWidth={2} className="icon-highlight-default size-5" />
       <div className="flex flex-col gap-1">
-        <h2 className="body-sm-semibold">{title}</h2>
-        <p className="body-sm-regular text-neutral-subtle">{children}</p>
+        <h2 className="body-md-semibold">{title}</h2>
+        <p className="body-md-regular text-neutral-subtle">{children}</p>
       </div>
     </li>
   );

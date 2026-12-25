@@ -59,7 +59,12 @@ export function HeroBackground() {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" data-place={place} className="hero-background">
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-place={place}
+      className="hero-background min-h-dvh xl:min-h-0"
+    >
       <div className="hero-glow hero-glow-soft" />
       <div className="hero-glow hero-glow-accent" />
       <div className="hero-glow hero-glow-highlight" />

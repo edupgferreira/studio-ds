@@ -1,5 +1,6 @@
 @import '@studio/ui/styles.css';
 @import './hero-background.css';
+@import './sections.css';
 
 /* The components are imported as source from outside this app, so Tailwind is told to read their
    classes. Stories and docs pages are left out: the site doesn't use their classes. */
@@ -14,5 +15,13 @@ html {
 
   @variant lg {
     scroll-padding-top: calc(var(--spacing) * (16 + 8));
+  }
+}
+
+/* Links to a section glide there, using the browser's own smooth scrolling: no script, and the
+   reader can interrupt it. With Reduce motion on, they jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

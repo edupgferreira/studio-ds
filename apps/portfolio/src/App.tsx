@@ -1,9 +1,10 @@
-import { Button, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
+import { Button, Divider, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
+import { Intro } from './components/Intro';
 import { Work } from './components/Work';
 
-// The links in the Figma frame. Only Work has a section so far.
+// The links in the Figma frame. Contact has no section yet: it lands below the divider.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const href = (link: string) => `#${link.toLowerCase()}`;
 
@@ -38,22 +39,27 @@ export function App() {
       <main id="main">
         {/* Figma: "Portfolio / Home" (node 9:186). Pulled up under the bar, so the glow shows through
             it at rest. */}
-        <div className="relative -mt-14 min-h-dvh pb-16 lg:-mt-16">
+        <div className="relative -mt-14 pb-16 lg:-mt-16">
           <HeroBackground />
           {/* The outer space makes up for the bar the page is pulled under. */}
           <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
             {/* Figma: "Container Page". */}
-            <div className="flex flex-col gap-8 pt-6 lg:pt-16">
+            <div className="flex flex-col gap-10 pt-6 lg:pt-16">
               <Hero />
               <Work />
+              <Intro id="experience" title="Experience">
+                I lead a team of Human Interface designers behind Final Cut Pro, iMovie, and Apple
+                Creator Studio, with earlier chapters at Meta, Pocket, Chegg, and Meebo. I pair
+                craft people feel with impact the business can measure.
+              </Intro>
+              <div aria-hidden="true" className="scroll-space" />
+              <Intro id="about" title="About">
+                Brief description of myself to colleagues and potential workers.
+              </Intro>
+              <Divider decorative />
+              <div id="contact" className="scroll-space" />
             </div>
           </div>
-        </div>
-        {/* Temporary: two empty screens for testing scroll, until the next sections are built. They
-            sit outside the glow's area, so the glow keeps its size. */}
-        <div aria-hidden="true">
-          <div className="min-h-dvh" />
-          <div className="min-h-dvh" />
         </div>
       </main>
     </>

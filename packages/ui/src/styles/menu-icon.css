@@ -1,0 +1,52 @@
+/* The NavBar's menu icon, which turns from menu into x (decision 075). At rest it is Lucide's menu
+   and open it is Lucide's x: each outer line moves 7 of the icon's 24 units to the middle, then
+   turns 45° about its own centre, stretched to the x's length. These numbers are icon geometry, the
+   one exception to "tokens only" here. The menu button's aria-expanded drives it.
+   Opening takes two steps of duration-fast: the lines meet, then they turn. Closing takes one, as
+   NavBarMenu closes faster than it opens. With Reduce motion on, the icon changes at once. */
+.menu-icon {
+  & line {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @variant motion-safe {
+    & g,
+    & line {
+      transition-property: translate, rotate, scale, opacity;
+      transition-duration: var(--duration-fast);
+      transition-timing-function: var(--ease-standard);
+    }
+  }
+}
+
+[aria-expanded='true'] .menu-icon {
+  & .menu-icon-top {
+    translate: 0 29.1667%;
+  }
+
+  & .menu-icon-bottom {
+    translate: 0 -29.1667%;
+  }
+
+  & .menu-icon-middle {
+    opacity: var(--opacity-0);
+  }
+
+  & .menu-icon-top line {
+    rotate: 45deg;
+    scale: 1.054 1;
+  }
+
+  & .menu-icon-bottom line {
+    rotate: -45deg;
+    scale: 1.054 1;
+  }
+
+  /* The turn waits for the lines to meet. */
+  @variant motion-safe {
+    & line {
+      transition-delay: var(--duration-fast);
+    }
+  }
+}

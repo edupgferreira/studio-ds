@@ -741,6 +741,7 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** the swap felt abrupt next to the sliding NavBarMenu. Moving and turning at once gives a lopsided ">" shape halfway through, so opening runs in two steps. My first draft split closing into two 50ms halves, but no token exists for 50ms, so closing is a single step. A Figma line layer has no height, so it didn't turn about its middle and the x ended off-centre. The draft now uses rounded bars, and I checked the end state against Lucide's x.
 - **Figma:** the spec and live preview are in the Drafts section "MenuButton Motion · menu to x (Draft)" (node 2471:2314, timeline 2.2s), and the NavBar description now covers the motion.
 - **For Claude Code:** build it inside NavBar (not exported) as an inline SVG at the IconButton's icon size. Each moving line sits in its own `<g>`: the outer one translates, the inner one rotates and scales, with `transform-box: fill-box` and `transform-origin: center`. Opening delays the turn by `duration-fast`; closing has no delay. Transitions sit behind `motion-safe:`. Durations and easing use tokens only.
+- **Built:** `components/NavBar/MenuIcon.tsx` and `styles/menu-icon.css`.
 
 ## 076 · NavBarItem: the current page is violet text with an underline bar
 - **Decision:** a selected NavBarItem has no fill. Its label is `Text/Highlight/Default`, the iconAfter chevron is `Icon/Highlight/Default`, and a SelectedIndicator bar runs under the content.

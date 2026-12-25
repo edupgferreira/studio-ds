@@ -3653,7 +3653,9 @@ if (run('NavBar', 'NavBarMenu')) {
       t.check(
         `NavBarMenu ${label}: open, the button says Close menu, shows x and aria-expanded is true`,
         (await closeBtn.getAttribute('aria-expanded')) === 'true' &&
-          (await closeBtn.locator('svg.lucide-x').count()) === 1,
+          (await closeBtn
+            .locator('.menu-icon-top line')
+            .evaluate((line) => getComputedStyle(line).rotate)) === '45deg',
         'open',
         await closeBtn.getAttribute('aria-expanded'),
       );

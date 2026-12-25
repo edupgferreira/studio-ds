@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `index.css` | Imports everything below, in order: fonts, tokens, motion, theme, base, focus, touch target, popover, indicator, hover fade. |
+| `index.css` | Imports everything below, in order: fonts, tokens, motion, theme, base, focus, touch target, popover, indicator, hover fade, menu icon. |
 | `fonts.css` | `@font-face` for the fonts the text styles use, and only those. |
 | `theme.css` | The Tailwind v4 theme. Tailwind's default theme and its preflight are **not** imported, so no default colour, spacing, size, radius, font, shadow, breakpoint or easing exists. |
 | `theme.generated.css` | **Generated** (`pnpm tokens`). Every token mapping, the text and effect utilities. Don't edit by hand. |
@@ -14,9 +14,10 @@
 | `touch-target.css` | The `touch-target` utility. |
 | `indicator.css` | The `indicator-bar` utility (a bar `border-width-2` tall, `radius-full`, `Border/Highlight/Default`) and `indicator-bar-hover` (`Border/Highlight/Hover`): Tailwind has no height from a border width or background in a border colour. |
 | `hover-fade.css` | The `hover-fade` utility: colour changes on hover and press take `duration-fast`. The focus ring is left out, and nothing fades while the theme switches. The NavBar adds `duration-moderate` (decision 092). |
+| `menu-icon.css` | The NavBar's menu icon, which turns from menu into x while the menu is open (decision 075). |
 | `popover.css` | The `popover-trigger-width` utility: a Select or Autocomplete list as wide as its field. |
 
-Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The one exception Figma allows (the Spinner's one turn per second in `theme.css`) is marked in place with a reason.
+Hand-written CSS here is checked by Stylelint (`pnpm lint:css`): no raw length, colour, time or curve. The exceptions Figma allows (the Spinner's one turn per second in `theme.css`, and the menu icon's geometry in `menu-icon.css`) are marked in place with a reason.
 
 ## Class names
 

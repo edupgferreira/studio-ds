@@ -211,6 +211,7 @@ const components = [
   ['closebutton', 'CloseButton', 'Clears a field or closes a surface.'],
   ['navbaritem', 'NavBarItem', 'One link in the NavBar.'],
   ['logo', 'Logo', 'The logo mark, in five sizes.'],
+  ['avatar', 'Avatar', 'Shows who a person is: photo, initials or icon.'],
   ['menu', 'Menu', 'A floating list of actions.'],
   ['menuitem', 'MenuItem', 'One action or choice in a Menu.'],
   ['menusectionheader', 'MenuSectionHeader', 'Names a group of items in a Menu.'],

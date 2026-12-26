@@ -16,6 +16,8 @@ export { CloseButton } from './components/CloseButton';
 export type { CloseButtonProps } from './components/CloseButton';
 export { Logo } from './components/Logo';
 export type { LogoProps } from './components/Logo';
+export { Avatar } from './components/Avatar';
+export type { AvatarProps } from './components/Avatar';
 export { NavBarItem } from './components/NavBarItem';
 export type {
   NavBarItemProps,

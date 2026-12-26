@@ -1,32 +1,5 @@
 /* Sizes from the Home frame that the spacing classes (steps 0–20) don't reach. */
 
-/* A case row: from lg, the columns keep the frame's 560 : 608 proportion, whichever side the image
-   is on. Below lg the image sits above the text (the frame only draws the desktop). */
-.case {
-  display: grid;
-  gap: calc(var(--spacing) * 6);
-
-  @variant lg {
-    grid-template-columns: minmax(0, 35fr) minmax(0, 38fr);
-    gap: calc(var(--spacing) * 12);
-  }
-}
-
-.case-media {
-  aspect-ratio: 7 / 5;
-
-  @variant lg {
-    aspect-ratio: auto;
-    height: calc(var(--spacing) * 100);
-  }
-}
-
-.case-media-end {
-  @variant lg {
-    order: 1;
-  }
-}
-
 /* Temporary: the frame's empty room for testing scroll. */
 .scroll-space {
   height: calc(var(--spacing) * 100);

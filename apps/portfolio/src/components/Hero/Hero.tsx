@@ -1,7 +1,7 @@
 import { Avatar } from '@studio/ui';
-import { MapPin, Pencil, type LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { MapPin, Pencil } from 'lucide-react';
 import photo from '../../assets/eduardo-ferreira.jpg';
+import { HighlightItem } from '../HighlightItem';
 
 // The "Hero" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
@@ -9,7 +9,7 @@ export function Hero() {
     <div className="flex max-w-lg flex-col gap-12 py-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {/* Decorative: the name is written next to it. */}
             <Avatar name="Eduardo Ferreira" src={photo} decorative />
             <p className="body-md-regular text-neutral-subtlest">Hello, I’m Eduardo</p>
@@ -24,34 +24,14 @@ export function Hero() {
           such as Conversational AI, Fintech and CRM.
         </p>
       </div>
-      <ul className="flex flex-wrap gap-x-16 gap-y-6">
-        <Highlight icon={Pencil} title="Recent experience">
-          Product Designer @ RD Station · TOTVS
-        </Highlight>
-        <Highlight icon={MapPin} title="Location">
-          Fortaleza, Brazil · Remote
-        </Highlight>
+      <ul role="list" className="flex flex-wrap gap-x-16 gap-y-6">
+        <HighlightItem
+          icon={Pencil}
+          headline="Recent experience"
+          subtitle="Product Designer @ RD Station · TOTVS"
+        />
+        <HighlightItem icon={MapPin} headline="Location" subtitle="Fortaleza, Brazil · Remote" />
       </ul>
     </div>
-  );
-}
-
-function Highlight({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: LucideIcon;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <li className="flex flex-col gap-3">
-      <Icon aria-hidden strokeWidth={2} className="icon-highlight-default size-5" />
-      <div className="flex flex-col">
-        <h2 className="body-md-semibold">{title}</h2>
-        <p className="body-md-regular text-neutral-subtle">{children}</p>
-      </div>
-    </li>
   );
 }

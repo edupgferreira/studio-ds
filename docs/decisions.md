@@ -928,3 +928,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** 92, 88, 84 and 80% were compared over dark, light and colourful covers. At 88% the lowest link contrast was 5.7:1 in Light and 7.1:1 in Dark. From 84% down, the bar turns grey over dark covers in Light.
 - **The change on scroll stays:** at a fixed 8%, links drop to about 1.4:1 over a dark cover.
 - **Replaces:** the 92% fill in 065 and 087, and the NavBar's `duration-fast` in 087 and 090. `duration-fast` itself is unchanged.
+
+## 093 · Avatar: a circle for people, with initials and an icon as fallbacks
+- **Decision:** Avatar is always a circle (`radius-full`) and only for people. It shows the photo, then the initials if there is no photo or it fails, then the `user` icon if there is no name. Sizes: sm 32, md 40 (default), lg 48, xl 64px.
+- **Why:**
+  - Circle for people and rounded square for brands (like the Logo), so the shape alone tells them apart.
+  - The sizes match the control heights (32, 40, 48), plus 64 for a profile.
+  - A neutral fill, because violet means selected or highlighted.
+  - Photos are cropped so the head fills about 70% of the height, to read at 32px.
+- **Left out until something needs them:** a status dot and avatar groups.
+- **Figma:** Components file, “Avatar” page (set 2622:1228, docs 2622:1229 and 2624:52).

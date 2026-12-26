@@ -10,7 +10,7 @@ const CASES = [
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="flex flex-col gap-10">
+    <section id="work" aria-labelledby="work-title" className="flex flex-col gap-8">
       <h2 id="work-title" className="display-sm-semibold">
         Work
       </h2>

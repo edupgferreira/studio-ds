@@ -61,7 +61,7 @@ export function App() {
           {/* The outer space makes up for the bar the page is pulled under. */}
           <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
             {/* Figma: "Container Page". */}
-            <div className="flex flex-col gap-10 pt-6 lg:pt-16">
+            <div className="flex flex-col gap-8 pt-6 lg:pt-16">
               <Hero />
               <Work />
               <Intro id="experience" title="Experience">

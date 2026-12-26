@@ -1,16 +1,18 @@
+import { Avatar } from '@studio/ui';
 import { MapPin, Pencil, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import photo from '../../assets/eduardo-ferreira.jpg';
 
-// The "Hero Banner" frame of Portfolio v1 in Figma (node 17:1470).
+// The "Hero" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-14 py-10">
+    <div className="flex max-w-lg flex-col gap-12 py-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-3">
-            {/* A placeholder for the photo, as in Figma. */}
-            <span aria-hidden className="bg-neutral-default size-10 rounded-full" />
-            <p className="body-md-regular">Hello, I’m Eduardo</p>
+          <div className="flex items-center gap-2">
+            {/* Decorative: the name is written next to it. */}
+            <Avatar name="Eduardo Ferreira" src={photo} decorative />
+            <p className="body-md-regular text-neutral-subtlest">Hello, I’m Eduardo</p>
           </div>
           <h1 className="display-md-semibold">
             I design <span className="text-highlight-default">impactful</span> products focused on
@@ -46,7 +48,7 @@ function Highlight({
   return (
     <li className="flex flex-col gap-3">
       <Icon aria-hidden strokeWidth={2} className="icon-highlight-default size-5" />
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col">
         <h2 className="body-md-semibold">{title}</h2>
         <p className="body-md-regular text-neutral-subtle">{children}</p>
       </div>

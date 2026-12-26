@@ -1278,6 +1278,145 @@ if (run('Logo')) {
   }
 }
 
+// ─── Avatar, against the Figma Avatar set (node 2622:1228) ─────────────────────────────────
+if (run('Avatar')) {
+  const AVATAR = {
+    sm: { box: 32, font: ['12px', '16px'], icon: 16 },
+    md: { box: 40, font: ['14px', '20px'], icon: 20 },
+    lg: { box: 48, font: ['16px', '24px'], icon: 24 },
+    xl: { box: 64, font: ['20px', '28px'], icon: 32 },
+  };
+  const sizes = Object.entries(AVATAR);
+  for (const theme of ['light', 'dark']) {
+    for (const story of ['photo', 'initials', 'icon']) {
+      const { page, context } = await openStory(
+        browser,
+        origin,
+        `components-avatar--${story}`,
+        theme,
+      );
+      const resolve = resolver(page);
+      const colour = (prop, figma) => resolve(prop, `var(${tokenVar(figma)})`);
+      const row = page.locator('#storybook-root .rounded-full');
+      for (const [i, [size, z]] of sizes.entries()) {
+        const el = row.nth(i);
+        const name = `Avatar ${story} ${size} (${theme})`;
+        const s = await css(el, [
+          'width',
+          'height',
+          'border-top-left-radius',
+          'background-color',
+          'overflow',
+        ]);
+        const want = {
+          width: `${z.box}px`,
+          height: `${z.box}px`,
+          'border-top-left-radius': await resolve('border-top-left-radius', 'var(--radius-full)'),
+          'background-color': await colour('background-color', 'Background/Neutral/Default'),
+          overflow: 'hidden',
+        };
+        t.check(
+          `${name}: a ${z.box}px circle on Background/Neutral/Default`,
+          JSON.stringify(s) === JSON.stringify(want),
+          want,
+          s,
+        );
+        if (story === 'photo') {
+          const img = el.getByRole('img', { name: `Photo ${size}`, exact: true });
+          const p = await img.evaluate((e) => ({
+            w: e.getBoundingClientRect().width,
+            h: e.getBoundingClientRect().height,
+            fit: getComputedStyle(e).objectFit,
+            loaded: e.naturalWidth >= 192,
+          }));
+          t.check(
+            `${name}: the photo loads, is named and covers the circle`,
+            p.w === z.box && p.h === z.box && p.fit === 'cover' && p.loaded,
+            { w: z.box, h: z.box, fit: 'cover', loaded: true },
+            p,
+          );
+        }
+        if (story === 'initials') {
+          const f = await css(el.locator('span'), ['font-size', 'line-height', 'color']);
+          const want = [...z.font, await colour('color', 'Text/Neutral/Default')];
+          t.check(
+            `${name}: EF in ${z.font.join('/')} Text/Neutral/Default, an image named by the person`,
+            JSON.stringify(Object.values(f)) === JSON.stringify(want) &&
+              (await el.innerText()) === 'EF' &&
+              (await el.getAttribute('role')) === 'img' &&
+              (await el.getAttribute('aria-label')) === 'Eduardo Ferreira',
+            want,
+            f,
+          );
+        }
+        if (story === 'icon') {
+          const f = await css(el.locator('svg'), ['width', 'height', 'color']);
+          const want = [`${z.icon}px`, `${z.icon}px`, await colour('color', 'Icon/Neutral/Subtle')];
+          t.check(
+            `${name}: a ${z.icon}px user icon in Icon/Neutral/Subtle, hidden from screen readers`,
+            JSON.stringify(Object.values(f)) === JSON.stringify(want) &&
+              (await el.getAttribute('aria-hidden')) === 'true',
+            want,
+            f,
+          );
+        }
+      }
+      await context.close();
+    }
+  }
+  {
+    const { page, context } = await openStory(
+      browser,
+      origin,
+      'components-avatar--broken-photo',
+      'light',
+    );
+    const el = page.getByRole('img', { name: 'Eduardo Ferreira', exact: true });
+    await el.getByText('EF', { exact: true }).waitFor();
+    t.check(
+      'Avatar: a photo that fails to load gives way to the initials',
+      (await page.locator('#storybook-root img').count()) === 0,
+      'EF',
+      await el.innerText(),
+    );
+    await context.close();
+  }
+  {
+    const { page, context } = await openStory(
+      browser,
+      origin,
+      'components-avatar--byline',
+      'light',
+    );
+    t.check(
+      'Avatar in a byline: decorative, so the name is only read once',
+      (await page.locator('#storybook-root').getByRole('img').count()) === 0 &&
+        (await page.locator('#storybook-root img').getAttribute('alt')) === '',
+      'alt=""',
+      await page.locator('#storybook-root').innerHTML(),
+    );
+    await context.close();
+  }
+  {
+    const { page, context } = await openStory(
+      browser,
+      origin,
+      'components-avatar--in-a-link',
+      'light',
+    );
+    const link = page.getByRole('link', { name: 'Eduardo Ferreira', exact: true });
+    await page.keyboard.press('Tab');
+    const f = await css(link, ['outline-style', 'border-top-left-radius']);
+    t.check(
+      'Avatar in a link: the link takes its name from the avatar and has the focus ring',
+      f['outline-style'] === 'solid',
+      'solid',
+      f,
+    );
+    await context.close();
+  }
+}
+
 // ─── NavBarItem, against the Figma NavBarItem set (node 2199:3118) ──────────────────────────
 if (run('NavBarItem')) {
   const NAV = {

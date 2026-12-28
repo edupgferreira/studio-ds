@@ -76,7 +76,7 @@ The Foundations file is exported to `docs/handoff/tokens/` (read-only, through t
 | File | Holds |
 |---|---|
 | `variables.json` | 348 variables in three collections. Primitive (223, one mode `Global`), Semantic (111, `Light` and `Dark`), Layout (14, `base`, `md`, `lg`). Each has its name, type, WEB code syntax, scopes, description and a value per mode. Aliases are kept as `{ "alias": "Color/Violet/500" }`. |
-| `text-styles.json` | 32 text styles, with the variable bound to each property. |
+| `text-styles.json` | 34 text styles, with the variable bound to each property. |
 | `effect-styles.json` | 16 effect styles (10 shadows, 6 blurs), with the variable bound to each colour and radius. |
 
 Numbers are rounded to four decimals, because Figma stores 32-bit floats (`-1.92` comes back as `-1.9199999570846558`). Nothing here is edited by hand.

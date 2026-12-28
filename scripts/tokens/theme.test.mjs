@@ -173,8 +173,9 @@ test.describe('every token has its class', () => {
 
   test('every text style is a utility with its Figma name', async () => {
     const names = textStyles.map((s) => typeClass(s.name));
-    assert.equal(new Set(names).size, 32);
+    assert.equal(new Set(names).size, 34);
     for (const n of [
+      'body-lg-regular',
       'body-md-regular',
       'heading-2xl-bold',
       'detail-md-light',

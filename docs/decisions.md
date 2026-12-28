@@ -938,3 +938,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
   - Photos are cropped so the head fills about 70% of the height, to read at 32px.
 - **Left out until something needs them:** a status dot and avatar groups.
 - **Figma:** Components file, “Avatar” page (set 2622:1228, docs 2622:1229 and 2624:52).
+
+## 094 · body/lg: a 20px body style for lead text
+- **Decision:** two new text styles, `body-lg-regular` and `body-lg-semibold`: 20/28, no letter spacing, from the existing size and line-height variables.
+- **Use:** the lead text under a display title, such as a hero’s subtitle: two or three lines, once per page. `body-lg-semibold` is for key words inside it. Everything else stays `body-md`.
+- **Not a title style:** `body-lg-semibold` has the same values as `heading-lg-semibold`. Titles use the heading one.
+- **Figma:** Foundations file, text styles `body/lg/lg-regular` and `body/lg/lg-semibold`.

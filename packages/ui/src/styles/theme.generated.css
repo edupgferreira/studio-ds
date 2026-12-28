@@ -332,6 +332,20 @@
   line-height: var(--leading-lg);
   letter-spacing: var(--tracking-regular);
 }
+@utility body-lg-regular {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  letter-spacing: var(--tracking-regular);
+}
+@utility body-lg-semibold {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  letter-spacing: var(--tracking-regular);
+}
 @utility body-md-regular {
   font-family: var(--font-sans);
   font-weight: var(--font-weight-regular);

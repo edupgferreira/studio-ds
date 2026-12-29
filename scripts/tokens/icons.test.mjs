@@ -12,11 +12,11 @@ const icons = JSON.parse(read('docs/handoff/tokens/icons.json'));
 const lucide = createRequire(path.join(root, 'packages/ui/package.json'))('lucide-react');
 
 test.describe('icon library', () => {
-  test('has 119 Lucide icons and two custom icons, as in Figma', () => {
+  test('has 119 Lucide icons and three custom icons, as in Figma', () => {
     assert.equal(icons.lucide.length, 119);
     assert.deepEqual(
       icons.custom.map((c) => c.name),
-      ['pix', 'linkedin'],
+      ['pix', 'linkedin', 'instagram'],
     );
     assert.deepEqual(icons.sizes, [16, 20, 24, 32, 48]);
   });
@@ -76,3 +76,39 @@ test.describe('Pix', () => {
     assert.match(read('packages/ui/src/index.ts'), /export \{ Pix \} from '\.\/icons\/Pix'/);
   });
 });
+
+for (const [name, count] of [
+  ['Linkedin', 4],
+  ['Instagram', 3],
+]) {
+  test.describe(name, () => {
+    const svg = read(`docs/handoff/icons/${name.toLowerCase()}.svg`);
+    const tsx = read(`packages/ui/src/icons/${name}.tsx`);
+    const paths = [...svg.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+
+    test(`the component draws exactly the ${count} paths of the Figma SVG`, () => {
+      assert.equal(paths.length, count);
+      for (const d of paths)
+        assert.ok(tsx.includes(`d="${d}"`), `path ${d.slice(0, 24)}… is in ${name}.tsx`);
+      assert.equal((tsx.match(/<path\b/g) ?? []).length, count);
+      assert.equal(
+        (tsx.match(/fillRule="evenodd"/g) ?? []).length,
+        (svg.match(/fill-rule="evenodd"/g) ?? []).length,
+      );
+    });
+
+    test('it is drawn on the 24px grid, takes size and color like a Lucide icon, and is decorative unless labelled', () => {
+      assert.match(svg, /viewBox="0 0 24 24"/);
+      assert.match(tsx, /viewBox="0 0 24 24"/);
+      assert.match(tsx, /size = 24/);
+      assert.match(tsx, /color = 'currentColor'/);
+      assert.match(tsx, /aria-hidden=\{labelled \? undefined : true\}/);
+    });
+
+    test('is exported from the package', () => {
+      assert.ok(
+        read('packages/ui/src/index.ts').includes(`export { ${name} } from './icons/${name}';`),
+      );
+    });
+  });
+}

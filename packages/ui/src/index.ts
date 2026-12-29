@@ -3,6 +3,8 @@ export { Pix } from './icons/Pix';
 export type { PixProps } from './icons/Pix';
 export { Linkedin } from './icons/Linkedin';
 export type { LinkedinProps } from './icons/Linkedin';
+export { Instagram } from './icons/Instagram';
+export type { InstagramProps } from './icons/Instagram';
 export { Divider } from './components/Divider';
 export type { DividerProps } from './components/Divider';
 export { Spinner } from './components/Spinner';

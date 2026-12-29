@@ -51,7 +51,7 @@ export function CaseItem({
   cover,
 }: CaseItemProps) {
   return (
-    <article className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
+    <article className="grid gap-4 lg:grid-cols-2 lg:gap-x-10">
       <div
         className={
           `relative aspect-3/2 overflow-hidden rounded-xl lg:aspect-auto ${COVER_TONES[coverTone]} ` +

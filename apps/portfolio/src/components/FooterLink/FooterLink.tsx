@@ -6,7 +6,7 @@ import { Button, Link } from 'react-aria-components';
 // NavBarItem.
 const look =
   'relative -mx-1 inline-flex h-10 cursor-pointer items-center gap-2 rounded-sm px-1 outline-none ' +
-  'body-sm-regular text-neutral-subtle hover-fade data-hovered:text-neutral-default ' +
+  'body-sm-regular text-neutral-subtle hover-fade data-hovered:text-neutral-default lg:text-neutral-default ' +
   'data-focus-visible:focus-ring-edge after:pointer-events-none after:absolute after:inset-x-1 ' +
   'after:bottom-1 after:opacity-0 after:indicator-bar after:indicator-bar-hover after:hover-fade ' +
   'data-hovered:after:opacity-100 lg:h-8';

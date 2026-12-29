@@ -6,7 +6,7 @@ import { HighlightItem } from '../HighlightItem';
 // The "Hero" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-12">
+    <div className="flex max-w-lg flex-col gap-12 lg:pt-8">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">

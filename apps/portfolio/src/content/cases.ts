@@ -22,7 +22,7 @@ const points = [
   'Decision: the one that mattered most',
   'Result: what changed, with a number if you have one',
 ];
-const tags = ['Label one', 'Label two'];
+const tags = ['Label', 'Label'];
 
 export const CASES: Case[] = [
   {

@@ -1,4 +1,5 @@
 import { Button } from '@studio/ui';
+import { ArrowRight } from 'lucide-react';
 import { CASES } from '../../content/cases';
 import { CaseItem } from '../CaseItem';
 
@@ -9,18 +10,13 @@ export function Work() {
       <h2 id="work-title" className="display-sm-semibold">
         Work
       </h2>
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-10">
         {CASES.map((item) => (
           <CaseItem
             key={item.headline}
             {...item}
-            // The buttons do nothing yet: Button can't be a link.
-            actions={
-              <>
-                <Button label="Label" variant="subtle" />
-                <Button label="Label" />
-              </>
-            }
+            // The button does nothing yet: Button can't be a link.
+            actions={<Button label="View case study" variant="subtle" iconAfter={ArrowRight} />}
           />
         ))}
       </div>

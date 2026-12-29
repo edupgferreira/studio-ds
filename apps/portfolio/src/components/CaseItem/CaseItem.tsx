@@ -51,7 +51,7 @@ export function CaseItem({
   cover,
 }: CaseItemProps) {
   return (
-    <article className="grid gap-6 lg:grid-cols-2 lg:gap-x-12">
+    <article className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
       <div
         className={
           `relative aspect-3/2 overflow-hidden rounded-xl lg:aspect-auto ${COVER_TONES[coverTone]} ` +
@@ -68,12 +68,12 @@ export function CaseItem({
           />
         )}
       </div>
-      <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">
             {caption && <p className="body-sm-semibold text-neutral-subtlest">{caption}</p>}
             <div className="flex flex-col gap-3">
-              <h3 className="heading-xl-semibold text-neutral-default">{headline}</h3>
+              <h3 className="heading-xl-bold text-neutral-default">{headline}</h3>
               {subtitle && <p className="body-md-regular text-neutral-subtle">{subtitle}</p>}
             </div>
           </div>
@@ -110,8 +110,9 @@ export function CaseItem({
           )}
           {tags.length > 0 && (
             <TagGroup aria-label={`${headline}: tags`}>
-              {tags.map((tag) => (
-                <Tag key={tag} id={tag} label={tag} />
+              {tags.map((tag, index) => (
+                // The placeholders repeat a text, so the place is the id.
+                <Tag key={index} id={index} label={tag} />
               ))}
             </TagGroup>
           )}

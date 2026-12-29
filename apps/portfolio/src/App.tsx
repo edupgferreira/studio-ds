@@ -1,4 +1,4 @@
-import { Button, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
+import { Button, Divider, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
 import { useEffect, useState } from 'react';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
@@ -62,7 +62,7 @@ export function App() {
         {/* The outer space makes up for the bar the page is pulled under. */}
         <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
           {/* Figma: "Container Page". */}
-          <main id="main" className="flex flex-col gap-14 pt-12 pb-20 lg:pt-20">
+          <main id="main" className="flex flex-col gap-12 pt-12 pb-10 lg:pt-20">
             <Hero />
             <Work />
             <Experience />
@@ -70,7 +70,8 @@ export function App() {
           </main>
         </div>
       </div>
-      {/* The frame keeps space-16 under the Footer. */}
+      {/* Full width. The frame keeps space-16 under the Footer. */}
+      <Divider decorative />
       <div className="pb-16">
         <Footer />
       </div>

@@ -1,7 +1,8 @@
-import { Divider, Instagram, Linkedin, Logo, Tooltip, TooltipTrigger } from '@studio/ui';
+import { Avatar, Instagram, Linkedin, Tooltip, TooltipTrigger } from '@studio/ui';
 import { Check, Copy } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-aria-components';
+import photo from '../../assets/eduardo-ferreira.jpg';
 import { EMAIL, INSTAGRAM, LINKEDIN } from '../../content/contact';
 import { FooterLink } from '../FooterLink';
 
@@ -16,16 +17,8 @@ const social =
   'rounded-md icon-neutral-subtle outline-none hover-fade data-hovered:bg-neutral-base-hover ' +
   'data-pressed:bg-neutral-base-hover data-focus-visible:focus-ring-edge';
 
-function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <nav aria-labelledby={id} className="flex flex-col items-start gap-2 lg:col-span-3 lg:gap-3">
-      <h2 id={id} className="body-sm-semibold text-neutral-default">
-        {title}
-      </h2>
-      {children}
-    </nav>
-  );
-}
+const column = 'flex flex-col items-start gap-2 lg:col-span-3 lg:gap-3';
+const heading = 'body-sm-semibold text-neutral-default';
 
 // Copies the address, then shows a check and a "Copied" Tooltip for 2 seconds.
 function Email() {
@@ -62,23 +55,26 @@ function Email() {
 export function Footer() {
   return (
     <footer id="contact" className="bg-base">
-      <div className="max-w-page mx-auto flex flex-col gap-10 px-4 pb-16 md:px-8">
-        <Divider decorative />
+      <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8">
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
           <div className="flex flex-col gap-4 lg:col-span-6">
             <div className="flex items-center gap-3">
               {/* Decorative: the name is written next to it. */}
-              <span aria-hidden="true" className="inline-flex">
-                <Logo size="lg" />
-              </span>
-              <p className="heading-lg-semibold text-neutral-default">Eduardo Ferreira</p>
+              <Avatar name="Eduardo Ferreira" src={photo} decorative />
+              <div>
+                <p className="body-sm-semibold text-neutral-default">Eduardo Ferreira</p>
+                <p className="body-sm-regular text-neutral-subtle">Product Designer</p>
+              </div>
             </div>
             <p className="max-w-md body-md-regular text-neutral-subtlest">
-              Product Designer with 7+ years’ experience in fintech and conversational products,
-              from startups to large-scale SaaS.
+              7+ years’ experience in fintech and conversational products, from startups to
+              large-scale SaaS.
             </p>
           </div>
-          <Column id="footer-explore" title="Explore">
+          <nav aria-labelledby="footer-explore" className={column}>
+            <h2 id="footer-explore" className={heading}>
+              Explore
+            </h2>
             <ul role="list" className="flex flex-col items-start">
               {['Work', 'Experience', 'About'].map((label) => (
                 <li key={label} className="flex">
@@ -90,31 +86,38 @@ export function Footer() {
                 <FooterLink label="Resume" />
               </li>
             </ul>
-          </Column>
-          <Column id="footer-contact" title="Contact">
-            <div className="flex flex-col items-start">
-              <Email />
+          </nav>
+          <div className={column}>
+            <h2 id="footer-contact" className={heading}>
+              Contact
+            </h2>
+            <ul role="list" aria-labelledby="footer-contact" className="flex flex-col items-start">
+              <li className="flex">
+                <Email />
+              </li>
               {/* Pulled left, so the icons line up with the text. */}
-              <ul role="list" className="-ml-2 flex gap-2 py-1">
-                {SOCIALS.map(({ name, href, Icon }) => (
-                  <li key={name} className="flex">
-                    <TooltipTrigger>
-                      <Link
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${name}, opens in a new tab`}
-                        className={social}
-                      >
-                        <Icon className="size-5" />
-                      </Link>
-                      <Tooltip label={name} />
-                    </TooltipTrigger>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Column>
+              <li>
+                <ul role="list" className="-ml-2 flex gap-2 py-1">
+                  {SOCIALS.map(({ name, href, Icon }) => (
+                    <li key={name} className="flex">
+                      <TooltipTrigger>
+                        <Link
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${name}, opens in a new tab`}
+                          className={social}
+                        >
+                          <Icon className="size-5" />
+                        </Link>
+                        <Tooltip label={name} />
+                      </TooltipTrigger>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+          </div>
         </div>
         <p className="body-xs-regular text-neutral-subtle">© {__BUILD_YEAR__} Eduardo Ferreira</p>
       </div>

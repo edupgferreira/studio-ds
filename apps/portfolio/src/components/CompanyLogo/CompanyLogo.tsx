@@ -6,7 +6,7 @@ export function CompanyLogo({ initials, src }: { initials: string; src?: string 
   return (
     <span
       aria-hidden="true"
-      className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-neutral-subtle body-xs-semibold text-neutral-subtle"
+      className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-neutral-subtle body-xs-semibold text-neutral-subtle"
     >
       {src ? <img src={src} alt="" className="size-full object-cover" /> : initials}
     </span>

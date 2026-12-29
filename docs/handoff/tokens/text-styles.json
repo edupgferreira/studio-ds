@@ -150,6 +150,56 @@
     "description": "Heading 20px / line-height 28px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). Tailwind: heading-lg-semibold."
   },
   {
+    "name": "body/lg/lg-regular",
+    "fontFamily": "Aileron",
+    "fontStyle": "Regular",
+    "fontSize": 20,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-lg",
+      "fontStyle": "Typography/Font weight/font-weight-regular",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-lg"
+    },
+    "description": "Body 20px / line-height 28px / Regular (Aileron). Letter-spacing: 0 (letter-spacing-regular). For the lead text under a display title, such as a hero’s subtitle: two or three lines, once per page. Everything else stays body/md. Tailwind: body-lg-regular."
+  },
+  {
+    "name": "body/lg/lg-semibold",
+    "fontFamily": "Aileron",
+    "fontStyle": "SemiBold",
+    "fontSize": 20,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "textDecoration": "NONE",
+    "textCase": "ORIGINAL",
+    "paragraphSpacing": 0,
+    "boundVariables": {
+      "letterSpacing": "Typography/Letter spacing/letter-spacing-regular",
+      "fontSize": "Typography/Font size/font-size-lg",
+      "fontStyle": "Typography/Font weight/font-weight-semibold",
+      "fontFamily": "Typography/Font family/font-family-sans",
+      "lineHeight": "Typography/Line height/line-height-lg"
+    },
+    "description": "Body 20px / line-height 28px / SemiBold (Aileron). Letter-spacing: 0 (letter-spacing-regular). For the key words inside body/lg/lg-regular text. It has the same values as heading/lg-semibold, which is for titles. Tailwind: body-lg-semibold."
+  },
+  {
     "name": "body/md/md-regular",
     "fontFamily": "Aileron",
     "fontStyle": "Regular",

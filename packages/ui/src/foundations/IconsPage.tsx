@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CircleCheck } from 'lucide-react';
+import { Linkedin } from '../icons/Linkedin';
 import { Pix } from '../icons/Pix';
 import { icons } from './data';
 import { lucideIcons } from './icons.generated';
@@ -61,15 +62,21 @@ function Colours() {
   );
 }
 
+// The custom icons in the export, with the component that draws each.
+const CUSTOM = [
+  { name: 'pix', component: 'Pix', Icon: Pix },
+  { name: 'linkedin', component: 'Linkedin', Icon: Linkedin },
+];
+
 function Library() {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
   const shown = lucideIcons.filter((i) => i.name.includes(q));
-  const showPix = 'pix'.includes(q);
+  const custom = CUSTOM.filter((i) => i.name.includes(q));
   return (
     <Section
       title="Library"
-      subtitle={`${icons.lucide.length} Lucide icons and one custom icon. In code, import the icon by name from lucide-react (<CircleCheck />) and keep the default stroke width. Decorative icons get aria-hidden; icon-only buttons need an aria-label.`}
+      subtitle={`${icons.lucide.length} Lucide icons and ${icons.custom.length} custom ones. In code, import the icon by name from lucide-react (<CircleCheck />) and keep the default stroke width. Decorative icons get aria-hidden; icon-only buttons need an aria-label.`}
     >
       <label className="flex max-w-xs flex-col gap-1">
         <span className="body-sm-semibold">Find an icon</span>
@@ -82,7 +89,7 @@ function Library() {
         />
       </label>
       <p className="body-sm-regular text-neutral-subtle" aria-live="polite">
-        {shown.length + (showPix ? 1 : 0)} of {icons.lucide.length + 1} icons
+        {shown.length + custom.length} of {icons.lucide.length + icons.custom.length} icons
       </p>
       <ul className="doc-cards">
         {shown.map(({ name, component: Icon }) => (
@@ -94,17 +101,20 @@ function Library() {
             <Code>{name}</Code>
           </li>
         ))}
-        {showPix ? (
-          <li className="border-neutral-subtle flex items-center gap-3 rounded-md border-1 p-3">
-            <Pix size={24} className="icon-neutral-default shrink-0" />
+        {custom.map(({ name, component, Icon }) => (
+          <li
+            key={name}
+            className="border-neutral-subtle flex items-center gap-3 rounded-md border-1 p-3"
+          >
+            <Icon size={24} className="icon-neutral-default shrink-0" />
             <span className="flex flex-col">
-              <Code>pix</Code>
+              <Code>{name}</Code>
               <span className="detail-xs-light text-neutral-subtle">
-                custom, Pix from @studio/ui
+                custom, {component} from @studio/ui
               </span>
             </span>
           </li>
-        ) : null}
+        ))}
       </ul>
     </Section>
   );
@@ -115,7 +125,7 @@ export function IconsPage() {
     <Page
       group="Icons"
       title="Library"
-      intro="Lucide, with one custom icon. The same names are in the Figma icon library."
+      intro="Lucide, with two custom icons, Pix and LinkedIn. The same names are in the Figma icon library."
     >
       <Sizes />
       <Colours />

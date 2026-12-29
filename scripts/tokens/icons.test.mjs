@@ -12,11 +12,11 @@ const icons = JSON.parse(read('docs/handoff/tokens/icons.json'));
 const lucide = createRequire(path.join(root, 'packages/ui/package.json'))('lucide-react');
 
 test.describe('icon library', () => {
-  test('has 108 Lucide icons and one custom icon, as in Figma', () => {
-    assert.equal(icons.lucide.length, 108);
+  test('has 119 Lucide icons and two custom icons, as in Figma', () => {
+    assert.equal(icons.lucide.length, 119);
     assert.deepEqual(
       icons.custom.map((c) => c.name),
-      ['pix'],
+      ['pix', 'linkedin'],
     );
     assert.deepEqual(icons.sizes, [16, 20, 24, 32, 48]);
   });

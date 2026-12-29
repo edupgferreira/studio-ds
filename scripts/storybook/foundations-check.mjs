@@ -79,7 +79,7 @@ const expected = {
   'foundations-radius-and-border--overview': { items: 8 + 3 },
   'foundations-effects--overview': { items: 10 + 6, rows: 2 + 5 },
   'foundations-motion--overview': { rows: 5 + 4 + 2 },
-  'foundations-icons--library': { items: icons.lucide.length + 1 },
+  'foundations-icons--library': { items: icons.lucide.length + icons.custom.length },
 };
 const STORIES = Object.keys(expected);
 
@@ -223,7 +223,7 @@ for (const id of STORIES) {
       });
     if (id === 'foundations-icons--library')
       checks.push({
-        what: 'every icon is listed, including Pix',
+        what: 'every icon is listed, including Pix and LinkedIn',
         ok: counts.cards >= want.items,
         expected: want.items,
         got: counts.cards,

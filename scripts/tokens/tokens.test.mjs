@@ -50,7 +50,7 @@ test.describe('inventory', () => {
         ['Layout', ['base', 'md', 'lg'], 14],
       ],
     );
-    assert.equal(textStyles.length, 32);
+    assert.equal(textStyles.length, 34);
     assert.equal(effectStyles.length, 18);
   });
 
@@ -315,7 +315,7 @@ test.describe('text styles', () => {
   });
 
   test('names follow group/size-weight and are unique', () => {
-    assert.equal(new Set(textStyles.map((s) => s.name)).size, 32);
+    assert.equal(new Set(textStyles.map((s) => s.name)).size, 34);
     assert.deepEqual([...new Set(textStyles.map((s) => s.name.split('/')[0]))].sort(), [
       'body',
       'code',

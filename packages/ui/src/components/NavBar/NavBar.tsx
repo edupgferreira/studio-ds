@@ -70,7 +70,7 @@ export interface NavBarProps {
   menuLanguageLabel?: string;
   /** The id of the current page's MenuItem in `menu`: it is checked. */
   menuSelectedKey?: Key;
-  /** The main action in NavBarMenu: a primary lg Button, at full width, at the bottom. */
+  /** The main action in NavBarMenu: a primary lg Button, at full width, under the language link. */
   menuActions?: ReactNode;
   /** Whether the menu is open: Figma's `menuOpen`. The bar then shows x in place of the menu icon. */
   isMenuOpen?: boolean;

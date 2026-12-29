@@ -3938,12 +3938,35 @@ if (run('NavBar', 'NavBarMenu')) {
         await nav.getByRole('menuitemradio', { name: 'Português' }).getAttribute('hreflang'),
       );
       const act = await dlg.getByRole('button', { name: 'Contact me' }).boundingBox();
+      const linkBox = await langItem.boundingBox();
+      const linkBottom = linkBox.y + linkBox.height;
       t.check(
-        `NavBarMenu ${label}: the main Button is lg (48px), full width and pinned to the bottom`,
-        act.height === 48 && act.width === width - margin * 2 && act.y + act.height === 844 - 32,
-        { h: 48, w: width - margin * 2, bottom: 812 },
-        act,
+        `NavBarMenu ${label}: the main Button is lg (48px), full width and space-7 under the language link`,
+        act.height === 48 && act.width === width - margin * 2 && act.y - linkBottom === 28,
+        { h: 48, w: width - margin * 2, gap: 28 },
+        { ...act, gap: act.y - linkBottom },
       );
+      // A short screen: the whole menu scrolls, with the Button last and space-8 below it.
+      await mp.setViewportSize({ width, height: 400 });
+      const short = await dlg.evaluate((d) => {
+        const before = d.scrollHeight > d.clientHeight;
+        d.scrollTop = d.scrollHeight;
+        const button = [...d.querySelectorAll('button')].find(
+          (x) => x.textContent === 'Contact me',
+        );
+        const r = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        const below = d.getBoundingClientRect().bottom - r.bottom;
+        d.scrollTop = 0;
+        return { scrolls: before, reachable: !!hit && button.contains(hit), below };
+      });
+      t.check(
+        `NavBarMenu ${label}: at 400px tall the menu scrolls, and the Button is reached with space-8 below it`,
+        short.scrolls && short.reachable && Math.abs(short.below - 32) < 1,
+        { scrolls: true, reachable: true, below: 32 },
+        short,
+      );
+      await mp.setViewportSize({ width, height: 844 });
       const topLayer = await mp.evaluate(() => {
         const h = document.querySelector('header');
         const b = document.querySelector('header [aria-expanded="true"]').getBoundingClientRect();

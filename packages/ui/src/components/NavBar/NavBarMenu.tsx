@@ -24,7 +24,7 @@ export interface NavBarMenuProps {
   languageLabel?: string;
   /** The id of the current page's MenuItem. It is checked and gets `aria-current`. */
   selectedKey?: Key;
-  /** The main action: a primary lg Button, at full width, at the bottom. */
+  /** The main action: a primary lg Button, at full width, under the language link. */
   actions?: ReactNode;
 }
 
@@ -123,7 +123,7 @@ export function NavBarMenu({
               </AriaMenu>
             </MenuSizeContext.Provider>
           </nav>
-          {actions && <div className="mt-auto flex flex-col pt-6 *:w-full">{actions}</div>}
+          {actions && <div className="flex flex-col gap-3 pt-7 *:w-full">{actions}</div>}
         </AriaDialog>
       </Modal>
     </ModalOverlay>

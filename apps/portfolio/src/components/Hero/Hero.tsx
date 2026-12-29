@@ -6,9 +6,9 @@ import { HighlightItem } from '../HighlightItem';
 // The "Hero" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-12 pt-12 pb-6">
+    <div className="flex max-w-lg flex-col gap-12">
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             {/* Decorative: the name is written next to it. */}
             <Avatar name="Eduardo Ferreira" src={photo} decorative />

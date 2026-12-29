@@ -30,6 +30,8 @@ function webManifest(): Plugin {
 // The portfolio is served at the root of the Pages site. @studio/ui is imported as source.
 export default defineConfig({
   base: '/',
+  // The Footer's copyright year.
+  define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   // The favicon and app icons come straight from the design system (pnpm icons): no second copy.
   publicDir: '../../packages/ui/src/brand',
   plugins: [react(), tailwindcss(), webManifest()],

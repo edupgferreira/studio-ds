@@ -1,11 +1,13 @@
-import { Button, Divider, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
+import { Button, Logo, Menu, MenuItem, NavBar, NavBarItem, ThemeButton } from '@studio/ui';
 import { useEffect, useState } from 'react';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
-import { Intro } from './components/Intro';
+import { About } from './components/About';
+import { Experience } from './components/Experience';
+import { Footer } from './components/Footer';
 import { Work } from './components/Work';
 
-// The links in the Figma frame. Contact lands on the footer.
+// The links in the Figma frame. Contact lands on the Footer.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const href = (link: string) => `#${link.toLowerCase()}`;
 
@@ -54,34 +56,23 @@ export function App() {
         ))}
       </NavBar>
       {/* Figma: "Portfolio / Home" (node 9:186). Pulled up under the bar, so the glow shows through
-            it at rest. */}
-      <div className="relative -mt-14 pb-16 lg:-mt-16">
+          it at rest. */}
+      <div className="relative -mt-14 lg:-mt-16">
         <HeroBackground />
         {/* The outer space makes up for the bar the page is pulled under. */}
         <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
-          {/* Figma: "Container Page", then the Footer. */}
-          <div className="flex flex-col gap-16 pt-6 lg:pt-16">
-            <main id="main" className="flex flex-col gap-16">
-              <Hero />
-              <Work />
-              <Intro id="experience" title="Experience" spaceAfter>
-                I lead a team of Human Interface designers behind Final Cut Pro, iMovie, and Apple
-                Creator Studio, with earlier chapters at Meta, Pocket, Chegg, and Meebo. I pair
-                craft people feel with impact the business can measure.
-              </Intro>
-              <Intro id="about" title="About" spaceBefore>
-                Brief description of myself to colleagues and potential workers.
-              </Intro>
-            </main>
-            <Divider decorative />
-            <footer id="contact" className="flex flex-col gap-6 pb-12">
-              <h2 className="display-sm-semibold">Footer</h2>
-              <p className="body-md-regular text-neutral-subtle">
-                Brief description of myself to colleagues and potential workers.
-              </p>
-            </footer>
-          </div>
+          {/* Figma: "Container Page". */}
+          <main id="main" className="flex flex-col gap-14 pt-12 pb-20 lg:pt-20">
+            <Hero />
+            <Work />
+            <Experience />
+            <About />
+          </main>
         </div>
+      </div>
+      {/* The frame keeps space-16 under the Footer. */}
+      <div className="pb-16">
+        <Footer />
       </div>
     </>
   );

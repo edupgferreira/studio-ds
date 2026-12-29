@@ -176,10 +176,10 @@ Regenerate whenever the export changes (see "Refreshing the tokens" above), then
 
 # Step 6 result: the Foundations pages
 
-Storybook has a page for each Foundation, in `packages/ui/src/foundations/`: **Colour** (primitives, and the semantic tokens with their Light and Dark values), **Typography** (overview and specs), **Spacing** (spacing, sizing, layout grid, breakpoints, containers), **Radius and border**, **Effects** (shadows and blur), **Motion** (with a live demo) and **Icons** (108 Lucide icons and Pix, with a search). They are drawn from the exported tokens, so a refresh of the export updates them.
+Storybook has a page for each Foundation, in `packages/ui/src/foundations/`: **Colour** (primitives, and the semantic tokens with their Light and Dark values), **Typography** (overview and specs), **Spacing** (spacing, sizing, layout grid, breakpoints, containers), **Radius and border**, **Effects** (shadows and blur), **Motion** (with a live demo) and **Icons** (119 Lucide icons, Pix and LinkedIn, with a search). They are drawn from the exported tokens, so a refresh of the export updates them.
 
 - **Check them:** `pnpm build:ui && pnpm storybook:check` (needs Playwright). It opens every page in Light and Dark and checks the console, the counts, the drawn colours, type and shadows against the export, and axe.
-- **Refreshing the icons:** run `docs/handoff/tokens/figma-export-icons.js` with `use_figma` on the Icons & Media file (`USzxlnwDtPdVNDUKOAE3YL`), save the list as `docs/handoff/tokens/icons.json` and the custom icon as `docs/handoff/icons/pix.svg` (check it with `scripts/tokens/checksum.mjs`), update `Pix.tsx` if the paths changed, then run `pnpm tokens`. `pnpm tokens:check` fails if a Lucide name doesn't exist or the Pix paths differ.
+- **Refreshing the icons:** run `docs/handoff/tokens/figma-export-icons.js` with `use_figma` on the Icons & Media file (`USzxlnwDtPdVNDUKOAE3YL`), save the list as `docs/handoff/tokens/icons.json` and the custom icons as `docs/handoff/icons/pix.svg` and `linkedin.svg` (check them with `scripts/tokens/checksum.mjs`), update `Pix.tsx` if the paths changed, then run `pnpm tokens`. `pnpm tokens:check` fails if a Lucide name doesn't exist or the Pix paths differ.
 - **Docs-only pieces** (`ui.tsx`, the pages, `foundations.css`) are not exported from `@studio/ui`.
 
 ## Still to do in session 1

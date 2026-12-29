@@ -4,7 +4,7 @@
     "file": "Studio DS – Icons & Media",
     "fileKey": "USzxlnwDtPdVNDUKOAE3YL",
     "page": "Icon library",
-    "exportedAt": "2026-12-02"
+    "exportedAt": "2026-12-29"
   },
   "sizes": [
     16,
@@ -41,6 +41,10 @@
     {
       "name": "arrow-right",
       "component": "ArrowRight"
+    },
+    {
+      "name": "arrow-left-right",
+      "component": "ArrowLeftRight"
     },
     {
       "name": "arrow-up",
@@ -117,6 +121,10 @@
     {
       "name": "upload",
       "component": "Upload"
+    },
+    {
+      "name": "share",
+      "component": "Share"
     },
     {
       "name": "share-2",
@@ -399,12 +407,40 @@
       "component": "ShoppingCart"
     },
     {
+      "name": "briefcase",
+      "component": "Briefcase"
+    },
+    {
+      "name": "briefcase-business",
+      "component": "BriefcaseBusiness"
+    },
+    {
+      "name": "briefcase-plus",
+      "component": "BriefcasePlus"
+    },
+    {
+      "name": "target",
+      "component": "Target"
+    },
+    {
+      "name": "gem",
+      "component": "Gem"
+    },
+    {
       "name": "chart-column",
       "component": "ChartColumn"
     },
     {
       "name": "trending-up",
       "component": "TrendingUp"
+    },
+    {
+      "name": "list",
+      "component": "List"
+    },
+    {
+      "name": "layout-grid",
+      "component": "LayoutGrid"
     },
     {
       "name": "map-pin",
@@ -445,6 +481,14 @@
     {
       "name": "clipboard-clock",
       "component": "ClipboardClock"
+    },
+    {
+      "name": "monitor",
+      "component": "Monitor"
+    },
+    {
+      "name": "cpu-ai",
+      "component": "CpuAi"
     }
   ],
   "custom": [
@@ -453,6 +497,12 @@
       "component": "Pix",
       "svg": "docs/handoff/icons/pix.svg",
       "description": "Custom (not in Lucide). Drawn on the 24px grid with a 2px stroke. Developers: export as SVG."
+    },
+    {
+      "name": "linkedin",
+      "component": "Linkedin",
+      "svg": "docs/handoff/icons/linkedin.svg",
+      "description": ""
     }
   ]
 }

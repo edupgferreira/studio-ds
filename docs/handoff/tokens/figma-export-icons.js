@@ -2,9 +2,9 @@
 // Run it with the Figma MCP `use_figma` tool. It never writes to Figma.
 //
 // It lists every 24px icon on the "Icon library" page with its Lucide component name (taken from
-// the description, "Lucide · lucide-react: <CircleDot />"), and exports the custom icon (pix) as SVG.
-// Save the result as docs/handoff/tokens/icons.json (names and components) and the SVG as
-// docs/handoff/icons/pix.svg, then check the SVG with scripts/tokens/checksum.mjs.
+// the description, "Lucide · lucide-react: <CircleDot />"), and exports the custom icons (pix and linkedin) as SVG.
+// Save the result as docs/handoff/tokens/icons.json (names and components) and each SVG as
+// docs/handoff/icons/<name>.svg, then check them with scripts/tokens/checksum.mjs.
 const page = await figma.getNodeByIdAsync('1:32');
 await figma.setCurrentPageAsync(page);
 const icons = page

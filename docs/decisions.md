@@ -944,3 +944,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Use:** the lead text under a display title, such as a hero’s subtitle: two or three lines, once per page. `body-lg-semibold` is for key words inside it. Everything else stays `body-md`.
 - **Not a title style:** `body-lg-semibold` has the same values as `heading-lg-semibold`. Titles use the heading one.
 - **Figma:** Foundations file, text styles `body/lg/lg-regular` and `body/lg/lg-semibold`.
+
+## 095 · NavBarMenu: the main action follows the links
+- **Decision:** the main action sits `space-7` (28px) under the language link, with `space-3` between actions. Any space left stays empty below it, and when the content is taller than the screen the whole menu scrolls, with the Button last and `space-8` below.
+- **Why:** with only a few links, the button pinned to the bottom looked cut off from the menu.
+- **Replaces:** “at the bottom” in decisions 046 and 048.
+- **Figma:** Components file, NavBarMenu (node 2370:455).

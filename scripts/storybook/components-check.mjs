@@ -1993,19 +1993,19 @@ if (run('Tag')) {
         'font-weight',
       ]);
       t.check(
-        `${name}: 24px, radius-xs, 4px padding and gap`,
+        `${name}: 24px, radius-xs, 8px side padding, 4px gap`,
         s.height === '24px' &&
           s['border-top-left-radius'] === (await resolve('border-radius', 'var(--radius-xs)')) &&
-          s['padding-left'] === (await sp(1)) &&
-          s['padding-right'] === (await sp(1)) &&
+          s['padding-left'] === (await sp(2)) &&
+          s['padding-right'] === (await sp(2)) &&
           s['column-gap'] === (await sp(1)),
         'size-md',
         s,
       );
       t.check(
-        `${name}: label 12/16 bold`,
-        s['font-size'] === '12px' && s['line-height'] === '16px' && s['font-weight'] === '700',
-        '12/16 700',
+        `${name}: label 12/16 semibold`,
+        s['font-size'] === '12px' && s['line-height'] === '16px' && s['font-weight'] === '600',
+        '12/16 600',
         [s['font-size'], s['line-height'], s['font-weight']],
       );
       t.check(
@@ -2110,11 +2110,11 @@ if (run('Tag')) {
     );
     const w = await tag.evaluate((e) => e.getBoundingClientRect().width);
     t.check(
-      'Tag not removable: label with 4px padding both sides (the border adds no width)',
+      'Tag not removable: label with 8px padding both sides (the border adds no width)',
       Math.abs(
-        w - (await tag.locator('span').evaluate((e) => e.getBoundingClientRect().width)) - 8,
+        w - (await tag.locator('span').evaluate((e) => e.getBoundingClientRect().width)) - 16,
       ) < 0.5,
-      'label + 8',
+      'label + 16',
       w,
     );
     {
@@ -2123,9 +2123,9 @@ if (run('Tag')) {
       const dw = await dtag.evaluate((e) => e.getBoundingClientRect().width);
       const dl = await dtag.locator('span').evaluate((e) => e.getBoundingClientRect().width);
       t.check(
-        'Tag default (outlined): label + 8px, the border adds no width',
-        Math.abs(dw - dl - 8) < 0.5,
-        'label + 8',
+        'Tag default (outlined): label + 16px, the border adds no width',
+        Math.abs(dw - dl - 16) < 0.5,
+        'label + 16',
         [dw, dl],
       );
     }
@@ -2408,10 +2408,10 @@ if (run('Menu', 'MenuItem', 'MenuSectionHeader', 'MenuMessage')) {
       'font-weight',
     ]);
     t.check(
-      `MenuItem parts (${theme}): the Tag is 24px, new, bold`,
+      `MenuItem parts (${theme}): the Tag is 24px, new, semibold`,
       tag.height === '24px' &&
         tag['background-color'] === (await pcol('Background/Accent/Default')) &&
-        tag['font-weight'] === '700',
+        tag['font-weight'] === '600',
       'new tag',
       tag,
     );
@@ -6730,9 +6730,13 @@ if (run('Select')) {
     t.check(
       `Select multi (${theme}): each choice is a 24px neutral Tag, five of them here, and an empty field is still 40px`,
       (await rows.count()) === 5 &&
+        // Each Tag's label, not only the first.
+        (await rows.evaluateAll((all) =>
+          all.every((e) => getComputedStyle(e).fontWeight === '600'),
+        )) &&
         tc.height === '24px' &&
         tc['font-size'] === '12px' &&
-        tc['font-weight'] === '700' &&
+        tc['font-weight'] === '600' &&
         tc['background-color'] ===
           (await resolve('background-color', `var(${tokenVar('Background/Neutral/Subtle')})`)) &&
         Math.round(boxH) === 40,

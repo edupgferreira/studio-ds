@@ -59,7 +59,7 @@ const meta: Meta<Args> = {
         component: [
           'A compact label for a value, category or status. In a Select with `isMulti`, each selected item is a neutral Tag that is always removable (the ✕ removes that option).',
           '',
-          '**Look.** 24px tall (`size-md`), `radius-xs`, a 12px bold label (`body/xs/xs-bold`) and 16px icons. `default` is outlined; the other eight variants are filled: `neutral`, `new`, `highlight`, `highlight-subtle`, `warning`, `danger`, `success` and `beta`. `iconBefore` adds an icon before the label.',
+          '**Look.** 24px tall (`size-md`), `radius-xs`, 8px side padding (`space-2`), a 12px semibold label (`body/xs/xs-semibold`) and 16px icons. `default` is outlined; the other eight variants are filled: `neutral`, `new`, `highlight`, `highlight-subtle`, `warning`, `danger`, `success` and `beta`. `iconBefore` adds an icon before the label.',
           '',
           '**Removable.** With `onRemove` on the `TagGroup`, every Tag shows a 16px ✕ after the label, and Backspace or Delete removes the focused one. The ✕ is a button named “Remove” plus the Tag’s label.',
           '',

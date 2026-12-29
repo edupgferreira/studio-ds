@@ -113,9 +113,9 @@ const looks = {
   },
 } as const;
 
-// 24px tall (size-md), radius-xs, 12px bold label, 4px padding and gap.
+// 24px tall (size-md), radius-xs, 12px semibold label, 8px side padding, 4px gap.
 const base =
-  'inline-flex h-6 shrink-0 items-center gap-1 rounded-xs px-1 outline-none body-xs-bold';
+  'inline-flex h-6 shrink-0 items-center gap-1 rounded-xs px-2 outline-none body-xs-semibold';
 
 /** A tag that only looks like one, for other components (the Tag in a MenuItem). Not interactive. */
 export function TagBadge({ label, variant = 'new' }: Pick<TagProps, 'label' | 'variant'>) {

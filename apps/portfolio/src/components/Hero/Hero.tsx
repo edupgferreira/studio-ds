@@ -1,14 +1,14 @@
 import { Avatar } from '@studio/ui';
-import { Briefcase, MapPin } from 'lucide-react';
+import { Briefcase, Gem, MapPin } from 'lucide-react';
 import photo from '../../assets/eduardo-ferreira.jpg';
 import { HighlightItem } from '../HighlightItem';
 
 // The "Hero" frame of Portfolio v1 in Figma (node 17:1470).
 export function Hero() {
   return (
-    <div className="flex max-w-lg flex-col gap-12 lg:pt-8">
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3">
+    <div className="flex max-w-lg flex-col gap-12 lg:py-8">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           <div className="flex items-center gap-3">
             {/* Decorative: the name is written next to it. */}
             <Avatar name="Eduardo Ferreira" src={photo} decorative />
@@ -19,17 +19,14 @@ export function Hero() {
             products people find easy to trust
           </h1>
         </div>
-        <p className="body-lg-regular text-neutral-subtle">
+        <p className="body-md-regular text-neutral-subtle">
           7+ years’ experience in large scale SaaS and startups. I take products from discovery to
           launch with data-oriented decisions and attention to detail.
         </p>
       </div>
-      <ul role="list" className="flex flex-wrap gap-x-16 gap-y-6">
-        <HighlightItem
-          icon={Briefcase}
-          label="Recent experience"
-          value="Product Designer @ RD Station · TOTVS"
-        />
+      <ul role="list" className="flex flex-wrap gap-x-14 gap-y-6">
+        <HighlightItem icon={Briefcase} label="Recent experience" value="@ RD Station · TOTVS" />
+        <HighlightItem icon={Gem} label="Sectors" value="Fintech · Conversational · AI" />
         <HighlightItem icon={MapPin} label="Location" value="Fortaleza, Brazil · Remote" />
       </ul>
     </div>

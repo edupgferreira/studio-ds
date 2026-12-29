@@ -1,6 +1,0 @@
-/* Sizes from the Home frame that the spacing classes (steps 0–20) don't reach. */
-
-/* Temporary: the frame's empty room for testing scroll. */
-.scroll-space {
-  height: calc(var(--spacing) * 100);
-}

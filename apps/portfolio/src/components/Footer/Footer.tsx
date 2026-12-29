@@ -11,11 +11,12 @@ const SOCIALS = [
   { name: 'Instagram', href: INSTAGRAM, Icon: Instagram },
 ];
 
-// A link that looks like a tertiary md IconButton: IconButton can't be a link.
+// A link that looks like a subtle, circle md IconButton: IconButton can't be a link.
 const social =
   'relative inline-flex size-10 touch-target cursor-pointer items-center justify-center ' +
-  'rounded-md icon-neutral-subtle outline-none hover-fade data-hovered:bg-neutral-base-hover ' +
-  'data-pressed:bg-neutral-base-hover data-focus-visible:focus-ring-edge';
+  'rounded-full bg-neutral-subtle icon-neutral-subtle outline-none hover-fade ' +
+  'data-hovered:bg-neutral-subtle-hover data-pressed:bg-neutral-subtle-hover ' +
+  'data-focus-visible:focus-ring-edge';
 
 const column = 'flex flex-col items-start gap-2 lg:col-span-3 lg:gap-3';
 const heading = 'body-sm-semibold text-neutral-default';
@@ -54,11 +55,11 @@ function Email() {
 /** The end of every page (Figma: Footer). Full width, lined up with the bar and the content. */
 export function Footer() {
   return (
-    <footer id="contact" className="bg-base">
+    <footer id="contact" className="bg-alt pb-10">
       <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8">
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
-          <div className="flex flex-col gap-4 lg:col-span-6">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-3 lg:col-span-6">
+            <div className="flex items-center gap-3">
               {/* Decorative: the name is written next to it. */}
               <Avatar size="lg" name="Eduardo Ferreira" src={photo} decorative />
               <div>

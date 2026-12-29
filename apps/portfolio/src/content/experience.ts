@@ -17,7 +17,7 @@ export const JOBS: ExperienceRowProps[] = [
     to: '2023',
   },
   {
-    company: 'WeDev Software',
+    company: 'WeDev',
     initials: 'WD',
     jobTitle: 'Product Designer, contract',
     from: '2022',

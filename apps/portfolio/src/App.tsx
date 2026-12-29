@@ -5,7 +5,7 @@ import { HeroBackground } from './components/HeroBackground';
 import { Intro } from './components/Intro';
 import { Work } from './components/Work';
 
-// The links in the Figma frame. Contact has no section yet: it lands below the divider.
+// The links in the Figma frame. Contact lands on the footer.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const href = (link: string) => `#${link.toLowerCase()}`;
 
@@ -53,32 +53,36 @@ export function App() {
           <NavBarItem key={link} href={href(link)} label={link} />
         ))}
       </NavBar>
-      <main id="main">
-        {/* Figma: "Portfolio / Home" (node 9:186). Pulled up under the bar, so the glow shows through
+      {/* Figma: "Portfolio / Home" (node 9:186). Pulled up under the bar, so the glow shows through
             it at rest. */}
-        <div className="relative -mt-14 pb-16 lg:-mt-16">
-          <HeroBackground />
-          {/* The outer space makes up for the bar the page is pulled under. */}
-          <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
-            {/* Figma: "Container Page". */}
-            <div className="flex flex-col gap-8 pt-6 lg:pt-16">
+      <div className="relative -mt-14 pb-16 lg:-mt-16">
+        <HeroBackground />
+        {/* The outer space makes up for the bar the page is pulled under. */}
+        <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
+          {/* Figma: "Container Page", then the Footer. */}
+          <div className="flex flex-col gap-16 pt-6 lg:pt-16">
+            <main id="main" className="flex flex-col gap-16">
               <Hero />
               <Work />
-              <Intro id="experience" title="Experience">
+              <Intro id="experience" title="Experience" spaceAfter>
                 I lead a team of Human Interface designers behind Final Cut Pro, iMovie, and Apple
                 Creator Studio, with earlier chapters at Meta, Pocket, Chegg, and Meebo. I pair
                 craft people feel with impact the business can measure.
               </Intro>
-              <div aria-hidden="true" className="scroll-space" />
-              <Intro id="about" title="About">
+              <Intro id="about" title="About" spaceBefore>
                 Brief description of myself to colleagues and potential workers.
               </Intro>
-              <Divider decorative />
-              <div id="contact" className="scroll-space" />
-            </div>
+            </main>
+            <Divider decorative />
+            <footer id="contact" className="flex flex-col gap-6 pb-12">
+              <h2 className="display-sm-semibold">Footer</h2>
+              <p className="body-md-regular text-neutral-subtle">
+                Brief description of myself to colleagues and potential workers.
+              </p>
+            </footer>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

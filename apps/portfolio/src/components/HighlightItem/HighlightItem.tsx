@@ -1,22 +1,25 @@
 import type { IconComponent } from '@studio/ui';
 
 export interface HighlightItemProps {
-  /** A lucide-react icon. Decorative: the headline carries the meaning. */
-  icon: IconComponent;
+  /** A lucide-react icon. Decorative: the label carries the meaning. Without it, only the text. */
+  icon?: IconComponent;
   /** Names the fact: “Location”. */
-  headline: string;
-  /** The fact itself, in one line. */
-  subtitle: string;
+  label: string;
+  /** The fact itself. */
+  value: string;
 }
 
-/** One key fact in the hero (Figma: Local components, HighlightItem). Put it inside a list. */
-export function HighlightItem({ icon: Icon, headline, subtitle }: HighlightItemProps) {
+/**
+ * One key fact, in the hero or in a case (Figma: Local components, HighlightItem). Put it inside a
+ * list.
+ */
+export function HighlightItem({ icon: Icon, label, value }: HighlightItemProps) {
   return (
     <li className="flex flex-col gap-3">
-      <Icon aria-hidden className="size-5 icon-highlight-default" />
+      {Icon && <Icon aria-hidden className="size-5 icon-highlight-default" />}
       <div className="flex flex-col">
-        <span className="body-md-semibold text-neutral-default">{headline}</span>
-        <span className="body-md-regular text-neutral-subtle">{subtitle}</span>
+        <span className="body-sm-semibold text-neutral-subtlest">{label}</span>
+        <span className="body-md-regular text-neutral-default">{value}</span>
       </div>
     </li>
   );

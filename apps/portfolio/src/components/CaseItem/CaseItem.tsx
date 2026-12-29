@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Check } from 'lucide-react';
-import { Tag, TagGroup } from '@studio/ui';
+import { Tag, TagGroup, type TagProps } from '@studio/ui';
 import { HighlightItem } from '../HighlightItem';
 
 // The tint of an empty cover: the Home frame gives each case its own.
@@ -25,7 +25,7 @@ export interface CaseItemProps {
   points?: string[];
   /** check for results and responsibilities, bullet for plain facts. */
   marker?: 'check' | 'bullet';
-  tags?: string[];
+  tags?: Pick<TagProps, 'label' | 'variant'>[];
   /** One or two md buttons, the main one last. */
   actions?: ReactNode;
   /** A picture, cropped to the cover. Without it, the cover is an empty tile. */
@@ -112,7 +112,7 @@ export function CaseItem({
             <TagGroup aria-label={`${headline}: tags`}>
               {tags.map((tag, index) => (
                 // The placeholders repeat a text, so the place is the id.
-                <Tag key={index} id={index} label={tag} />
+                <Tag key={index} id={index} {...tag} />
               ))}
             </TagGroup>
           )}

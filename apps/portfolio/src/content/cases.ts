@@ -22,7 +22,10 @@ const points = [
   'Decision: the one that mattered most',
   'Result: what changed, with a number if you have one',
 ];
-const tags = ['Label', 'Label'];
+const tags: Case['tags'] = [
+  { label: 'Label', variant: 'highlight-subtle' },
+  { label: 'Label', variant: 'neutral' },
+];
 
 export const CASES: Case[] = [
   {

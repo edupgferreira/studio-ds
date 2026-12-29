@@ -58,11 +58,11 @@ export function Footer() {
       <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8">
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
           <div className="flex flex-col gap-4 lg:col-span-6">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               {/* Decorative: the name is written next to it. */}
-              <Avatar name="Eduardo Ferreira" src={photo} decorative />
+              <Avatar size="lg" name="Eduardo Ferreira" src={photo} decorative />
               <div>
-                <p className="body-sm-semibold text-neutral-default">Eduardo Ferreira</p>
+                <p className="body-md-bold text-neutral-default">Eduardo Ferreira</p>
                 <p className="body-sm-regular text-neutral-subtle">Product Designer</p>
               </div>
             </div>

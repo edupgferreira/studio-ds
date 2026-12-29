@@ -957,3 +957,9 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Code:** `Linkedin` and `Instagram` from `@studio/ui`, with `size` and `color`. Their paths come from the Figma SVG exports.
 - **Credit:** the LinkedIn letters come from Tabler Icons (MIT).
 - **Figma:** Icons & Media file, `linkedin` (node 106:207) and `instagram` (node 163:188).
+
+## 097 · Tag: semibold label and 8px side padding
+- **Decision:** the Tag's label is `body/xs/xs-semibold` (was `xs-bold`) and it has `space-2` (8px) on each side (was `space-1`). Height, gap and radius are unchanged.
+- **Why:** a lighter label with more room around it, so Tags are easier to read and compete less with the text beside them.
+- **Applies to:** every Tag, including those in Select and MenuItem.
+- **Figma:** Components file, Tag (node 2127:16740).

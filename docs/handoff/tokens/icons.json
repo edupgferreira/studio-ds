@@ -502,7 +502,13 @@
       "name": "linkedin",
       "component": "Linkedin",
       "svg": "docs/handoff/icons/linkedin.svg",
-      "description": ""
+      "description": "Custom (not in Lucide). The LinkedIn mark, outlined with a 2px stroke in the same 20px frame as instagram. Letters from Tabler Icons (MIT). Developers: export as SVG."
+    },
+    {
+      "name": "instagram",
+      "component": "Instagram",
+      "svg": "docs/handoff/icons/instagram.svg",
+      "description": "Custom (not in Lucide). The Instagram mark, drawn on the 24px grid with a 2px stroke. Developers: export as SVG."
     }
   ]
 }

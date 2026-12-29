@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CircleCheck } from 'lucide-react';
+import { Instagram } from '../icons/Instagram';
 import { Linkedin } from '../icons/Linkedin';
 import { Pix } from '../icons/Pix';
 import { icons } from './data';
@@ -66,6 +67,7 @@ function Colours() {
 const CUSTOM = [
   { name: 'pix', component: 'Pix', Icon: Pix },
   { name: 'linkedin', component: 'Linkedin', Icon: Linkedin },
+  { name: 'instagram', component: 'Instagram', Icon: Instagram },
 ];
 
 function Library() {
@@ -125,7 +127,7 @@ export function IconsPage() {
     <Page
       group="Icons"
       title="Library"
-      intro="Lucide, with two custom icons, Pix and LinkedIn. The same names are in the Figma icon library."
+      intro="Lucide, with three custom icons, Pix, LinkedIn and Instagram. The same names are in the Figma icon library."
     >
       <Sizes />
       <Colours />

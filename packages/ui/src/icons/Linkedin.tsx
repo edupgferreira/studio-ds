@@ -1,8 +1,10 @@
 import type { SVGProps } from 'react';
 
-// The LinkedIn mark (Custom / Brands in the Figma Icons & Media library, not in Lucide): a filled
-// rounded square with the "in" cut out, on the same 24px grid as a lucide-react icon. It takes
-// `size` and `color` like one, and is decorative unless it is labelled.
+// The LinkedIn mark (Custom / Brands in the Figma Icons & Media library, not in Lucide): an
+// outlined rounded square around "in", in the 20px frame with the 2px stroke that every social
+// icon shares (decision 096). The letters come from Tabler Icons (MIT). It takes `size` and
+// `color` like a lucide-react icon, and is decorative unless it is labelled. The paths are the
+// SVG exported from Figma (docs/handoff/icons/linkedin.svg); a test keeps them equal.
 export interface LinkedinProps extends Omit<SVGProps<SVGSVGElement>, 'color' | 'width' | 'height'> {
   size?: number | string;
   color?: string;
@@ -21,9 +23,21 @@ export function Linkedin({ size = 24, color = 'currentColor', ...props }: Linked
       {...props}
     >
       <path
-        transform="translate(2 2)"
-        fillRule="nonzero"
-        d="M 0 1.4325 C 0 0.64125 0.6575 0 1.46875 0 L 18.53125 0 C 19.3425 0 20 0.64125 20 1.4325 L 20 18.5675 C 20 19.35875 19.3425 20 18.53125 20 L 1.46875 20 C 0.6575 20 0 19.35875 0 18.5675 L 0 1.4325 Z M 6.17875 16.7425 L 6.17875 7.71125 L 3.1775 7.71125 L 3.1775 16.7425 L 6.17875 16.7425 Z M 4.67875 6.4775 C 5.725 6.4775 6.37625 5.785 6.37625 4.9175 C 6.3575 4.03125 5.72625 3.3575 4.69875 3.3575 C 3.67125 3.3575 3 4.0325 3 4.9175 C 3 5.785 3.65125 6.4775 4.65875 6.4775 L 4.67875 6.4775 Z M 10.81375 16.7425 L 10.81375 11.69875 C 10.81375 11.42875 10.83375 11.15875 10.91375 10.96625 C 11.13 10.4275 11.62375 9.86875 12.45375 9.86875 C 13.54 9.86875 13.97375 10.69625 13.97375 11.91125 L 13.97375 16.7425 L 16.975 16.7425 L 16.975 11.5625 C 16.975 8.7875 15.495 7.4975 13.52 7.4975 C 11.9275 7.4975 11.21375 8.3725 10.81375 8.98875 L 10.81375 9.02 L 10.79375 9.02 L 10.81375 8.98875 L 10.81375 7.71125 L 7.81375 7.71125 C 7.85125 8.55875 7.81375 16.7425 7.81375 16.7425 L 10.81375 16.7425 Z"
+        d="M8 10C8.55228 10 9 10.4477 9 11V16C9 16.5523 8.55228 17 8 17C7.44772 17 7 16.5523 7 16V11C7 10.4477 7.44772 10 8 10Z"
+        fill={color}
+      />
+      <path
+        d="M14 10C14.7957 10 15.5585 10.3163 16.1211 10.8789C16.6837 11.4415 17 12.2043 17 13V16C17 16.5523 16.5523 17 16 17C15.4477 17 15 16.5523 15 16V13C15 12.7348 14.8946 12.4805 14.707 12.293C14.5195 12.1054 14.2652 12 14 12C13.7348 12 13.4805 12.1054 13.293 12.293C13.1054 12.4805 13 12.7348 13 13V16C13 16.5523 12.5523 17 12 17C11.4477 17 11 16.5523 11 16V11C11 10.4477 11.4477 10 12 10C12.2774 10 12.5278 10.1135 12.709 10.2959C13.1088 10.1049 13.5484 10 14 10Z"
+        fill={color}
+      />
+      <path
+        d="M8 7C8.55228 7 9 7.44772 9 8V8.00977C9 8.56205 8.55228 9.00977 8 9.00977C7.44772 9.00977 7 8.56205 7 8.00977V8C7 7.44772 7.44772 7 8 7Z"
+        fill={color}
+      />
+      <path
+        d="M16 2C19.3137 2 22 4.68629 22 8V16C22 19.3137 19.3137 22 16 22H8C4.68629 22 2 19.3137 2 16V8C2 4.68629 4.68629 2 8 2H16ZM8 4C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4H8Z"
+        fillRule="evenodd"
+        clipRule="evenodd"
         fill={color}
       />
     </svg>

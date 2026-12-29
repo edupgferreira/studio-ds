@@ -950,3 +950,10 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** with only a few links, the button pinned to the bottom looked cut off from the menu.
 - **Replaces:** “at the bottom” in decisions 046 and 048.
 - **Figma:** Components file, NavBarMenu (node 2370:455).
+
+## 096 · Social icons are outlined
+- **Decision:** every social network icon is outlined: a 20px frame on the 24px grid with a 2px stroke. A network added later follows the same style. LinkedIn is redrawn from a filled square to an outlined one, and Instagram is added.
+- **Why:** all networks share one style, which also matches Lucide's line icons next to them.
+- **Code:** `Linkedin` and `Instagram` from `@studio/ui`, with `size` and `color`. Their paths come from the Figma SVG exports.
+- **Credit:** the LinkedIn letters come from Tabler Icons (MIT).
+- **Figma:** Icons & Media file, `linkedin` (node 106:207) and `instagram` (node 163:188).

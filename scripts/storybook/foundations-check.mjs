@@ -223,7 +223,7 @@ for (const id of STORIES) {
       });
     if (id === 'foundations-icons--library')
       checks.push({
-        what: 'every icon is listed, including Pix and LinkedIn',
+        what: 'every icon is listed, including Pix, LinkedIn and Instagram',
         ok: counts.cards >= want.items,
         expected: want.items,
         got: counts.cards,

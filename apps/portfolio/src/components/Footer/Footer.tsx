@@ -55,8 +55,8 @@ function Email() {
 /** The end of every page (Figma: Footer). Full width, lined up with the bar and the content. */
 export function Footer() {
   return (
-    <footer id="contact" className="bg-alt pb-10">
-      <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8">
+    <footer id="contact" className="scroll-mt-14 lg:scroll-mt-16 bg-alt pb-10">
+      <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8 lg:py-12">
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
           <div className="flex flex-col gap-4 lg:col-span-6">
             <div className="flex items-center gap-3">

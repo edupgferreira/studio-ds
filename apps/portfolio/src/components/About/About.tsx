@@ -7,10 +7,10 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="flex flex-col gap-6 lg:grid lg:grid-cols-12"
+      className="flex scroll-mt-14 lg:scroll-mt-16 flex-col gap-6 py-6 lg:grid lg:grid-cols-12"
     >
       <div className="flex flex-col gap-6 lg:col-span-7">
-        <div>
+        <div className="flex flex-col gap-1">
           <p className="body-sm-semibold text-neutral-subtlest">About me</p>
           <h2 id="about-title" className="display-sm-semibold">
             My unique approach

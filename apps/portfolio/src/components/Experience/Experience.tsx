@@ -6,7 +6,11 @@ import { ExperienceRow } from '../ExperienceRow';
 // The "Experience" frame in Figma (node 79:12384).
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-6">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="flex scroll-mt-14 lg:scroll-mt-16 flex-col gap-6"
+    >
       <h2 id="experience-title" className="display-sm-semibold">
         Experience
       </h2>

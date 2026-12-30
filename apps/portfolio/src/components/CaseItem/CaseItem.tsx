@@ -19,7 +19,7 @@ export interface CaseItemProps {
   headline: string;
   /** One or two sentences: the problem, who had it and why it mattered. */
   subtitle?: string;
-  /** Short facts, three across, above the points: My role, Built for. */
+  /** Short facts in equal columns, three at most, above the points: My role, Built for. */
   facts?: { label: string; value: string }[];
   /** Three at most, in this order: role, key decision, result. */
   points?: string[];
@@ -81,7 +81,7 @@ export function CaseItem({
             <div className="flex flex-col gap-3">
               {facts.length > 0 && (
                 // role="list": Safari drops the list role when the markers are removed.
-                <ul role="list" className="grid grid-cols-3 gap-6">
+                <ul role="list" className="grid auto-cols-fr grid-flow-col gap-4">
                   {facts.map((fact) => (
                     <HighlightItem key={fact.label} {...fact} />
                   ))}

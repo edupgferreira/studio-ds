@@ -58,7 +58,7 @@ export function Footer() {
     <footer id="contact" className="bg-alt pb-10">
       <div className="max-w-page mx-auto flex flex-col gap-10 px-4 py-10 md:px-8">
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
-          <div className="flex flex-col gap-3 lg:col-span-6">
+          <div className="flex flex-col gap-4 lg:col-span-6">
             <div className="flex items-center gap-3">
               {/* Decorative: the name is written next to it. */}
               <Avatar size="lg" name="Eduardo Ferreira" src={photo} decorative />

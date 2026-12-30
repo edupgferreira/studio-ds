@@ -35,7 +35,6 @@ export const CASES: Case[] = [
     facts: [
       { label: 'My role', value: 'Product Designer' },
       { label: 'Built for', value: 'Sales teams' },
-      { label: 'Delivery', value: 'Two releases' },
     ],
     points,
     tags,

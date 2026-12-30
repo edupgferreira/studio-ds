@@ -95,8 +95,12 @@ export function useCurrentSection(ids: readonly string[]): string | null {
     const onScrollEnd = () => {
       if (target && hasArrived()) settle();
     };
+    let hasTakenOver = false;
+    let isGone = false;
+
     // The reader takes over: follow the page again.
     const takeOver = () => {
+      hasTakenOver = true;
       held = null;
       if (!target) return;
       stopWaiting();
@@ -112,6 +116,7 @@ export function useCurrentSection(ids: readonly string[]): string | null {
       if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== '_self')) return;
       const id = hashOnThisPage(link);
       if (id === null) return;
+      hasTakenOver = true;
       if (order.includes(id)) wait(id);
       else takeOver();
     };
@@ -121,12 +126,30 @@ export function useCurrentSection(ids: readonly string[]): string | null {
       if (order.includes(id) && target !== id && held?.id !== id) wait(id);
     };
 
-    // A page loaded with a section in its address. A page rendered by script may not have had the
-    // section there for the browser to scroll to.
+    // A page loaded with a section in its address. The browser may scroll there too early: before
+    // a page rendered by script has the section, or before the web fonts have set its height. So the
+    // section is lined up again once both are in, unless the reader has moved by then. A reload or a
+    // step back keeps the place the browser restores.
     const loaded = decodeURIComponent(window.location.hash.slice(1));
+    const [entry] = window.performance.getEntriesByType('navigation');
+    const kind = (entry as PerformanceNavigationTiming | undefined)?.type;
+    const align = () => {
+      const section = document.getElementById(loaded);
+      if (isGone || hasTakenOver || !section) return;
+      wait(loaded);
+      section.scrollIntoView({ behavior: 'instant' });
+    };
+    const whenLoaded = () => {
+      // Reading a height lays the page out, which asks for the fonts it needs.
+      void document.body.offsetHeight;
+      void document.fonts.ready.then(align);
+    };
     if (order.includes(loaded)) {
       wait(loaded);
-      if (window.scrollY === 0) document.getElementById(loaded)?.scrollIntoView();
+      if (kind !== 'reload' && kind !== 'back_forward') {
+        if (document.readyState === 'complete') whenLoaded();
+        else window.addEventListener('load', whenLoaded, { once: true });
+      }
     } else follow();
 
     // Capture: before the browser starts to scroll, and even if something stops the event.
@@ -139,6 +162,8 @@ export function useCurrentSection(ids: readonly string[]): string | null {
     window.addEventListener('hashchange', onHashChange);
     window.addEventListener('resize', onScroll);
     return () => {
+      isGone = true;
+      window.removeEventListener('load', whenLoaded);
       window.clearTimeout(timer);
       document.removeEventListener('click', onClick, true);
       window.removeEventListener('scroll', onScroll);

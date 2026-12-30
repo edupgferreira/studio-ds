@@ -1532,12 +1532,12 @@ if (run('NavBarItem')) {
       const s = await css(sel, ['background-color', 'color', 'font-weight', 'height']);
       const sb = await bar(sel);
       t.check(
-        `${name}: selected has no fill, Text/Neutral/Default, aria-current`,
+        `${name}: selected has no fill, Text/Neutral/Default, aria-current=location (a section)`,
         s['background-color'] === 'rgba(0, 0, 0, 0)' &&
           s.color === (await fg('Text/Neutral/Default')) &&
           s['font-weight'] === '600' &&
           s.height === `${z.h}px` &&
-          (await sel.getAttribute('aria-current')) === 'page' &&
+          (await sel.getAttribute('aria-current')) === 'location' &&
           (await rest.getAttribute('aria-current')) === null,
         'no fill, Text/Neutral/Default',
         [s, await sel.getAttribute('aria-current')],
@@ -1698,16 +1698,15 @@ if (run('NavBarItem')) {
     const nav = page.getByRole('navigation', { name: 'Main' });
     const items = nav.getByRole('link');
     t.check(
-      'NavBarItem in a nav: Work is current',
-      (await items.nth(0).getAttribute('aria-current')) === 'page' &&
-        (await nav.locator('[aria-current]').count()) === 1,
-      'Work',
+      'NavBarItem in a nav: nothing is selected at first',
+      (await nav.locator('[aria-current]').count()) === 0,
+      0,
       await nav.locator('[aria-current]').count(),
     );
     await items.nth(2).click();
     t.check(
-      'NavBarItem in a nav: pressing another item moves aria-current',
-      (await items.nth(2).getAttribute('aria-current')) === 'page' &&
+      'NavBarItem in a nav: pressing an item selects it (aria-current=location)',
+      (await items.nth(2).getAttribute('aria-current')) === 'location' &&
         (await nav.locator('[aria-current]').count()) === 1,
       'Writing',
       await nav.locator('[aria-current]').count(),
@@ -3387,11 +3386,29 @@ if (run('NavBar', 'NavBarMenu')) {
       gaps,
     );
     t.check(
-      `NavBar lg (${theme}): the current link has aria-current=page`,
-      (await nav.getByRole('link', { name: 'Work' }).getAttribute('aria-current')) === 'page',
-      'page',
-      await nav.getByRole('link', { name: 'Work' }).getAttribute('aria-current'),
+      `NavBar lg (${theme}): no link is selected by default`,
+      (await nav.locator('[aria-current]').count()) === 0,
+      0,
+      await nav.locator('[aria-current]').count(),
     );
+    {
+      const sel = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground&args=menuSelectedKey:Work',
+        theme,
+        { width: 1440, height: 400 },
+      );
+      const work = sel.page.getByRole('link', { name: 'Work' });
+      t.check(
+        `NavBar lg (${theme}): the selected section link has aria-current=location, and only it`,
+        (await work.getAttribute('aria-current')) === 'location' &&
+          (await sel.page.locator('header [aria-current]').count()) === 1,
+        'location',
+        await work.getAttribute('aria-current'),
+      );
+      await sel.context.close();
+    }
     const act = await lg.page.getByRole('button', { name: 'Contact me' }).evaluate((e) => {
       const row = e.parentElement;
       return { gap: getComputedStyle(row).columnGap, right: row.getBoundingClientRect().right };
@@ -3769,10 +3786,13 @@ if (run('NavBar', 'NavBarMenu')) {
       ['phone', 390, 16],
       ['tablet', 768, 32],
     ]) {
-      const m = await openStory(browser, origin, 'components-navbar--playground', 'light', {
-        width,
-        height: 844,
-      });
+      const m = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground&args=menuSelectedKey:Work',
+        'light',
+        { width, height: 844 },
+      );
       const mp = m.page;
       const mres = resolver(mp);
       const px = (n) => mres('padding-left', `calc(var(--spacing) * ${n})`);
@@ -3887,17 +3907,17 @@ if (run('NavBar', 'NavBarMenu')) {
         '8px (20px around the Divider)',
         [headGap, gapsBetween],
       );
-      const firstFocused = await items.first().evaluate((e) => e === document.activeElement);
+      const onMenu = await mp.evaluate(() => document.activeElement?.getAttribute('role'));
       t.check(
-        `NavBarMenu ${label}: focus goes to the first link`,
-        firstFocused,
-        true,
-        firstFocused,
+        `NavBarMenu ${label}: opened with a click, focus is on the menu itself`,
+        onMenu === 'menu',
+        'menu',
+        onMenu,
       );
       t.check(
-        `NavBarMenu ${label}: the current page is checked and has aria-current=page`,
+        `NavBarMenu ${label}: the selected section is checked and has aria-current=location`,
         (await items.first().getAttribute('aria-checked')) === 'true' &&
-          (await items.first().getAttribute('aria-current')) === 'page' &&
+          (await items.first().getAttribute('aria-current')) === 'location' &&
           (await items.nth(1).getAttribute('aria-current')) === null,
         'Work current',
         [
@@ -4023,6 +4043,260 @@ if (run('NavBar', 'NavBarMenu')) {
       t.check(`NavBarMenu ${label}: it closes when the viewport reaches lg`, true, true, true);
       await m.context.close();
     }
+    // Where focus lands when nothing is selected: a tap, a click and the keyboard.
+    {
+      const story = 'components-navbar--playground';
+      const size = { width: 390, height: 844 };
+      const focused = (page) =>
+        page.evaluate(() => ({
+          role: document.activeElement?.getAttribute('role'),
+          text: document.activeElement?.textContent,
+          filled: [...document.querySelectorAll('[role="dialog"] [role^="menuitem"]')].filter(
+            (e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)',
+          ).length,
+        }));
+      const open = async (how) => {
+        const m = await openStory(browser, origin, story, 'light', size, { hasTouch: true });
+        const button = m.page.getByRole('button', { name: 'Open menu', exact: true });
+        if (how === 'tap') await button.tap();
+        else {
+          await button.focus();
+          await m.page.keyboard.press(how);
+        }
+        await m.page.getByRole('dialog').waitFor();
+        await m.page.waitForTimeout(400);
+        return m;
+      };
+      {
+        const m = await open('tap');
+        const at = await focused(m.page);
+        t.check(
+          'NavBarMenu: a tap focuses the menu itself, with nothing selected, filled or aria-current',
+          at.role === 'menu' &&
+            at.filled === 0 &&
+            (await m.page.locator('[role="dialog"] [aria-current]').count()) === 0 &&
+            (await m.page.locator('[role="dialog"] [aria-checked="true"]').count()) === 0,
+          { role: 'menu', filled: 0 },
+          at,
+        );
+        await m.page.keyboard.press('ArrowDown');
+        const next = await focused(m.page);
+        t.check(
+          'NavBarMenu: from the menu itself, Arrow Down goes to the first link',
+          next.text === 'Work',
+          'Work',
+          next,
+        );
+        await m.context.close();
+      }
+      for (const key of ['Enter', 'Space']) {
+        const m = await open(key);
+        const at = await focused(m.page);
+        t.check(
+          `NavBarMenu: opened with ${key}, focus goes to the first link`,
+          at.text === 'Work' && at.role === 'menuitemradio',
+          'Work',
+          at,
+        );
+        await m.context.close();
+      }
+      {
+        const m = await openStory(
+          browser,
+          origin,
+          `${story}&args=menuSelectedKey:About`,
+          'light',
+          size,
+        );
+        await m.page.getByRole('button', { name: 'Open menu', exact: true }).focus();
+        await m.page.keyboard.press('Enter');
+        await m.page.waitForTimeout(400);
+        const at = await focused(m.page);
+        t.check(
+          'NavBarMenu: opened with the keyboard, focus goes to the selected link',
+          at.text === 'About',
+          'About',
+          at,
+        );
+        await m.context.close();
+      }
+    }
+
+    // useCurrentSection, in the Sections story: the selected link follows the page.
+    {
+      const story = 'components-navbar--sections';
+      const settle = (page) => page.waitForTimeout(1500);
+      const current = (page) =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('header [aria-current]')]
+            .filter((e) => e.getClientRects().length)
+            .map((e) => `${e.textContent} ${e.getAttribute('aria-current')}`)
+            .join(),
+        );
+      const top = (page, id) =>
+        page.evaluate((x) => document.getElementById(x).getBoundingClientRect().top, id);
+      const m = await openStory(browser, origin, story, 'light', { width: 1280, height: 800 });
+      const page = m.page;
+      const link = (name) => page.locator('header').getByRole('link', { name, exact: true });
+      // Every value the selection takes, in order.
+      await page.evaluate(() => {
+        window.seen = [];
+        new MutationObserver(() => {
+          const now = document.querySelector('header [aria-current]')?.textContent ?? 'none';
+          if (window.seen.at(-1) !== now) window.seen.push(now);
+        }).observe(document.querySelector('header'), {
+          subtree: true,
+          attributeFilter: ['aria-current'],
+        });
+      });
+      const seen = () => page.evaluate(() => window.seen.splice(0));
+      t.check('NavBar Sections: nothing is selected at the top', !(await current(page)), '', '');
+      for (const [name, id] of [
+        ['Experience', 'experience'],
+        ['About', 'about'],
+        ['Work', 'work'],
+      ]) {
+        await link(name).click();
+        await page.waitForTimeout(100);
+        const onTheWay = Math.abs((await top(page, id)) - 64) > 1;
+        await settle(page);
+        const values = await seen();
+        t.check(
+          `NavBar Sections: pressing ${name} scrolls smoothly and selects it once, on arrival`,
+          onTheWay &&
+            values.join() === name &&
+            Math.abs((await top(page, id)) - 64) <= 1 &&
+            (await current(page)) === `${name} location` &&
+            page.url().endsWith(`#${id}`),
+          { values: [name], top: 64 },
+          { onTheWay, values, top: await top(page, id) },
+        );
+      }
+      await page.mouse.wheel(0, 200);
+      await settle(page);
+      await link('Work').click();
+      await settle(page);
+      t.check(
+        'NavBar Sections: pressing the link of the section you are in goes back to its top',
+        (await current(page)) === 'Work location' && Math.abs((await top(page, 'work')) - 64) <= 1,
+        'Work',
+        [await current(page), await top(page, 'work')],
+      );
+      const before = await page.evaluate(() => [location.href, history.length]);
+      const scrollTo = async (id) => {
+        await page.evaluate((x) => {
+          const y =
+            x === 'bottom'
+              ? document.documentElement.scrollHeight
+              : x
+                ? document.getElementById(x).getBoundingClientRect().top + scrollY - 64
+                : 0;
+          window.scrollTo({ top: y, behavior: 'instant' });
+        }, id);
+        await page.waitForTimeout(400);
+        return current(page);
+      };
+      const byHand = [];
+      for (const id of ['about', 'experience', null, 'bottom']) byHand.push(await scrollTo(id));
+      t.check(
+        'NavBar Sections: scrolling by hand moves the selection, clears it at the top and selects the last section at the bottom',
+        byHand.join('|') === 'About location|Experience location||Contact location' &&
+          (await top(page, 'contact')) > 65,
+        'About, Experience, none, Contact',
+        byHand,
+      );
+      const after = await page.evaluate(() => [location.href, history.length]);
+      t.check(
+        'NavBar Sections: following the scroll leaves the address and the history alone',
+        before.join() === after.join(),
+        before,
+        after,
+      );
+      await scrollTo(null);
+      await link('Contact').click();
+      await settle(page);
+      t.check(
+        'NavBar Sections: a pressed section too short to reach the bar is selected on arrival',
+        (await current(page)) === 'Contact location',
+        'Contact',
+        await current(page),
+      );
+      await scrollTo(null);
+      await seen();
+      await link('About').click();
+      await page.waitForTimeout(100);
+      // A simulated wheel doesn't stop the browser's smooth scroll, so what shows that the reader
+      // has taken over is the selection following the sections on the way again.
+      await page.mouse.wheel(0, -10);
+      await settle(page);
+      const followed = await seen();
+      t.check(
+        'NavBar Sections: scrolling during a link’s scroll hands the selection back to the page',
+        followed.includes('Experience') && followed.at(-1) === 'About',
+        ['…', 'Experience', 'About'],
+        followed,
+      );
+      await page.goto(`${page.url().split('#')[0]}#experience`);
+      await page.reload();
+      await page.waitForSelector('#experience');
+      await settle(page);
+      t.check(
+        'NavBar Sections: a page loaded with a hash shows and selects that section',
+        (await current(page)) === 'Experience location' &&
+          Math.abs((await top(page, 'experience')) - 64) <= 1,
+        'Experience',
+        [await current(page), await top(page, 'experience')],
+      );
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await link('About').click();
+      await page.waitForTimeout(60);
+      t.check(
+        'NavBar Sections: with reduced motion the page jumps',
+        Math.abs((await top(page, 'about')) - 64) <= 1,
+        64,
+        await top(page, 'about'),
+      );
+      await m.context.close();
+
+      // Phone: the menu shows the current section, closes on a choice, and then the page scrolls.
+      const ph = await openStory(browser, origin, story, 'light', { width: 390, height: 844 });
+      const p = ph.page;
+      const openBtn = p.getByRole('button', { name: 'Open menu', exact: true });
+      const dlg = p.getByRole('dialog', { name: 'Menu' });
+      const openMenu = async () => {
+        await openBtn.click();
+        await dlg.waitFor();
+        await p.waitForTimeout(400);
+        return dlg.evaluate((d) =>
+          [...d.querySelectorAll('[aria-current]')]
+            .map((e) => `${e.textContent} ${e.getAttribute('aria-current')}`)
+            .join(),
+        );
+      };
+      const atTop = await openMenu();
+      await dlg.getByRole('menuitemradio', { name: 'Work' }).click();
+      await settle(p);
+      const atWork = await p.evaluate(() => ({
+        focus: document.activeElement?.getAttribute('aria-label'),
+        top: document.getElementById('work').getBoundingClientRect().top,
+        dialogs: document.querySelectorAll('[role="dialog"]').length,
+      }));
+      const shown = await openMenu();
+      t.check(
+        'NavBar Sections phone: choosing a link closes the menu, scrolls to the section and returns focus to the button',
+        atWork.dialogs === 0 && Math.abs(atWork.top - 56) <= 1 && atWork.focus === 'Open menu',
+        { dialogs: 0, top: 56, focus: 'Open menu' },
+        atWork,
+      );
+      t.check(
+        'NavBar Sections phone: the menu shows nothing at the top, then the current section',
+        atTop === '' && shown === 'Work location',
+        ['', 'Work location'],
+        [atTop, shown],
+      );
+      await ph.context.close();
+    }
+
     // The language Button at size md (40px); size sm is checked with the other controls above.
     const lang = await openStory(
       browser,

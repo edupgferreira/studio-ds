@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
 import {
   Dialog as AriaDialog,
   Menu as AriaMenu,
   MenuSection,
+  MenuStateContext,
   Modal,
   ModalOverlay,
   type Key,
@@ -22,7 +23,9 @@ export interface NavBarMenuProps {
   title?: string;
   /** The name of the language section, for screen readers. */
   languageLabel?: string;
-  /** The id of the current page's MenuItem. It is checked and gets `aria-current`. */
+  /** Opened with the keyboard: focus goes to the selected link, or the first one. */
+  isKeyboardOpen: boolean;
+  /** The id of the current page's or section's MenuItem. It is checked and gets `aria-current`. */
   selectedKey?: Key;
   /** The main action: a primary lg Button, at full width, under the language link. */
   actions?: ReactNode;
@@ -45,6 +48,18 @@ const slide =
 // bottom. It scrolls when the links are taller than the screen.
 const dialog = 'flex min-h-0 w-full flex-col overflow-y-auto px-4 pt-6 pb-8 outline-none md:px-8';
 
+// After a tap or click, focus goes to the menu itself, so no row looks highlighted. The arrow keys
+// work from there. The state is marked focused first: otherwise React Aria moves on to an item.
+function FocusMenu({ menuRef }: { menuRef: RefObject<HTMLDivElement | null> }) {
+  const state = useContext(MenuStateContext);
+  useEffect(() => {
+    state?.selectionManager.setFocused(true);
+    menuRef.current?.focus({ preventScroll: true });
+    // Once, as the menu opens.
+  }, []);
+  return null;
+}
+
 /**
  * The full-page menu the NavBar's menu button opens below lg. Internal: the NavBar renders it, and
  * it is not exported from the package. React Aria's Modal and Dialog (named by the visible title) around a
@@ -60,12 +75,13 @@ export function NavBarMenu({
   languageLabel = 'Language',
   selectedKey,
   actions,
+  isKeyboardOpen,
 }: NavBarMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const fallbackId = useId();
   // React Aria doesn't pass aria-current to a MenuItem, so the checked link is marked here: the
-  // current page, as in the bar.
+  // current page or section, as in the bar.
   useEffect(() => {
     if (!isOpen) return;
     const mark = () => {
@@ -73,7 +89,9 @@ export function NavBarMenu({
       const header = menuRef.current?.querySelector('header');
       if (header?.id) dialogRef.current?.setAttribute('aria-labelledby', header.id);
       menuRef.current?.querySelectorAll<HTMLElement>('a[role^="menuitem"]').forEach((item) => {
-        if (item.getAttribute('aria-checked') === 'true') item.setAttribute('aria-current', 'page');
+        const isSection = item.getAttribute('href')?.includes('#');
+        if (item.getAttribute('aria-checked') === 'true')
+          item.setAttribute('aria-current', isSection ? 'location' : 'page');
         else item.removeAttribute('aria-current');
         // The language link: React Aria doesn't render hreflang, so it is set here, with lang.
         const language = item.dataset.hreflang;
@@ -101,7 +119,8 @@ export function NavBarMenu({
               <AriaMenu
                 ref={menuRef}
                 aria-label="Main"
-                autoFocus="first"
+                // With nothing selected, `true` would focus the menu itself: not what a keyboard wants.
+                autoFocus={isKeyboardOpen ? (selectedKey === undefined ? 'first' : true) : false}
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={selectedKey === undefined ? [] : [selectedKey]}
@@ -112,6 +131,7 @@ export function NavBarMenu({
                   <MenuSectionHeader label={title} />
                   {children}
                 </MenuSection>
+                {!isKeyboardOpen && <FocusMenu menuRef={menuRef} />}
                 {language && (
                   <>
                     <Divider />

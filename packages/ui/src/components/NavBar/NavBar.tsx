@@ -68,7 +68,7 @@ export interface NavBarProps {
   menuTitle?: string;
   /** The name of the language section in NavBarMenu, for screen readers. Default “Language”. */
   menuLanguageLabel?: string;
-  /** The id of the current page's MenuItem in `menu`: it is checked. */
+  /** The id of the current page's or section's MenuItem in `menu`: it is checked. Leave it out when there is none. */
   menuSelectedKey?: Key;
   /** The main action in NavBarMenu: a primary lg Button, at full width, under the language link. */
   menuActions?: ReactNode;
@@ -161,6 +161,8 @@ export function NavBar({
   const isDense = isScrolled ?? scrolled;
   const [innerOpen, setInnerOpen] = useState(defaultMenuOpen);
   const fromLg = useFromLg();
+  // How the menu button was pressed decides where focus lands in the menu.
+  const [isKeyboardOpen, setKeyboardOpen] = useState(false);
   const open = !fromLg && (isMenuOpen ?? innerOpen);
   const setOpen = (next: boolean) => {
     setInnerOpen(next);
@@ -229,10 +231,17 @@ export function NavBar({
                   icon={MenuIcon}
                   label={open ? closeMenuLabel : openMenuLabel}
                   variant="tertiary"
+                  // A screen reader's press is "virtual": it gets a link to start from too.
+                  onPress={(event) =>
+                    setKeyboardOpen(
+                      event.pointerType === 'keyboard' || event.pointerType === 'virtual',
+                    )
+                  }
                 />
                 <NavBarMenu
                   isOpen={open}
                   onOpenChange={setOpen}
+                  isKeyboardOpen={isKeyboardOpen}
                   title={menuTitle}
                   language={menuLanguage}
                   languageLabel={menuLanguageLabel}

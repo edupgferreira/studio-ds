@@ -4236,8 +4236,9 @@ if (run('NavBar', 'NavBarMenu')) {
         ['…', 'Experience', 'About'],
         followed,
       );
-      await page.goto(`${page.url().split('#')[0]}#experience`);
-      await page.reload();
+      const address = `${page.url().split('#')[0]}#experience`;
+      await page.goto('about:blank');
+      await page.goto(address);
       await page.waitForSelector('#experience');
       await settle(page);
       t.check(

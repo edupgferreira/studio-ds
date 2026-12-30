@@ -963,3 +963,13 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **Why:** a lighter label with more room around it, so Tags are easier to read and compete less with the text beside them.
 - **Applies to:** every Tag, including those in Select and MenuItem.
 - **Figma:** Components file, Tag (node 2127:16740).
+
+## 098 · NavBar: nothing selected at the top, then the section in view
+- **Decision:** at the top of the page no link is selected. On a one-page site the selected link is then the section in view, from the new `useCurrentSection` hook (exported by `@studio/ui`), and the phone menu shows the same one.
+- **Why:** at the top of a one-page site no section is current yet, so a selected link says something untrue.
+- **Following the page:** a section is current once its top passes its scroll margin (the bar's height: `space-14`, and `space-16` from lg). At the bottom the last section is current, even if it is too short to get there. Following the scroll never changes the address or the history.
+- **Pressing a link:** the value holds while the page scrolls and changes once, on arrival. A pressed section too near the end to reach the bar stays selected until the page moves again. Scrolling by wheel, touch or keys hands control back to the scroll.
+- **aria-current:** `location` for a link with a hash (a section), `page` otherwise.
+- **NavBarMenu focus:** after a tap or click it goes to the menu itself, so no row looks highlighted; after a keyboard press, to the selected link or the first one.
+- **Updates:** 046 and 048 (the first link focused, the current page checked).
+- **Figma:** Components file, NavBar (2253:130), NavBarItem (2199:3118), NavBarMenu (2370:455).

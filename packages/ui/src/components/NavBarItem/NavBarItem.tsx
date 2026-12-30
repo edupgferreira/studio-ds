@@ -13,7 +13,10 @@ interface NavBarItemBase {
   label: string;
   /** sm (32px, the default) or md (40px). In a NavBar the bar's size is the default. */
   size?: 'sm' | 'md';
-  /** The current page. Sets aria-current="page". */
+  /**
+   * The current page or section. Sets aria-current: "location" for a link with a hash (a section of
+   * a page), otherwise "page".
+   */
   isSelected?: boolean;
 }
 
@@ -37,8 +40,8 @@ export interface NavBarItemMenuProps
 
 export type NavBarItemProps = NavBarItemLinkProps | NavBarItemMenuProps;
 
-// No fill in any state. A 2px bar (SelectedIndicator) underlines the current page (data-current, set
-// with aria-current="page"), and any item while it is hovered or pressed, where the bar is
+// No fill in any state. A 2px bar (SelectedIndicator) underlines the current page or section
+// (data-current, set with aria-current), and any item while it is hovered or pressed, where the bar is
 // Border/Highlight/Hover. The bar is the only coloured part and fades at duration-fast. The current
 // page's label and chevron are one step stronger (neutral default, in every state); hover leaves
 // them alone. The bar is an absolutely positioned ::after, so it takes no layout space: a filled
@@ -62,7 +65,8 @@ export function NavBarItem(props: NavBarItemProps) {
   const barSize = useBarSize();
   const size = sizeProp ?? barSize ?? 'sm';
   const className = cx(base, sizes[size]);
-  const current = isSelected ? 'page' : undefined;
+  const isSection = typeof rest.href === 'string' && rest.href.includes('#');
+  const current = !isSelected ? undefined : isSection ? 'location' : 'page';
 
   if (!iconAfter) {
     const link = rest as Omit<NavBarItemLinkProps, keyof NavBarItemBase | 'iconAfter'>;

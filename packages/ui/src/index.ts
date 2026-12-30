@@ -42,6 +42,7 @@ export { Dialog, DialogTrigger } from './components/Dialog';
 export type { DialogProps } from './components/Dialog';
 export { BottomSheet } from './components/BottomSheet';
 export type { BottomSheetProps } from './components/BottomSheet';
+export { useCurrentSection } from './utils/useCurrentSection';
 export { NavBar } from './components/NavBar';
 export type { NavBarProps } from './components/NavBar';
 export { Input } from './components/Input';

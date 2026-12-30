@@ -55,10 +55,11 @@ export async function start() {
 }
 
 // Opens a story in a fresh page. Resolves when the story has rendered and the theme is set.
-export async function openStory(browser, origin, id, theme = 'light', viewport) {
+export async function openStory(browser, origin, id, theme = 'light', viewport, options = {}) {
   const context = await browser.newContext({
     viewport: viewport ?? { width: 1280, height: 800 },
     deviceScaleFactor: 1,
+    ...options,
   });
   const page = await context.newPage();
   const problems = [];

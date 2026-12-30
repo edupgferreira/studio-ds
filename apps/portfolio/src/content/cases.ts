@@ -11,6 +11,7 @@ export type Case = Pick<
   | 'subtitle'
   | 'facts'
   | 'points'
+  | 'pointSize'
   | 'tags'
   | 'cover'
 >;
@@ -32,10 +33,6 @@ export const CASES: Case[] = [
     caption: 'RD Station Conversas',
     headline: 'Case 01:',
     subtitle,
-    facts: [
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Built for', value: 'Sales teams' },
-    ],
     points,
     tags,
   },
@@ -45,7 +42,8 @@ export const CASES: Case[] = [
     headline: 'Case 02:',
     subtitle,
     points,
+    // Larger than Case 01's in the frame.
+    pointSize: 'md',
     tags,
   },
-  { coverTone: 'info', caption: 'FortBrasil', headline: 'Case 03:', subtitle, points, tags },
 ];

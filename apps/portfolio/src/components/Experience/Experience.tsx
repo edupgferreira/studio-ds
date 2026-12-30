@@ -1,4 +1,5 @@
-import { Divider } from '@studio/ui';
+import { Button, Divider } from '@studio/ui';
+import { ExternalLink } from 'lucide-react';
 import { JOBS } from '../../content/experience';
 import { ExperienceRow } from '../ExperienceRow';
 
@@ -19,6 +20,10 @@ export function Experience() {
           </li>
         ))}
       </ul>
+      {/* Like the other Resume buttons, it has nothing to open yet. */}
+      <div className="flex justify-center">
+        <Button label="View resume" variant="highlight" iconAfter={ExternalLink} />
+      </div>
     </section>
   );
 }

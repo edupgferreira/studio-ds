@@ -1,5 +1,5 @@
 import { Avatar, Instagram, Linkedin, Tooltip, TooltipTrigger } from '@studio/ui';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-aria-components';
 import photo from '../../assets/eduardo-ferreira.jpg';
@@ -84,7 +84,7 @@ export function Footer() {
               ))}
               {/* Like the NavBar's Resume Button, it has nothing to open yet. */}
               <li className="flex">
-                <FooterLink label="Resume" />
+                <FooterLink label="Resume" icon={ExternalLink} />
               </li>
             </ul>
           </nav>

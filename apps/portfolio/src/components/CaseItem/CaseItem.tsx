@@ -10,6 +10,8 @@ const COVER_TONES = {
   info: 'bg-info-subtlest',
 };
 
+const POINT_TEXT = { sm: 'body-sm-regular', md: 'body-md-regular' };
+
 export interface CaseItemProps {
   /** Where the cover sits from lg. On phones and tablets it is always on top. */
   coverSide?: 'left' | 'right';
@@ -23,6 +25,8 @@ export interface CaseItemProps {
   facts?: { label: string; value: string }[];
   /** Three at most, in this order: role, key decision, result. */
   points?: string[];
+  /** The points' text size. */
+  pointSize?: 'sm' | 'md';
   /** check for results and responsibilities, bullet for plain facts. */
   marker?: 'check' | 'bullet';
   tags?: Pick<TagProps, 'label' | 'variant'>[];
@@ -45,6 +49,7 @@ export function CaseItem({
   subtitle,
   facts = [],
   points = [],
+  pointSize = 'sm',
   marker = 'check',
   tags = [],
   actions,
@@ -70,7 +75,7 @@ export function CaseItem({
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             {caption && <p className="body-sm-semibold text-neutral-subtlest">{caption}</p>}
             <div className="flex flex-col gap-3">
               <h3 className="heading-xl-bold text-neutral-default">{headline}</h3>
@@ -101,7 +106,9 @@ export function CaseItem({
                           <span className="size-1 rounded-full bg-current icon-neutral-subtle" />
                         )}
                       </span>
-                      <span className="body-sm-regular text-neutral-default">{point}</span>
+                      <span className={`${POINT_TEXT[pointSize]} text-neutral-default`}>
+                        {point}
+                      </span>
                     </li>
                   ))}
                 </ul>

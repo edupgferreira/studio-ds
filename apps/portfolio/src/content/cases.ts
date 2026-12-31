@@ -4,16 +4,7 @@ import type { CaseItemProps } from '../components/CaseItem';
 // placeholders: replace them, and add the covers, before the site goes public.
 export type Case = Pick<
   CaseItemProps,
-  | 'coverSide'
-  | 'coverTone'
-  | 'caption'
-  | 'headline'
-  | 'subtitle'
-  | 'facts'
-  | 'points'
-  | 'pointSize'
-  | 'tags'
-  | 'cover'
+  'coverSide' | 'coverTone' | 'headline' | 'subtitle' | 'facts' | 'points' | 'tags' | 'cover'
 >;
 
 const subtitle =
@@ -30,7 +21,6 @@ const tags: Case['tags'] = [
 
 export const CASES: Case[] = [
   {
-    caption: 'RD Station Conversas',
     headline: 'Case 01:',
     subtitle,
     points,
@@ -38,12 +28,9 @@ export const CASES: Case[] = [
   },
   {
     coverTone: 'accent',
-    caption: 'RD Station · TOTVS',
     headline: 'Case 02:',
     subtitle,
     points,
-    // Larger than Case 01's in the frame.
-    pointSize: 'md',
     tags,
   },
 ];

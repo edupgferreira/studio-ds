@@ -18,7 +18,7 @@ export function HighlightItem({ icon: Icon, label, value }: HighlightItemProps) 
     <li className="flex flex-col gap-3">
       {Icon && <Icon aria-hidden className="size-5 icon-highlight-default" />}
       <div className="flex flex-col">
-        <span className="body-sm-semibold text-neutral-subtlest">{label}</span>
+        <span className="body-sm-semibold text-neutral-subtle">{label}</span>
         <span className="body-md-regular text-neutral-default">{value}</span>
       </div>
     </li>

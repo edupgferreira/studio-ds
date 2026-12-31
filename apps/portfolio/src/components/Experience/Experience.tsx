@@ -1,8 +1,6 @@
+import { Divider } from '@studio/ui';
 import { JOBS } from '../../content/experience';
 import { ExperienceRow } from '../ExperienceRow';
-
-// The Divider's own line (sm), in Border/Neutral/Disabled.
-const line = 'flex h-1 items-center before:w-full before:border-t before:border-neutral-disabled';
 
 // The "Experience" frame in Figma (node 79:12384).
 export function Experience() {
@@ -20,8 +18,7 @@ export function Experience() {
         {JOBS.map((job, index) => (
           <li key={job.company}>
             {/* Between rows, not after the last one. */}
-            {/* Fainter than the Divider component, which the frame overrides here. */}
-            {index > 0 && <div aria-hidden="true" className={line} />}
+            {index > 0 && <Divider decorative />}
             <ExperienceRow {...job} />
           </li>
         ))}

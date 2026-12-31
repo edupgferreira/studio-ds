@@ -1,6 +1,5 @@
 import {
   Button,
-  Divider,
   Logo,
   Menu,
   MenuItem,
@@ -13,12 +12,13 @@ import { useEffect, useState } from 'react';
 import { Hero } from './components/Hero';
 import { HeroBackground } from './components/HeroBackground';
 import { About } from './components/About';
+import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { Work } from './components/Work';
 
 // The links in the Figma frame, in page order: each has a section with the same id in lower case.
-// Contact lands on the Footer.
+// Contact is the last section, above the Footer.
 const LINKS = ['Work', 'Experience', 'About', 'Contact'];
 const sectionId = (link: string) => link.toLowerCase();
 const SECTIONS = LINKS.map(sectionId);
@@ -79,12 +79,12 @@ export function App() {
         {/* The outer space makes up for the bar the page is pulled under. */}
         <div className="max-w-page relative mx-auto px-4 pt-14 md:px-8 lg:pt-16">
           {/* Figma: "Container Page". */}
-          <main id="main" className="flex flex-col gap-12 pt-12 pb-16 lg:pt-16">
+          <main id="main" className="flex flex-col gap-12 py-12">
             <Hero />
             <Work />
-            <Divider decorative />
             <Experience />
             <About />
+            <Contact />
           </main>
         </div>
       </div>

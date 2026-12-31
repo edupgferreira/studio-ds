@@ -16,7 +16,7 @@ export interface ExperienceRowProps {
  */
 export function ExperienceRow({ company, initials, logo, jobTitle, from, to }: ExperienceRowProps) {
   return (
-    <div className="flex items-center gap-2 py-2 lg:gap-3">
+    <div className="flex items-center gap-2 py-2 lg:gap-3 lg:py-3">
       <CompanyLogo initials={initials} src={logo} />
       <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 lg:gap-x-2">
         <span className="body-sm-semibold text-neutral-default">{company}</span>

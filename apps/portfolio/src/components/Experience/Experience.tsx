@@ -1,7 +1,8 @@
-import { Button, Divider } from '@studio/ui';
-import { ExternalLink } from 'lucide-react';
 import { JOBS } from '../../content/experience';
 import { ExperienceRow } from '../ExperienceRow';
+
+// The Divider's own line (sm), in Border/Neutral/Disabled.
+const line = 'flex h-1 items-center before:w-full before:border-t before:border-neutral-disabled';
 
 // The "Experience" frame in Figma (node 79:12384).
 export function Experience() {
@@ -9,7 +10,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="flex scroll-mt-14 lg:scroll-mt-16 flex-col gap-6"
+      className="flex scroll-mt-14 flex-col gap-6 lg:scroll-mt-16 lg:py-10"
     >
       <h2 id="experience-title" className="display-sm-semibold">
         Experience
@@ -19,15 +20,12 @@ export function Experience() {
         {JOBS.map((job, index) => (
           <li key={job.company}>
             {/* Between rows, not after the last one. */}
-            {index > 0 && <Divider decorative />}
+            {/* Fainter than the Divider component, which the frame overrides here. */}
+            {index > 0 && <div aria-hidden="true" className={line} />}
             <ExperienceRow {...job} />
           </li>
         ))}
       </ul>
-      {/* Like the other Resume buttons, it has nothing to open yet. */}
-      <div className="flex justify-center">
-        <Button label="View resume" variant="highlight" iconAfter={ExternalLink} />
-      </div>
     </section>
   );
 }

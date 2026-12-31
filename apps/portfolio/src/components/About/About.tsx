@@ -8,7 +8,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="flex scroll-mt-14 flex-col gap-6 lg:scroll-mt-16 lg:grid lg:grid-cols-12"
+      className="-mt-10 flex scroll-mt-14 flex-col gap-6 pt-10 lg:scroll-mt-16 lg:grid lg:grid-cols-12"
     >
       <div className="flex flex-col gap-6 lg:col-span-7">
         <div>

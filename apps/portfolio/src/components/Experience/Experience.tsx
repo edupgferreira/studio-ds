@@ -8,7 +8,9 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="flex scroll-mt-14 flex-col gap-6 lg:scroll-mt-16 lg:py-10"
+      // 40px of room above the heading when a link scrolls here. From lg the frame has it
+      // already; below, the negative margin takes it back.
+      className="-mt-10 flex scroll-mt-14 flex-col gap-6 pt-10 lg:mt-0 lg:scroll-mt-16 lg:pb-10"
     >
       <h2 id="experience-title" className="display-sm-semibold">
         Experience

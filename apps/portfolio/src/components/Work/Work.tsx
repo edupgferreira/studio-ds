@@ -9,7 +9,9 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="flex scroll-mt-14 lg:scroll-mt-16 flex-col gap-6"
+      // 40px of room above the heading when a link scrolls here, as Contact has. The negative
+      // margin takes it back, so the layout doesn’t change.
+      className="-mt-10 flex scroll-mt-14 flex-col gap-6 pt-10 lg:scroll-mt-16"
     >
       <h2 id="work-title" className="display-sm-semibold">
         Work

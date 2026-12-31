@@ -4143,7 +4143,7 @@ if (run('NavBar', 'NavBarMenu')) {
         for (let step = 1; step <= 8; step++)
           await touch('touchMove', [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }]);
         await touch('touchEnd', []);
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(800);
       };
       const open = async () => {
         await openBtn.tap();
@@ -4169,6 +4169,30 @@ if (run('NavBar', 'NavBarMenu')) {
         await swipe(100, 400, dx, dy);
         t.check(`NavBarMenu swipe: ${name} leaves it open`, (await dlg.count()) === 1, 1, name);
       }
+      // The menu follows the finger, and goes back when the swipe is too short.
+      const sheetTop = () =>
+        page.evaluate(() =>
+          Math.round(
+            document
+              .querySelector('[role="dialog"]')
+              .parentElement.parentElement.getBoundingClientRect().top,
+          ),
+        );
+      const touch = (type, points) =>
+        cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      await touch('touchStart', [{ x: 100, y: 400 }]);
+      await touch('touchMove', [{ x: 100, y: 450 }]);
+      const dragged = await sheetTop();
+      await touch('touchEnd', []);
+      await page.waitForTimeout(600);
+      const back = await sheetTop();
+      const inline = await dlg.evaluate((e) => e.parentElement.parentElement.getAttribute('style'));
+      t.check(
+        'NavBarMenu swipe: it follows the finger and slides back, with no inline translate',
+        dragged === 56 + 50 && back === 56 && !/translate/.test(inline ?? ''),
+        { dragged: 106, back: 56 },
+        { dragged, back, inline },
+      );
       const address = page.url();
       const link = await dlg.getByRole('menuitemradio').first().boundingBox();
       await swipe(link.x + 40, link.y + link.height / 2, 0, 200);
@@ -4183,6 +4207,16 @@ if (run('NavBar', 'NavBarMenu')) {
         await openBtn.evaluate((button) => button === document.activeElement),
         true,
         false,
+      );
+      // A tap that wobbles is still a tap.
+      await open();
+      const work = await dlg.getByRole('menuitemradio', { name: 'Work' }).boundingBox();
+      await swipe(work.x + 40, work.y + work.height / 2, 0, 4);
+      t.check(
+        'NavBarMenu swipe: a tap that wobbles still chooses the link',
+        (await dlg.count()) === 0 && page.url().endsWith('#work'),
+        'closed, #work',
+        [await dlg.count(), page.url()],
       );
       // A menu taller than the screen: a swipe scrolls it until it is back at its top.
       await page.setViewportSize({ width: 390, height: 260 });
@@ -4203,6 +4237,39 @@ if (run('NavBar', 'NavBarMenu')) {
         (await dlg.count()) === 0,
         0,
         await dlg.count(),
+      );
+      await m.context.close();
+    }
+    {
+      const m = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground',
+        'light',
+        { width: 390, height: 844 },
+        { hasTouch: true, reducedMotion: 'reduce' },
+      );
+      const page = m.page;
+      await page.getByRole('button', { name: 'Open menu', exact: true }).tap();
+      await page.getByRole('dialog').waitFor();
+      await page.waitForTimeout(400);
+      const cdp = await m.context.newCDPSession(page);
+      const touch = (type, points) =>
+        cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      await touch('touchStart', [{ x: 100, y: 300 }]);
+      await touch('touchMove', [{ x: 100, y: 500 }]);
+      const moving = await page.evaluate(
+        () =>
+          document.querySelector('[role="dialog"]').parentElement.parentElement.getAnimations()
+            .length,
+      );
+      await touch('touchEnd', []);
+      await page.waitForTimeout(600);
+      t.check(
+        'NavBarMenu swipe, Reduce motion: nothing follows the finger, and it still closes',
+        moving === 0 && (await page.getByRole('dialog').count()) === 0,
+        { moving: 0, open: 0 },
+        { moving, open: await page.getByRole('dialog').count() },
       );
       await m.context.close();
     }

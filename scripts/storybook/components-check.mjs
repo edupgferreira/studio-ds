@@ -3807,7 +3807,7 @@ if (run('NavBar', 'NavBarMenu')) {
       await openBtn.click();
       const dlg = mp.getByRole('dialog', { name: 'Menu' });
       await dlg.waitFor();
-      await mp.waitForTimeout(400);
+      await mp.waitForTimeout(600);
       const closeBtn = mp.getByRole('button', { name: 'Close menu', exact: true });
       t.check(
         `NavBarMenu ${label}: open, the button says Close menu, shows x and aria-expanded is true`,
@@ -4120,6 +4120,91 @@ if (run('NavBar', 'NavBarMenu')) {
         );
         await m.context.close();
       }
+    }
+
+    // A swipe down closes the menu (decision 100), and the icon's slower steps (decision 099).
+    {
+      const m = await openStory(
+        browser,
+        origin,
+        'components-navbar--playground',
+        'light',
+        { width: 390, height: 844 },
+        { hasTouch: true },
+      );
+      const page = m.page;
+      const openBtn = page.getByRole('button', { name: 'Open menu', exact: true });
+      const dlg = page.getByRole('dialog');
+      const cdp = await m.context.newCDPSession(page);
+      const swipe = async (x, y, dx, dy) => {
+        const touch = (type, points) =>
+          cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+        await touch('touchStart', [{ x, y }]);
+        for (let step = 1; step <= 8; step++)
+          await touch('touchMove', [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }]);
+        await touch('touchEnd', []);
+        await page.waitForTimeout(400);
+      };
+      const open = async () => {
+        await openBtn.tap();
+        await dlg.waitFor();
+        await page.waitForTimeout(600);
+      };
+      await open();
+      const timing = await page.locator('.menu-icon-top line').evaluate((line) => {
+        const style = getComputedStyle(line);
+        return [style.transitionDuration.split(', ')[0], style.transitionDelay.split(', ')[0]];
+      });
+      t.check(
+        'NavBar menu icon: duration-moderate to meet and again to turn',
+        timing.join() === '0.2s,0.2s',
+        ['0.2s', '0.2s'],
+        timing,
+      );
+      for (const [name, dx, dy] of [
+        ['a short one', 0, 40],
+        ['an upward one', 0, -200],
+        ['a sideways one', 200, 80],
+      ]) {
+        await swipe(100, 400, dx, dy);
+        t.check(`NavBarMenu swipe: ${name} leaves it open`, (await dlg.count()) === 1, 1, name);
+      }
+      const address = page.url();
+      const link = await dlg.getByRole('menuitemradio').first().boundingBox();
+      await swipe(link.x + 40, link.y + link.height / 2, 0, 200);
+      t.check(
+        'NavBarMenu swipe: down closes it, without choosing the link it started on',
+        (await dlg.count()) === 0 && page.url() === address,
+        'closed',
+        [await dlg.count(), page.url()],
+      );
+      t.check(
+        'NavBarMenu swipe: focus returns to the menu button',
+        await openBtn.evaluate((button) => button === document.activeElement),
+        true,
+        false,
+      );
+      // A menu taller than the screen: a swipe scrolls it until it is back at its top.
+      await page.setViewportSize({ width: 390, height: 260 });
+      await open();
+      const scroller = dlg;
+      await scroller.evaluate((e) => e.scrollTo(0, 60));
+      await swipe(100, 100, 0, 150);
+      t.check(
+        'NavBarMenu swipe: from a scrolled menu it scrolls instead of closing',
+        (await dlg.count()) === 1,
+        1,
+        await dlg.count(),
+      );
+      await scroller.evaluate((e) => e.scrollTo(0, 0));
+      await swipe(100, 100, 0, 150);
+      t.check(
+        'NavBarMenu swipe: back at the top, it closes',
+        (await dlg.count()) === 0,
+        0,
+        await dlg.count(),
+      );
+      await m.context.close();
     }
 
     // useCurrentSection, in the Sections story: the selected link follows the page.

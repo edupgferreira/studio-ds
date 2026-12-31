@@ -44,9 +44,68 @@ const slide =
   'motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full ' +
   'motion-safe:data-exiting:duration-fast motion-safe:data-exiting:ease-exit';
 
+// How far a finger travels down before the menu closes: space-16, in pixels. A gesture has no token.
+const SWIPE_DISTANCE = 64;
+
+// A swipe down closes the menu (decision 100): one finger, mostly downwards, starting with the menu
+// scrolled to its top, so scrolling a long menu never closes it. The menu button, Esc and the links
+// still close it, so nothing depends on the gesture.
+function SwipeDown({
+  dialogRef,
+  onSwipe,
+}: {
+  dialogRef: RefObject<HTMLElement | null>;
+  onSwipe: () => void;
+}) {
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    let start: { x: number; y: number } | null = null;
+    const travel = (touch: Touch) => ({
+      x: Math.abs(touch.clientX - start!.x),
+      y: touch.clientY - start!.y,
+    });
+    const onStart = (event: TouchEvent) => {
+      const [touch] = event.touches;
+      start =
+        event.touches.length === 1 && dialog.scrollTop <= 0
+          ? { x: touch.clientX, y: touch.clientY }
+          : null;
+    };
+    const onMove = (event: TouchEvent) => {
+      if (event.touches.length > 1) start = null;
+      if (!start) return;
+      const { x, y } = travel(event.touches[0]);
+      // Keeps the browser's own pull-to-refresh and bounce out of the gesture.
+      if (y > x && event.cancelable) event.preventDefault();
+    };
+    const onEnd = (event: TouchEvent) => {
+      if (!start) return;
+      const { x, y } = travel(event.changedTouches[0]);
+      start = null;
+      if (y >= SWIPE_DISTANCE && y > x * 2) onSwipe();
+    };
+    const onCancel = () => {
+      start = null;
+    };
+    dialog.addEventListener('touchstart', onStart, { passive: true });
+    dialog.addEventListener('touchmove', onMove, { passive: false });
+    dialog.addEventListener('touchend', onEnd);
+    dialog.addEventListener('touchcancel', onCancel);
+    return () => {
+      dialog.removeEventListener('touchstart', onStart);
+      dialog.removeEventListener('touchmove', onMove);
+      dialog.removeEventListener('touchend', onEnd);
+      dialog.removeEventListener('touchcancel', onCancel);
+    };
+  }, [dialogRef, onSwipe]);
+  return null;
+}
+
 // The Layout margin at the sides (space-4, space-8 from md), space-6 at the top and space-8 at the
 // bottom. It scrolls when the links are taller than the screen.
-const dialog = 'flex min-h-0 w-full flex-col overflow-y-auto px-4 pt-6 pb-8 outline-none md:px-8';
+const dialog =
+  'flex min-h-0 w-full flex-col overflow-y-auto overscroll-contain px-4 pt-6 pb-8 outline-none md:px-8';
 
 // After a tap or click, focus goes to the menu itself, so no row looks highlighted. The arrow keys
 // work from there. The state is marked focused first: otherwise React Aria moves on to an item.
@@ -64,7 +123,7 @@ function FocusMenu({ menuRef }: { menuRef: RefObject<HTMLDivElement | null> }) {
  * The full-page menu the NavBar's menu button opens below lg. Internal: the NavBar renders it, and
  * it is not exported from the package. React Aria's Modal and Dialog (named by the visible title) around a
  * `<nav aria-label="Main">`. React Aria keeps focus inside, makes the page behind inert and stops
- * it scrolling, and Esc closes it. Choosing a link closes it too.
+ * it scrolling, and Esc closes it. Choosing a link closes it too, and so does a swipe down.
  */
 export function NavBarMenu({
   isOpen,
@@ -143,6 +202,7 @@ export function NavBarMenu({
               </AriaMenu>
             </MenuSizeContext.Provider>
           </nav>
+          <SwipeDown dialogRef={dialogRef} onSwipe={() => onOpenChange(false)} />
           {actions && <div className="flex flex-col gap-3 pt-7 *:w-full">{actions}</div>}
         </AriaDialog>
       </Modal>

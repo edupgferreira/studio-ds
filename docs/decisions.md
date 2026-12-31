@@ -973,3 +973,17 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 - **NavBarMenu focus:** after a tap or click it goes to the menu itself, so no row looks highlighted; after a keyboard press, to the selected link or the first one.
 - **Updates:** 046 and 048 (the first link focused, the current page checked).
 - **Figma:** Components file, NavBar (2253:130), NavBarItem (2199:3118), NavBarMenu (2370:455).
+
+## 099 · NavBar: a slower menu icon
+- **Decision:** the menu icon's steps are `duration-moderate` each. Opening takes `duration-slower` in total (400ms: the lines meet, then turn) and closing one `duration-moderate` step (200ms). Easing, geometry and reduced motion are unchanged.
+- **Why:** the owner found the turn too quick to notice.
+- **Updates:** 075's timings. The icon now finishes after NavBarMenu, which keeps its own `duration-moderate` in and `duration-fast` out.
+- **Figma:** the NavBar description, the Drafts preview (node 2471:2314) and the Motion page in Foundations.
+
+## 100 · NavBarMenu: a swipe down closes it
+- **Decision:** on a touch screen, a swipe down closes NavBarMenu. It takes one finger, at least 64px (`space-16`), mostly downwards, and only when the menu starts scrolled to its top.
+- **Why:** it is how people expect to put a full-page menu away on a phone, and the menu already leaves downwards.
+- **Not following the finger:** the menu doesn't move until the swipe ends, then leaves with its usual motion. Following it would need inline styles.
+- **Accessibility:** it is only a shortcut (WCAG 2.5.1). The menu button, Esc and the links still close the menu.
+- **The browser:** the menu has `overscroll-contain`, and a downward drag from its top doesn't reach pull-to-refresh.
+- **Figma:** NavBar (2253:130), NavBarMenu (2370:455), the NavBar page docs and the Motion page.

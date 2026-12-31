@@ -68,20 +68,22 @@ function SwipeDown({
     const onStart = (event: TouchEvent) => {
       const [touch] = event.touches;
       start =
-        event.touches.length === 1 && dialog.scrollTop <= 0
+        touch && event.touches.length === 1 && dialog.scrollTop <= 0
           ? { x: touch.clientX, y: touch.clientY }
           : null;
     };
     const onMove = (event: TouchEvent) => {
       if (event.touches.length > 1) start = null;
-      if (!start) return;
-      const { x, y } = travel(event.touches[0]);
+      const [touch] = event.touches;
+      if (!start || !touch) return;
+      const { x, y } = travel(touch);
       // Keeps the browser's own pull-to-refresh and bounce out of the gesture.
       if (y > x && event.cancelable) event.preventDefault();
     };
     const onEnd = (event: TouchEvent) => {
-      if (!start) return;
-      const { x, y } = travel(event.changedTouches[0]);
+      const [touch] = event.changedTouches;
+      if (!start || !touch) return;
+      const { x, y } = travel(touch);
       start = null;
       if (y >= SWIPE_DISTANCE && y > x * 2) onSwipe();
     };

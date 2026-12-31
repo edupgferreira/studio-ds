@@ -983,7 +983,8 @@ Short records of the choices behind this repo. Add new ones at the bottom.
 ## 100 · NavBarMenu: a swipe down closes it
 - **Decision:** on a touch screen, a swipe down closes NavBarMenu. It takes one finger, at least 64px (`space-16`), mostly downwards, and only when the menu starts scrolled to its top.
 - **Why:** it is how people expect to put a full-page menu away on a phone, and the menu already leaves downwards.
-- **Not following the finger:** the menu doesn't move until the swipe ends, then leaves with its usual motion. Following it would need inline styles.
+- **Motion:** the menu (everything below the bar) follows the finger, so the page shows behind it. Released past the distance, it slides out at `duration-slow` with `ease-enter`, not `ease-exit`: a curve that starts slowly would look like a stall after a moving finger. Released short, it slides back at `duration-moderate` with `ease-standard`. With Reduce motion on, nothing follows.
+- **How:** the Web Animations API animates `translate`: paused and wound to the finger while dragging, then played. No inline style is written.
 - **Accessibility:** it is only a shortcut (WCAG 2.5.1). The menu button, Esc and the links still close the menu.
 - **The browser:** the menu has `overscroll-contain`, and a downward drag from its top doesn't reach pull-to-refresh.
 - **Figma:** NavBar (2253:130), NavBarMenu (2370:455), the NavBar page docs and the Motion page.

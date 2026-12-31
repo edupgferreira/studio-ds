@@ -46,61 +46,152 @@ const slide =
 
 // How far a finger travels down before the menu closes: space-16, in pixels. A gesture has no token.
 const SWIPE_DISTANCE = 64;
+// How far before it counts as a drag rather than a tap that wobbled: space-2.
+const DRAG_SLOP = 8;
+
+// A motion token as the Web Animations API takes it. The build may write 300ms as .3s.
+function token(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function duration(name: string) {
+  const value = token(name);
+  return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000);
+}
+
+// The drag is an animation that stays paused and is wound to where the finger is. This is the length
+// of its ruler, not a time anything takes.
+const RULER = 1000;
 
 // A swipe down closes the menu (decision 100): one finger, mostly downwards, starting with the menu
-// scrolled to its top, so scrolling a long menu never closes it. The menu button, Esc and the links
-// still close it, so nothing depends on the gesture.
+// scrolled to its top, so scrolling a long menu never closes it. The menu follows the finger, then
+// slides the rest of the way out, or back if the swipe was too short. The movement is the Web
+// Animations API's `translate`, so there is no inline style, and Reduce motion leaves it out. The
+// menu button, Esc and the links still close the menu, so nothing depends on the gesture.
 function SwipeDown({
   dialogRef,
+  sheetRef,
   onSwipe,
 }: {
   dialogRef: RefObject<HTMLElement | null>;
+  /** What moves: the whole menu below the bar, so the page shows behind it. */
+  sheetRef: RefObject<HTMLDivElement | null>;
   onSwipe: () => void;
 }) {
+  const close = useRef(onSwipe);
+  useEffect(() => {
+    close.current = onSwipe;
+  });
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    const sheet = sheetRef.current;
+    if (!dialog || !sheet) return;
     let start: { x: number; y: number } | null = null;
+    let drag: Animation | null = null;
+    // Where the sheet has been dragged to, in pixels.
+    let offset = 0;
+    let settling = false;
+    // The finger's press on a link or a button, until the drag takes it over.
+    let press: PointerEvent | null = null;
+    const onPress = (event: PointerEvent) => {
+      press = event;
+    };
+    // The menu moves with the finger, so it lifts over the link it started on. Cancelling the
+    // press keeps that from choosing it.
+    const cancelPress = () => {
+      press?.target?.dispatchEvent(
+        new PointerEvent('pointercancel', {
+          bubbles: true,
+          pointerId: press.pointerId,
+          pointerType: press.pointerType,
+        }),
+      );
+      press = null;
+    };
     const travel = (touch: Touch) => ({
       x: Math.abs(touch.clientX - start!.x),
       y: touch.clientY - start!.y,
     });
+    const follow = (y: number) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!drag) {
+        drag = sheet.animate([{ translate: '0 0' }, { translate: '0 100%' }], {
+          duration: RULER,
+          fill: 'both',
+        });
+        drag.pause();
+      }
+      offset = Math.min(Math.max(y, 0), sheet.offsetHeight);
+      // Just short of the end, where a paused animation would count as finished.
+      drag.currentTime = Math.min(offset / sheet.offsetHeight, 0.999) * RULER;
+    };
+    // From where the finger left it: out of sight, or back into place.
+    const settle = (leaving: boolean) => {
+      start = null;
+      if (!drag) {
+        if (leaving) close.current();
+        return;
+      }
+      settling = true;
+      const release = sheet.animate(
+        [{ translate: `0 ${offset}px` }, { translate: leaving ? '0 100%' : '0 0' }],
+        {
+          duration: duration(leaving ? '--duration-slow' : '--duration-moderate'),
+          easing: token(leaving ? '--ease-enter' : '--ease-standard'),
+          fill: 'forwards',
+        },
+      );
+      drag.cancel();
+      drag = null;
+      release.onfinish = () => {
+        settling = false;
+        if (leaving) close.current();
+        else release.cancel();
+      };
+    };
     const onStart = (event: TouchEvent) => {
+      if (settling) return;
+      // A second finger ends a drag.
+      if (event.touches.length > 1) {
+        if (start) settle(false);
+        return;
+      }
       const [touch] = event.touches;
-      start =
-        touch && event.touches.length === 1 && dialog.scrollTop <= 0
-          ? { x: touch.clientX, y: touch.clientY }
-          : null;
+      start = touch && dialog.scrollTop <= 0 ? { x: touch.clientX, y: touch.clientY } : null;
     };
     const onMove = (event: TouchEvent) => {
-      if (event.touches.length > 1) start = null;
       const [touch] = event.touches;
       if (!start || !touch) return;
       const { x, y } = travel(touch);
-      // Keeps the browser's own pull-to-refresh and bounce out of the gesture.
-      if (y > x && event.cancelable) event.preventDefault();
+      if (!drag && y <= x) return;
+      // Keeps scrolling and the browser's own pull-to-refresh out of the gesture.
+      if (event.cancelable) event.preventDefault();
+      if (!drag && y < DRAG_SLOP) return;
+      cancelPress();
+      follow(y);
     };
     const onEnd = (event: TouchEvent) => {
       const [touch] = event.changedTouches;
       if (!start || !touch) return;
       const { x, y } = travel(touch);
-      start = null;
-      if (y >= SWIPE_DISTANCE && y > x * 2) onSwipe();
+      settle(y >= SWIPE_DISTANCE && y > x * 2);
     };
     const onCancel = () => {
-      start = null;
+      if (start) settle(false);
     };
+    dialog.addEventListener('pointerdown', onPress, true);
     dialog.addEventListener('touchstart', onStart, { passive: true });
     dialog.addEventListener('touchmove', onMove, { passive: false });
     dialog.addEventListener('touchend', onEnd);
     dialog.addEventListener('touchcancel', onCancel);
     return () => {
+      drag?.cancel();
+      dialog.removeEventListener('pointerdown', onPress, true);
       dialog.removeEventListener('touchstart', onStart);
       dialog.removeEventListener('touchmove', onMove);
       dialog.removeEventListener('touchend', onEnd);
       dialog.removeEventListener('touchcancel', onCancel);
     };
-  }, [dialogRef, onSwipe]);
+  }, [dialogRef, sheetRef]);
   return null;
 }
 
@@ -140,6 +231,7 @@ export function NavBarMenu({
 }: NavBarMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const fallbackId = useId();
   // React Aria doesn't pass aria-current to a MenuItem, so the checked link is marked here: the
   // current page or section, as in the bar.
@@ -168,6 +260,7 @@ export function NavBarMenu({
   }, [isOpen, selectedKey]);
   return (
     <ModalOverlay
+      ref={overlayRef}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable={false}
@@ -204,7 +297,11 @@ export function NavBarMenu({
               </AriaMenu>
             </MenuSizeContext.Provider>
           </nav>
-          <SwipeDown dialogRef={dialogRef} onSwipe={() => onOpenChange(false)} />
+          <SwipeDown
+            dialogRef={dialogRef}
+            sheetRef={overlayRef}
+            onSwipe={() => onOpenChange(false)}
+          />
           {actions && <div className="flex flex-col gap-3 pt-7 *:w-full">{actions}</div>}
         </AriaDialog>
       </Modal>

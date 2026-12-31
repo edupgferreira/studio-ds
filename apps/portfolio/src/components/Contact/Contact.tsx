@@ -1,6 +1,6 @@
 import { Send } from 'lucide-react';
 import { Link } from 'react-aria-components';
-import { EMAIL, SUBJECT } from '../../content/contact';
+import { LINKEDIN } from '../../content/contact';
 
 // A link that looks like a primary lg Button: Button can't be a link.
 const button =
@@ -29,7 +29,14 @@ export function Contact() {
           your team. Write to me in English or Portuguese.
         </p>
       </div>
-      <Link href={`mailto:${EMAIL}?subject=${encodeURIComponent(SUBJECT)}`} className={button}>
+      {/* The visible text comes first in the name, so speaking it still works. */}
+      <Link
+        href={LINKEDIN}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Get in touch on LinkedIn, opens in a new tab"
+        className={button}
+      >
         Get in touch
         <Send aria-hidden className="size-4" />
       </Link>
